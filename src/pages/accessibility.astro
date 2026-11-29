@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import RelatedLinks from '../components/RelatedLinks.astro';
+import site from '../data/site';
+---
+<Base
+  title="Accessibility statement | ReadyGearHub"
+  description="How ReadyGearHub works toward WCAG 2.1 AA, including what was checked and fixed on November 29, 2026."
+>
+  <section class="page-hero"><div class="wrap">
+    <h1>Accessibility statement</h1>
+    <p class="fine light">Dated Sunday, November 29, 2026, America/Chicago (CT)</p>
+  </div></section>
+  <section class="wrap section prose">
+    <p>{site.legalName} intends ReadyGearHub (readygearhub.com) to meet the Web Content Accessibility Guidelines (WCAG) 2.1 Level AA. That is a goal, not a claim that every page is certified. We did not hire a third-party certification body for this review.</p>
+    <h2>What we checked on this date</h2>
+    <p>We reviewed the site against WCAG 2.1 AA, including page language, headings and landmarks, text alternatives for images, keyboard access and visible focus, a way to skip repeated navigation, color contrast for text and buttons, and respect for reduced-motion preferences. We used a combination of an automated check and a manual pass of the main templates.</p>
+    <h2>What we fixed in this pass</h2>
+    <ul>
+      <li>Made the existing “Skip to content” link use a dark text color, a white background, and a visible focus outline when it is tabbed to, so it is easier to see against the page.</li>
+      <li>Added this dated statement and a <a href="/resources/">resources and partners</a> page so official sources and this accessibility note are easy to find from the footer and the site menu.</li>
+    </ul>
+    <p>An automated WCAG 2.1 AA check of the home, about, contact, resources, accessibility, updates, guides, privacy, and alerts templates did not find additional structure or labeling issues in this pass. Color contrast for the main templates was reviewed separately and met the 4.5:1 bar for body text in the header and footer samples we checked.</p>
+    <h2>What still needs work</h2>
+    <p>The site has many product, guide, and tool pages. Embedded third-party forms (including the email sign-up) and some media players are not fully under our control. We will re-check after major design changes.</p>
+    <p>If something is hard to use, please write to <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a> and describe the page and the problem. We do not publish a phone number on this site.</p>
+  </section>
+  <RelatedLinks links={[
+    { href: "/resources/", icon: "🔗", title: "Resources and partners", text: "Official Ready.gov, FEMA, MEMA, and NWS links." },
+    { href: "/about/", icon: "ℹ️", title: "About ReadyGearHub", text: "Who operates this site." },
+    { href: "/contact/", icon: "💬", title: "Contact", text: "Questions, corrections, or product suggestions." },
+    { href: "/privacy/", icon: "🔒", title: "Privacy", text: "How we handle information." },
+  ]} />
+</Base>

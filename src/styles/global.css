@@ -10,7 +10,8 @@ a:hover{color:#08507b}
 img{max-width:100%;height:auto}
 .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
 .narrow{max-width:720px}
-.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#fff;padding:8px;z-index:100}
+.skip{position:absolute;left:8px;top:-3.5rem;z-index:2000;background:#fff;color:#10242d;padding:8px 12px;font-weight:600;text-decoration:none;border:2px solid #10242d}
+.skip:focus,.skip:focus-visible{top:8px;outline:2px solid #0c6d66;outline-offset:3px}
 .hidden{display:none}
 :target,.prose :is(h2,h3,h4){scroll-margin-top:calc(var(--header-h) + 14px)}
 

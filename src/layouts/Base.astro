@@ -79,6 +79,8 @@ const menuGroups = [
   ] },
   { title: 'About', links: [
     { href: '/about/', icon: 'ℹ️', label: 'About ReadyGearHub' },
+    { href: '/resources/', icon: '🔗', label: 'Resources and partners' },
+    { href: '/accessibility/', icon: '♿', label: 'Accessibility' },
     { href: '/get-featured/', icon: '⭐', label: 'Get featured' },
     { href: '/contact/', icon: '💬', label: 'Contact' },
   ] },
@@ -194,6 +196,7 @@ const menuJs = `(function(){var d=document,btn=d.querySelector('[data-menu-open]
           <li><a href="/kits/">Storm kits</a></li>
           <li><a href="/local/">Local resources</a></li>
           <li><a href="/updates/">Local & community safety updates</a></li>
+          <li><a href="/resources/">Resources and partners</a></li>
           <li><a href="/about/">About</a></li>
           <li><a href="/get-featured/">List your business</a></li>
           <li><a href="/contact/">Contact</a></li>
@@ -212,7 +215,7 @@ const menuJs = `(function(){var d=document,btn=d.querySelector('[data-menu-open]
       <li><a href="/alerts/">Official NWS alerts</a></li>
     </ul>
     <VisitorTicker />
-    <p class="wrap fine">© {year} {site.name}, operated by {site.legalName}, {site.streetAddress}, {site.addressLocality}, {site.addressRegion} {site.postalCode}. <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>. Product names and trademarks belong to their owners. Always follow manufacturer safety instructions. Photos from Unsplash, <a href="/about/#photo-credits">credits</a>. <a href="/terms/">Terms of Use</a>.</p>
+    <p class="wrap fine">© {year} {site.name}, operated by {site.legalName}, {site.streetAddress}, {site.addressLocality}, {site.addressRegion} {site.postalCode}. <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>. Product names and trademarks belong to their owners. Always follow manufacturer safety instructions. Photos from Unsplash, <a href="/about/#photo-credits">credits</a>. <a href="/accessibility/">Accessibility</a>. <a href="/terms/">Terms of Use</a>.</p>
   </footer>
   <script is:inline set:html={menuJs}></script>
 </body>

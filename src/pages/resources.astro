@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import RelatedLinks from '../components/RelatedLinks.astro';
+---
+<Base
+  title="Preparedness resources and partners | ReadyGearHub"
+  description="Official preparedness and weather links we point people to: Ready.gov, FEMA, the Mississippi Emergency Management Agency, and the National Weather Service."
+>
+  <section class="page-hero"><div class="wrap">
+    <h1>Resources and partners</h1>
+    <p class="lede">A short list of official sources for preparedness, weather, and emergency information. ReadyGearHub is not a government website and does not issue official alerts or orders.</p>
+  </div></section>
+  <section class="wrap section prose">
+    <h2>Official preparedness and weather sources</h2>
+    <ul>
+      <li><a href="https://www.ready.gov">Ready.gov</a> — the U.S. Department of Homeland Security’s public preparedness site, including household plans and hazard guides.</li>
+      <li><a href="https://www.fema.gov">FEMA</a> — the Federal Emergency Management Agency, for disaster assistance and national preparedness information.</li>
+      <li><a href="https://www.msema.org">Mississippi Emergency Management Agency (MEMA)</a> — state-level preparedness, recovery, and county emergency-management contacts for Mississippi.</li>
+      <li><a href="https://www.weather.gov">National Weather Service</a> — official forecasts, watches, and warnings. ReadyGearHub’s alerts and storm tools also use NWS public data.</li>
+    </ul>
+    <h2>Other official public references</h2>
+    <ul>
+      <li><a href="https://www.poison.org">Poison Help</a> (1-800-222-1222) — the national poison control resource. We list this number because it is a public national line, not a company phone number.</li>
+      <li><a href="https://alerts.weather.gov">NWS alerts</a> — official watch and warning text by state and zone.</li>
+    </ul>
+    <h2>On this site</h2>
+    <p>For a live view of official NWS alerts, use our <a href="/alerts/">alerts</a> and <a href="/storm-tracker/">storm tracker</a> pages. For occasional notes when there is a weather advisory, an official recall, or a community outage we can tie to a public source, you can join the <a href="/updates/">local and community safety updates</a> list. For county emergency-management and utility pages, start with <a href="/local/">local resources</a>.</p>
+    <p class="fine">Government and official-source links on this page do not pay us a commission. Product links elsewhere on ReadyGearHub may; see our <a href="/affiliate-disclosure/">affiliate disclosure</a>.</p>
+  </section>
+  <RelatedLinks links={[
+    { href: "/alerts/", icon: "⚠️", title: "Live weather alerts", text: "Official NWS watches and warnings by state or county." },
+    { href: "/updates/", icon: "✉️", title: "Community safety updates", text: "An occasional, quiet email list." },
+    { href: "/guides/", icon: "📘", title: "Guides and checklists", text: "Plain-English prep guides for storms, outages, and water." },
+    { href: "/accessibility/", icon: "♿", title: "Accessibility", text: "What we checked and fixed toward WCAG 2.1 AA." },
+    { href: "/about/", icon: "ℹ️", title: "About ReadyGearHub", text: "Who operates this site and how we choose listings." },
+  ]} />
+</Base>
