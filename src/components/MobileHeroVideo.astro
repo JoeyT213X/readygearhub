@@ -14,6 +14,8 @@ interface Props {
   poster?: string;
   ctas?: { href: string; label: string; primary?: boolean }[];
   label?: string;
+  /** Immediate autoplay (no reduced-motion/Save-Data skip, no poster cover). Used on Doomsday. */
+  eagerPlay?: boolean;
 }
 const {
   tagline = 'Storms. Outages. Off-grid.\nBe ready.',
@@ -26,12 +28,25 @@ const {
     { href: '/guides/', label: 'Read the guides' },
   ],
   label = 'Start here',
+  eagerPlay = false,
 } = Astro.props;
 const tagLines = tagline.split('\n');
 const posterStyle = `--mx-hero-poster: url('${poster}')`;
 ---
-<div class="mx-hero-bg" data-mx-hero aria-hidden="true" style={posterStyle}>
-  <video class="mx-hero-video" muted loop playsinline autoplay preload="none" tabindex="-1" disablepictureinpicture data-src={videoSrc}></video>
+<div class:list={["mx-hero-bg", { "is-eager": eagerPlay }]} data-mx-hero data-eager={eagerPlay ? "true" : undefined} aria-hidden="true" style={posterStyle}>
+  <video
+    class="mx-hero-video"
+    src={eagerPlay ? videoSrc : undefined}
+    data-src={eagerPlay ? undefined : videoSrc}
+    muted
+    loop
+    autoplay
+    playsinline
+    webkit-playsinline
+    preload={eagerPlay ? "auto" : "none"}
+    tabindex="-1"
+    disablepictureinpicture
+  ></video>
   <span class="mx-hero-shade"></span>
 </div>
 <p class="mx-hero-tag">{tagLines.map((line, i) => <>{i > 0 && <br />}{line}</>)}</p>
@@ -44,27 +59,52 @@ const posterStyle = `--mx-hero-poster: url('${poster}')`;
   (function () {
     var box = document.querySelector('[data-mx-hero]');
     if (!box || !window.matchMedia) return;
-    var phone = window.matchMedia('(max-width: 768px)');
-    if (!phone.matches) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var c = navigator.connection || {};
-    if (c.saveData === true || /(^|-)2g$/.test(c.effectiveType || '')) return;
     var v = box.querySelector('video');
-    var started = false;
+    if (!v) return;
+    var phone = window.matchMedia('(max-width: 768px)');
+    if (!phone.matches) {
+      v.removeAttribute('src');
+      v.removeAttribute('preload');
+      try { v.load(); } catch (e) {}
+      return;
+    }
+    var eager = box.getAttribute('data-eager') === 'true';
+    if (!eager) {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var c = navigator.connection || {};
+      if (c.saveData === true || /(^|-)2g$/.test(c.effectiveType || '')) return;
+    }
     var start = function () {
-      if (started) return;
-      started = true;
+      v.muted = true;
+      v.defaultMuted = true;
+      v.playsInline = true;
+      v.setAttribute('playsinline', '');
+      v.setAttribute('webkit-playsinline', '');
+      v.autoplay = true;
+      v.loop = true;
+      if (!v.getAttribute('src')) {
+        var ds = v.getAttribute('data-src');
+        if (ds) v.src = ds;
+      }
+      if (eager) v.preload = 'auto';
       v.addEventListener('playing', function () { box.classList.add('is-playing'); }, { once: true });
-      v.src = v.getAttribute('data-src');
-      var p = v.play();
-      if (p && p.catch) p.catch(function () {});
-      if ('IntersectionObserver' in window) {
+      var tryPlay = function () {
+        var p = v.play();
+        if (p && p.catch) p.catch(function () {});
+      };
+      tryPlay();
+      v.addEventListener('canplay', tryPlay);
+      v.addEventListener('loadeddata', tryPlay);
+      document.addEventListener('visibilitychange', function () { if (!document.hidden) tryPlay(); });
+      document.addEventListener('touchstart', tryPlay, { once: true, passive: true });
+      document.addEventListener('click', tryPlay, { once: true });
+      if (!eager && 'IntersectionObserver' in window) {
         new IntersectionObserver(function (es) {
-          es.forEach(function (e) { if (e.isIntersecting) { v.play().catch(function () {}); } else { v.pause(); } });
+          es.forEach(function (e) { if (e.isIntersecting) { tryPlay(); } else { v.pause(); } });
         }, { threshold: 0.05 }).observe(box);
       }
-      document.addEventListener('visibilitychange', function () { if (document.hidden) v.pause(); else v.play().catch(function () {}); });
     };
+    if (eager) { start(); return; }
     var later = function () { if ('requestIdleCallback' in window) requestIdleCallback(start, { timeout: 2500 }); else setTimeout(start, 800); };
     if (document.readyState === 'complete') later(); else window.addEventListener('load', later, { once: true });
   })();
@@ -107,6 +147,7 @@ const posterStyle = `--mx-hero-poster: url('${poster}')`;
       transition:opacity .5s ease;
     }
     .mx-hero-bg.is-playing .mx-hero-video{opacity:1}
+    .mx-hero-bg.is-eager .mx-hero-video{opacity:1;transition:none}
     /* Dark gradient: strong under the badge and under the tagline and buttons, lighter in the middle so the shots still show. */
     .mx-hero-shade{
       position:absolute;
@@ -149,5 +190,5 @@ const posterStyle = `--mx-hero-poster: url('${poster}')`;
     .mx-cta.is-primary{background:#b22234;border-color:#e0b64f}
     .mx-cta:active,.mx-cta:focus-visible{background:#c92b40;outline:2px solid #f4d98a;outline-offset:2px}
   }
-  @media (prefers-reduced-motion: reduce){ .mx-hero-video{display:none} }
+  @media (prefers-reduced-motion: reduce){ .mx-hero-bg:not(.is-eager) .mx-hero-video{display:none} }
 </style>

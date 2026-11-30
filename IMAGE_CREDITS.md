@@ -417,9 +417,9 @@ Storyteller Overland MODE, Sportsmobile, EarthRoamer, INKAS and other brands wit
 
 Each `amz-<asin>-960.webp` is the product's own listing image for the Amazon product it links to, stored locally (no hotlinking) and padded onto a white 16:9 card. The owner approved local storage; note that Amazon Associates terms restrict storing Amazon images, so consider swapping in brand-supplied press images over time. Source: https://www.amazon.com/dp/<asin>. Product names and logos belong to their owners.
 
-## Doomsday Prepper storefront hero (public/videos/doomsday-hero-patrol-*)
+## Doomsday Prepper storefront hero (public/videos/doomsday-hero-patrol-*-v8*)
 
-Updated again 30 November 2026 (America/Chicago) after the v6 ridge-lift composite was approved, with three tweaks: the craft is slightly larger, stood a bit more forward toward the viewer (perspective warp of a later v5 cutout — no new GenerateVideo or InVideo render), and it rises through most of the 8-second loop before a brief hover in the center gap. The v4 dusk patrol plates are unchanged (drone formation, robot dogs with searchlights, ridge start). No text, logos, or brand-identifiable designs. Mobile is 720×1320; desktop is 1280×720. Posters are a late-rise / hover frame.
+Updated again 30 November 2026 (America/New_York) so the hero actually autoplays on phones: cache-busted `*-v8` filenames, H.264 Main yuv420p +faststart, mobile file under 3 MB, `<video autoplay muted playsinline loop preload=auto>` with muted+play() in JS, and no reduced-motion/CSS rule that hides or covers the Doomsday video with the poster. The approved v6/v7 scene is unchanged (v4 dusk patrol plates, slightly bigger forward-facing craft, ridge start, mid-gap hover between dogs and drones); the lift is now obvious from the first second of the 8-second loop. No new GenerateVideo or InVideo render. Mobile is 720×1320; desktop is 1280×720. Posters match the first frame.
 
 Older unused `doomsday-hero-mix-*` (jeep/bunker mix) and `doomsday-hero-rig-*` (rejected tire-crop) files were removed from `public/videos/` so they are no longer served.
 
