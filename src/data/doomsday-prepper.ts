@@ -223,6 +223,7 @@ export const doomsdayCrossList: Record<DoomsdaySectionId, string[]> = {
     'energysage',
   ],
   comms: [
+    'rokland-meshtac-gooseneck', 'rokland-8dbi-omni-915', 'alfa-aoa-915-10acm', 'alfa-tube-uac2',
     'garmin-inreach-mini-2', 'garmin-inreach-messenger', 'iridium-go-exec', 'zoleo-satellite-communicator', 'midland-gxt67-pro', 'midland-gxt1000x3vp4', 'midland-mxt115p',
     'cobra-75-allroad', 'cobra-29lx', 'midland-er310pro', 'midland-er310-crank-radio', 'midland-wr400', 'eton-elite-field-radio', 'eton-red-cross-frx2', 'eton-red-cross-journey-radio',
     'acurite', 'nwr', 'fema-app',
@@ -254,6 +255,7 @@ export const doomsdayUsCrossIds = new Set<string>([
   'legacy-premium-240-serving-package', 'legacy-120-serving-entree-bucket', 'legacy-60-serving-entree-bucket', 'augason-farms-3-month-emergency-food', 'augason-farms-30-day-1-person',
   'augason-farms-lunch-dinner-variety-pail', 'augason-farms-grab-and-go-backpack', 'backpackers-pantry-14-day-emergency-kit-meat', 'backpackers-pantry-3-day-meal-kit-meat', 'survival-frog-beef-canned-meat', 'survival-frog',
   'goal-zero-yeti-1500', 'goal-zero-yeti-500', 'goal-zero-yeti-700', 'goal-zero-nomad-100-plus', 'goal-zero-nomad-50', 'generac-iq3500', 'generac', 'honda-power', 'renogy-100w-12v-solar-kit', 'energysage',
+  'rokland-meshtac-gooseneck', 'rokland-8dbi-omni-915',
   'garmin-inreach-mini-2', 'garmin-inreach-messenger', 'iridium-go-exec', 'zoleo-satellite-communicator', 'midland-gxt67-pro', 'midland-gxt1000x3vp4', 'midland-mxt115p', 'midland-er310pro', 'midland-er310-crank-radio', 'midland-wr400',
   'midland-overlanding-collection', 'cobra-75-allroad', 'cobra-29lx', 'eton-elite-field-radio', 'eton-red-cross-frx2', 'eton-red-cross-journey-radio', 'acurite', 'nwr', 'fema-app',
   'mymedic-myfak', 'mymedic-bleeding-control-kit', 'mymedic-cat-tourniquet-gen-7', 'mymedic-everyday-carry', 'amk-trauma-pak-quikclot', 'amk-trauma-tourniquet', 'amk-mountain-series-explorer', 'amk-adventure-first-aid-family',

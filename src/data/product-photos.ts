@@ -155,7 +155,17 @@ const ENTRIES: Record<string, { alt: string; widths: number[] }> = {
   'oupes-240w-portable-solar-panel': { alt: 'OUPES 240W portable solar panel', widths: [480, 960, 1200] },
   'oupes-100w-portable-solar-panel': { alt: 'OUPES 100W portable solar panel', widths: [480, 960, 1200] },
   'oupes-ups-1200': { alt: 'OUPES UPS 1200 backup battery, listed as 368Wh and 1,200W', widths: [480, 960, 1600] },
+  'rokland-meshtac-gooseneck': { alt: 'Rokland MESHTAC 4 dBi gooseneck antenna with an SMA male connector', widths: [480, 700] },
+  'rokland-meshtac-whip': { alt: 'Rokland MESHTAC 2.5 dBi flexible whip antenna with an SMA male connector', widths: [480, 700] },
+  'rokland-8dbi-omni-915': { alt: 'Rokland 8 dBi outdoor 915 MHz antenna with mount hardware and an N-female connector', widths: [480, 700] },
+  'rokland-3dbi-fiberglass': { alt: 'Rokland 3 dBi outdoor 915 MHz fiberglass antenna with U-bolts and an N-male connector', widths: [480, 700] },
+  'rokland-wide-spectrum-antenna': { alt: 'Rokland wide-band cellular and Wi-Fi antenna on a pole mount', widths: [480, 700] },
+  'alfa-aoa-915-10acm': { alt: 'ALFA AOA-915-10ACM 10 dBi outdoor 915 MHz LoRa antenna on a mast mount', widths: [480, 700] },
+  'alfa-awus036axml': { alt: 'ALFA AWUS036AXML Wi-Fi 6 and 6E USB adapter with two external antennas', widths: [480, 700] },
+  'alfa-tube-uac2': { alt: 'ALFA Tube-UAC2 outdoor USB Wi-Fi adapter', widths: [480, 500] },
+  'alfa-aoa-2409n': { alt: 'ALFA AOA-2409N 9 dBi outdoor Wi-Fi antenna with a mount and connector inset', widths: [480, 500] },
 };
+
 
 
 
@@ -298,7 +308,17 @@ const BY_ID: Record<string, string> = {
   'oupes-240w-portable-solar-panel': 'oupes-240w-portable-solar-panel',
   'oupes-100w-portable-solar-panel': 'oupes-100w-portable-solar-panel',
   'oupes-ups-1200': 'oupes-ups-1200',
+  'rokland-meshtac-gooseneck': 'rokland-meshtac-gooseneck',
+  'rokland-meshtac-whip': 'rokland-meshtac-whip',
+  'rokland-8dbi-omni-915': 'rokland-8dbi-omni-915',
+  'rokland-3dbi-fiberglass': 'rokland-3dbi-fiberglass',
+  'rokland-wide-spectrum-antenna': 'rokland-wide-spectrum-antenna',
+  'alfa-aoa-915-10acm': 'alfa-aoa-915-10acm',
+  'alfa-awus036axml': 'alfa-awus036axml',
+  'alfa-tube-uac2': 'alfa-tube-uac2',
+  'alfa-aoa-2409n': 'alfa-aoa-2409n',
 };
+
 
 
 
@@ -339,6 +359,7 @@ const BRAND_PHOTO: Record<string, string> = {
   'jackery': 'jackery-explorer-2000-v2',
   'milwaukee-tool-official': 'milwaukee-2719-20',
   'yeti': 'yeti-rambler-16-travel',
+  'rokland': 'rokland-meshtac-gooseneck',
 };
 
 export function productPhotoFor(item: { id?: string }): ProductPhoto | undefined {

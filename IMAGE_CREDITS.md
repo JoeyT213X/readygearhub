@@ -355,6 +355,22 @@ Self-hosted in `public/directory/photos/{key}-{width}.webp`, flattened onto whit
 | `oupes-100w-portable-solar-panel` | OUPES 100W portable solar panel | OUPES | Official product photo (`files/New_100W_Solar_Panel_1.png?v=1785482457`) | Official catalog photo, source 1,200×1,200. Image provided by OUPES via Awin. |
 | `oupes-ups-1200` | OUPES UPS 1200 backup battery | OUPES | Official product photo (`files/UPS1200-3.jpg?v=1790125635`) | Official catalog photo, source 1,600×1,600. Image provided by OUPES via Awin. |
 
+## Official product photos — Rokland and ALFA Network (GoAffPro, November 30, 2026)
+
+Self-hosted in `public/directory/photos/{key}-{width}.webp`, flattened onto a soft light backdrop when the official file had a transparent background, never upscaled. Downloaded November 30, 2026 (America/Chicago) from Rokland’s official Shopify product images at store.rokland.com. Used under GoAffPro publisher terms. These are official catalog photos of the exact models named below, not generic stock.
+
+| File key | What it shows | Whose work | Source | Notes |
+|---|---|---|---|---|
+| `rokland-meshtac-gooseneck` | Rokland MESHTAC 4 dBi gooseneck antenna | Rokland | Official product photo (`files/2_b722b772-28a8-4b6a-a01c-a0e001a68158.png?v=1711563473`), first image on the product page | Official catalog photo, source 700×700. Native 700 px used as the large srcset step (no 960 px, no upscaling). Image provided by Rokland via GoAffPro. |
+| `rokland-meshtac-whip` | Rokland MESHTAC 2.5 dBi flexible whip antenna, shown alone | Rokland | Official product photo (`files/2_1521af7c-063e-4433-814b-1b5d10db1ff4.png?v=1711565479`), a later image on the product page that shows the antenna by itself rather than the first lifestyle photo | Official catalog photo, source 700×700. Native 700 px used as the large srcset step. Image provided by Rokland via GoAffPro. |
+| `rokland-8dbi-omni-915` | Rokland 8 dBi outdoor 915 MHz antenna with mount hardware | Rokland | Official product photo (`products/ESt.InStockon81-815_10.png?v=1640809232`), first image on the product page | Official catalog photo, source 700×700. Image provided by Rokland via GoAffPro. |
+| `rokland-3dbi-fiberglass` | Rokland 3 dBi outdoor 915 MHz fiberglass antenna with U-bolts | Rokland | Official product photo (`files/3_247eb70f-e37b-48d2-8286-27aeecd6f8b2.png?v=1767300495`), first image on the product page | Official catalog photo, source 700×700. Image provided by Rokland via GoAffPro. |
+| `rokland-wide-spectrum-antenna` | Rokland wide-band cellular and Wi-Fi antenna on a pole mount | Rokland | Official product photo (`files/Multi-frequency-antenna.png?v=1707159345`), first image on the product page | Official catalog photo, source 700×700. Image provided by Rokland via GoAffPro. |
+| `alfa-aoa-915-10acm` | ALFA AOA-915-10ACM 10 dBi outdoor 915 MHz antenna | ALFA Network | Official product photo (`files/AOA-915-10ACM.png?v=1792781334`), first image on the Rokland product page | Official catalog photo, source 700×700. Image provided by ALFA Network / Rokland via GoAffPro. |
+| `alfa-awus036axml` | ALFA AWUS036AXML Wi-Fi 6/6E USB adapter with two antennas | ALFA Network | Official product photo (`products/ProductPage700x700_5.png?v=1677606708`), first image on the product page | Official catalog photo, source 700×700. Image provided by ALFA Network / Rokland via GoAffPro. |
+| `alfa-tube-uac2` | ALFA Tube-UAC2 outdoor USB Wi-Fi adapter (the device, not the box) | ALFA Network | Official product photo (`products/AlfaTube-UAC2802.11acDualBand2.4or5GHzoutdoorlongrange2.png?v=1587497562`), second image on the product page | Official catalog photo, source 500×500. Native 500 px used as the large srcset step (no 960 px, no upscaling). Image provided by ALFA Network / Rokland via GoAffPro. |
+| `alfa-aoa-2409n` | ALFA AOA-2409N 9 dBi outdoor Wi-Fi antenna with mount and connector inset | ALFA Network | Official product photo (`products/Alfa9dBiAOA-2409NoutdoorWi-Fiomni-directionalantenna_mountbracketkit00.png?v=1617907645`), first image on the product page | Official catalog photo, source 500×500. Native 500 px used as the large srcset step. Image provided by ALFA Network / Rokland via GoAffPro. |
+
 ## Official product photos — HOVERAir and robot dogs (November 25, 2026)
 
 Self-hosted in `public/directory/photos/{key}-{width}.webp`, flattened onto white for the card backdrop, never upscaled. Downloaded November 25, 2026. These are official catalog photos of the exact models named below, not generic stock.

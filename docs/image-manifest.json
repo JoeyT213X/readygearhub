@@ -1,9 +1,9 @@
 {
-  "generated": "2026-11-30T07:16:56.473Z",
+  "generated": "2026-11-30T15:28:08.616Z",
   "note": "Self-hosted images only; nothing is hotlinked. Representative stock photos are labeled \"Representative photo\" on cards. Human-readable credits: IMAGE_CREDITS.md.",
   "counts": {
-    "keys": 824,
-    "officialProductOrBrand": 750,
+    "keys": 833,
+    "officialProductOrBrand": 759,
     "representativeStock": 31,
     "editorialStock": 43,
     "missingCredit": 189
@@ -1201,6 +1201,50 @@
       "source": "`alexapure` | Stainless two-chamber gravity water filter on a kitchen counter",
       "license": "See IMAGE_CREDITS.md",
       "creditSection": "Ready Alliance / My Patriot Supply concept photos (`public/directory/photos/`)"
+    },
+    {
+      "key": "alfa-aoa-2409n",
+      "kind": "official-product-or-brand",
+      "files": [
+        "/directory/photos/alfa-aoa-2409n-480.webp",
+        "/directory/photos/alfa-aoa-2409n-500.webp"
+      ],
+      "source": "ALFA AOA-2409N 9 dBi outdoor Wi-Fi antenna with mount and connector inset | ALFA Network | Official product photo (`products/Alfa9dBiAOA-2409NoutdoorWi-Fiomni-directionalantenna_mountbracketkit00.png?v=1617907645`), first image on the product page | Official catalog photo, source 500×500. Native 500 px used as the large srcset step. Image provided by ALFA Network / Rokland via GoAffPro.",
+      "license": "Brand or affiliate-program creative (used under the program’s publisher terms)",
+      "creditSection": "Official product photos — Rokland and ALFA Network (GoAffPro, November 30, 2026)"
+    },
+    {
+      "key": "alfa-aoa-915-10acm",
+      "kind": "official-product-or-brand",
+      "files": [
+        "/directory/photos/alfa-aoa-915-10acm-480.webp",
+        "/directory/photos/alfa-aoa-915-10acm-700.webp"
+      ],
+      "source": "ALFA AOA-915-10ACM 10 dBi outdoor 915 MHz antenna | ALFA Network | Official product photo (`files/AOA-915-10ACM.png?v=1792781334`), first image on the Rokland product page | Official catalog photo, source 700×700. Image provided by ALFA Network / Rokland via GoAffPro.",
+      "license": "Brand or affiliate-program creative (used under the program’s publisher terms)",
+      "creditSection": "Official product photos — Rokland and ALFA Network (GoAffPro, November 30, 2026)"
+    },
+    {
+      "key": "alfa-awus036axml",
+      "kind": "official-product-or-brand",
+      "files": [
+        "/directory/photos/alfa-awus036axml-480.webp",
+        "/directory/photos/alfa-awus036axml-700.webp"
+      ],
+      "source": "ALFA AWUS036AXML Wi-Fi 6/6E USB adapter with two antennas | ALFA Network | Official product photo (`products/ProductPage700x700_5.png?v=1677606708`), first image on the product page | Official catalog photo, source 700×700. Image provided by ALFA Network / Rokland via GoAffPro.",
+      "license": "Brand or affiliate-program creative (used under the program’s publisher terms)",
+      "creditSection": "Official product photos — Rokland and ALFA Network (GoAffPro, November 30, 2026)"
+    },
+    {
+      "key": "alfa-tube-uac2",
+      "kind": "official-product-or-brand",
+      "files": [
+        "/directory/photos/alfa-tube-uac2-480.webp",
+        "/directory/photos/alfa-tube-uac2-500.webp"
+      ],
+      "source": "ALFA Tube-UAC2 outdoor USB Wi-Fi adapter (the device, not the box) | ALFA Network | Official product photo (`products/AlfaTube-UAC2802.11acDualBand2.4or5GHzoutdoorlongrange2.png?v=1587497562`), second image on the product page | Official catalog photo, source 500×500. Native 500 px used as the large srcset step (no 960 px, no upscaling). Image provided by ALFA Network / Rokland via GoAffPro.",
+      "license": "Brand or affiliate-program creative (used under the program’s publisher terms)",
+      "creditSection": "Official product photos — Rokland and ALFA Network (GoAffPro, November 30, 2026)"
     },
     {
       "key": "allpowers-r2500-v2",
@@ -8099,6 +8143,61 @@
       "source": "a monitor showing an auto-filled login form",
       "license": "See IMAGE_CREDITS.md",
       "creditSection": "Concept images (illustration of product type)"
+    },
+    {
+      "key": "rokland-3dbi-fiberglass",
+      "kind": "official-product-or-brand",
+      "files": [
+        "/directory/photos/rokland-3dbi-fiberglass-480.webp",
+        "/directory/photos/rokland-3dbi-fiberglass-700.webp"
+      ],
+      "source": "Rokland 3 dBi outdoor 915 MHz fiberglass antenna with U-bolts | Rokland | Official product photo (`files/3_247eb70f-e37b-48d2-8286-27aeecd6f8b2.png?v=1767300495`), first image on the product page | Official catalog photo, source 700×700. Image provided by Rokland via GoAffPro.",
+      "license": "Brand or affiliate-program creative (used under the program’s publisher terms)",
+      "creditSection": "Official product photos — Rokland and ALFA Network (GoAffPro, November 30, 2026)"
+    },
+    {
+      "key": "rokland-8dbi-omni-915",
+      "kind": "official-product-or-brand",
+      "files": [
+        "/directory/photos/rokland-8dbi-omni-915-480.webp",
+        "/directory/photos/rokland-8dbi-omni-915-700.webp"
+      ],
+      "source": "Rokland 8 dBi outdoor 915 MHz antenna with mount hardware | Rokland | Official product photo (`products/ESt.InStockon81-815_10.png?v=1640809232`), first image on the product page | Official catalog photo, source 700×700. Image provided by Rokland via GoAffPro.",
+      "license": "Brand or affiliate-program creative (used under the program’s publisher terms)",
+      "creditSection": "Official product photos — Rokland and ALFA Network (GoAffPro, November 30, 2026)"
+    },
+    {
+      "key": "rokland-meshtac-gooseneck",
+      "kind": "official-product-or-brand",
+      "files": [
+        "/directory/photos/rokland-meshtac-gooseneck-480.webp",
+        "/directory/photos/rokland-meshtac-gooseneck-700.webp"
+      ],
+      "source": "Rokland MESHTAC 4 dBi gooseneck antenna | Rokland | Official product photo (`files/2_b722b772-28a8-4b6a-a01c-a0e001a68158.png?v=1711563473`), first image on the product page | Official catalog photo, source 700×700. Native 700 px used as the large srcset step (no 960 px, no upscaling). Image provided by Rokland via GoAffPro.",
+      "license": "Brand or affiliate-program creative (used under the program’s publisher terms)",
+      "creditSection": "Official product photos — Rokland and ALFA Network (GoAffPro, November 30, 2026)"
+    },
+    {
+      "key": "rokland-meshtac-whip",
+      "kind": "official-product-or-brand",
+      "files": [
+        "/directory/photos/rokland-meshtac-whip-480.webp",
+        "/directory/photos/rokland-meshtac-whip-700.webp"
+      ],
+      "source": "Rokland MESHTAC 2.5 dBi flexible whip antenna, shown alone | Rokland | Official product photo (`files/2_1521af7c-063e-4433-814b-1b5d10db1ff4.png?v=1711565479`), a later image on the product page that shows the antenna by itself rather than the first lifestyle photo | Official catalog photo, source 700×700. Native 700 px used as the large srcset step. Image provided by Rokland via GoAffPro.",
+      "license": "Brand or affiliate-program creative (used under the program’s publisher terms)",
+      "creditSection": "Official product photos — Rokland and ALFA Network (GoAffPro, November 30, 2026)"
+    },
+    {
+      "key": "rokland-wide-spectrum-antenna",
+      "kind": "official-product-or-brand",
+      "files": [
+        "/directory/photos/rokland-wide-spectrum-antenna-480.webp",
+        "/directory/photos/rokland-wide-spectrum-antenna-700.webp"
+      ],
+      "source": "Rokland wide-band cellular and Wi-Fi antenna on a pole mount | Rokland | Official product photo (`files/Multi-frequency-antenna.png?v=1707159345`), first image on the product page | Official catalog photo, source 700×700. Image provided by Rokland via GoAffPro.",
+      "license": "Brand or affiliate-program creative (used under the program’s publisher terms)",
+      "creditSection": "Official product photos — Rokland and ALFA Network (GoAffPro, November 30, 2026)"
     },
     {
       "key": "rotopax",
