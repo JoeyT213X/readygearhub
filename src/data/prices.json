@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-27",
+  "updated": "2026-11-30",
   "cadence": "monthly",
   "about": "Product prices shown on ReadyGearHub, read from retailer product data feeds and product pages. Written by scripts/price-feed.mjs.",
   "items": [
@@ -81,32 +81,33 @@
       "id": "bluetti-350w-solar",
       "price": 649,
       "currency": "USD",
-      "source": "cj",
-      "checked": "2026-11-27",
+      "source": "page",
+      "checked": "2026-11-30",
       "url": "https://www.bluettipower.com/products/350w-solar-panel"
     },
     {
       "id": "bluetti-ac180",
       "price": 549,
       "currency": "USD",
-      "source": "cj",
-      "checked": "2026-11-27",
+      "source": "page",
+      "checked": "2026-11-30",
       "url": "https://www.bluettipower.com/products/ac180"
     },
     {
       "id": "bluetti-ac180p",
-      "price": 649,
+      "price": null,
       "currency": "USD",
-      "source": "cj",
-      "checked": "2026-11-27",
-      "url": "https://www.bluettipower.com/products/ac180p"
+      "source": "page",
+      "checked": "2026-11-30",
+      "url": "https://www.bluettipower.com/products/ac180p",
+      "status": "removed"
     },
     {
       "id": "bluetti-ac200l",
       "price": 899,
       "currency": "USD",
-      "source": "cj",
-      "checked": "2026-11-27",
+      "source": "page",
+      "checked": "2026-11-30",
       "url": "https://www.bluettipower.com/products/ac200l-portable-power-station"
     },
     {
@@ -119,19 +120,21 @@
     },
     {
       "id": "bluetti-ac50b",
-      "price": 399,
+      "price": null,
       "currency": "USD",
-      "source": "cj",
-      "checked": "2026-11-27",
-      "url": "https://www.bluettipower.com/products/ac50b"
+      "source": "page",
+      "checked": "2026-11-30",
+      "url": "https://www.bluettipower.com/products/ac50b",
+      "status": "removed"
     },
     {
       "id": "bluetti-ac70",
-      "price": 359,
+      "price": null,
       "currency": "USD",
-      "source": "cj",
-      "checked": "2026-11-27",
-      "url": "https://www.bluettipower.com/products/ac70"
+      "source": "page",
+      "checked": "2026-11-30",
+      "url": "https://www.bluettipower.com/products/ac70",
+      "status": "removed"
     },
     {
       "id": "bluetti-apex-200",
@@ -153,7 +156,7 @@
       "id": "bluetti-b1210",
       "price": 299,
       "currency": "USD",
-      "source": "cj",
+      "source": "unconfirmed",
       "checked": "2026-11-27",
       "url": "https://www.bluettipower.com/products/lifepo4-lithium-batteries"
     },
@@ -185,24 +188,24 @@
       "id": "bluetti-bc200",
       "price": 899,
       "currency": "USD",
-      "source": "cj",
-      "checked": "2026-11-27",
+      "source": "page",
+      "checked": "2026-11-30",
       "url": "https://www.bluettipower.com/products/bluetti-bluecell-200-battery"
     },
     {
       "id": "bluetti-charger-1",
-      "price": 249,
+      "price": 199.99,
       "currency": "USD",
-      "source": "cj",
-      "checked": "2026-11-27",
+      "source": "page",
+      "checked": "2026-11-30",
       "url": "https://www.bluettipower.com/products/bluetti-charger-1"
     },
     {
       "id": "bluetti-charger-2",
-      "price": 449,
+      "price": 399.99,
       "currency": "USD",
-      "source": "cj",
-      "checked": "2026-11-27",
+      "source": "page",
+      "checked": "2026-11-30",
       "url": "https://www.bluettipower.com/products/bluetti-charger-2-alternator-solar-charger"
     },
     {
@@ -215,42 +218,42 @@
     },
     {
       "id": "bluetti-elite-100-mini",
-      "price": 429,
+      "price": 379,
       "currency": "USD",
-      "source": "cj",
-      "checked": "2026-11-27",
+      "source": "page",
+      "checked": "2026-11-30",
       "url": "https://www.bluettipower.com/products/elite-100-mini-portable-power-station"
     },
     {
       "id": "bluetti-elite-100-v2",
       "price": 549,
       "currency": "USD",
-      "source": "cj",
-      "checked": "2026-11-27",
+      "source": "page",
+      "checked": "2026-11-30",
       "url": "https://www.bluettipower.com/products/elite-100-v2-portable-power-station"
     },
     {
       "id": "bluetti-elite-200-v2",
       "price": 899,
       "currency": "USD",
-      "source": "cj",
-      "checked": "2026-11-27",
+      "source": "page",
+      "checked": "2026-11-30",
       "url": "https://www.bluettipower.com/products/elite-200-v2-portable-power-station"
     },
     {
       "id": "bluetti-elite-30-mini",
-      "price": 249.99,
+      "price": 199,
       "currency": "USD",
-      "source": "cj",
-      "checked": "2026-11-27",
+      "source": "page",
+      "checked": "2026-11-30",
       "url": "https://www.bluettipower.com/products/elite-30-mini-portable-power-station"
     },
     {
       "id": "bluetti-elite-30-v2",
-      "price": 299.99,
+      "price": 289.99,
       "currency": "USD",
-      "source": "cj",
-      "checked": "2026-11-27",
+      "source": "page",
+      "checked": "2026-11-30",
       "url": "https://www.bluettipower.com/products/elite-30-v2-portable-power-station"
     },
     {
@@ -271,26 +274,26 @@
     },
     {
       "id": "bluetti-fridgepower",
-      "price": 949,
+      "price": 999,
       "currency": "USD",
-      "source": "cj",
-      "checked": "2026-11-27",
+      "source": "page",
+      "checked": "2026-11-30",
       "url": "https://www.bluettipower.com/products/fridgepower-battery-backup"
     },
     {
       "id": "bluetti-pioneer-na",
-      "price": 899,
+      "price": 700,
       "currency": "USD",
-      "source": "cj",
-      "checked": "2026-11-27",
+      "source": "page",
+      "checked": "2026-11-30",
       "url": "https://www.bluettipower.com/products/sodium-ion-battery-pioneer-na"
     },
     {
       "id": "bluetti-premium-100-v2",
       "price": 849,
       "currency": "USD",
-      "source": "cj",
-      "checked": "2026-11-27",
+      "source": "page",
+      "checked": "2026-11-30",
       "url": "https://www.bluettipower.com/products/bluetti-premium-100-v2-portable-power-station"
     },
     {
@@ -313,16 +316,16 @@
       "id": "bluetti-sp100l",
       "price": 249,
       "currency": "USD",
-      "source": "cj",
-      "checked": "2026-11-27",
+      "source": "page",
+      "checked": "2026-11-30",
       "url": "https://www.bluettipower.com/products/foldable-solar-panel-sp100l"
     },
     {
       "id": "bluetti-sp200l",
-      "price": 399,
+      "price": 329.99,
       "currency": "USD",
-      "source": "cj",
-      "checked": "2026-11-27",
+      "source": "page",
+      "checked": "2026-11-30",
       "url": "https://www.bluettipower.com/products/bluetti-sp200l-solar-panel-200w"
     },
     {
@@ -939,7 +942,7 @@
       "price": 659.99,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-11-30",
       "url": "https://www.ispringfilter.com/products/ispring-ro500-bn-tankless-ro-reverse-osmosis-water-filtration-system-500-gpd-fast-flow-brushed-nickel-faucet-21-pure-to-drain-ratio-white-nsf-certified"
     },
     {

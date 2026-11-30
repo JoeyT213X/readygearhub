@@ -113,7 +113,7 @@ export const winterDeals: WinterDeal[] = [
     itemId: 'bluetti-ac180',
     section: 'power',
     priceLabel: '$549.00',
-    checked: '2026-11-27',
+    checked: '2026-11-30',
     stockNote: 'In stock on the official BLUETTI store when checked.',
     why: 'Another mid-size energy reserve for outage backup. The official unit price matched the compare-at price, so we are not calling it a sale. BLUETTI’s program lists a sitewide code AFF5OFF for 5% off; check the official checkout, because it may not apply to every item.',
   },
