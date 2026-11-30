@@ -15,16 +15,69 @@ export type DoomsdaySectionId =
   | 'shelters' | 'vehicles' | 'perimeter' | 'air-water' | 'food' | 'energy' | 'comms' | 'medical' | 'tools';
 
 export const doomsdaySections: { id: DoomsdaySectionId; name: string; blurb: string; photo: string }[] = [
-  { id: 'shelters', name: 'Shelters & Bunkers', photo: 'hero-bunker-hatch', blurb: 'Underground shelters, safe rooms, blast doors and rapid-deploy shelters. Most are built to order, so pricing and lead times come from the maker.' },
-  { id: 'vehicles', name: 'Extreme Vehicles', photo: 'hero-overland-cruiser', blurb: 'Armored, overland and expedition rigs, plus the recovery, fuel and trail gear that goes with them.' },
-  { id: 'perimeter', name: 'Perimeter & Security', photo: 'stock-security-fence', blurb: 'High-security fencing, gates, bollards and barriers, plus cameras, alarms and patrol tech for the property line.' },
+  { id: 'shelters', name: 'Shelters & Bunkers', photo: 'hero-bunker-hatch', blurb: 'Ready shelter kits and related gear. Built-to-order bunkers, safe rooms and rapid-deploy structures are in Elite & Custom Builds.' },
+  { id: 'vehicles', name: 'Extreme Vehicles', photo: 'hero-overland-cruiser', blurb: 'Recovery, fuel and trail gear, plus factory off-road vehicles. Custom armored, expedition and camper builds are in Elite & Custom Builds.' },
+  { id: 'perimeter', name: 'Perimeter & Security', photo: 'stock-security-fence', blurb: 'Cameras, alarms and patrol tech for the property line. High-security fencing, gates and barriers are in Elite & Custom Builds.' },
   { id: 'air-water', name: 'Air, Water & NBC', photo: 'stock-gas-masks', blurb: 'Respirators, filtration and the water systems that keep a household supplied. Follow each maker’s instructions and replacement schedule.' },
   { id: 'food', name: 'Long-Term Food', photo: 'hero-food-shelves', blurb: 'Freeze-dried and shelf-stable food in buckets, pails and pouches, plus a way to put up your own.' },
-  { id: 'energy', name: 'Energy Reserves', photo: 'hero-bluetti-official', blurb: 'Energy reserves, home batteries, generators and solar for long outages and off-grid sites. Fuel-burning gear needs outdoor use, ventilation per the manual and a CO alarm.' },
+  { id: 'energy', name: 'Energy Reserves', photo: 'hero-bluetti-official', blurb: 'Energy reserves, generators and solar for long outages and off-grid sites. Fuel-burning gear needs outdoor use, ventilation per the manual and a CO alarm. Built-to-order home batteries are in Elite & Custom Builds.' },
   { id: 'comms', name: 'Comms', photo: 'hero-radios', blurb: 'Satellite messengers, two-way radios and weather radios for when cell service is gone.' },
   { id: 'medical', name: 'Medical', photo: 'hero-first-aid-crisp', blurb: 'Trauma, first-aid and defibrillator gear. Get hands-on training from the Red Cross or a local course; call 911 first in an emergency.' },
   { id: 'tools', name: 'Tools & Field Gear', photo: 'multitools', blurb: 'Multi-tools, lights, cold-weather and shelter-in-place gear that earn their place in any kit.' },
 ];
+
+/** Showcase of high-quality official makers whose listings are quoted or built to order.
+ *  Shown in a separate Elite & Custom Builds section. Page copy must not mention payment status.
+ *  Ordinary official listings stay in their category grids, below paying items. Only dead or broken listings are removed.
+ */
+export const doomsdayEliteSection = {
+  id: 'elite-custom',
+  name: 'Elite & Custom Builds',
+  photo: 'hero-overland-cruiser',
+  blurb: 'Armored and expedition vehicles, truck campers, underground shelters, home battery systems, and perimeter structures. Most are built to order, so quotes and lead times come from the maker.',
+} as const;
+
+export const doomsdayEliteIds = new Set<string>([
+  // Bunkers and shelters
+  'american-safe-room',
+  'survive-a-storm',
+  'shiftpod-shelters',
+  'atlas-survival-shelters-official',
+  'terra-vivos-official',
+  // Armored and custom vehicles
+  'alpine-armoring',
+  'inkas-official',
+  'rezvani-official',
+  // Campers and expedition rigs
+  'four-wheel-campers',
+  'earthroamer-official',
+  'storyteller-overland-official',
+  'storyteller-mode-vans',
+  'sportsmobile-official',
+  // Premium factory overland vehicles
+  'land-rover-defender',
+  'toyota-land-cruiser',
+  'rivian-r1s',
+  'rivian-r1t',
+  'ineos-grenadier',
+  // High-security fencing and gates
+  'ameristar-perimeter',
+  'gibraltar-perimeter',
+  'amico-security',
+  'mulholland-brand',
+  'liftmaster-gate-operators',
+  // Built-to-order home energy systems
+  'tesla-powerwall',
+  'enphase-battery',
+]);
+
+export type DoomsdaySortable = { id: string; affiliate?: boolean; usBadge?: boolean };
+
+/** Paying official listings first, then U.S. makers, then the existing curation order. */
+export function doomsdayGridSort(a: DoomsdaySortable, b: DoomsdaySortable): number {
+  return (Number(!!b.affiliate) - Number(!!a.affiliate)) || (Number(!!b.usBadge) - Number(!!a.usBadge)) || (doomsdayRank(a.id) - doomsdayRank(b.id));
+}
+
 
 export type DoomsdayNew = HighTicketItem & { section: DoomsdaySectionId };
 

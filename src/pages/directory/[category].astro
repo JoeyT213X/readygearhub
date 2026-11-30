@@ -20,7 +20,7 @@ import { getItems, getGuides } from '../../lib/data';
 import { guideNav } from '../../data/guide-links';
 import { buildFullCatalog } from '../../data/full-catalog';
 import { brandPages } from '../../data/brands';
-import { doomsdaySections, doomsdaySectionOf, doomsdayRank } from '../../data/doomsday-prepper';
+import { doomsdaySections, doomsdaySectionOf, doomsdayRank, doomsdayEliteIds, doomsdayEliteSection, doomsdayGridSort } from '../../data/doomsday-prepper';
 import { backupPowerSections } from '../../data/backup-power';
 import { footwearSections, footwearRank } from '../../data/indestructible-shoes';
 
@@ -55,12 +55,17 @@ const backupGroups = isBackupPower
     })).filter((g) => g.items.length > 0)
   : [];
 const backupUnsectioned = isBackupPower ? primaryItems.filter((i) => !i.section) : [];
+const doomsdayEliteItems = isDoomsday
+  ? primaryItems
+      .filter((i) => doomsdayEliteIds.has(i.id))
+      .sort((a, b) => (Number(!!b.usBadge) - Number(!!a.usBadge)) || (doomsdayRank(a.id) - doomsdayRank(b.id)))
+  : [];
 const doomsdayGroups = isDoomsday
   ? doomsdaySections.map((sec) => ({
       sec,
       items: primaryItems
-        .filter((i) => doomsdaySectionOf.get(i.id) === sec.id)
-        .sort((a, b) => (Number(!!a.showpiece) - Number(!!b.showpiece)) || (Number(!!b.usBadge) - Number(!!a.usBadge)) || (doomsdayRank(a.id) - doomsdayRank(b.id))),
+        .filter((i) => doomsdaySectionOf.get(i.id) === sec.id && !doomsdayEliteIds.has(i.id))
+        .sort(doomsdayGridSort),
     })).filter((g) => g.items.length > 0)
   : [];
 const guideList = await getGuides();
@@ -139,11 +144,23 @@ const schema = {
       {isDoomsday && (
         <>
           <nav class="dd-jump" aria-label="Doomsday Prepper sections">
+            {doomsdayEliteItems.length > 0 && (
+              <a class="pill" href={`#dd-${doomsdayEliteSection.id}`}>{doomsdayEliteSection.name} <span class="dd-count">{doomsdayEliteItems.length}</span></a>
+            )}
             {doomsdayGroups.map((g) => <a class="pill" href={`#dd-${g.sec.id}`}>{g.sec.name} <span class="dd-count">{g.items.length}</span></a>)}
           </nav>
           <aside class="dd-plan">
             <p><strong>Planning a bigger build?</strong> Permits, beginner guides and published cost ranges for bunkers, fencing, wells, septic, solar and more are on the <a href="/doomsday-prepper/projects/">Projects</a> page. Looking for an installer or contractor? <a href="/doomsday-prepper/projects/#installers">Start here</a>.</p>
           </aside>
+          {doomsdayEliteItems.length > 0 && (
+            <section class="dd-section dd-elite" id={`dd-${doomsdayEliteSection.id}`}>
+              <h2 class="section-title">{doomsdayEliteSection.name}</h2>
+              <p class="fine">{doomsdayEliteSection.blurb}</p>
+              <div class="grid shop-grid source-grid">
+                {doomsdayEliteItems.map((item) => <SourceCard item={item} />)}
+              </div>
+            </section>
+          )}
           {doomsdayGroups.map((g) => (
             <section class="dd-section" id={`dd-${g.sec.id}`}>
               <h2 class="section-title">{g.sec.name}</h2>
@@ -269,6 +286,9 @@ const schema = {
   .dd-plan a{color:var(--link-on-dark)}
   .dd-section{margin:32px 0 8px;scroll-margin-top:90px}
   .dd-section .section-title{border-bottom:2px solid #b08d3c;padding-bottom:6px}
+  .dd-elite{padding:8px 0 12px;margin-top:16px}
+  .dd-elite .section-title{border-bottom-width:3px}
+
   .dd-disclosure{margin-top:28px}
   .fw-featured{border:2px solid #b08d3c;border-radius:10px;padding:4px 16px 12px;background:rgba(176,141,60,.07)}
 </style>
