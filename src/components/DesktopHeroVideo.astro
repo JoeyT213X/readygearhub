@@ -9,22 +9,45 @@
  * hidden. 17.3 s, about 4.4 MB, 1280x720, no audio, our own generated imagery (no logos or readable text).
  */
 import UsFirstBadge from './UsFirstBadge.astro';
+
+export type ExtremeHeroCta = { href: string; label: string; primary?: boolean };
+
+interface Props {
+  tagline?: string;
+  videoSrc?: string;
+  poster?: string;
+  ctas?: ExtremeHeroCta[];
+  label?: string;
+}
+const {
+  tagline = 'Storms. Outages. Off-grid.\nBe ready.',
+  videoSrc = '/videos/desktop-extreme-hero.mp4',
+  poster = '/videos/desktop-extreme-poster.jpg',
+  ctas = [
+    { href: '/directory/', label: 'Shop gear', primary: true },
+    { href: '/doomsday-prepper/', label: 'Doomsday prep' },
+    { href: '/winter-deals/', label: 'Winter deals' },
+    { href: '/guides/', label: 'Read the guides' },
+  ],
+  label = 'Start here',
+} = Astro.props;
+const tagLines = tagline.split('\n');
+const posterStyle = `--dx-hero-poster: url('${poster}')`;
 ---
-<section class="dx-hero" aria-label="Start here">
-  <div class="dx-hero-bg" data-dx-hero aria-hidden="true">
-    <video class="dx-hero-video" muted loop playsinline autoplay preload="none" tabindex="-1" disablepictureinpicture data-src="/videos/desktop-extreme-hero.mp4"></video>
+<section class="dx-hero" aria-label={label}>
+  <div class="dx-hero-bg" data-dx-hero aria-hidden="true" style={posterStyle}>
+    <video class="dx-hero-video" muted loop playsinline autoplay preload="none" tabindex="-1" disablepictureinpicture data-src={videoSrc}></video>
     <span class="dx-hero-shade"></span>
   </div>
   <div class="dx-hero-inner">
     <div class="dx-hero-topline">
       <UsFirstBadge />
     </div>
-    <p class="dx-hero-tag">Storms. Outages. Off-grid.<br />Be ready.</p>
-    <nav class="dx-hero-cta" aria-label="Start here">
-      <a class="dx-cta is-primary" href="/directory/">Shop gear</a>
-      <a class="dx-cta" href="/doomsday-prepper/">Doomsday prep</a>
-      <a class="dx-cta" href="/winter-deals/">Winter deals</a>
-      <a class="dx-cta" href="/guides/">Read the guides</a>
+    <p class="dx-hero-tag">{tagLines.map((line, i) => <>{i > 0 && <br />}{line}</>)}</p>
+    <nav class="dx-hero-cta" aria-label={label}>
+      {ctas.map((c) => (
+        <a class:list={['dx-cta', { 'is-primary': !!c.primary }]} href={c.href}>{c.label}</a>
+      ))}
     </nav>
   </div>
 </section>
@@ -73,7 +96,7 @@ import UsFirstBadge from './UsFirstBadge.astro';
       position:absolute;
       inset:0;
       z-index:0;
-      background:#0e1626 url('/videos/desktop-extreme-poster.jpg') center center/cover no-repeat;
+      background:#0e1626 var(--dx-hero-poster, url('/videos/desktop-extreme-poster.jpg')) center center/cover no-repeat;
     }
     .dx-hero-video{
       position:absolute;

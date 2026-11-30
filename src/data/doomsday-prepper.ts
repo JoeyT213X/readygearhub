@@ -12,12 +12,13 @@
 import type { HighTicketItem } from './high-ticket';
 
 export type DoomsdaySectionId =
-  | 'shelters' | 'vehicles' | 'perimeter' | 'air-water' | 'food' | 'energy' | 'comms' | 'medical' | 'tools';
+  | 'shelters' | 'vehicles' | 'vehicle-gear' | 'perimeter' | 'air-water' | 'food' | 'energy' | 'comms' | 'medical' | 'tools';
 
 export const doomsdaySections: { id: DoomsdaySectionId; name: string; blurb: string; photo: string }[] = [
   { id: 'shelters', name: 'Shelters & Bunkers', photo: 'hero-bunker-hatch', blurb: 'Underground bunkers, steel storm shelters, safe rooms and rapid-deploy structures from U.S. makers. Most are quoted or built to order, so sizes, lead times and installation come from the maker.' },
-  { id: 'vehicles', name: 'Extreme Vehicles', photo: 'hero-overland-cruiser', blurb: 'Recovery, fuel and trail gear, plus factory off-road vehicles. Custom armored, expedition and camper builds are in Elite & Custom Builds.' },
-  { id: 'perimeter', name: 'Perimeter & Security', photo: 'stock-security-fence', blurb: 'Cameras, alarms and patrol tech for the property line. High-security fencing, gates and barriers are in Elite & Custom Builds.' },
+  { id: 'vehicles', name: 'Land & Sea Vehicles', photo: 'hero-utv-dunes', blurb: 'ATVs, side-by-sides, dirt and electric off-road bikes, overland and expedition rigs, armored and custom builds, amphibious vehicles, and personal watercraft. Official maker pages, U.S. and allied makers first. Recovery gear and accessories are in Vehicle Gear & Accessories.' },
+  { id: 'vehicle-gear', name: 'Vehicle Gear & Accessories', photo: 'hero-offroad-close', blurb: 'Winches, lighting, fuel and water containers, rooftop tents and recovery gear for a truck, Jeep or UTV. The vehicles themselves are in Land & Sea Vehicles.' },
+  { id: 'perimeter', name: 'Perimeter & Security', photo: 'stock-security-fence', blurb: 'Cameras, alarms, fencing, gates and patrol tech for the property line. Built-to-order high-security barriers also appear in Elite & Custom Builds.' },
   { id: 'air-water', name: 'Air, Water & NBC', photo: 'stock-gas-masks', blurb: 'Respirators, filtration and the water systems that keep a household supplied. Follow each maker’s instructions and replacement schedule.' },
   { id: 'food', name: 'Long-Term Food', photo: 'hero-food-shelves', blurb: 'Freeze-dried and shelf-stable food in buckets, pails and pouches, plus a way to put up your own.' },
   { id: 'energy', name: 'Energy Reserves', photo: 'hero-bluetti-official', blurb: 'Energy reserves, generators and solar for long outages and off-grid sites. Fuel-burning gear needs outdoor use, ventilation per the manual and a CO alarm. Built-to-order home batteries are in Elite & Custom Builds.' },
@@ -102,15 +103,35 @@ export const doomsdayNewItems: DoomsdayNew[] = [
     blurb: 'Virginia manufacturer of civilian and government armored SUVs, sedans, vans and trucks. Alpine says civilians can buy armored vehicles in the US with no federal restrictions; state road rules and insurance still apply.' }),
   mk({ id: 'four-wheel-campers', section: 'vehicles', us: true, title: 'Four Wheel Campers', sourceName: 'Four Wheel Campers (California)', fallbackUrl: 'https://www.fourwheelcampers.com/', image: '/directory/photos/four-wheel-campers-960.webp', imageKind: 'photo', offerLabel: 'Truck campers', cta: 'See campers',
     blurb: 'California builder of lightweight pop-up truck campers for pickups and flatbeds.' }),
-  mk({ id: 'warn-industries', section: 'vehicles', us: true, title: 'WARN Industries winches and recovery gear', sourceName: 'WARN Industries (Oregon)', fallbackUrl: 'https://www.warn.com/', image: '/images/photos/hero-offroad-close-960.webp', imageKind: 'photo', offerLabel: 'Recovery gear', cta: 'See gear',
+  mk({ id: 'honda-powersports', section: 'vehicles', title: 'Honda Powersports', sourceName: 'Honda Powersports', fallbackUrl: 'https://powersports.honda.com/', offerLabel: 'ATVs, side-by-sides and bikes', cta: 'See lineup',
+    blurb: 'Official Honda Powersports lineup: ATVs, side-by-sides, dirt bikes and dual-sport motorcycles. Japan is a US ally. Prices and availability come from Honda and its dealers.' }),
+  mk({ id: 'yamaha-motorsports', section: 'vehicles', title: 'Yamaha Motorsports', sourceName: 'Yamaha Motorsports', fallbackUrl: 'https://www.yamahamotorsports.com/', offerLabel: 'ATVs, side-by-sides and bikes', cta: 'See lineup',
+    blurb: 'Official Yamaha Motorsports site for ATVs, side-by-sides, dirt bikes and dual-sport models. Japan is a US ally.' }),
+  mk({ id: 'kawasaki-official', section: 'vehicles', title: 'Kawasaki', sourceName: 'Kawasaki', fallbackUrl: 'https://www.kawasaki.com/en-us/', offerLabel: 'Off-road, bikes and watercraft', cta: 'See lineup',
+    blurb: 'Official Kawasaki US site for ATVs, Mule utility vehicles, dirt bikes and Jet Ski watercraft. Japan is a US ally.' }),
+  mk({ id: 'suzuki-cycles', section: 'vehicles', title: 'Suzuki Cycles', sourceName: 'Suzuki Cycles', fallbackUrl: 'https://www.suzukicycles.com/', offerLabel: 'ATVs and bikes', cta: 'See lineup',
+    blurb: 'Official Suzuki Cycles site for ATVs, dual-sport and dirt bikes. Japan is a US ally.' }),
+  mk({ id: 'zero-motorcycles', section: 'vehicles', us: true, title: 'Zero Motorcycles', sourceName: 'Zero Motorcycles (California)', fallbackUrl: 'https://www.zeromotorcycles.com/', offerLabel: 'Electric motorcycles', cta: 'See bikes',
+    blurb: 'California maker of electric street and adventure motorcycles, including off-road-capable models.' }),
+  mk({ id: 'stark-future', section: 'vehicles', title: 'Stark VARG', sourceName: 'Stark Future (Spain)', fallbackUrl: 'https://www.starkfuture.com/', offerLabel: 'Electric motocross', cta: 'See bikes',
+    blurb: 'Stark Future’s VARG electric motocross and off-road bikes. Spain is a US ally. Quotes and lead times come from the maker.' }),
+  mk({ id: 'sea-doo-official', section: 'vehicles', title: 'Sea-Doo watercraft', sourceName: 'Sea-Doo (BRP, Canada)', fallbackUrl: 'https://www.sea-doo.com/us/en/', offerLabel: 'Personal watercraft', cta: 'See watercraft',
+    blurb: 'Official Sea-Doo (BRP) site for personal watercraft and the Switch pontoon lineup. Canada is a US ally.' }),
+  mk({ id: 'yamaha-waverunners', section: 'vehicles', title: 'Yamaha WaveRunners', sourceName: 'Yamaha WaveRunners', fallbackUrl: 'https://www.yamahawaverunners.com/', offerLabel: 'Personal watercraft', cta: 'See watercraft',
+    blurb: 'Official Yamaha WaveRunner personal watercraft. Japan is a US ally. Prices and availability come from Yamaha and its dealers.' }),
+  mk({ id: 'yamaha-boats', section: 'vehicles', title: 'Yamaha Boats', sourceName: 'Yamaha Boats', fallbackUrl: 'https://www.yamahaboats.com/', offerLabel: 'Jet boats', cta: 'See boats',
+    blurb: 'Official Yamaha Boats site for jet boats. Japan is a US ally.' }),
+  mk({ id: 'gibbs-quadski', section: 'vehicles', title: 'Gibbs Quadski', sourceName: 'Gibbs Sports Amphibians', fallbackUrl: 'https://quadski.com/', offerLabel: 'Amphibious quad', cta: 'See the Quadski',
+    blurb: 'The Quadski is an amphibious vehicle from Gibbs Sports Amphibians that runs as a quad on land and a personal watercraft in the water. Confirm current US availability and licensing with the maker.' }),
+  mk({ id: 'warn-industries', section: 'vehicle-gear', us: true, title: 'WARN Industries winches and recovery gear', sourceName: 'WARN Industries (Oregon)', fallbackUrl: 'https://www.warn.com/', image: '/images/photos/hero-offroad-close-960.webp', imageKind: 'photo', offerLabel: 'Recovery gear', cta: 'See gear',
     blurb: 'Oregon maker of winches, hubs and recovery gear for trucks, Jeeps and UTVs.' }),
-  mk({ id: 'rotopax', section: 'vehicles', us: true, title: 'RotopaX fuel and water containers', sourceName: 'RotopaX (Arizona)', fallbackUrl: 'https://rotopax.com/', image: '/images/photos/hero-overland-truck-960.webp', imageKind: 'photo', offerLabel: 'Mountable containers', cta: 'See containers',
+  mk({ id: 'rotopax', section: 'vehicle-gear', us: true, title: 'RotopaX fuel and water containers', sourceName: 'RotopaX (Arizona)', fallbackUrl: 'https://rotopax.com/', image: '/images/photos/hero-overland-truck-960.webp', imageKind: 'photo', offerLabel: 'Mountable containers', cta: 'See containers',
     blurb: 'Rotationally molded fuel and water containers with vehicle mounting systems. Store fuel only as the container labeling and local rules allow.' }),
-  mk({ id: 'arb-usa', section: 'vehicles', title: 'ARB 4x4 Accessories', sourceName: 'ARB USA (Australian maker, US operations)', fallbackUrl: 'https://arbusa.com/', image: '/images/photos/hero-offroad-close-960.webp', imageKind: 'photo', offerLabel: 'Bumpers, lockers, recovery', cta: 'See gear',
+  mk({ id: 'arb-usa', section: 'vehicle-gear', title: 'ARB 4x4 Accessories', sourceName: 'ARB USA (Australian maker, US operations)', fallbackUrl: 'https://arbusa.com/', image: '/images/photos/hero-offroad-close-960.webp', imageKind: 'photo', offerLabel: 'Bumpers, lockers, recovery', cta: 'See gear',
     blurb: 'Off-road equipment since 1975: air lockers, bull bars, recovery gear and suspension. Australia is a US ally.' }),
-  mk({ id: 'inspired-overland', section: 'vehicles', title: 'Inspired Overland rooftop tents', sourceName: 'Inspired Overland', fallbackUrl: 'https://inspiredoverland.com/', image: '/images/photos/hero-tent-stars-960.webp', imageKind: 'photo', offerLabel: 'Rooftop tents', cta: 'See tents',
+  mk({ id: 'inspired-overland', section: 'vehicle-gear', title: 'Inspired Overland rooftop tents', sourceName: 'Inspired Overland', fallbackUrl: 'https://inspiredoverland.com/', image: '/images/photos/hero-tent-stars-960.webp', imageKind: 'photo', offerLabel: 'Rooftop tents', cta: 'See tents',
     blurb: 'Lightweight rooftop tents, awnings and overland gear.' }),
-  mk({ id: 'baja-designs', section: 'vehicles', us: true, title: 'Baja Designs lighting', sourceName: 'Baja Designs (California)', fallbackUrl: 'https://www.bajadesigns.com/', image: '/images/photos/hero-utv-dunes-960.webp', imageKind: 'photo', offerLabel: 'Off-road lighting', cta: 'See lights',
+  mk({ id: 'baja-designs', section: 'vehicle-gear', us: true, title: 'Baja Designs lighting', sourceName: 'Baja Designs (California)', fallbackUrl: 'https://www.bajadesigns.com/', image: '/images/photos/hero-utv-dunes-960.webp', imageKind: 'photo', offerLabel: 'Off-road lighting', cta: 'See lights',
     blurb: 'California maker of LED and laser off-road lighting for trucks, Jeeps, UTVs and bikes.' }),
 
   // ---- Perimeter & Security ----
@@ -187,10 +208,12 @@ export const doomsdayNewItems: DoomsdayNew[] = [
 export const doomsdayCrossList: Record<DoomsdaySectionId, string[]> = {
   shelters: ['atlas-survival-shelters-official', 'terra-vivos-official', 'redi-shop'],
   vehicles: [
-    'earthroamer-official', 'storyteller-overland-official', 'storyteller-mode-vans', 'sportsmobile-official', 'rezvani-official', 'inkas-official',
+    'earthroamer-official', 'storyteller-overland-official', 'storyteller-mode-vans', 'sportsmobile-official', 'rezvani-official', 'zero-motorcycles', 'inkas-official',
     'jeep-wrangler', 'jeep-gladiator', 'toyota-land-cruiser', 'toyota-tacoma', 'toyota-4runner', 'toyota-tundra-2027', 'rivian-r1t', 'rivian-r1s',
-    'land-rover-defender', 'ineos-grenadier', 'polaris-official', 'can-am-official', 'can-am-off-road', 'midland-overlanding-collection',
-    'noco-boost-gb40', 'eton-roadguard-jump-starter', 'redi-the-roadie-pro', 'redi-roadie-plus',
+    'land-rover-defender', 'ineos-grenadier', 'polaris-official', 'can-am-official', 'can-am-off-road',
+  ],
+  'vehicle-gear': [
+    'midland-overlanding-collection', 'noco-boost-gb40', 'eton-roadguard-jump-starter', 'redi-the-roadie-pro', 'redi-roadie-plus',
   ],
   perimeter: [
     'knightscope-official', 'skydio-official', 'simplisafe-shop', 'arlo-official', 'ring-official', 'ring-battery-doorbell-4k-pro',
@@ -242,7 +265,7 @@ export const doomsdayCrossList: Record<DoomsdaySectionId, string[]> = {
 
 /** Items from other categories whose makers are U.S.-based (get the small U.S. chip). New items carry `us` directly. */
 export const doomsdayUsCrossIds = new Set<string>([
-  'atlas-survival-shelters-official', 'terra-vivos-official', 'redi-shop', 'earthroamer-official', 'storyteller-overland-official', 'storyteller-mode-vans', 'sportsmobile-official', 'rezvani-official',
+  'atlas-survival-shelters-official', 'terra-vivos-official', 'redi-shop', 'earthroamer-official', 'storyteller-overland-official', 'storyteller-mode-vans', 'sportsmobile-official', 'rezvani-official', 'zero-motorcycles',
   'jeep-wrangler', 'jeep-gladiator', 'rivian-r1t', 'rivian-r1s', 'polaris-official', 'can-am-official', 'noco-boost-gb40', 'redi-the-roadie-pro', 'redi-roadie-plus',
   'knightscope-official', 'skydio-official', 'simplisafe-shop', 'arlo-official', 'ring-official', 'ring-battery-doorbell-4k-pro', 'google-nest-cam-indoor-wired-3rd-gen', 'cove', 'goal-zero-lighthouse-600',
   'berkey-big-berkey', 'berkey-travel-berkey', 'berkey-shop', 'aquasana-healthshield-whole-house', 'aquasana-whole-house', 'aquasana-healthshield-ro-matte-black', 'epic-smart-shield-max', 'epic-smart-shield', 'epic-pure-xp-pitcher',
@@ -271,6 +294,7 @@ export const doomsdayUsCrossIds = new Set<string>([
 export const doomsdayAmazonCross: Record<DoomsdaySectionId, readonly string[]> = {
   shelters: [],
   vehicles: [],
+  'vehicle-gear': [],
   perimeter: [],
   'air-water': [
     'amz-b06xzvbsmx', // Sawyer SP160 gravity filter
@@ -363,19 +387,21 @@ export function doomsdayRank(id: string): number {
   return i < 0 ? 9999 : i;
 }
 
-/** Built-to-order bunkers and shelters also count in the Shelters & Bunkers section (they stay in the Elite showcase too),
- *  so that section shows every shelter maker instead of one stray kit. */
+/** Elite showcase stays its own section. Items also stay visible in their home
+ *  section (shelters, vehicles, perimeter, energy) so those tiles are not emptied
+ *  of the headline products and left looking like accessories-only. */
 export function inDoomsdaySection(id: string, sec: DoomsdaySectionId): boolean {
   if (doomsdaySectionOf.get(id) !== sec) return false;
-  return sec === 'shelters' || !doomsdayEliteIds.has(id);
+  return sec === 'shelters' || sec === 'vehicles' || sec === 'perimeter' || sec === 'energy' || !doomsdayEliteIds.has(id);
 }
 
 /** Short tile lines for the storefront landing page. */
 export const doomsdayTileLines: Record<DoomsdaySectionId | 'elite-custom', string> = {
   'elite-custom': 'Armored rigs, campers, bunkers, built to order',
   shelters: 'Underground, storm and rapid-deploy shelters',
-  vehicles: 'Recovery, fuel and trail gear',
-  perimeter: 'Cameras, alarms and the property line',
+  vehicles: 'ATVs, rigs, bikes and watercraft',
+  'vehicle-gear': 'Winches, lighting and trail accessories',
+  perimeter: 'Cameras, fencing and the property line',
   'air-water': 'Respirators, filters and water systems',
   food: 'Freeze-dried buckets and pantry staples',
   energy: 'Energy reserves, solar and generators',

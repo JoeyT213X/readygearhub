@@ -397,6 +397,10 @@ Storyteller Overland MODE, Sportsmobile, EarthRoamer, INKAS and other brands wit
 
 Each `amz-<asin>-960.webp` is the product's own listing image for the Amazon product it links to, stored locally (no hotlinking) and padded onto a white 16:9 card. The owner approved local storage; note that Amazon Associates terms restrict storing Amazon images, so consider swapping in brand-supplied press images over time. Source: https://www.amazon.com/dp/<asin>. Product names and logos belong to their owners.
 
+## Doomsday Prepper storefront hero (public/videos/doomsday-hero-rig-*)
+
+Rebuilt 29 November 2026 as a muted ~9-second palindrome loop from tip 1 (“Recovery gear”) of the existing Overland & off-road ReadyGearHub Short (`public/shorts/overland.mp4`, also the 1080×1920 InVideo master at `/workspace/invideo-tests/shorts/overland.mp4`). The Short’s burned-in title was cropped out; no new InVideo render was made. Mobile 540×960 and desktop 1280×720 crops, plus JPEG posters. Stock footage was already licensed through InVideo for the Short. No prices, logos or readable text remain in the hero crops.
+
 ## Doomsday Prepper home window loop (public/videos/doomsday-extreme.*)
 
 Rebuilt 26 November 2026 as a 5-second muted loop from our own self-hosted, already-credited photos only: `hero-bunker-hatch`, `hero-overland-cruiser`, `hero-radios`, `hero-food-shelves`, `hero-utv-dunes`, `hero-overland-truck` (credits above). No power station, BLUETTI or EcoFlow product appears in the loop or the poster.

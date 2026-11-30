@@ -8,17 +8,37 @@
  * - Paused when scrolled out of view or the tab is hidden. 17.3 s, about 2.8 MB, no audio, our own generated imagery
  *   (no people, no logos or readable text).
  */
+interface Props {
+  tagline?: string;
+  videoSrc?: string;
+  poster?: string;
+  ctas?: { href: string; label: string; primary?: boolean }[];
+  label?: string;
+}
+const {
+  tagline = 'Storms. Outages. Off-grid.\nBe ready.',
+  videoSrc = '/videos/mobile-extreme-hero-v5.mp4',
+  poster = '/videos/mobile-extreme-poster.jpg',
+  ctas = [
+    { href: '/directory/', label: 'Shop gear', primary: true },
+    { href: '/doomsday-prepper/', label: 'Doomsday prep' },
+    { href: '/winter-deals/', label: 'Winter deals' },
+    { href: '/guides/', label: 'Read the guides' },
+  ],
+  label = 'Start here',
+} = Astro.props;
+const tagLines = tagline.split('\n');
+const posterStyle = `--mx-hero-poster: url('${poster}')`;
 ---
-<div class="mx-hero-bg" data-mx-hero aria-hidden="true">
-  <video class="mx-hero-video" muted loop playsinline autoplay preload="none" tabindex="-1" disablepictureinpicture data-src="/videos/mobile-extreme-hero-v5.mp4"></video>
+<div class="mx-hero-bg" data-mx-hero aria-hidden="true" style={posterStyle}>
+  <video class="mx-hero-video" muted loop playsinline autoplay preload="none" tabindex="-1" disablepictureinpicture data-src={videoSrc}></video>
   <span class="mx-hero-shade"></span>
 </div>
-<p class="mx-hero-tag">Storms. Outages. Off-grid.<br />Be ready.</p>
-<nav class="mx-hero-cta" aria-label="Start here">
-  <a class="mx-cta is-primary" href="/directory/">Shop gear</a>
-  <a class="mx-cta" href="/doomsday-prepper/">Doomsday prep</a>
-  <a class="mx-cta" href="/winter-deals/">Winter deals</a>
-  <a class="mx-cta" href="/guides/">Read the guides</a>
+<p class="mx-hero-tag">{tagLines.map((line, i) => <>{i > 0 && <br />}{line}</>)}</p>
+<nav class="mx-hero-cta" aria-label={label}>
+  {ctas.map((c) => (
+    <a class:list={['mx-cta', { 'is-primary': !!c.primary }]} href={c.href}>{c.label}</a>
+  ))}
 </nav>
 <script is:inline>
   (function () {
@@ -74,7 +94,7 @@
       position:absolute;
       inset:0;
       z-index:-1;
-      background:#0e1626 url('/videos/mobile-extreme-poster.jpg') center center/cover no-repeat;
+      background:#0e1626 var(--mx-hero-poster, url('/videos/mobile-extreme-poster.jpg')) center center/cover no-repeat;
     }
     .mx-hero-video{
       position:absolute;
