@@ -45,6 +45,7 @@ export const PROGRAM_PAYOUT_PERCENT: Record<string, number> = {
   bluetti: 5,
   'anker-solix': 5, // 5% base; 3.5% on list E10
   litime: 5, // 5% on the rates timeline (overview also says 5–6%)
+  oupes: 5, // Awin 5%, 60-day cookie, US only
   berkey: 15,
   redi: 10,
   allpowers: 10,

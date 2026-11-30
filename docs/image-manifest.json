@@ -1,9 +1,9 @@
 {
-  "generated": "2026-11-28T04:37:57.938Z",
+  "generated": "2026-11-30T07:16:56.473Z",
   "note": "Self-hosted images only; nothing is hotlinked. Representative stock photos are labeled \"Representative photo\" on cards. Human-readable credits: IMAGE_CREDITS.md.",
   "counts": {
-    "keys": 811,
-    "officialProductOrBrand": 737,
+    "keys": 824,
+    "officialProductOrBrand": 750,
     "representativeStock": 31,
     "editorialStock": 43,
     "missingCredit": 189
@@ -7351,6 +7351,160 @@
       "source": "Olight official shop | https://www.olight.com/all-products | https://cdn.olightstore.com/image/atubdt-iz2n6g.jpg",
       "license": "Brand or affiliate-program creative (used under the program’s publisher terms)",
       "creditSection": "Official photos"
+    },
+    {
+      "key": "oupes-100w-portable-solar-panel",
+      "kind": "official-product-or-brand",
+      "files": [
+        "/directory/photos/oupes-100w-portable-solar-panel-1200.webp",
+        "/directory/photos/oupes-100w-portable-solar-panel-480.webp",
+        "/directory/photos/oupes-100w-portable-solar-panel-960.webp"
+      ],
+      "source": "OUPES 100W portable solar panel | OUPES | Official product photo (`files/New_100W_Solar_Panel_1.png?v=1785482457`) | Official catalog photo, source 1,200×1,200. Image provided by OUPES via Awin.",
+      "license": "Brand or affiliate-program creative (used under the program’s publisher terms)",
+      "creditSection": "Official product photos — OUPES (Awin, November 30, 2026)"
+    },
+    {
+      "key": "oupes-240w-portable-solar-panel",
+      "kind": "official-product-or-brand",
+      "files": [
+        "/directory/photos/oupes-240w-portable-solar-panel-1200.webp",
+        "/directory/photos/oupes-240w-portable-solar-panel-480.webp",
+        "/directory/photos/oupes-240w-portable-solar-panel-960.webp"
+      ],
+      "source": "OUPES 240W portable solar panel | OUPES | Official product photo (`files/New_240W_Solar_Panel_1.png?v=1785482581`) | Official catalog photo, source 1,200×1,200. Image provided by OUPES via Awin.",
+      "license": "Brand or affiliate-program creative (used under the program’s publisher terms)",
+      "creditSection": "Official product photos — OUPES (Awin, November 30, 2026)"
+    },
+    {
+      "key": "oupes-b2-v2-extra-battery",
+      "kind": "official-product-or-brand",
+      "files": [
+        "/directory/photos/oupes-b2-v2-extra-battery-1600.webp",
+        "/directory/photos/oupes-b2-v2-extra-battery-480.webp",
+        "/directory/photos/oupes-b2-v2-extra-battery-960.webp"
+      ],
+      "source": "OUPES B2 V2 extra battery | OUPES | Official product photo (`files/B2V2-7.jpg?v=1794880892`) | Official catalog photo, source 3,000×3,000. Largest self-hosted size 1,600 px. Image provided by OUPES via Awin.",
+      "license": "Brand or affiliate-program creative (used under the program’s publisher terms)",
+      "creditSection": "Official product photos — OUPES (Awin, November 30, 2026)"
+    },
+    {
+      "key": "oupes-exodus-350",
+      "kind": "official-product-or-brand",
+      "files": [
+        "/directory/photos/oupes-exodus-350-1600.webp",
+        "/directory/photos/oupes-exodus-350-480.webp",
+        "/directory/photos/oupes-exodus-350-960.webp"
+      ],
+      "source": "OUPES Exodus 350 Energy Reserve | OUPES | Official product photo (`files/Exodus3504.jpg?v=1785911871`) | Official catalog photo, source 3,000×3,000. Largest self-hosted size 1,600 px (no upscaling). Image provided by OUPES via Awin.",
+      "license": "Brand or affiliate-program creative (used under the program’s publisher terms)",
+      "creditSection": "Official product photos — OUPES (Awin, November 30, 2026)"
+    },
+    {
+      "key": "oupes-exodus-700",
+      "kind": "official-product-or-brand",
+      "files": [
+        "/directory/photos/oupes-exodus-700-1600.webp",
+        "/directory/photos/oupes-exodus-700-480.webp",
+        "/directory/photos/oupes-exodus-700-960.webp"
+      ],
+      "source": "OUPES Exodus 700 Energy Reserve | OUPES | Official product photo (`files/Exodus7005.jpg?v=1785912004`) | Official catalog photo, source 3,000×3,000. Largest self-hosted size 1,600 px. Image provided by OUPES via Awin.",
+      "license": "Brand or affiliate-program creative (used under the program’s publisher terms)",
+      "creditSection": "Official product photos — OUPES (Awin, November 30, 2026)"
+    },
+    {
+      "key": "oupes-exodus-700-100w-solar-kit",
+      "kind": "official-product-or-brand",
+      "files": [
+        "/directory/photos/oupes-exodus-700-100w-solar-kit-1200.webp",
+        "/directory/photos/oupes-exodus-700-100w-solar-kit-480.webp",
+        "/directory/photos/oupes-exodus-700-100w-solar-kit-960.webp"
+      ],
+      "source": "OUPES Exodus 700 with 100W solar panel | OUPES | Official product photo (`files/Exodus_700_100W.png?v=1785918266`) | Official catalog photo, source 1,200×1,200. Image provided by OUPES via Awin.",
+      "license": "Brand or affiliate-program creative (used under the program’s publisher terms)",
+      "creditSection": "Official product photos — OUPES (Awin, November 30, 2026)"
+    },
+    {
+      "key": "oupes-guardian-6000-v2",
+      "kind": "official-product-or-brand",
+      "files": [
+        "/directory/photos/oupes-guardian-6000-v2-1200.webp",
+        "/directory/photos/oupes-guardian-6000-v2-480.webp",
+        "/directory/photos/oupes-guardian-6000-v2-960.webp"
+      ],
+      "source": "OUPES Guardian 6000 V2 Energy Reserve | OUPES | Official product photo (`files/Guardian6000-1.png?v=1785918394`) | Official catalog photo, source 1,200×1,200. Image provided by OUPES via Awin.",
+      "license": "Brand or affiliate-program creative (used under the program’s publisher terms)",
+      "creditSection": "Official product photos — OUPES (Awin, November 30, 2026)"
+    },
+    {
+      "key": "oupes-mega-1",
+      "kind": "official-product-or-brand",
+      "files": [
+        "/directory/photos/oupes-mega-1-480.webp",
+        "/directory/photos/oupes-mega-1-768.webp"
+      ],
+      "source": "OUPES Mega 1 Energy Reserve | OUPES | Official product photo (`files/product-media-oupes-mega-1-portable-power-station-1.png?v=1765934582`) | Official catalog photo, source 768×746. Native 768 px used as the large srcset step (no 960 px, no upscaling). Image provided by OUPES via Awin.",
+      "license": "Brand or affiliate-program creative (used under the program’s publisher terms)",
+      "creditSection": "Official product photos — OUPES (Awin, November 30, 2026)"
+    },
+    {
+      "key": "oupes-mega-1-240w-solar-kit",
+      "kind": "official-product-or-brand",
+      "files": [
+        "/directory/photos/oupes-mega-1-240w-solar-kit-480.webp",
+        "/directory/photos/oupes-mega-1-240w-solar-kit-768.webp"
+      ],
+      "source": "OUPES Mega 1 with 240W solar panel | OUPES | Official product photo (`files/mega-1-240w-solar-panel-solar-generator-kit-261289.png?v=1761806031`) | Official catalog photo, source 768×746. Native 768 px used as the large srcset step (no 960 px). Image provided by OUPES via Awin.",
+      "license": "Brand or affiliate-program creative (used under the program’s publisher terms)",
+      "creditSection": "Official product photos — OUPES (Awin, November 30, 2026)"
+    },
+    {
+      "key": "oupes-mega-1-lite",
+      "kind": "official-product-or-brand",
+      "files": [
+        "/directory/photos/oupes-mega-1-lite-1200.webp",
+        "/directory/photos/oupes-mega-1-lite-480.webp",
+        "/directory/photos/oupes-mega-1-lite-960.webp"
+      ],
+      "source": "OUPES Mega 1 Lite Energy Reserve | OUPES | Official product photo (`files/Mega_1_Lite.png?v=1783579565`) | Official catalog photo, source 1,200×1,200. Image provided by OUPES via Awin.",
+      "license": "Brand or affiliate-program creative (used under the program’s publisher terms)",
+      "creditSection": "Official product photos — OUPES (Awin, November 30, 2026)"
+    },
+    {
+      "key": "oupes-mega-2-v2",
+      "kind": "official-product-or-brand",
+      "files": [
+        "/directory/photos/oupes-mega-2-v2-1600.webp",
+        "/directory/photos/oupes-mega-2-v2-480.webp",
+        "/directory/photos/oupes-mega-2-v2-960.webp"
+      ],
+      "source": "OUPES Mega 2 V2 Energy Reserve | OUPES | Official product photo (`files/Mega2V2-2.png?v=1794880684`) | Official catalog photo, source 4,000×3,375. Largest self-hosted size 1,600 px. Image provided by OUPES via Awin.",
+      "license": "Brand or affiliate-program creative (used under the program’s publisher terms)",
+      "creditSection": "Official product photos — OUPES (Awin, November 30, 2026)"
+    },
+    {
+      "key": "oupes-mega-2-v2-240w-solar-kit",
+      "kind": "official-product-or-brand",
+      "files": [
+        "/directory/photos/oupes-mega-2-v2-240w-solar-kit-1200.webp",
+        "/directory/photos/oupes-mega-2-v2-240w-solar-kit-480.webp",
+        "/directory/photos/oupes-mega-2-v2-240w-solar-kit-960.webp"
+      ],
+      "source": "OUPES Mega 2 V2 with 240W bifacial solar panel | OUPES | Official product photo (`files/Mega_2_V2_New_240W.jpg?v=1795710634`) | Official catalog photo, source 1,200×1,200. Image provided by OUPES via Awin.",
+      "license": "Brand or affiliate-program creative (used under the program’s publisher terms)",
+      "creditSection": "Official product photos — OUPES (Awin, November 30, 2026)"
+    },
+    {
+      "key": "oupes-ups-1200",
+      "kind": "official-product-or-brand",
+      "files": [
+        "/directory/photos/oupes-ups-1200-1600.webp",
+        "/directory/photos/oupes-ups-1200-480.webp",
+        "/directory/photos/oupes-ups-1200-960.webp"
+      ],
+      "source": "OUPES UPS 1200 backup battery | OUPES | Official product photo (`files/UPS1200-3.jpg?v=1790125635`) | Official catalog photo, source 1,600×1,600. Image provided by OUPES via Awin.",
+      "license": "Brand or affiliate-program creative (used under the program’s publisher terms)",
+      "creditSection": "Official product photos — OUPES (Awin, November 30, 2026)"
     },
     {
       "key": "owala-freesip-24",

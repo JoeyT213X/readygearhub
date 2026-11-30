@@ -276,6 +276,7 @@ export const doomsdayCrossList: Record<DoomsdaySectionId, string[]> = {
     'bluetti-apex-300', 'bluetti-apex-200', 'bluetti-ac200l', 'bluetti-ac180', 'bluetti-elite-400', 'bluetti-b300k', 'bluetti-350w-solar',
     'jackery-explorer-1000-plus', 'jackery-explorer-2000-v2', 'jackery-solarsaga-200', 'allpowers-s2000-pro', 'allpowers-r2500-v2',
     'litime-diy-solar-generator-kit', 'litime-12v-200ah-bluetooth', 'litime-2000w-12v-inverter-ats', 'litime-30a-mppt',
+    'oupes-mega-1', 'oupes-mega-2-v2', 'oupes-guardian-6000-v2', 'oupes-mega-1-240w-solar-kit', 'oupes-b2-v2-extra-battery', 'oupes-240w-portable-solar-panel',
     'energysage',
     'my-patriot-supply-generators',
   ],
