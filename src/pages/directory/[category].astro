@@ -20,7 +20,7 @@ import { getItems, getGuides } from '../../lib/data';
 import { guideNav } from '../../data/guide-links';
 import { buildFullCatalog } from '../../data/full-catalog';
 import { brandPages } from '../../data/brands';
-import { doomsdaySections, doomsdaySectionOf, doomsdayRank, doomsdayEliteIds, doomsdayEliteSection, doomsdayGridSort } from '../../data/doomsday-prepper';
+import { doomsdaySections, doomsdaySectionOf, doomsdayRank, doomsdayEliteIds, doomsdayEliteSection, doomsdayGridSort, inDoomsdaySection } from '../../data/doomsday-prepper';
 import { backupPowerSections } from '../../data/backup-power';
 import { footwearSections, footwearRank } from '../../data/indestructible-shoes';
 
@@ -64,7 +64,7 @@ const doomsdayGroups = isDoomsday
   ? doomsdaySections.map((sec) => ({
       sec,
       items: primaryItems
-        .filter((i) => doomsdaySectionOf.get(i.id) === sec.id && !doomsdayEliteIds.has(i.id))
+        .filter((i) => inDoomsdaySection(i.id, sec.id))
         .sort(doomsdayGridSort),
     })).filter((g) => g.items.length > 0)
   : [];
@@ -143,6 +143,11 @@ const schema = {
     <section class="dir-section" data-dir-section={category.id}>
       {isDoomsday && (
         <>
+          <a class="dd-store-link" href="/doomsday-prepper/">
+            <span class="dd-store-kicker">Doomsday Prepper storefront</span>
+            <span class="dd-store-title">Browse by category, custom builds and top picks</span>
+            <span class="dd-store-cta">Open the storefront <span aria-hidden="true">→</span></span>
+          </a>
           <nav class="dd-jump" aria-label="Doomsday Prepper sections">
             {doomsdayEliteItems.length > 0 && (
               <a class="pill" href={`#dd-${doomsdayEliteSection.id}`}>{doomsdayEliteSection.name} <span class="dd-count">{doomsdayEliteItems.length}</span></a>
@@ -280,6 +285,11 @@ const schema = {
 </Base>
 <style is:global>
   .dd-jump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+  .dd-store-link{position:relative;display:flex;flex-direction:column;gap:4px;margin:0 0 18px;padding:22px 20px;border-radius:12px;border:2px solid #b08d3c;color:#fff;text-decoration:none;overflow:hidden;background:linear-gradient(90deg,rgba(8,14,26,.86),rgba(8,14,26,.45)),#0e1626 url('/videos/doomsday-extreme-poster.jpg') center/cover no-repeat;box-shadow:0 10px 28px rgba(8,14,26,.35)}
+  .dd-store-kicker{font:800 .72rem/1 var(--font-sans,system-ui);letter-spacing:.24em;text-transform:uppercase;color:#d9b24f}
+  .dd-store-title{font:800 1.25rem/1.2 var(--font-display,Georgia,serif);color:#fff}
+  .dd-store-cta{margin-top:8px;align-self:flex-start;padding:9px 16px;background:#b22234;border:1px solid #e0b64f;border-radius:4px;font-weight:700;color:#fff}
+  .dd-store-link:hover .dd-store-cta{background:#c92b40}
   .dd-jump .pill{text-decoration:none}
   .dd-count{opacity:.7;font-size:.8em;margin-left:4px}
   .dd-plan{border-left:4px solid var(--amber);background:rgba(7,21,32,.55);color:var(--on-dark);padding:12px 16px;margin:0 0 24px;border-radius:4px}

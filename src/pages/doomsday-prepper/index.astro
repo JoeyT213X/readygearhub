@@ -1,139 +1,308 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Disclosure from '../../components/Disclosure.astro';
-import SectionHead from '../../components/SectionHead.astro';
 import SourceCard from '../../components/SourceCard.astro';
 import PriceNote from '../../components/PriceNote.astro';
 import Photo from '../../components/Photo.astro';
-import ExtremeWindow from '../../components/ExtremeWindow.astro';
 import UsFirstBadge from '../../components/UsFirstBadge.astro';
-import { doomsdaySections, doomsdayRank, doomsdayEliteIds, doomsdayEliteSection, doomsdayGridSort } from '../../data/doomsday-prepper';
+import {
+  doomsdaySections, doomsdayRank, doomsdayEliteIds, doomsdayEliteSection, doomsdayGridSort,
+  inDoomsdaySection, doomsdayTileLines,
+} from '../../data/doomsday-prepper';
 import { doomsdayProjects } from '../../data/doomsday-projects';
 import { getItems } from '../../lib/data';
 import { buildFullCatalog } from '../../data/full-catalog';
 import { productPhotoFor } from '../../data/product-photos';
 
+const DIR = '/directory/doomsday-prepper/';
 const catalog = buildFullCatalog(await getItems()).filter(
   (i) => i.category === 'doomsday-prepper' || (i.alsoIn ?? []).includes('doomsday-prepper'),
 );
+const primary = catalog.filter((i) => !i.filler);
 const hasVisual = (i: (typeof catalog)[number]) =>
   !!(productPhotoFor(i) || (i.image && !i.image.endsWith('.svg') && !i.image.startsWith('/images/photos/')));
-const featured = catalog
-  .filter((i) => !i.filler && hasVisual(i) && !doomsdayEliteIds.has(i.id))
-  .sort(doomsdayGridSort)
-  .slice(0, 12);
-const elitePreview = catalog
-  .filter((i) => doomsdayEliteIds.has(i.id) && hasVisual(i))
-  .sort((a, b) => (Number(!!b.usBadge) - Number(!!a.usBadge)) || (doomsdayRank(a.id) - doomsdayRank(b.id)))
-  .slice(0, 12);
+
+const eliteAll = primary
+  .filter((i) => doomsdayEliteIds.has(i.id))
+  .sort((a, b) => (Number(!!b.usBadge) - Number(!!a.usBadge)) || (doomsdayRank(a.id) - doomsdayRank(b.id)));
+const eliteRow = eliteAll.filter(hasVisual).slice(0, 16);
+
+// Paying (tracked) listings lead Top Picks; official listings fill in only if there are not enough.
+const pickPool = primary.filter((i) => !doomsdayEliteIds.has(i.id) && hasVisual(i)).sort(doomsdayGridSort);
+const topPicks = pickPool.slice(0, 12);
+
+const tiles = [
+  { id: doomsdayEliteSection.id, name: doomsdayEliteSection.name, photo: 'hero-overland-truck', count: eliteAll.length, line: doomsdayTileLines['elite-custom'], wide: true },
+  ...doomsdaySections.map((s) => ({
+    id: s.id,
+    name: s.name,
+    photo: s.photo,
+    count: primary.filter((i) => inDoomsdaySection(i.id, s.id)).length,
+    line: doomsdayTileLines[s.id],
+    wide: false,
+  })),
+].filter((t) => t.count > 0);
+const total = primary.length;
+
+const planCards = [
+  { title: 'Permits & approvals', text: 'What a county usually reviews for a bunker, well, septic, fence or solar job, with links to the official sources.', href: '/doomsday-prepper/projects/#shelters' },
+  { title: 'Beginner build guides', text: 'Planning steps, site checks, a realistic timeline and when to hire instead of doing it yourself.', href: '/doomsday-prepper/projects/' },
+  { title: 'Published cost ranges', text: 'Small, medium and large ranges, each one linked to the page it came from. Where no source exists, we say so.', href: '/doomsday-prepper/projects/#solar-generators' },
+];
 ---
 <Base
-  title="Doomsday Prepper: Shelters, Extreme Vehicles, Security & More | ReadyGearHub"
-  description="Serious preparedness, calmly laid out: shelters and bunkers, extreme vehicles, perimeter security, air and water, long-term food, energy reserves, comms, medical and tools. Plus a projects guide with permits and sourced cost ranges."
-  pageClass="dir-doomsday"
+  title="Doomsday Prepper Storefront: Shelters, Custom Builds, Energy Reserves & More | ReadyGearHub"
+  description="A calm storefront for serious preparedness: shelters and bunkers, armored and expedition builds, perimeter security, air and water, long-term food, Energy Reserves, comms, medical and tools. Plus permits and sourced cost ranges for bigger projects."
+  pageClass="dir-doomsday dd-store"
 >
-  <section class="home-shop-hero dd-landing" aria-label="Doomsday Prepper">
-    <div class="wrap">
-      <div class="shop-board-copy dd-landing-copy">
-        <div class="shop-board-topline">
-          <span class="bento-kicker">Extreme</span>
-          <UsFirstBadge />
+  <section class="ddx-hero" aria-label="Doomsday Prepper" data-ddx-hero>
+    <video class="ddx-hero-video" muted loop autoplay playsinline preload="metadata" poster="/videos/doomsday-extreme-poster.jpg" aria-hidden="true" tabindex="-1" disablepictureinpicture>
+      <source src="/videos/doomsday-extreme.webm" type="video/webm" />
+      <source src="/videos/doomsday-extreme.mp4" type="video/mp4" />
+    </video>
+    <span class="ddx-hero-shade" aria-hidden="true"></span>
+    <div class="wrap ddx-hero-body">
+      <p class="ddx-hero-kicker"><span>Extreme</span> <UsFirstBadge /></p>
+      <h1 class="ddx-hero-title">Doomsday Prepper</h1>
+      <p class="ddx-hero-lead">Shelters, custom rigs, energy reserves and long-haul supplies, laid out calmly. Official maker pages only, U.S. makers first.</p>
+      <div class="ddx-hero-ctas">
+        <a class="ddx-btn is-primary" href="#categories">Shop by category</a>
+        <a class="ddx-btn is-ghost" href="#elite">Explore custom builds</a>
+      </div>
+      <p class="ddx-hero-facts">{total} official listings · {tiles.length} categories · Permit and cost guides</p>
+    </div>
+  </section>
+
+  <nav class="ddx-tabs" aria-label="On this page">
+    <div class="wrap ddx-tabs-inner">
+      <a href="#categories">Categories</a>
+      <a href="#elite">Custom builds</a>
+      <a href="#top-picks">Top picks</a>
+      <a href="#plan">Plan a build</a>
+      <a href={DIR}>All listings</a>
+    </div>
+  </nav>
+
+  <section class="wrap ddx-section" id="categories">
+    <header class="ddx-head">
+      <p class="ddx-kicker">Shop</p>
+      <h2 class="ddx-h2">Shop by category</h2>
+      <a class="ddx-more" href={DIR}>All {total} listings <span aria-hidden="true">→</span></a>
+    </header>
+    <div class="ddx-tiles">
+      {tiles.map((t, i) => (
+        <a class:list={['ddx-tile', { 'is-wide': t.wide }]} href={`${DIR}#dd-${t.id}`}>
+          <Photo name={t.photo} eager={i < 3} sizes={t.wide ? '(min-width: 980px) 50vw, 100vw' : '(min-width: 980px) 25vw, 50vw'} alt="" decorative />
+          <span class="ddx-tile-shade" aria-hidden="true"></span>
+          <span class="ddx-tile-text">
+            <span class="ddx-tile-name">{t.name}</span>
+            <span class="ddx-tile-line">{t.line}</span>
+            <span class="ddx-tile-count">{t.count} {t.count === 1 ? 'listing' : 'listings'}</span>
+          </span>
+        </a>
+      ))}
+      <a class="ddx-tile is-plan" href="/doomsday-prepper/projects/">
+        <Photo name="stock-vault-doors" sizes="(min-width: 980px) 25vw, 50vw" alt="" decorative />
+        <span class="ddx-tile-shade" aria-hidden="true"></span>
+        <span class="ddx-tile-text">
+          <span class="ddx-tile-name">Projects</span>
+          <span class="ddx-tile-line">Permits, guides and costs</span>
+          <span class="ddx-tile-count">{doomsdayProjects.length} guides</span>
+        </span>
+      </a>
+    </div>
+  </section>
+
+  {eliteRow.length > 0 && (
+    <section class="ddx-band" id="elite">
+      <div class="wrap ddx-section">
+        <header class="ddx-head">
+          <p class="ddx-kicker">Showcase</p>
+          <h2 class="ddx-h2">{doomsdayEliteSection.name}</h2>
+          <a class="ddx-more" href={`${DIR}#dd-${doomsdayEliteSection.id}`}>See all {eliteAll.length} <span aria-hidden="true">→</span></a>
+        </header>
+        <p class="ddx-intro">{doomsdayEliteSection.blurb}</p>
+        <div class="ddx-rail-wrap" data-rail>
+          <button class="ddx-rail-btn is-prev" type="button" aria-label="Scroll custom builds left" data-rail-prev>‹</button>
+          <div class="ddx-rail" tabindex="0" aria-label="Custom builds, scroll sideways">
+            {eliteRow.map((item) => <div class="ddx-rail-item"><SourceCard item={item} /></div>)}
+          </div>
+          <button class="ddx-rail-btn is-next" type="button" aria-label="Scroll custom builds right" data-rail-next>›</button>
         </div>
-        <h1 class="shop-board-heading"><a class="shop-board-title" href="/directory/doomsday-prepper/">Doomsday Prepper</a></h1>
-        <p class="shop-board-text">The serious end of the hobby, laid out calmly. Shelters, overland and armored rigs, perimeter security, NBC air, long-term food and energy reserves. U.S. makers first, official pages only.</p>
-      </div>
-
-      <ExtremeWindow embedded variant="hero" href="/directory/doomsday-prepper/" />
-
-      <SectionHead
-        kicker="Explore"
-        title="Shop the sections"
-        href="/directory/doomsday-prepper/"
-        linkLabel="All listings"
-      />
-      <div class="shop-board-grid dd-section-grid">
-        <a class="shop-board-cell is-cover" href={`/directory/doomsday-prepper/#dd-${doomsdayEliteSection.id}`}>
-          <Photo name={doomsdayEliteSection.photo} sizes="(max-width: 719px) 30vw, 12vw" alt={doomsdayEliteSection.name} />
-          <span class="shop-board-caption">{doomsdayEliteSection.name}</span>
-        </a>
-        {doomsdaySections.map((s) => (
-          <a class="shop-board-cell is-cover" href={`/directory/doomsday-prepper/#dd-${s.id}`}>
-            <Photo name={s.photo} sizes="(max-width: 719px) 30vw, 12vw" alt={s.name} />
-            <span class="shop-board-caption">{s.name}</span>
-          </a>
-        ))}
-        <a class="shop-board-cell is-count" href="/doomsday-prepper/projects/">
-          <span class="shop-board-count-kicker">Projects</span>
-          <span class="shop-board-count-num">{doomsdayProjects.length}</span>
-          <span class="shop-board-caption">Permits, guides, costs</span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <section class="wrap section band-storm" id="featured">
-    <SectionHead
-      kicker="Shop"
-      title="Featured gear"
-      intro="A first look at official listings in this category. Cross-listed items stay in their home categories too."
-      href="/directory/doomsday-prepper/"
-      linkLabel="Browse every listing"
-    />
-    <PriceNote />
-    <div class="grid shop-grid source-grid home-shop-grid">
-      {featured.map((item) => <SourceCard item={item} />)}
-    </div>
-  </section>
-
-  {elitePreview.length > 0 && (
-    <section class="wrap section band-storm" id="elite-custom">
-      <SectionHead
-        kicker="Showcase"
-        title={doomsdayEliteSection.name}
-        intro={doomsdayEliteSection.blurb}
-        href={`/directory/doomsday-prepper/#dd-${doomsdayEliteSection.id}`}
-        linkLabel="See every custom build"
-      />
-      <div class="grid shop-grid source-grid home-shop-grid">
-        {elitePreview.map((item) => <SourceCard item={item} />)}
       </div>
     </section>
   )}
 
-  <section class="wrap section band-storm" id="projects">
-    <SectionHead
-      kicker="Build"
-      title="Planning a bigger project?"
-      intro="Permits, beginner steps and sourced cost ranges for bunkers, fencing, wells, septic, solar and more. Rules vary by county."
-      href="/doomsday-prepper/projects/"
-      linkLabel="Open the projects guide"
-    />
-    <div class="shop-board-grid dd-project-grid">
-      {doomsdayProjects.map((p) => (
-        <a class="shop-board-cell is-cover" href={`/doomsday-prepper/projects/#${p.id}`}>
-          <Photo name={p.photo} sizes="(max-width: 719px) 45vw, 18vw" alt={p.name} />
-          <span class="shop-board-caption">{p.name}</span>
-        </a>
-      ))}
+  <section class="wrap ddx-section" id="top-picks">
+    <header class="ddx-head">
+      <p class="ddx-kicker">Shop</p>
+      <h2 class="ddx-h2">Top picks</h2>
+      <a class="ddx-more" href={DIR}>Browse everything <span aria-hidden="true">→</span></a>
+    </header>
+    <p class="ddx-intro">Ready-to-order gear from the categories above. Cross-listed items stay in their home categories too.</p>
+    <PriceNote />
+    <div class="ddx-rail-wrap" data-rail>
+      <button class="ddx-rail-btn is-prev" type="button" aria-label="Scroll top picks left" data-rail-prev>‹</button>
+      <div class="ddx-rail" tabindex="0" aria-label="Top picks, scroll sideways">
+        {topPicks.map((item) => <div class="ddx-rail-item"><SourceCard item={item} /></div>)}
+      </div>
+      <button class="ddx-rail-btn is-next" type="button" aria-label="Scroll top picks right" data-rail-next>›</button>
     </div>
-    <p class="fine" style="margin-top:18px">Nothing here is legal, engineering or financial advice. Confirm requirements with your local building department. <a href="/affiliate-disclosure/">Affiliate disclosure</a>.</p>
-    <Disclosure />
+    <p class="ddx-center"><a class="ddx-btn is-primary" href={DIR}>View all {total} listings</a></p>
   </section>
+
+  <section class="ddx-band" id="plan">
+    <div class="wrap ddx-section">
+      <header class="ddx-head">
+        <p class="ddx-kicker">Build</p>
+        <h2 class="ddx-h2">Planning a bigger build?</h2>
+        <a class="ddx-more" href="/doomsday-prepper/projects/">Projects guide <span aria-hidden="true">→</span></a>
+      </header>
+      <p class="ddx-intro">Bunkers, fencing, wells, septic, solar and outbuildings all need more than gear. Rules vary by county, so every guide links to its official sources.</p>
+      <div class="ddx-plan-cards">
+        {planCards.map((c) => (
+          <a class="ddx-plan-card" href={c.href}>
+            <span class="ddx-plan-title">{c.title}</span>
+            <span class="ddx-plan-text">{c.text}</span>
+            <span class="ddx-plan-go">Read more <span aria-hidden="true">→</span></span>
+          </a>
+        ))}
+      </div>
+      <div class="ddx-projects">
+        {doomsdayProjects.map((p) => (
+          <a class="ddx-project" href={`/doomsday-prepper/projects/#${p.id}`}>
+            <Photo name={p.photo} sizes="(min-width: 980px) 14vw, 45vw" alt="" decorative />
+            <span>{p.name}</span>
+          </a>
+        ))}
+      </div>
+      <p class="fine ddx-fine">Not legal, engineering or financial advice. Confirm requirements with your local building department.</p>
+    </div>
+  </section>
+
+  <div class="wrap ddx-foot">
+    <Disclosure />
+  </div>
 </Base>
+<script is:inline>
+  (function () {
+    var hero = document.querySelector('[data-ddx-hero]');
+    if (hero && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      var v = hero.querySelector('video');
+      if (v) { v.pause(); v.removeAttribute('autoplay'); while (v.firstChild) v.removeChild(v.firstChild); v.load(); }
+    }
+    document.querySelectorAll('[data-rail]').forEach(function (wrap) {
+      var rail = wrap.querySelector('.ddx-rail');
+      var step = function (dir) { rail.scrollBy({ left: dir * rail.clientWidth * 0.85, behavior: 'smooth' }); };
+      var p = wrap.querySelector('[data-rail-prev]'), n = wrap.querySelector('[data-rail-next]');
+      if (p) p.addEventListener('click', function () { step(-1); });
+      if (n) n.addEventListener('click', function () { step(1); });
+    });
+  })();
+</script>
 <style is:global>
-  .dd-landing{padding-bottom:36px}
-  .dd-landing-copy{padding:8px 0 12px}
-  .dd-landing .extreme-window{margin:8px 0 22px}
-  .dd-section-grid{margin:0 0 8px}
-  .dd-project-grid{margin-top:8px}
-  .dd-landing .section-head{border-bottom-color:rgba(255,255,255,.14)}
-  .dd-landing .section-head h2{color:#fff}
-  .dd-landing .section-head p{color:#e8f0e8}
-  .dd-landing .kicker{color:#f6b98c;background:rgba(245,158,11,.14);border-color:rgba(245,158,11,.35)}
-  .dd-landing .section-link{color:var(--amber-on-dark)}
-  .dd-landing .section-link:hover{color:#fff}
-  @media (min-width:720px){
-    .dd-section-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
-    .dd-project-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  body.dd-store main{overflow-x:clip}
+  /* Hero: full-bleed video with poster fallback */
+  .ddx-hero{position:relative;overflow:hidden;min-height:min(78vh,620px);display:flex;align-items:flex-end;background:#0e1626 url('/videos/doomsday-extreme-poster.jpg') center/cover no-repeat;border-bottom:3px solid #b08d3c}
+  .ddx-hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .ddx-hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,14,26,.25) 0%,rgba(8,14,26,.55) 45%,rgba(8,14,26,.92) 100%);pointer-events:none}
+  .ddx-hero-body{position:relative;padding-top:120px;padding-bottom:40px;color:#f7f1dc}
+  .ddx-hero-kicker{display:flex;align-items:center;gap:10px;margin:0 0 10px;font:800 .8rem/1 var(--font-sans,system-ui);letter-spacing:.3em;text-transform:uppercase;color:#d9b24f}
+  .ddx-hero-kicker > span:first-child{border-top:3px solid #b22234;padding-top:7px}
+  .ddx-hero-title{margin:0;font:800 clamp(2.5rem,9vw,5rem)/1 var(--font-display,Georgia,serif);text-transform:uppercase;letter-spacing:.02em;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.85)}
+  .ddx-hero-lead{margin:14px 0 0;max-width:52ch;font-size:1.08rem;line-height:1.5;color:#eee6cf;text-shadow:0 2px 10px rgba(0,0,0,.9)}
+  .ddx-hero-ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+  .ddx-hero-facts{margin:16px 0 0;font-size:.85rem;color:#cfd8cc;letter-spacing:.02em}
+  .ddx-btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:6px;font-weight:700;text-decoration:none;transition:background .15s}
+  .ddx-btn.is-primary{background:#b22234;color:#fff;border:1px solid #e0b64f}
+  .ddx-btn.is-primary:hover{background:#c92b40;color:#fff}
+  .ddx-btn.is-ghost{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.55);backdrop-filter:blur(4px)}
+  .ddx-btn.is-ghost:hover{background:rgba(255,255,255,.18);color:#fff}
+  @media (max-width:640px){
+    .ddx-hero{min-height:560px}
+    .ddx-hero-body{padding-top:90px;padding-bottom:28px}
+    .ddx-hero-ctas .ddx-btn{flex:1 1 100%}
   }
+
+  /* Sticky jump bar */
+  .ddx-tabs{position:sticky;top:var(--header-h);z-index:30;background:rgba(12,22,20,.94);backdrop-filter:blur(6px);border-bottom:1px solid rgba(255,255,255,.12)}
+  .ddx-tabs-inner{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .ddx-tabs-inner::-webkit-scrollbar{display:none}
+  .ddx-tabs a{flex:0 0 auto;padding:14px 12px;color:#e8efe6;font-weight:700;font-size:.92rem;text-decoration:none;border-bottom:3px solid transparent;white-space:nowrap}
+  .ddx-tabs a:hover,.ddx-tabs a:focus-visible{color:#fff;border-bottom-color:#d9b24f}
+  .dd-store :is(#categories,#elite,#top-picks,#plan){scroll-margin-top:calc(var(--header-h) + 60px)}
+
+  /* Section heads */
+  .ddx-section{padding-top:40px;padding-bottom:40px}
+  .ddx-band{background:rgba(0,0,0,.22);border-top:1px solid rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.06)}
+  .ddx-head{display:grid;grid-template-columns:1fr auto;align-items:end;gap:2px 12px;margin-bottom:14px}
+  .ddx-kicker{grid-column:1/-1;margin:0;font:800 .74rem/1 var(--font-sans,system-ui);letter-spacing:.22em;text-transform:uppercase;color:#d9b24f}
+  .ddx-h2{margin:6px 0 0;font:800 clamp(1.5rem,4.6vw,2.2rem)/1.1 var(--font-display,Georgia,serif);color:#fff}
+  .ddx-more{color:var(--amber-on-dark);font-weight:700;text-decoration:none;white-space:nowrap;padding-bottom:4px}
+  .ddx-more:hover{color:#fff}
+  .ddx-intro{margin:0 0 16px;max-width:70ch;color:var(--on-dark-muted)}
+  .ddx-center{text-align:center;margin:22px 0 0}
+  .ddx-fine{margin-top:18px}
+  .ddx-foot{padding-top:8px;padding-bottom:36px}
+
+  /* Category tiles */
+  .ddx-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .ddx-tile{position:relative;display:block;aspect-ratio:4/5;border-radius:12px;overflow:hidden;text-decoration:none;color:#fff;background:#0e1626;box-shadow:var(--shadow-on-dark);isolation:isolate}
+  .ddx-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+  .ddx-tile:hover img,.ddx-tile:focus-visible img{transform:scale(1.05)}
+  .ddx-tile:focus-visible{outline:3px solid #f4d98a;outline-offset:3px}
+  .ddx-tile-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,14,26,0) 30%,rgba(8,14,26,.88) 100%)}
+  .ddx-tile-text{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:4px;padding:14px 12px}
+  .ddx-tile-name{font:800 1.08rem/1.15 var(--font-display,Georgia,serif);text-shadow:0 1px 8px rgba(0,0,0,.8)}
+  .ddx-tile-line{font-size:.8rem;line-height:1.3;color:#e3e7df;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .ddx-tile-count{align-self:flex-start;margin-top:4px;padding:3px 8px;border-radius:999px;background:rgba(217,178,79,.92);color:#1a1405;font-size:.72rem;font-weight:800;letter-spacing:.02em}
+  .ddx-tile.is-wide{grid-column:1/-1;aspect-ratio:16/9}
+  .ddx-tile.is-wide .ddx-tile-name{font-size:1.45rem}
+  .ddx-tile.is-wide{border:2px solid #b08d3c}
+  @media (min-width:720px){
+    .ddx-tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+    .ddx-tile{aspect-ratio:4/3}
+    .ddx-tile.is-wide{grid-column:span 3;aspect-ratio:21/8}
+    .ddx-tile.is-plan{grid-column:span 3;aspect-ratio:21/6}
+  }
+  @media (min-width:1080px){
+    .ddx-tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .ddx-tiles{grid-auto-flow:dense}
+    .ddx-tile.is-wide{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+    .ddx-tile.is-plan{grid-column:span 3;aspect-ratio:auto}
+  }
+
+  /* Rails (carousels) */
+  .ddx-rail-wrap{position:relative}
+  .ddx-rail{display:grid;grid-auto-flow:column;grid-auto-columns:78%;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;scrollbar-width:thin;overscroll-behavior-x:contain}
+  .ddx-rail-item{scroll-snap-align:start;display:flex}
+  .ddx-rail-item > .source-card{width:100%}
+  .ddx-rail-btn{display:none}
+  @media (min-width:720px){ .ddx-rail{grid-auto-columns:calc((100% - 28px)/3)} }
+  @media (min-width:1080px){
+    .ddx-rail{grid-auto-columns:calc((100% - 42px)/4)}
+    .ddx-rail-btn{display:flex;align-items:center;justify-content:center;position:absolute;top:38%;z-index:2;width:42px;height:42px;border-radius:50%;border:1px solid #e0b64f;background:rgba(12,22,20,.9);color:#fff;font-size:1.6rem;line-height:1;cursor:pointer}
+    .ddx-rail-btn.is-prev{left:-18px}
+    .ddx-rail-btn.is-next{right:-18px}
+    .ddx-rail-btn:hover{background:#b22234}
+  }
+
+  /* Planning block */
+  .ddx-plan-cards{display:grid;gap:12px}
+  .ddx-plan-card{display:flex;flex-direction:column;gap:6px;padding:18px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-left:4px solid #d9b24f;color:var(--on-dark);text-decoration:none}
+  .ddx-plan-card:hover{background:rgba(255,255,255,.11)}
+  .ddx-plan-title{font:800 1.1rem/1.2 var(--font-display,Georgia,serif);color:#fff}
+  .ddx-plan-text{font-size:.92rem;line-height:1.45;color:var(--on-dark-muted)}
+  .ddx-plan-go{margin-top:4px;font-weight:700;color:var(--amber-on-dark)}
+  .ddx-projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
+  .ddx-project:last-child:nth-child(odd){grid-column:1/-1;aspect-ratio:16/6}
+  .ddx-project{position:relative;display:block;aspect-ratio:16/10;border-radius:10px;overflow:hidden;color:#fff;text-decoration:none;background:#0e1626}
+  .ddx-project img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .ddx-project span{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 9px;font-weight:700;font-size:.86rem;line-height:1.2;background:linear-gradient(180deg,transparent,rgba(8,14,26,.9))}
+  @media (min-width:720px){
+    .ddx-plan-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .ddx-projects{grid-template-columns:repeat(4,minmax(0,1fr))}
+  }
+  @media (min-width:720px){ .ddx-project:last-child:nth-child(odd){grid-column:auto;aspect-ratio:16/10} }
+  @media (min-width:1080px){ .ddx-projects{grid-template-columns:repeat(7,minmax(0,1fr))} }
 </style>

@@ -841,7 +841,7 @@ body.dir-drones-robotics .dir-meta .disclosure{color:var(--muted)}
   .page-hero .lead{font-size:1rem;line-height:1.45}
   .dir-meta{flex-direction:column;gap:2px;margin:0 0 10px}
   .dir-meta .dir-meta-count,.dir-meta .disclosure{font-size:.72rem;white-space:nowrap}
-  .dir-meta .disclosure{text-align:left}
+  .dir-meta .disclosure{text-align:left;white-space:normal}
   .dir-listings.section{padding-top:12px;padding-bottom:36px}
 }
 

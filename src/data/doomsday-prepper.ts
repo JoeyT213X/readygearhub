@@ -15,7 +15,7 @@ export type DoomsdaySectionId =
   | 'shelters' | 'vehicles' | 'perimeter' | 'air-water' | 'food' | 'energy' | 'comms' | 'medical' | 'tools';
 
 export const doomsdaySections: { id: DoomsdaySectionId; name: string; blurb: string; photo: string }[] = [
-  { id: 'shelters', name: 'Shelters & Bunkers', photo: 'hero-bunker-hatch', blurb: 'Ready shelter kits and related gear. Built-to-order bunkers, safe rooms and rapid-deploy structures are in Elite & Custom Builds.' },
+  { id: 'shelters', name: 'Shelters & Bunkers', photo: 'hero-bunker-hatch', blurb: 'Underground bunkers, steel storm shelters, safe rooms and rapid-deploy structures from U.S. makers. Most are quoted or built to order, so sizes, lead times and installation come from the maker.' },
   { id: 'vehicles', name: 'Extreme Vehicles', photo: 'hero-overland-cruiser', blurb: 'Recovery, fuel and trail gear, plus factory off-road vehicles. Custom armored, expedition and camper builds are in Elite & Custom Builds.' },
   { id: 'perimeter', name: 'Perimeter & Security', photo: 'stock-security-fence', blurb: 'Cameras, alarms and patrol tech for the property line. High-security fencing, gates and barriers are in Elite & Custom Builds.' },
   { id: 'air-water', name: 'Air, Water & NBC', photo: 'stock-gas-masks', blurb: 'Respirators, filtration and the water systems that keep a household supplied. Follow each maker’s instructions and replacement schedule.' },
@@ -362,3 +362,24 @@ export function doomsdayRank(id: string): number {
   const i = order.indexOf(id);
   return i < 0 ? 9999 : i;
 }
+
+/** Built-to-order bunkers and shelters also count in the Shelters & Bunkers section (they stay in the Elite showcase too),
+ *  so that section shows every shelter maker instead of one stray kit. */
+export function inDoomsdaySection(id: string, sec: DoomsdaySectionId): boolean {
+  if (doomsdaySectionOf.get(id) !== sec) return false;
+  return sec === 'shelters' || !doomsdayEliteIds.has(id);
+}
+
+/** Short tile lines for the storefront landing page. */
+export const doomsdayTileLines: Record<DoomsdaySectionId | 'elite-custom', string> = {
+  'elite-custom': 'Armored rigs, campers, bunkers, built to order',
+  shelters: 'Underground, storm and rapid-deploy shelters',
+  vehicles: 'Recovery, fuel and trail gear',
+  perimeter: 'Cameras, alarms and the property line',
+  'air-water': 'Respirators, filters and water systems',
+  food: 'Freeze-dried buckets and pantry staples',
+  energy: 'Energy reserves, solar and generators',
+  comms: 'Satellite, two-way and weather radios',
+  medical: 'Trauma and first-aid supplies',
+  tools: 'Multi-tools, lights and field kit',
+};
