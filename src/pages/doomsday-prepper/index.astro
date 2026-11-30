@@ -104,6 +104,11 @@ const groupTiles = [
 const eliteCards = eliteAll.filter(hasVisual);
 const paying = primary.filter((i) => i.affiliate && !doomsdayEliteIds.has(i.id) && hasVisual(i)).sort(doomsdayGridSort);
 const unpaid = primary.filter((i) => !i.affiliate && !doomsdayEliteIds.has(i.id) && hasVisual(i)).sort(doomsdayGridSort);
+// Official vehicle makers without a hosted photo still belong on this grid as name cards,
+// so Land & Sea Vehicles is not only the older photographed listings.
+const unpaidVehicles = primary
+  .filter((i) => !i.affiliate && !doomsdayEliteIds.has(i.id) && !hasVisual(i) && inDoomsdaySection(i.id, 'vehicles'))
+  .sort(doomsdayGridSort);
 const fillers = catalog.filter((i) => i.filler && hasVisual(i)).sort(doomsdayGridSort);
 const shopPicks: CatalogItem[] = [];
 const seen = new Set<string>();
@@ -118,7 +123,8 @@ const take = (items: CatalogItem[], limit: number) => {
 take(eliteCards, 8);
 take(paying, 20);
 take(unpaid, 24);
-take(fillers, 24);
+take(unpaidVehicles, 32);
+take(fillers, 32);
 
 const heroCtas = [
   { href: '#directory', label: 'Shop listings', primary: true },
