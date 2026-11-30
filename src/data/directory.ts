@@ -95,6 +95,7 @@ export const entries: DirEntry[] = [
   { id: 'renogy', name: 'Renogy', category: 'power', type: 'Brand', url: 'https://www.renogy.com/', desc: 'Solar panels, solar kits and off-grid components.', offer: BRAND, program: 'renogy' },
   { id: 'allpowers', name: 'ALLPOWERS', category: 'power', type: 'Brand', url: 'https://www.iallpowers.com/', desc: 'Energy reserves and solar panels. Program code ALLPOWERS26 for 10% off at checkout, per ALLPOWERS.', offer: BRAND, program: 'allpowers' },
   { id: 'litime', name: 'LiTime', category: 'power', type: 'Brand', url: 'https://www.litime.com/', desc: 'Lithium batteries, solar kits, and off-grid and RV power gear.', offer: BRAND, program: 'litime' },
+  { id: 'oupes', name: 'OUPES', category: 'power', type: 'Brand', url: 'https://www.oupes.com/', desc: 'Energy reserves, solar panels and extra batteries.', offer: BRAND, program: 'oupes' },
   { id: 'pecron', name: 'PECRON', category: 'power', type: 'Brand', url: 'https://www.pecron.com/', desc: 'Energy reserves.', offer: BRAND, program: 'pecron' },
   { id: 'mighty-generators', name: 'Mighty Generators', category: 'power', type: 'Retailer', url: 'https://mightygenerators.com/', desc: 'Generator retailer.', offer: 'Retailer site', program: 'mighty-generators' },
   { id: 'honda-power', name: 'Honda Power Equipment', category: 'power', type: 'Brand', url: 'https://powerequipment.honda.com/generators', desc: 'Portable inverter generators. Run generators outdoors only, per the manual.', offer: BRAND, program: 'honda-power' },
@@ -252,7 +253,10 @@ put('backup-power', ['champion-4000-dual-fuel-inverter', 'champion-12500-trifuel
 put('power', ['anker-prime-power-bank-20k-220w', 'anker-solix-c1000x', 'anker-solix-f2000', 'anker-solix-f3800-plus', 'anker-solix-c1000x-gen2', 'anker-solix-c2000-gen2', 'anker-solix-bp2000-gen2', 'anker-solix-c300-dc-60w-kit', 'litime-12v-100ah-group24', 'litime-24v-230ah', 'litime-12v-100ah-trolling', 'litime-diy-solar-generator-kit', 'litime-12v-50ah', 'litime-12v-200ah-bluetooth', 'litime-1000w-12v-inverter', 'litime-2000w-12v-inverter-ats', 'litime-30a-mppt', 'litime-12v-10a-charger', 'litime-12v-40a-dc-dc', 'bluetti-200w-solar-panel', 'bluetti-ac180', 'bluetti-ac70',
   'ecoflow-400w-portable-solar-panel', 'ecoflow-delta-3-plus', 'ecoflow-river-3-plus', 'generac-iq3500', 'goal-zero-nomad-100-plus', 'goal-zero-nomad-50',
   'goal-zero-yeti-1500', 'honda-eu2200i', 'honda-eu3200i', 'jackery-explorer-1000-plus', 'jackery-explorer-300-v2', 'jackery-solarsaga-100-prime',
-  'jackery-solarsaga-200', 'renogy-100w-12v-solar-kit']);
+  'jackery-solarsaga-200', 'renogy-100w-12v-solar-kit',
+  'oupes-exodus-350', 'oupes-exodus-700', 'oupes-mega-1', 'oupes-mega-1-lite', 'oupes-mega-2-v2', 'oupes-guardian-6000-v2',
+  'oupes-exodus-700-100w-solar-kit', 'oupes-mega-1-240w-solar-kit', 'oupes-mega-2-v2-240w-solar-kit',
+  'oupes-b2-v2-extra-battery', 'oupes-240w-portable-solar-panel', 'oupes-100w-portable-solar-panel', 'oupes-ups-1200']);
 put('water', ['datrex-emergency-water-dx1000w', 'grayl-geopress-24oz', 'grayl-ultrapress-16-9oz', 'katadyn-befree-0-6l', 'lifestraw-family', 'lifestraw-personal',
   'lifestraw-straw-emergency-pack', 'reliance-aqua-tainer', 'reliance-jumbo-tainer-2', 'sawyer-mini-water-filter', 'sawyer-squeeze-water-filter', 'waterbob',
   'ispring-rcc7', 'ispring-rcc7ak', 'ispring-ro500', 'ispring-rcd100', 'ispring-wgb21b', 'ispring-wgb32b', 'ispring-sf2s', 'ispring-df1',
@@ -273,6 +277,9 @@ const putTech = (group: TechGroupId, ids: string[]) => ids.forEach((i) => (itemT
 putTech('portable-power', [
   'ecoflow-delta-3-plus', 'ecoflow-river-3-plus', 'ecoflow-400w-portable-solar-panel',
   'jackery-explorer-1000-plus', 'bluetti-ac180', 'anker-solix-c1000x', 'anker-solix-c1000x-gen2', 'anker-solix-c2000-gen2', 'anker-solix-c300-dc-60w-kit', 'anker-solix-bp2000-gen2', 'goal-zero-yeti-1500',
+  'oupes-exodus-350', 'oupes-exodus-700', 'oupes-mega-1', 'oupes-mega-1-lite', 'oupes-mega-2-v2', 'oupes-guardian-6000-v2',
+  'oupes-exodus-700-100w-solar-kit', 'oupes-mega-1-240w-solar-kit', 'oupes-mega-2-v2-240w-solar-kit',
+  'oupes-b2-v2-extra-battery', 'oupes-240w-portable-solar-panel', 'oupes-100w-portable-solar-panel', 'oupes-ups-1200',
 ]);
 putTech('satcom', ['garmin-inreach-mini-2']);
 putTech('weather-radios', ['midland-wr400', 'midland-er310-crank-radio', 'eton-red-cross-frx2']);

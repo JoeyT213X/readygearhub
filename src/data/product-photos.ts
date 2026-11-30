@@ -142,7 +142,21 @@ const ENTRIES: Record<string, { alt: string; widths: number[] }> = {
   'ri-pudu-d5-w-wheeled-quadruped-robot': { alt: 'PUDU D5-W wheeled quadruped robot dog, official product photo', widths: [480, 500] },
   'ri-magiclab-magicdog-quadruped-robot': { alt: 'MagicLab MagicDog quadruped robot, official product photo', widths: [480, 960, 1200] },
   'ri-mirrorme-bpx-pro': { alt: 'MirrorMe BPX Pro quadruped robot, official product photo', widths: [480, 960, 1200] },
+  'oupes-exodus-350': { alt: 'OUPES Exodus 350 portable energy reserve, listed as 288Wh and 350W', widths: [480, 960, 1600] },
+  'oupes-exodus-700': { alt: 'OUPES Exodus 700 portable energy reserve, listed as 576Wh and 700W', widths: [480, 960, 1600] },
+  'oupes-mega-1': { alt: 'OUPES Mega 1 portable energy reserve, listed as 1,024Wh and 2,000W', widths: [480, 768] },
+  'oupes-mega-1-lite': { alt: 'OUPES Mega 1 Lite portable energy reserve, listed as 1,024Wh and 2,000W', widths: [480, 960, 1200] },
+  'oupes-mega-2-v2': { alt: 'OUPES Mega 2 V2 portable energy reserve, listed as 2,048Wh and 2,500W', widths: [480, 960, 1600] },
+  'oupes-guardian-6000-v2': { alt: 'OUPES Guardian 6000 V2 home-backup energy reserve', widths: [480, 960, 1200] },
+  'oupes-exodus-700-100w-solar-kit': { alt: 'OUPES Exodus 700 energy reserve with a 100W portable solar panel', widths: [480, 960, 1200] },
+  'oupes-mega-1-240w-solar-kit': { alt: 'OUPES Mega 1 energy reserve with a 240W portable solar panel', widths: [480, 768] },
+  'oupes-mega-2-v2-240w-solar-kit': { alt: 'OUPES Mega 2 V2 energy reserve with a 240W bifacial solar panel', widths: [480, 960, 1200] },
+  'oupes-b2-v2-extra-battery': { alt: 'OUPES B2 V2 extra battery for compatible energy reserves', widths: [480, 960, 1600] },
+  'oupes-240w-portable-solar-panel': { alt: 'OUPES 240W portable solar panel', widths: [480, 960, 1200] },
+  'oupes-100w-portable-solar-panel': { alt: 'OUPES 100W portable solar panel', widths: [480, 960, 1200] },
+  'oupes-ups-1200': { alt: 'OUPES UPS 1200 backup battery, listed as 368Wh and 1,200W', widths: [480, 960, 1600] },
 };
+
 
 
 const BY_ID: Record<string, string> = {
@@ -271,7 +285,21 @@ const BY_ID: Record<string, string> = {
   'ri-pudu-d5-w-wheeled-quadruped-robot': 'ri-pudu-d5-w-wheeled-quadruped-robot',
   'ri-magiclab-magicdog-quadruped-robot': 'ri-magiclab-magicdog-quadruped-robot',
   'ri-mirrorme-bpx-pro': 'ri-mirrorme-bpx-pro',
+  'oupes-exodus-350': 'oupes-exodus-350',
+  'oupes-exodus-700': 'oupes-exodus-700',
+  'oupes-mega-1': 'oupes-mega-1',
+  'oupes-mega-1-lite': 'oupes-mega-1-lite',
+  'oupes-mega-2-v2': 'oupes-mega-2-v2',
+  'oupes-guardian-6000-v2': 'oupes-guardian-6000-v2',
+  'oupes-exodus-700-100w-solar-kit': 'oupes-exodus-700-100w-solar-kit',
+  'oupes-mega-1-240w-solar-kit': 'oupes-mega-1-240w-solar-kit',
+  'oupes-mega-2-v2-240w-solar-kit': 'oupes-mega-2-v2-240w-solar-kit',
+  'oupes-b2-v2-extra-battery': 'oupes-b2-v2-extra-battery',
+  'oupes-240w-portable-solar-panel': 'oupes-240w-portable-solar-panel',
+  'oupes-100w-portable-solar-panel': 'oupes-100w-portable-solar-panel',
+  'oupes-ups-1200': 'oupes-ups-1200',
 };
+
 
 
 function build(key: string): ProductPhoto {

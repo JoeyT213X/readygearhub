@@ -335,6 +335,26 @@ Product card files live in `public/directory/photos/{key}-{width}.webp`. Logos l
 | `epic-smart-shield-max` | Epic Smart Shield Max under-sink water filter | Epic Water Filters | Official product photo from epicwaterfilters.com (Shopify CDN `files/SS_MAX_CE_HERO_IMG_no_bg_-R3_Assembled_in_USA.png?v=1795025072`), first image on the Smart Shield Max product page, downloaded November 24, 2026 | Official catalog photo, source 2,000×2,000, flattened onto a light card backdrop (1,600 px used as the large srcset step, no upscaling). Image provided by Epic Water Filters. |
 | `epic-og-ultimate-travel-bottle` | Epic OG Ultimate Travel Bottle | Epic Water Filters | Official product photo from epicwaterfilters.com (Shopify CDN `files/OG-Ultimate-Travel-Bottle-Epic-Water-Filters-USA-9673.png?v=1773169159`), first image on the OG Ultimate Travel Bottle page, downloaded November 24, 2026 | Official catalog photo, source 600×600, flattened onto a light card backdrop (native 600 px used as the large srcset step, no upscaling). Image provided by Epic Water Filters. |
 
+## Official product photos — OUPES (Awin, November 30, 2026)
+
+Self-hosted in `public/directory/photos/{key}-{width}.webp`, flattened onto white when the official file had a transparent background, never upscaled. Downloaded November 30, 2026 (America/Chicago) from OUPES’ official Shopify CDN product images. Used under Awin publisher terms, advertiser 59365. These are official catalog photos of the exact models named below, not generic stock.
+
+| File key | What it shows | Whose work | Source | Notes |
+|---|---|---|---|---|
+| `oupes-exodus-350` | OUPES Exodus 350 Energy Reserve | OUPES | Official product photo (`files/Exodus3504.jpg?v=1785911871`) | Official catalog photo, source 3,000×3,000. Largest self-hosted size 1,600 px (no upscaling). Image provided by OUPES via Awin. |
+| `oupes-exodus-700` | OUPES Exodus 700 Energy Reserve | OUPES | Official product photo (`files/Exodus7005.jpg?v=1785912004`) | Official catalog photo, source 3,000×3,000. Largest self-hosted size 1,600 px. Image provided by OUPES via Awin. |
+| `oupes-mega-1` | OUPES Mega 1 Energy Reserve | OUPES | Official product photo (`files/product-media-oupes-mega-1-portable-power-station-1.png?v=1765934582`) | Official catalog photo, source 768×746. Native 768 px used as the large srcset step (no 960 px, no upscaling). Image provided by OUPES via Awin. |
+| `oupes-mega-1-lite` | OUPES Mega 1 Lite Energy Reserve | OUPES | Official product photo (`files/Mega_1_Lite.png?v=1783579565`) | Official catalog photo, source 1,200×1,200. Image provided by OUPES via Awin. |
+| `oupes-mega-2-v2` | OUPES Mega 2 V2 Energy Reserve | OUPES | Official product photo (`files/Mega2V2-2.png?v=1794880684`) | Official catalog photo, source 4,000×3,375. Largest self-hosted size 1,600 px. Image provided by OUPES via Awin. |
+| `oupes-guardian-6000-v2` | OUPES Guardian 6000 V2 Energy Reserve | OUPES | Official product photo (`files/Guardian6000-1.png?v=1785918394`) | Official catalog photo, source 1,200×1,200. Image provided by OUPES via Awin. |
+| `oupes-exodus-700-100w-solar-kit` | OUPES Exodus 700 with 100W solar panel | OUPES | Official product photo (`files/Exodus_700_100W.png?v=1785918266`) | Official catalog photo, source 1,200×1,200. Image provided by OUPES via Awin. |
+| `oupes-mega-1-240w-solar-kit` | OUPES Mega 1 with 240W solar panel | OUPES | Official product photo (`files/mega-1-240w-solar-panel-solar-generator-kit-261289.png?v=1761806031`) | Official catalog photo, source 768×746. Native 768 px used as the large srcset step (no 960 px). Image provided by OUPES via Awin. |
+| `oupes-mega-2-v2-240w-solar-kit` | OUPES Mega 2 V2 with 240W bifacial solar panel | OUPES | Official product photo (`files/Mega_2_V2_New_240W.jpg?v=1795710634`) | Official catalog photo, source 1,200×1,200. Image provided by OUPES via Awin. |
+| `oupes-b2-v2-extra-battery` | OUPES B2 V2 extra battery | OUPES | Official product photo (`files/B2V2-7.jpg?v=1794880892`) | Official catalog photo, source 3,000×3,000. Largest self-hosted size 1,600 px. Image provided by OUPES via Awin. |
+| `oupes-240w-portable-solar-panel` | OUPES 240W portable solar panel | OUPES | Official product photo (`files/New_240W_Solar_Panel_1.png?v=1785482581`) | Official catalog photo, source 1,200×1,200. Image provided by OUPES via Awin. |
+| `oupes-100w-portable-solar-panel` | OUPES 100W portable solar panel | OUPES | Official product photo (`files/New_100W_Solar_Panel_1.png?v=1785482457`) | Official catalog photo, source 1,200×1,200. Image provided by OUPES via Awin. |
+| `oupes-ups-1200` | OUPES UPS 1200 backup battery | OUPES | Official product photo (`files/UPS1200-3.jpg?v=1790125635`) | Official catalog photo, source 1,600×1,600. Image provided by OUPES via Awin. |
+
 ## Official product photos — HOVERAir and robot dogs (November 25, 2026)
 
 Self-hosted in `public/directory/photos/{key}-{width}.webp`, flattened onto white for the card backdrop, never upscaled. Downloaded November 25, 2026. These are official catalog photos of the exact models named below, not generic stock.
