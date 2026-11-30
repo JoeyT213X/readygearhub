@@ -399,9 +399,9 @@ Each `amz-<asin>-960.webp` is the product's own listing image for the Amazon pro
 
 ## Doomsday Prepper storefront hero (public/videos/doomsday-hero-patrol-*)
 
-Rebuilt 29 November 2026 (America/Chicago) after the overland-jeep mix was rejected. Existing box footage had robot dogs with searchlights (mx s02) or drones plus vehicles (mx s08), but no clip combined a drone formation with robot dogs and no vehicle, and the Shorts drone clip has burned-in text. New muted 8-second photoreal loops were generated with the built-in GenerateVideo tool (Grok Imagine). No InVideo credits were used.
+Updated again 29 November 2026 (America/Chicago) after the drone-and-robot-dog patrol was approved, to add a flying mega-ship in the middle of the frame. The previous patrol frames were used as GenerateVideo references so the dusk/storm ridge, drone formation, and robot dogs with searchlights stay consistent. New muted 8-second photoreal loops were generated with the built-in GenerateVideo tool (Grok Imagine). No InVideo credits were used.
 
-The scene is a dusk/storm patrol over rugged terrain: a tight formation of generic quadcopter drones (not a brand-identifiable DJI design) and several generic quadruped robot dogs on the ground, some with sweeping searchlights. No text, logos, vehicles, or brand-identifiable Unitree-style designs. Mobile is 720×1320; desktop is 1280×720. Subjects sit in the mid hero band above the tagline and CTAs. Posters are an early frame of the same shot.
+The scene is a dusk/storm patrol over rugged terrain: a massive original-design armored airborne carrier hovers in the center of the frame, above a tight formation of generic quadcopter drones, with several generic quadruped robot dogs on the ground and sweeping searchlights. No text, logos, vehicles, or brand-identifiable DJI / Unitree / known-movie-ship designs. Mobile is 720×1320; desktop is 1280×720. The ship sits in the mid hero band above the tagline and CTAs. Posters are a mid-loop frame of the same shot.
 
 Older unused `doomsday-hero-mix-*` (jeep/bunker mix) and `doomsday-hero-rig-*` (rejected tire-crop) files were removed from `public/videos/` so they are no longer served.
 
