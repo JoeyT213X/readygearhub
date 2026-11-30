@@ -397,16 +397,13 @@ Storyteller Overland MODE, Sportsmobile, EarthRoamer, INKAS and other brands wit
 
 Each `amz-<asin>-960.webp` is the product's own listing image for the Amazon product it links to, stored locally (no hotlinking) and padded onto a white 16:9 card. The owner approved local storage; note that Amazon Associates terms restrict storing Amazon images, so consider swapping in brand-supplied press images over time. Source: https://www.amazon.com/dp/<asin>. Product names and logos belong to their owners.
 
-## Doomsday Prepper storefront hero (public/videos/doomsday-hero-mix-*)
+## Doomsday Prepper storefront hero (public/videos/doomsday-hero-patrol-*)
 
-Rebuilt 29 November 2026 (America/Chicago) as a muted ~9-second loop that cuts between four existing ReadyGearHub clips and stills. No new InVideo render was made.
+Rebuilt 29 November 2026 (America/Chicago) after the overland-jeep mix was rejected. Existing box footage had robot dogs with searchlights (mx s02) or drones plus vehicles (mx s08), but no clip combined a drone formation with robot dogs and no vehicle, and the Shorts drone clip has burned-in text. New muted 8-second photoreal loops were generated with the built-in GenerateVideo tool (Grok Imagine). No InVideo credits were used.
 
-1. Full custom overland rig — high-resolution still `/workspace/mx/rig.jpg` (720×1280), Ken Burns, framed so the entire vehicle stays in view. Mobile is 720×1320, with the still shifted so the whole rig (including tires) sits in the mid hero band above the tagline and CTAs; desktop is a 16:9 crop from the lower half of the same still (full rig, including tires, plus ground and sky), encoded at 1280×720.
-2. Shelter/bunker — Ken Burns on the already-credited `hero-bunker-hatch` still (`public/images/photos/hero-bunker-hatch-1600.webp`), full shelter in view.
-3. Gear — the existing `/workspace/mx/gear.mp4` kit flat-lay on mobile (contained, not zoomed); the existing desktop extreme clip `s06` (off-grid radios and solar at a cabin) on desktop.
-4. Off-road custom rig — existing desktop extreme clip `/workspace/mx/desktop/clips/s01.mp4` (1920×1088 six-wheel armored vehicle). Desktop almost fills the frame; mobile contains the whole vehicle on a blurred backdrop so it is not cropped to a tire.
+The scene is a dusk/storm patrol over rugged terrain: a tight formation of generic quadcopter drones (not a brand-identifiable DJI design) and several generic quadruped robot dogs on the ground, some with sweeping searchlights. No text, logos, vehicles, or brand-identifiable Unitree-style designs. Mobile is 720×1320; desktop is 1280×720. Subjects sit in the mid hero band above the tagline and CTAs. Posters are an early frame of the same shot.
 
-Posters are the first frame (the overland rig in full). Older `doomsday-hero-rig-*` files from the rejected tip-1 tight crop are left in place but unused.
+Older unused `doomsday-hero-mix-*` (jeep/bunker mix) and `doomsday-hero-rig-*` (rejected tire-crop) files were removed from `public/videos/` so they are no longer served.
 
 ## Doomsday Prepper vehicle and shelter card photos, 29 November 2026 (`public/directory/photos/`)
 
