@@ -401,7 +401,7 @@ Each `amz-<asin>-960.webp` is the product's own listing image for the Amazon pro
 
 Rebuilt 29 November 2026 (America/Chicago) as a muted ~9-second loop that cuts between four existing ReadyGearHub clips and stills. No new InVideo render was made.
 
-1. Full custom overland rig — high-resolution still `/workspace/mx/rig.jpg` (720×1280), Ken Burns, framed so the entire vehicle stays in view. Mobile is 720×1320 with a slight cover crop of the sky edges only; desktop is a 16:9 crop from the lower half of the same still (full rig, including tires, plus ground and sky), encoded at 1280×720.
+1. Full custom overland rig — high-resolution still `/workspace/mx/rig.jpg` (720×1280), Ken Burns, framed so the entire vehicle stays in view. Mobile is 720×1320, with the still shifted so the whole rig (including tires) sits in the mid hero band above the tagline and CTAs; desktop is a 16:9 crop from the lower half of the same still (full rig, including tires, plus ground and sky), encoded at 1280×720.
 2. Shelter/bunker — Ken Burns on the already-credited `hero-bunker-hatch` still (`public/images/photos/hero-bunker-hatch-1600.webp`), full shelter in view.
 3. Gear — the existing `/workspace/mx/gear.mp4` kit flat-lay on mobile (contained, not zoomed); the existing desktop extreme clip `s06` (off-grid radios and solar at a cabin) on desktop.
 4. Off-road custom rig — existing desktop extreme clip `/workspace/mx/desktop/clips/s01.mp4` (1920×1088 six-wheel armored vehicle). Desktop almost fills the frame; mobile contains the whole vehicle on a blurred backdrop so it is not cropped to a tire.
