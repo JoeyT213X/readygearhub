@@ -397,9 +397,44 @@ Storyteller Overland MODE, Sportsmobile, EarthRoamer, INKAS and other brands wit
 
 Each `amz-<asin>-960.webp` is the product's own listing image for the Amazon product it links to, stored locally (no hotlinking) and padded onto a white 16:9 card. The owner approved local storage; note that Amazon Associates terms restrict storing Amazon images, so consider swapping in brand-supplied press images over time. Source: https://www.amazon.com/dp/<asin>. Product names and logos belong to their owners.
 
-## Doomsday Prepper storefront hero (public/videos/doomsday-hero-rig-*)
+## Doomsday Prepper storefront hero (public/videos/doomsday-hero-mix-*)
 
-Rebuilt 29 November 2026 as a muted ~9-second palindrome loop from tip 1 (“Recovery gear”) of the existing Overland & off-road ReadyGearHub Short (`public/shorts/overland.mp4`, also the 1080×1920 InVideo master at `/workspace/invideo-tests/shorts/overland.mp4`). The Short’s burned-in title was cropped out; no new InVideo render was made. Mobile 540×960 and desktop 1280×720 crops, plus JPEG posters. Stock footage was already licensed through InVideo for the Short. No prices, logos or readable text remain in the hero crops.
+Rebuilt 29 November 2026 (America/Chicago) as a muted ~9-second loop that cuts between four existing ReadyGearHub clips and stills. No new InVideo render was made.
+
+1. Full custom overland rig — high-resolution still `/workspace/mx/rig.jpg` (720×1280), Ken Burns, framed so the entire vehicle stays in view. Mobile is 720×1320 with a slight cover crop of the sky edges only; desktop is a 16:9 crop from the lower half of the same still (full rig, including tires, plus ground and sky), encoded at 1280×720.
+2. Shelter/bunker — Ken Burns on the already-credited `hero-bunker-hatch` still (`public/images/photos/hero-bunker-hatch-1600.webp`), full shelter in view.
+3. Gear — the existing `/workspace/mx/gear.mp4` kit flat-lay on mobile (contained, not zoomed); the existing desktop extreme clip `s06` (off-grid radios and solar at a cabin) on desktop.
+4. Off-road custom rig — existing desktop extreme clip `/workspace/mx/desktop/clips/s01.mp4` (1920×1088 six-wheel armored vehicle). Desktop almost fills the frame; mobile contains the whole vehicle on a blurred backdrop so it is not cropped to a tire.
+
+Posters are the first frame (the overland rig in full). Older `doomsday-hero-rig-*` files from the rejected tip-1 tight crop are left in place but unused.
+
+## Doomsday Prepper vehicle and shelter card photos, 29 November 2026 (`public/directory/photos/`)
+
+Hosted locally as `{id}-{480,960}.webp`. No hotlinks. Wikimedia Commons files keep their license and author. Official site images were downloaded from the maker’s own page this turn.
+
+| File key | Card id | Source | License / credit |
+| --- | --- | --- | --- |
+| `honda-powersports` | `honda-powersports` | Wikimedia Commons [File:Honda FourTrax Rancher.jpg](https://commons.wikimedia.org/wiki/File:Honda_FourTrax_Rancher.jpg) | Public domain (DoD photo by TSGT Joan D Anderson-Brown, USAF) |
+| `yamaha-motorsports` | `yamaha-motorsports` | [File:Yamaha Raptor.JPG](https://commons.wikimedia.org/wiki/File:Yamaha_Raptor.JPG) | CC BY-SA 3.0, 4028mdk09 |
+| `kawasaki-official` | `kawasaki-official` | [File:99th SFS Kawasaki Teryx - Aviation Nation 2019.jpg](https://commons.wikimedia.org/wiki/File:99th_SFS_Kawasaki_Teryx_-_Aviation_Nation_2019.jpg) | CC BY-SA 4.0, Noah Wulf |
+| `suzuki-cycles` | `suzuki-cycles` | [File:Suzuki-king-quad-750-axi-4x4.jpg](https://commons.wikimedia.org/wiki/File:Suzuki-king-quad-750-axi-4x4.jpg) | CC BY-SA 4.0, Ministerie van Defensie |
+| `zero-motorcycles` | `zero-motorcycles` | [File:Zero Motorcycles DSR 2018.jpg](https://commons.wikimedia.org/wiki/File:Zero_Motorcycles_DSR_2018.jpg) | CC BY 4.0, Lmenut |
+| `stark-future` | `stark-future` | [File:Stark Future - VARG.jpg](https://commons.wikimedia.org/wiki/File:Stark_Future_-_VARG.jpg) | CC BY-SA 4.0, Herodotptlomeu |
+| `sea-doo-official` | `sea-doo-official` | [File:Sea-Doo Spark.jpg](https://commons.wikimedia.org/wiki/File:Sea-Doo_Spark.jpg) | CC BY-SA 4.0, Cjp24 |
+| `yamaha-waverunners` | `yamaha-waverunners` | [File:2020 Yamaha FX SVHO WaveRunner.jpg](https://commons.wikimedia.org/wiki/File:2020_Yamaha_FX_SVHO_WaveRunner.jpg) | CC BY 2.0, Yamaha Watercraft |
+| `yamaha-boats` | `yamaha-boats` | Official Yamaha Boats hero still from yamahaboats.com (`/globalassets/media/my24/boats/mobile/hero-image-boats.png`), downloaded 29 Nov 2026 | Official product photo, hosted locally |
+| `gibbs-quadski` | `gibbs-quadski` | [File:Quadski on land.jpg](https://commons.wikimedia.org/wiki/File:Quadski_on_land.jpg) | CC BY-SA 3.0, Pocketwatch86 |
+| `traxxas-official` | `traxxas-official` | [File:Traxxas Slash 4x4 TSM OBA 68086-24 Model.jpg](https://commons.wikimedia.org/wiki/File:Traxxas_Slash_4x4_TSM_OBA_68086-24_Model.jpg) | CC BY-SA 4.0, Sim tcr |
+| `super73-official` | `super73-official` | [File:Super73-R Adventure Electric Bike.jpg](https://commons.wikimedia.org/wiki/File:Super73-R_Adventure_Electric_Bike.jpg) | CC BY-SA 4.0, TaurusEmerald |
+| `redcat-racing` | `redcat-racing` | Official Redcat Vertex-10W product photo from redcatracing.com CDN, downloaded 29 Nov 2026 | Official product photo, hosted locally |
+| `craftsman-tiny-homes` | `craftsman-tiny-homes` | Official Craftsman Tiny Homes exterior photo from the maker’s site CDN, downloaded 29 Nov 2026 | Official product photo, hosted locally |
+| `escape-campervans` | `escape-campervans` | Official Escape Campervans Voyager still (`escapecampervans.com/wp-content/uploads/2026/07/voyager-thumbnail.webp`), downloaded 29 Nov 2026 | Official product photo, hosted locally |
+| `utah-shelter-systems` | `utah-shelter-systems` | Official interior photo from utahsheltersystems.com (`/wp-content/uploads/2018/05/1.png`), downloaded 29 Nov 2026 | Official product photo, hosted locally |
+| `hardened-structures` | `hardened-structures` | Official project photo from hardenedstructures.com (`/wp-content/uploads/2025/06/HS136.jpg`), downloaded 29 Nov 2026 | Official product photo, hosted locally |
+| `alaska-structures` | `alaska-structures` | Official XPL shelter photo from alaskastructures.com (`.../alaska-structures-xpl-series-expeditionary-shelter-system-16x19.5-3.jpg`), downloaded 29 Nov 2026 | Official product photo, hosted locally |
+| `steelmaster-usa` | `steelmaster-usa` | [File:Quonset Cabin - Flickr - SteelMaster Buildings.jpg](https://commons.wikimedia.org/wiki/File:Quonset_Cabin_-_Flickr_-_SteelMaster_Buildings.jpg) | CC BY-SA 2.0, SteelMaster Buildings (Virginia Beach, VA) |
+
+`survival-condo` and `western-shelter` reuse already-credited ReadyGearHub stills (`stock-vault-doors` and `hero-tent-stars`); those cards say so in the blurb. `motion-rc-official` is a shop card pending an official product photo.
 
 ## Doomsday Prepper home window loop (public/videos/doomsday-extreme.*)
 

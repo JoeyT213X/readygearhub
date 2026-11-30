@@ -16,7 +16,7 @@ export type DoomsdaySectionId =
 
 export const doomsdaySections: { id: DoomsdaySectionId; name: string; blurb: string; photo: string }[] = [
   { id: 'shelters', name: 'Shelters & Bunkers', photo: 'hero-bunker-hatch', blurb: 'Underground bunkers, steel storm shelters, safe rooms and rapid-deploy structures from U.S. makers. Most are quoted or built to order, so sizes, lead times and installation come from the maker.' },
-  { id: 'vehicles', name: 'Land & Sea Vehicles', photo: 'hero-utv-dunes', blurb: 'ATVs, side-by-sides, dirt and electric off-road bikes, overland and expedition rigs, armored and custom builds, amphibious vehicles, and personal watercraft. Official maker pages, U.S. and allied makers first. Recovery gear and accessories are in Vehicle Gear & Accessories.' },
+  { id: 'vehicles', name: 'Land & Sea Vehicles', photo: 'hero-utv-dunes', blurb: 'ATVs, side-by-sides, dirt and electric off-road bikes, RC trucks and crawlers, overland and expedition rigs, armored and custom builds, movable tiny homes and campervans, amphibious vehicles, and personal watercraft. Official maker pages, U.S. and allied makers first. Recovery gear and accessories are in Vehicle Gear & Accessories.' },
   { id: 'vehicle-gear', name: 'Vehicle Gear & Accessories', photo: 'hero-offroad-close', blurb: 'Winches, lighting, fuel and water containers, rooftop tents and recovery gear for a truck, Jeep or UTV. The vehicles themselves are in Land & Sea Vehicles.' },
   { id: 'perimeter', name: 'Perimeter & Security', photo: 'stock-security-fence', blurb: 'Cameras, alarms, fencing, gates and patrol tech for the property line. Built-to-order high-security barriers also appear in Elite & Custom Builds.' },
   { id: 'air-water', name: 'Air, Water & NBC', photo: 'stock-gas-masks', blurb: 'Respirators, filtration and the water systems that keep a household supplied. Follow each maker’s instructions and replacement schedule.' },
@@ -45,6 +45,9 @@ export const doomsdayEliteIds = new Set<string>([
   'shiftpod-shelters',
   'atlas-survival-shelters-official',
   'terra-vivos-official',
+  'utah-shelter-systems',
+  'hardened-structures',
+  'survival-condo',
   // Armored and custom vehicles
   'alpine-armoring',
   'inkas-official',
@@ -98,31 +101,59 @@ export const doomsdayNewItems: DoomsdayNew[] = [
   mk({ id: 'shiftpod-shelters', section: 'shelters', us: true, title: 'SHIFTPOD rapid-deploy shelters', sourceName: 'SHIFTPOD (Advanced Shelter Systems)', fallbackUrl: 'https://shiftpod.com/', image: '/images/photos/hero-tent-stars-960.webp', imageKind: 'photo', offerLabel: 'Portable shelter', cta: 'See shelters',
     blurb: 'Integrated-frame tents with reflective, multi-layer insulated fabric, built for quick setup. A fit for a bug-out camp, work site or backup room.' }),
 
+
+  mk({ id: 'utah-shelter-systems', section: 'shelters', us: true, title: 'Utah Shelter Systems', sourceName: 'Utah Shelter Systems (St. George, Utah)', fallbackUrl: 'https://utahsheltersystems.com/', image: '/directory/photos/utah-shelter-systems-960.webp', imageKind: 'photo', offerLabel: 'Underground steel and concrete bunkers', cta: 'Request details', ctaKind: 'inquire',
+    blurb: 'Utah maker of underground steel and concrete all-hazard shelters, in business since 1987. Quotes, sizing and installation come from the maker.' }),
+  mk({ id: 'hardened-structures', section: 'shelters', us: true, title: 'Hardened Structures', sourceName: 'Hardened Structures (Virginia Beach, Virginia)', fallbackUrl: 'https://www.hardenedstructures.com/', image: '/directory/photos/hardened-structures-960.webp', imageKind: 'photo', offerLabel: 'Custom bunkers and fortified homes', cta: 'Request details', ctaKind: 'inquire',
+    blurb: 'Virginia Beach firm that designs and builds custom underground bunkers, bomb shelters and fortified homes, including NBC filtration and EMP shielding. Projects are quoted to order.' }),
+  mk({ id: 'survival-condo', section: 'shelters', us: true, title: 'Survival Condo', sourceName: 'Survival Condo (Kansas)', fallbackUrl: 'https://survivalcondo.com/', image: '/images/photos/stock-vault-doors-960.webp', imageKind: 'photo', offerLabel: 'Underground missile-silo residences', cta: 'Request details', ctaKind: 'inquire',
+    blurb: 'Kansas developer of underground residences in converted Atlas missile silos, with NBC filtration and off-grid utilities. Availability, pricing and tours come from the company. The card photo is a licensed shelter still, not an official unit photograph.' }),
+  mk({ id: 'western-shelter', section: 'shelters', us: true, title: 'Western Shelter', sourceName: 'Western Shelter (Springfield, Oregon)', fallbackUrl: 'https://www.westernshelter.com/', image: '/images/photos/hero-tent-stars-960.webp', imageKind: 'photo', offerLabel: 'Rapid-deploy shelter systems', cta: 'Request details', ctaKind: 'inquire',
+    blurb: 'Oregon maker of rapid-deploy soft-wall and container shelters used for disaster response, field hospitals and base camps. Quotes and lead times come from the maker. The card photo is a licensed camp still, not an official product shot.' }),
+  mk({ id: 'steelmaster-usa', section: 'shelters', us: true, title: 'SteelMaster steel buildings', sourceName: 'SteelMaster (Virginia Beach, Virginia)', fallbackUrl: 'https://www.steelmasterusa.com/', image: '/directory/photos/steelmaster-usa-960.webp', imageKind: 'photo', offerLabel: 'Steel building and emergency shelter kits', cta: 'See buildings',
+    blurb: 'Virginia Beach maker of prefabricated steel Quonset-style building kits, including disaster-resistant and emergency-shelter models. Sizing and pricing come from SteelMaster.' }),
+  mk({ id: 'alaska-structures', section: 'shelters', us: true, title: 'Alaska Structures', sourceName: 'Alaska Structures', fallbackUrl: 'https://alaskastructures.com/', image: '/directory/photos/alaska-structures-960.webp', imageKind: 'photo', offerLabel: 'Expeditionary fabric shelters', cta: 'Request details', ctaKind: 'inquire',
+    blurb: 'U.S. maker of rapidly deployable fabric shelters and remote camps, including the XPL expeditionary series. Quotes and configurations come from the maker.' }),
+
   // ---- Extreme Vehicles ----
   mk({ id: 'alpine-armoring', section: 'vehicles', us: true, title: 'Alpine Armoring', sourceName: 'Alpine Armoring (Virginia)', fallbackUrl: 'https://www.alpineco.com/', image: '/directory/photos/alpine-armoring-960.webp', imageKind: 'photo', offerLabel: 'Armored vehicles', cta: 'Request a quote', ctaKind: 'inquire', price: 'Alpine lists A4-level armoring at $75,000–$200,000 (as of Nov 27, 2026)',
     blurb: 'Virginia manufacturer of civilian and government armored SUVs, sedans, vans and trucks. Alpine says civilians can buy armored vehicles in the US with no federal restrictions; state road rules and insurance still apply.' }),
   mk({ id: 'four-wheel-campers', section: 'vehicles', us: true, title: 'Four Wheel Campers', sourceName: 'Four Wheel Campers (California)', fallbackUrl: 'https://www.fourwheelcampers.com/', image: '/directory/photos/four-wheel-campers-960.webp', imageKind: 'photo', offerLabel: 'Truck campers', cta: 'See campers',
     blurb: 'California builder of lightweight pop-up truck campers for pickups and flatbeds.' }),
-  mk({ id: 'honda-powersports', section: 'vehicles', title: 'Honda Powersports', sourceName: 'Honda Powersports', fallbackUrl: 'https://powersports.honda.com/', offerLabel: 'ATVs, side-by-sides and bikes', cta: 'See lineup',
+  mk({ id: 'honda-powersports', section: 'vehicles', title: 'Honda Powersports', sourceName: 'Honda Powersports', fallbackUrl: 'https://powersports.honda.com/', image: '/directory/photos/honda-powersports-960.webp', imageKind: 'photo', offerLabel: 'ATVs, side-by-sides and bikes', cta: 'See lineup',
     blurb: 'Official Honda Powersports lineup: ATVs, side-by-sides, dirt bikes and dual-sport motorcycles. Japan is a US ally. Prices and availability come from Honda and its dealers.' }),
-  mk({ id: 'yamaha-motorsports', section: 'vehicles', title: 'Yamaha Motorsports', sourceName: 'Yamaha Motorsports', fallbackUrl: 'https://www.yamahamotorsports.com/', offerLabel: 'ATVs, side-by-sides and bikes', cta: 'See lineup',
+  mk({ id: 'yamaha-motorsports', section: 'vehicles', title: 'Yamaha Motorsports', sourceName: 'Yamaha Motorsports', fallbackUrl: 'https://www.yamahamotorsports.com/', image: '/directory/photos/yamaha-motorsports-960.webp', imageKind: 'photo', offerLabel: 'ATVs, side-by-sides and bikes', cta: 'See lineup',
     blurb: 'Official Yamaha Motorsports site for ATVs, side-by-sides, dirt bikes and dual-sport models. Japan is a US ally.' }),
-  mk({ id: 'kawasaki-official', section: 'vehicles', title: 'Kawasaki', sourceName: 'Kawasaki', fallbackUrl: 'https://www.kawasaki.com/en-us/', offerLabel: 'Off-road, bikes and watercraft', cta: 'See lineup',
+  mk({ id: 'kawasaki-official', section: 'vehicles', title: 'Kawasaki', sourceName: 'Kawasaki', fallbackUrl: 'https://www.kawasaki.com/en-us/', image: '/directory/photos/kawasaki-official-960.webp', imageKind: 'photo', offerLabel: 'Off-road, bikes and watercraft', cta: 'See lineup',
     blurb: 'Official Kawasaki US site for ATVs, Mule utility vehicles, dirt bikes and Jet Ski watercraft. Japan is a US ally.' }),
-  mk({ id: 'suzuki-cycles', section: 'vehicles', title: 'Suzuki Cycles', sourceName: 'Suzuki Cycles', fallbackUrl: 'https://www.suzukicycles.com/', offerLabel: 'ATVs and bikes', cta: 'See lineup',
+  mk({ id: 'suzuki-cycles', section: 'vehicles', title: 'Suzuki Cycles', sourceName: 'Suzuki Cycles', fallbackUrl: 'https://www.suzukicycles.com/', image: '/directory/photos/suzuki-cycles-960.webp', imageKind: 'photo', offerLabel: 'ATVs and bikes', cta: 'See lineup',
     blurb: 'Official Suzuki Cycles site for ATVs, dual-sport and dirt bikes. Japan is a US ally.' }),
-  mk({ id: 'zero-motorcycles', section: 'vehicles', us: true, title: 'Zero Motorcycles', sourceName: 'Zero Motorcycles (California)', fallbackUrl: 'https://www.zeromotorcycles.com/', offerLabel: 'Electric motorcycles', cta: 'See bikes',
+  mk({ id: 'zero-motorcycles', section: 'vehicles', us: true, title: 'Zero Motorcycles', sourceName: 'Zero Motorcycles (California)', fallbackUrl: 'https://www.zeromotorcycles.com/', image: '/directory/photos/zero-motorcycles-960.webp', imageKind: 'photo', offerLabel: 'Electric motorcycles', cta: 'See bikes',
     blurb: 'California maker of electric street and adventure motorcycles, including off-road-capable models.' }),
-  mk({ id: 'stark-future', section: 'vehicles', title: 'Stark VARG', sourceName: 'Stark Future (Spain)', fallbackUrl: 'https://www.starkfuture.com/', offerLabel: 'Electric motocross', cta: 'See bikes',
+  mk({ id: 'stark-future', section: 'vehicles', title: 'Stark VARG', sourceName: 'Stark Future (Spain)', fallbackUrl: 'https://www.starkfuture.com/', image: '/directory/photos/stark-future-960.webp', imageKind: 'photo', offerLabel: 'Electric motocross', cta: 'See bikes',
     blurb: 'Stark Future’s VARG electric motocross and off-road bikes. Spain is a US ally. Quotes and lead times come from the maker.' }),
-  mk({ id: 'sea-doo-official', section: 'vehicles', title: 'Sea-Doo watercraft', sourceName: 'Sea-Doo (BRP, Canada)', fallbackUrl: 'https://www.sea-doo.com/us/en/', offerLabel: 'Personal watercraft', cta: 'See watercraft',
+  mk({ id: 'sea-doo-official', section: 'vehicles', title: 'Sea-Doo watercraft', sourceName: 'Sea-Doo (BRP, Canada)', fallbackUrl: 'https://www.sea-doo.com/us/en/', image: '/directory/photos/sea-doo-official-960.webp', imageKind: 'photo', offerLabel: 'Personal watercraft', cta: 'See watercraft',
     blurb: 'Official Sea-Doo (BRP) site for personal watercraft and the Switch pontoon lineup. Canada is a US ally.' }),
-  mk({ id: 'yamaha-waverunners', section: 'vehicles', title: 'Yamaha WaveRunners', sourceName: 'Yamaha WaveRunners', fallbackUrl: 'https://www.yamahawaverunners.com/', offerLabel: 'Personal watercraft', cta: 'See watercraft',
+  mk({ id: 'yamaha-waverunners', section: 'vehicles', title: 'Yamaha WaveRunners', sourceName: 'Yamaha WaveRunners', fallbackUrl: 'https://www.yamahawaverunners.com/', image: '/directory/photos/yamaha-waverunners-960.webp', imageKind: 'photo', offerLabel: 'Personal watercraft', cta: 'See watercraft',
     blurb: 'Official Yamaha WaveRunner personal watercraft. Japan is a US ally. Prices and availability come from Yamaha and its dealers.' }),
-  mk({ id: 'yamaha-boats', section: 'vehicles', title: 'Yamaha Boats', sourceName: 'Yamaha Boats', fallbackUrl: 'https://www.yamahaboats.com/', offerLabel: 'Jet boats', cta: 'See boats',
+  mk({ id: 'yamaha-boats', section: 'vehicles', title: 'Yamaha Boats', sourceName: 'Yamaha Boats', fallbackUrl: 'https://www.yamahaboats.com/', image: '/directory/photos/yamaha-boats-960.webp', imageKind: 'photo', offerLabel: 'Jet boats', cta: 'See boats',
     blurb: 'Official Yamaha Boats site for jet boats. Japan is a US ally.' }),
-  mk({ id: 'gibbs-quadski', section: 'vehicles', title: 'Gibbs Quadski', sourceName: 'Gibbs Sports Amphibians', fallbackUrl: 'https://quadski.com/', offerLabel: 'Amphibious quad', cta: 'See the Quadski',
+  mk({ id: 'gibbs-quadski', section: 'vehicles', title: 'Gibbs Quadski', sourceName: 'Gibbs Sports Amphibians', fallbackUrl: 'https://quadski.com/', image: '/directory/photos/gibbs-quadski-960.webp', imageKind: 'photo', offerLabel: 'Amphibious quad', cta: 'See the Quadski',
     blurb: 'The Quadski is an amphibious vehicle from Gibbs Sports Amphibians that runs as a quad on land and a personal watercraft in the water. Confirm current US availability and licensing with the maker.' }),
+
+  mk({ id: 'traxxas-official', section: 'vehicles', us: true, title: 'Traxxas RC trucks and crawlers', sourceName: 'Traxxas (Texas)', fallbackUrl: 'https://traxxas.com/', image: '/directory/photos/traxxas-official-960.webp', imageKind: 'photo', offerLabel: 'RC trucks and crawlers', cta: 'See models',
+    blurb: 'Texas maker of ready-to-run RC trucks, short-course vehicles and scale crawlers, including the Slash and TRX-4 lines. Official links until the Traxxas program is joined inside Rakuten SID 4780263 (MID often listed as 54367; confirm in the dashboard).' }),
+  mk({ id: 'redcat-racing', section: 'vehicles', us: true, title: 'Redcat Racing RC crawlers and trucks', sourceName: 'Redcat Racing', fallbackUrl: 'https://www.redcatracing.com/', image: '/directory/photos/redcat-racing-960.webp', imageKind: 'photo', offerLabel: 'RC crawlers and trucks', cta: 'See models',
+    blurb: 'Maker of ready-to-run RC rock crawlers, trucks and scale vehicles. Official links until their GoAffPro publisher program is approved. No paid ads once that program is live — Redcat prohibits affiliate paid advertising.' }),
+  mk({ id: 'motion-rc-official', section: 'vehicles', us: true, title: 'Motion RC', sourceName: 'Motion RC', fallbackUrl: 'https://www.motionrc.com/', offerLabel: 'RC vehicles and hobby shop', cta: 'Browse RC vehicles',
+    blurb: 'U.S. hobby retailer of RC trucks, crawlers, aircraft and boats. Official links until their direct affiliate program is approved (official 10% on a referred new customer’s first order, 30-day cookie, at affiliate.motionrc.com).' }),
+  mk({ id: 'super73-official', section: 'vehicles', us: true, title: 'SUPER73 electric bikes', sourceName: 'SUPER73 (California)', fallbackUrl: 'https://super73.com/', image: '/directory/photos/super73-official-960.webp', imageKind: 'photo', offerLabel: 'Electric off-road bikes', cta: 'See bikes',
+    blurb: 'Orange County, California maker of fat-tire electric bikes, including adventure-oriented models such as the R series. Official links until a publisher program is approved (Impact brand-direct, or the existing Ascend account — not a new FlexOffers or Impact marketplace application).' }),
+  mk({ id: 'craftsman-tiny-homes', section: 'vehicles', us: true, title: 'Craftsman Tiny Homes', sourceName: 'Craftsman Tiny Homes', fallbackUrl: 'https://craftsmantinyhomes.com/', image: '/directory/photos/craftsman-tiny-homes-960.webp', imageKind: 'photo', offerLabel: 'Movable tiny homes', cta: 'Request details', ctaKind: 'inquire',
+    blurb: 'Builder of movable tiny homes and container-style units for off-grid or backup living. Official links until their in-house affiliate program is approved (their site lists 8% on a qualified sale). Quotes and lead times come from the maker. No invented prices.' }),
+  mk({ id: 'escape-campervans', section: 'vehicles', us: true, title: 'Escape Campervans', sourceName: 'Escape Campervans', fallbackUrl: 'https://escapecampervans.com/', image: '/directory/photos/escape-campervans-960.webp', imageKind: 'photo', offerLabel: 'Campervan rentals', cta: 'See vans',
+    blurb: 'U.S. campervan rental and conversion company with vehicles set up for travel and mobile living. Official links until their publisher program is approved (see escapecampervans.com/affiliates/).' }),
+
   mk({ id: 'warn-industries', section: 'vehicle-gear', us: true, title: 'WARN Industries winches and recovery gear', sourceName: 'WARN Industries (Oregon)', fallbackUrl: 'https://www.warn.com/', image: '/images/photos/hero-offroad-close-960.webp', imageKind: 'photo', offerLabel: 'Recovery gear', cta: 'See gear',
     blurb: 'Oregon maker of winches, hubs and recovery gear for trucks, Jeeps and UTVs.' }),
   mk({ id: 'rotopax', section: 'vehicle-gear', us: true, title: 'RotopaX fuel and water containers', sourceName: 'RotopaX (Arizona)', fallbackUrl: 'https://rotopax.com/', image: '/images/photos/hero-overland-truck-960.webp', imageKind: 'photo', offerLabel: 'Mountable containers', cta: 'See containers',
@@ -213,7 +244,9 @@ export const doomsdayCrossList: Record<DoomsdaySectionId, string[]> = {
     'land-rover-defender', 'ineos-grenadier', 'polaris-official', 'can-am-official', 'can-am-off-road',
   ],
   'vehicle-gear': [
-    'midland-overlanding-collection', 'noco-boost-gb40', 'eton-roadguard-jump-starter', 'redi-the-roadie-pro', 'redi-roadie-plus',
+    'midland-overlanding-collection', 'noco-boost-gb40', 'noco-gb70', 'noco-boost-air', 'noco-air20',
+    'eton-roadguard-jump-starter', 'redi-the-roadie-pro', 'redi-roadie-plus',
+    'litime-12v-100ah-group24', 'litime-12v-50ah',
   ],
   perimeter: [
     'knightscope-official', 'skydio-official', 'simplisafe-shop', 'arlo-official', 'ring-official', 'ring-battery-doorbell-4k-pro',
@@ -225,13 +258,14 @@ export const doomsdayCrossList: Record<DoomsdaySectionId, string[]> = {
     'grayl-geopress-24oz', 'grayl-ultrapress-16-9oz', 'sawyer-squeeze-water-filter', 'sawyer-mini-water-filter', 'katadyn-befree-0-6l',
     'lifestraw-family', 'lifestraw-personal', 'lifestraw-straw-emergency-pack', 'datrex-emergency-water-dx1000w',
     'reliance-jumbo-tainer-2', 'reliance-aqua-tainer', 'waterbob', 'kidde-kn-cob-lp2', 'eton-blackout-buddy-co', 'eton-blackout-buddy-h2o', 'kidde-smart-combo-smoke-co', 'mira-safety',
+    'epic-nano-xp-pitcher', 'epic-og-ultimate-travel-bottle',
   ],
   food: [
     'readywise-1-month-two-bucket-bundle', 'readywise-4-week-food-supply', 'readywise-powdered-eggs-144-servings', 'readywise-5-day-survival-backpack', 'readywise-72-hour-food-kit',
     'mountain-house-classic-bucket', 'mountain-house-beef-stew-pouch', 'mountain-house-breakfast-skillet-pouch', 'mountain-house-macaroni-cheese-2-pack', 'mountain-house-best-sellers-kit',
     'legacy-premium-240-serving-package', 'legacy-120-serving-entree-bucket', 'legacy-60-serving-entree-bucket',
     'augason-farms-3-month-emergency-food', 'augason-farms-30-day-1-person', 'augason-farms-lunch-dinner-variety-pail', 'augason-farms-grab-and-go-backpack',
-    'backpackers-pantry-14-day-emergency-kit-meat', 'backpackers-pantry-3-day-meal-kit-meat', 'survival-frog-beef-canned-meat', 'survival-frog',
+    'backpackers-pantry-14-day-emergency-kit-meat', 'backpackers-pantry-3-day-meal-kit-meat', 'survival-frog-beef-canned-meat', 'survival-frog', 'harvest-right-countertop-360',
   ],
   energy: [
     'goal-zero-yeti-1500', 'goal-zero-yeti-500', 'goal-zero-yeti-700', 'goal-zero-nomad-100-plus', 'goal-zero-nomad-50',
@@ -243,6 +277,7 @@ export const doomsdayCrossList: Record<DoomsdaySectionId, string[]> = {
     'jackery-explorer-1000-plus', 'jackery-explorer-2000-v2', 'jackery-solarsaga-200', 'allpowers-s2000-pro', 'allpowers-r2500-v2',
     'litime-diy-solar-generator-kit', 'litime-12v-200ah-bluetooth', 'litime-2000w-12v-inverter-ats', 'litime-30a-mppt',
     'energysage',
+    'my-patriot-supply-generators',
   ],
   comms: [
     'garmin-inreach-mini-2', 'garmin-inreach-messenger', 'iridium-go-exec', 'zoleo-satellite-communicator', 'midland-gxt67-pro', 'midland-gxt1000x3vp4', 'midland-mxt115p',
@@ -260,12 +295,13 @@ export const doomsdayCrossList: Record<DoomsdaySectionId, string[]> = {
     'black-diamond-spot-400', 'petzl-actik-core', 'nitecore-hc65-uhe', 'fenix-hm65r-v2', 'biolite-alpenglow-500',
     'darn-tough-hiker-boot-full-cushion', 'kahtoola-microspikes', 'sol-emergency-bivvy', 'sol-emergency-blanket', 'teton-sports-celsius-regular-0', 'therm-a-rest-z-lite-sol',
     'uco-stormproof-match-kit', 'hothands-hand-warmers', 'zippo-heatbank-9s', 'tidewe-inferno-heated-jacket', 'tidewe-thermcore-heated-vest', 'snow-joe-shovelution-18',
+    'instafire', 'camping-survival',
   ],
 };
 
 /** Items from other categories whose makers are U.S.-based (get the small U.S. chip). New items carry `us` directly. */
 export const doomsdayUsCrossIds = new Set<string>([
-  'atlas-survival-shelters-official', 'terra-vivos-official', 'redi-shop', 'earthroamer-official', 'storyteller-overland-official', 'storyteller-mode-vans', 'sportsmobile-official', 'rezvani-official', 'zero-motorcycles',
+  'atlas-survival-shelters-official', 'terra-vivos-official', 'redi-shop', 'noco-gb70', 'noco-boost-air', 'noco-air20', 'harvest-right-countertop-360', 'instafire', 'camping-survival', 'my-patriot-supply-generators', 'epic-nano-xp-pitcher', 'epic-og-ultimate-travel-bottle', 'earthroamer-official', 'storyteller-overland-official', 'storyteller-mode-vans', 'sportsmobile-official', 'rezvani-official', 'zero-motorcycles',
   'jeep-wrangler', 'jeep-gladiator', 'rivian-r1t', 'rivian-r1s', 'polaris-official', 'can-am-official', 'noco-boost-gb40', 'redi-the-roadie-pro', 'redi-roadie-plus',
   'knightscope-official', 'skydio-official', 'simplisafe-shop', 'arlo-official', 'ring-official', 'ring-battery-doorbell-4k-pro', 'google-nest-cam-indoor-wired-3rd-gen', 'cove', 'goal-zero-lighthouse-600',
   'berkey-big-berkey', 'berkey-travel-berkey', 'berkey-shop', 'aquasana-healthshield-whole-house', 'aquasana-whole-house', 'aquasana-healthshield-ro-matte-black', 'epic-smart-shield-max', 'epic-smart-shield', 'epic-pure-xp-pitcher',
@@ -292,10 +328,28 @@ export const doomsdayUsCrossIds = new Set<string>([
  *  Official curated items stay first; these follow in a quality-then-staples order.
  *  Page sort is still U.S. badge, then doomsdayRank. */
 export const doomsdayAmazonCross: Record<DoomsdaySectionId, readonly string[]> = {
-  shelters: [],
+  shelters: [
+    'amz-b0d7qn9s9q', // Coleman Sundome tent
+    'amz-b0cnrnh23l', // CARTMAN heavy-duty tarp
+  ],
   vehicles: [],
-  'vehicle-gear': [],
-  perimeter: [],
+  'vehicle-gear': [
+    'amz-b07sjhvqtj', // WARN VR EVO 10-S winch
+    'amz-b003coqaka', // Superwinch Terra 45
+    'amz-b0c2dgmwc5', // Factor 55 FlatLink
+    'amz-b01acmcugm', // MAXTRAX MKII
+    'amz-b005asy23i', // VIAIR 88P
+    'amz-b000x9axr8', // VIAIR 400P
+    'amz-b004lqcdoa', // ARB tire deflator
+    'amz-b075cr4j3w', // ARB Speedy Seal
+    'amz-b00b7fc4di', // Dynaplug
+    'amz-b0732brrhz', // Slime flat tire kit
+    'amz-b09bd9552g', // RoofPax cargo bag
+    'amz-b00080qhmm', // Accutire gauge
+  ],
+  perimeter: [
+    'amz-b0ct91zzy8', // Wyze Cam v4
+  ],
   'air-water': [
     'amz-b06xzvbsmx', // Sawyer SP160 gravity filter
     'amz-b075tttx2r', // Katadyn Hiker Pro
@@ -399,7 +453,7 @@ export function inDoomsdaySection(id: string, sec: DoomsdaySectionId): boolean {
 export const doomsdayTileLines: Record<DoomsdaySectionId | 'elite-custom', string> = {
   'elite-custom': 'Armored rigs, campers, bunkers, built to order',
   shelters: 'Underground, storm and rapid-deploy shelters',
-  vehicles: 'ATVs, rigs, bikes and watercraft',
+  vehicles: 'ATVs, RC, e-motos, rigs and mobile units',
   'vehicle-gear': 'Winches, lighting and trail accessories',
   perimeter: 'Cameras, fencing and the property line',
   'air-water': 'Respirators, filters and water systems',
