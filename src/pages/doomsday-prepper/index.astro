@@ -123,8 +123,8 @@ const take = (items: CatalogItem[], limit: number) => {
 take(eliteCards, 8);
 take(paying, 20);
 take(unpaid, 24);
-take(unpaidVehicles, 32);
-take(fillers, 32);
+take(unpaidVehicles, shopPicks.length + unpaidVehicles.length);
+take(fillers, shopPicks.length + 8);
 
 const heroCtas = [
   { href: '#directory', label: 'Shop listings', primary: true },
