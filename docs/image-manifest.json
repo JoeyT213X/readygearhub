@@ -1,9 +1,9 @@
 {
-  "generated": "2026-11-30T15:28:08.616Z",
+  "generated": "2026-11-30T17:47:37.234Z",
   "note": "Self-hosted images only; nothing is hotlinked. Representative stock photos are labeled \"Representative photo\" on cards. Human-readable credits: IMAGE_CREDITS.md.",
   "counts": {
-    "keys": 833,
-    "officialProductOrBrand": 759,
+    "keys": 858,
+    "officialProductOrBrand": 784,
     "representativeStock": 31,
     "editorialStock": 43,
     "missingCredit": 189
@@ -1190,6 +1190,17 @@
       "source": "a backyard home weather station sensor array",
       "license": "See IMAGE_CREDITS.md",
       "creditSection": "Concept images (illustration of product type)"
+    },
+    {
+      "key": "alaska-structures",
+      "kind": "official-product-or-brand",
+      "files": [
+        "/directory/photos/alaska-structures-480.webp",
+        "/directory/photos/alaska-structures-960.webp"
+      ],
+      "source": "`alaska-structures` | Official XPL shelter photo from alaskastructures.com (`.../alaska-structures-xpl-series-expeditionary-shelter-system-16x19.5-3.jpg`), downloaded 29 Nov 2026 | Official product photo, hosted locally",
+      "license": "Brand or affiliate-program creative (used under the program’s publisher terms)",
+      "creditSection": "Doomsday Prepper vehicle and shelter card photos, 29 November 2026 (`public/directory/photos/`)"
     },
     {
       "key": "alexapure",
@@ -4642,6 +4653,17 @@
       "creditSection": "Official photos"
     },
     {
+      "key": "craftsman-tiny-homes",
+      "kind": "official-product-or-brand",
+      "files": [
+        "/directory/photos/craftsman-tiny-homes-480.webp",
+        "/directory/photos/craftsman-tiny-homes-960.webp"
+      ],
+      "source": "`craftsman-tiny-homes` | Official Craftsman Tiny Homes exterior photo from the maker’s site CDN, downloaded 29 Nov 2026 | Official product photo, hosted locally",
+      "license": "Brand or affiliate-program creative (used under the program’s publisher terms)",
+      "creditSection": "Doomsday Prepper vehicle and shelter card photos, 29 November 2026 (`public/directory/photos/`)"
+    },
+    {
       "key": "cyberghost",
       "kind": "official-product-or-brand",
       "files": [
@@ -4940,6 +4962,17 @@
       "creditSection": "Official network product photos (added 23 Nov 2026, America/New_York)"
     },
     {
+      "key": "escape-campervans",
+      "kind": "official-product-or-brand",
+      "files": [
+        "/directory/photos/escape-campervans-480.webp",
+        "/directory/photos/escape-campervans-960.webp"
+      ],
+      "source": "`escape-campervans` | Official Escape Campervans Voyager still (`escapecampervans.com/wp-content/uploads/2026/07/voyager-thumbnail.webp`), downloaded 29 Nov 2026 | Official product photo, hosted locally",
+      "license": "Brand or affiliate-program creative (used under the program’s publisher terms)",
+      "creditSection": "Doomsday Prepper vehicle and shelter card photos, 29 November 2026 (`public/directory/photos/`)"
+    },
+    {
       "key": "estwing-tools",
       "kind": "official-product-or-brand",
       "files": [
@@ -5172,6 +5205,17 @@
       "creditSection": null
     },
     {
+      "key": "gibbs-quadski",
+      "kind": "official-product-or-brand",
+      "files": [
+        "/directory/photos/gibbs-quadski-480.webp",
+        "/directory/photos/gibbs-quadski-960.webp"
+      ],
+      "source": "`gibbs-quadski` | [File:Quadski on land.jpg](https://commons.wikimedia.org/wiki/File:Quadski_on_land.jpg) | CC BY-SA 3.0, Pocketwatch86",
+      "license": "Wikimedia Commons (see credit row for the exact license)",
+      "creditSection": "Doomsday Prepper vehicle and shelter card photos, 29 November 2026 (`public/directory/photos/`)"
+    },
+    {
       "key": "gibraltar-perimeter",
       "kind": "official-product-or-brand",
       "files": [
@@ -5293,6 +5337,17 @@
       "creditSection": "Ready Alliance / My Patriot Supply concept photos (`public/directory/photos/`)"
     },
     {
+      "key": "hardened-structures",
+      "kind": "official-product-or-brand",
+      "files": [
+        "/directory/photos/hardened-structures-480.webp",
+        "/directory/photos/hardened-structures-960.webp"
+      ],
+      "source": "`hardened-structures` | Official project photo from hardenedstructures.com (`/wp-content/uploads/2025/06/HS136.jpg`), downloaded 29 Nov 2026 | Official product photo, hosted locally",
+      "license": "Brand or affiliate-program creative (used under the program’s publisher terms)",
+      "creditSection": "Doomsday Prepper vehicle and shelter card photos, 29 November 2026 (`public/directory/photos/`)"
+    },
+    {
       "key": "harvest-right-countertop-360",
       "kind": "official-product-or-brand",
       "files": [
@@ -5370,6 +5425,17 @@
       "source": "Honda Power Equipment | https://powerequipment.honda.com/generators/models/eu2200i | https://services.powerequipment.honda.com/content/images/pe/models/features/eu2200i_profile.jpg",
       "license": "See IMAGE_CREDITS.md",
       "creditSection": "Official photos"
+    },
+    {
+      "key": "honda-powersports",
+      "kind": "official-product-or-brand",
+      "files": [
+        "/directory/photos/honda-powersports-480.webp",
+        "/directory/photos/honda-powersports-960.webp"
+      ],
+      "source": "`honda-powersports` | Wikimedia Commons [File:Honda FourTrax Rancher.jpg](https://commons.wikimedia.org/wiki/File:Honda_FourTrax_Rancher.jpg) | Public domain (DoD photo by TSGT Joan D Anderson-Brown, USAF)",
+      "license": "Wikimedia Commons (see credit row for the exact license)",
+      "creditSection": "Doomsday Prepper vehicle and shelter card photos, 29 November 2026 (`public/directory/photos/`)"
     },
     {
       "key": "hothands-hand-warmers",
@@ -6316,6 +6382,17 @@
       "creditSection": "Concept images (illustration of product type)"
     },
     {
+      "key": "kawasaki-official",
+      "kind": "official-product-or-brand",
+      "files": [
+        "/directory/photos/kawasaki-official-480.webp",
+        "/directory/photos/kawasaki-official-960.webp"
+      ],
+      "source": "`kawasaki-official` | [File:99th SFS Kawasaki Teryx - Aviation Nation 2019.jpg](https://commons.wikimedia.org/wiki/File:99th_SFS_Kawasaki_Teryx_-_Aviation_Nation_2019.jpg) | CC BY-SA 4.0, Noah Wulf",
+      "license": "Wikimedia Commons (see credit row for the exact license)",
+      "creditSection": "Doomsday Prepper vehicle and shelter card photos, 29 November 2026 (`public/directory/photos/`)"
+    },
+    {
       "key": "kidde-kn-cob-lp2",
       "kind": "official-product-or-brand",
       "files": [
@@ -7242,13 +7319,25 @@
       "creditSection": "Official network product photos (added 23 Nov 2026, America/New_York)"
     },
     {
+      "key": "nitecore-edc25",
+      "kind": "official-product-or-brand",
+      "files": [
+        "/directory/photos/nitecore-edc25-1600.webp",
+        "/directory/photos/nitecore-edc25-480.webp",
+        "/directory/photos/nitecore-edc25-960.webp"
+      ],
+      "source": "NITECORE EDC25 flat EDC flashlight | NITECORE | Official product photo (`files/FL-NITE-EDC25.png?v=1723483376`) | Official catalog photo, source 2,000×2,000. Largest self-hosted size 1,600 px. Image provided by NITECORE Store via Awin.",
+      "license": "Brand or affiliate-program creative (used under the program’s publisher terms)",
+      "creditSection": "Official product photos — NITECORE Store (Awin, November 30, 2026)"
+    },
+    {
       "key": "nitecore-edc29",
       "kind": "official-product-or-brand",
       "files": [
         "/directory/photos/nitecore-edc29-480.webp",
         "/directory/photos/nitecore-edc29-960.webp"
       ],
-      "source": "NITECORE EDC29 USB-C Rechargeable EDC Flashlight | https://nitecorestore.com/collections/all-products/products/nitecore-edc29-usb-c-rechargeable-flat-edc-flashlight | https://nitecorestore.com/cdn/shop/files/FL-NITE-EDC29-BK_GN.png",
+      "source": "NITECORE EDC29 USB-C Rechargeable EDC Flashlight | https://nitecorestore.com/products/nitecore-edc29-usb-c-rechargeable-flat-edc-flashlight | https://nitecorestore.com/cdn/shop/files/FL-NITE-EDC29-BK_GN.png",
       "license": "See IMAGE_CREDITS.md",
       "creditSection": "Official photos"
     },
@@ -7259,7 +7348,7 @@
         "/directory/photos/nitecore-edc37-480.webp",
         "/directory/photos/nitecore-edc37-960.webp"
       ],
-      "source": "NITECORE EDC37 USB-C Rechargeable Flashlight | https://nitecorestore.com/collections/all-products/products/edc37-usbc-rechargeable-bright-flat-flashlight | https://nitecorestore.com/cdn/shop/files/edc37.png",
+      "source": "NITECORE EDC37 USB-C Rechargeable Flashlight | https://nitecorestore.com/products/edc37-usbc-rechargeable-bright-flat-flashlight | https://nitecorestore.com/cdn/shop/files/edc37.png",
       "license": "See IMAGE_CREDITS.md",
       "creditSection": "Official photos"
     },
@@ -7270,9 +7359,69 @@
         "/directory/photos/nitecore-hc65-uhe-480.webp",
         "/directory/photos/nitecore-hc65-uhe-960.webp"
       ],
-      "source": "NITECORE HC65 UHE USB-C Rechargeable Headlamp | https://nitecorestore.com/collections/all-products/products/nitecore-hc65-uhe-usb-c-rechargeable-headlamp | https://nitecorestore.com/cdn/shop/files/black_hc65uhe.png",
+      "source": "NITECORE HC65 UHE USB-C Rechargeable Headlamp | https://nitecorestore.com/products/nitecore-hc65-uhe-usb-c-rechargeable-headlamp | https://nitecorestore.com/cdn/shop/files/black_hc65uhe.png",
       "license": "See IMAGE_CREDITS.md",
       "creditSection": "Official photos"
+    },
+    {
+      "key": "nitecore-lr70",
+      "kind": "official-product-or-brand",
+      "files": [
+        "/directory/photos/nitecore-lr70-1600.webp",
+        "/directory/photos/nitecore-lr70-480.webp",
+        "/directory/photos/nitecore-lr70-960.webp"
+      ],
+      "source": "NITECORE LR70 lantern, flashlight and power bank | NITECORE | Official product photo (`files/FL-NITE-LR70.png?v=1723483460`) | Official catalog photo, source 2,000×2,000. Largest self-hosted size 1,600 px. Image provided by NITECORE Store via Awin.",
+      "license": "Brand or affiliate-program creative (used under the program’s publisher terms)",
+      "creditSection": "Official product photos — NITECORE Store (Awin, November 30, 2026)"
+    },
+    {
+      "key": "nitecore-nb20000-gen3",
+      "kind": "official-product-or-brand",
+      "files": [
+        "/directory/photos/nitecore-nb20000-gen3-1600.webp",
+        "/directory/photos/nitecore-nb20000-gen3-480.webp",
+        "/directory/photos/nitecore-nb20000-gen3-960.webp"
+      ],
+      "source": "NITECORE NB20000 Gen 3 power bank | NITECORE | Official product photo (`files/nb20g3-shopify.png?v=1742421807`) | Official catalog photo, source 2,000×2,000. Largest self-hosted size 1,600 px. Image provided by NITECORE Store via Awin.",
+      "license": "Brand or affiliate-program creative (used under the program’s publisher terms)",
+      "creditSection": "Official product photos — NITECORE Store (Awin, November 30, 2026)"
+    },
+    {
+      "key": "nitecore-nu33",
+      "kind": "official-product-or-brand",
+      "files": [
+        "/directory/photos/nitecore-nu33-1600.webp",
+        "/directory/photos/nitecore-nu33-480.webp",
+        "/directory/photos/nitecore-nu33-960.webp"
+      ],
+      "source": "NITECORE NU33 headlamp | NITECORE | Official product photo (`files/FL-NITE-NU33.png?v=1723483589`) | Official catalog photo, source 2,000×2,000. Largest self-hosted size 1,600 px. Image provided by NITECORE Store via Awin.",
+      "license": "Brand or affiliate-program creative (used under the program’s publisher terms)",
+      "creditSection": "Official product photos — NITECORE Store (Awin, November 30, 2026)"
+    },
+    {
+      "key": "nitecore-sc4",
+      "kind": "official-product-or-brand",
+      "files": [
+        "/directory/photos/nitecore-sc4-1600.webp",
+        "/directory/photos/nitecore-sc4-480.webp",
+        "/directory/photos/nitecore-sc4-960.webp"
+      ],
+      "source": "NITECORE SC4 four-slot battery charger | NITECORE | Official product photo (`files/CHG-NITE-SC4.png?v=1723483231`) | Official catalog photo, source 2,000×2,000. Largest self-hosted size 1,600 px. Image provided by NITECORE Store via Awin.",
+      "license": "Brand or affiliate-program creative (used under the program’s publisher terms)",
+      "creditSection": "Official product photos — NITECORE Store (Awin, November 30, 2026)"
+    },
+    {
+      "key": "nitecore-summit-10",
+      "kind": "official-product-or-brand",
+      "files": [
+        "/directory/photos/nitecore-summit-10-1600.webp",
+        "/directory/photos/nitecore-summit-10-480.webp",
+        "/directory/photos/nitecore-summit-10-960.webp"
+      ],
+      "source": "NITECORE SUMMIT 10 cold-resistant power bank | NITECORE | Official product photo (`files/BAT-NITE-SUMMIT10.png?v=1796050382`) | Official catalog photo, source 2,000×2,000. Largest self-hosted size 1,600 px. Image provided by NITECORE Store via Awin.",
+      "license": "Brand or affiliate-program creative (used under the program’s publisher terms)",
+      "creditSection": "Official product photos — NITECORE Store (Awin, November 30, 2026)"
     },
     {
       "key": "noco-air20",
@@ -7777,6 +7926,17 @@
       "source": "ReadyWise Emergency Freeze-Dried Powdered Eggs, 144 Servings | https://readywise.com/products/emergency-freeze-dried-powdered-eggs-144-servings | https://readywise.com/cdn/shop/products/71-a4_fM2rL._SL1500_600x600.jpg",
       "license": "See IMAGE_CREDITS.md",
       "creditSection": "Official photos"
+    },
+    {
+      "key": "redcat-racing",
+      "kind": "official-product-or-brand",
+      "files": [
+        "/directory/photos/redcat-racing-480.webp",
+        "/directory/photos/redcat-racing-960.webp"
+      ],
+      "source": "`redcat-racing` | Official Redcat Vertex-10W product photo from redcatracing.com CDN, downloaded 29 Nov 2026 | Official product photo, hosted locally",
+      "license": "Brand or affiliate-program creative (used under the program’s publisher terms)",
+      "creditSection": "Doomsday Prepper vehicle and shelter card photos, 29 November 2026 (`public/directory/photos/`)"
     },
     {
       "key": "redcross-first-aid",
@@ -8346,6 +8506,17 @@
       "creditSection": "Official photos"
     },
     {
+      "key": "sea-doo-official",
+      "kind": "official-product-or-brand",
+      "files": [
+        "/directory/photos/sea-doo-official-480.webp",
+        "/directory/photos/sea-doo-official-960.webp"
+      ],
+      "source": "`sea-doo-official` | [File:Sea-Doo Spark.jpg](https://commons.wikimedia.org/wiki/File:Sea-Doo_Spark.jpg) | CC BY-SA 4.0, Cjp24",
+      "license": "Wikimedia Commons (see credit row for the exact license)",
+      "creditSection": "Doomsday Prepper vehicle and shelter card photos, 29 November 2026 (`public/directory/photos/`)"
+    },
+    {
       "key": "shiftpod-shelters",
       "kind": "official-product-or-brand",
       "files": [
@@ -8500,6 +8671,17 @@
       "creditSection": "Concept images (illustration of product type)"
     },
     {
+      "key": "stark-future",
+      "kind": "official-product-or-brand",
+      "files": [
+        "/directory/photos/stark-future-480.webp",
+        "/directory/photos/stark-future-960.webp"
+      ],
+      "source": "`stark-future` | [File:Stark Future - VARG.jpg](https://commons.wikimedia.org/wiki/File:Stark_Future_-_VARG.jpg) | CC BY-SA 4.0, Herodotptlomeu",
+      "license": "Wikimedia Commons (see credit row for the exact license)",
+      "creditSection": "Doomsday Prepper vehicle and shelter card photos, 29 November 2026 (`public/directory/photos/`)"
+    },
+    {
       "key": "starlink",
       "kind": "official-product-or-brand",
       "files": [
@@ -8509,6 +8691,17 @@
       "source": "Starlink satellite internet | https://starlink.com/ | https://starlink.com/assets-new/images/landing/field/v4_night_sky.webp",
       "license": "See IMAGE_CREDITS.md",
       "creditSection": "Official photos"
+    },
+    {
+      "key": "steelmaster-usa",
+      "kind": "official-product-or-brand",
+      "files": [
+        "/directory/photos/steelmaster-usa-480.webp",
+        "/directory/photos/steelmaster-usa-960.webp"
+      ],
+      "source": "`steelmaster-usa` | [File:Quonset Cabin - Flickr - SteelMaster Buildings.jpg](https://commons.wikimedia.org/wiki/File:Quonset_Cabin_-_Flickr_-_SteelMaster_Buildings.jpg) | CC BY-SA 2.0, SteelMaster Buildings (Virginia Beach, VA)",
+      "license": "Wikimedia Commons (see credit row for the exact license)",
+      "creditSection": "Doomsday Prepper vehicle and shelter card photos, 29 November 2026 (`public/directory/photos/`)"
     },
     {
       "key": "storyteller-mode-vans",
@@ -8531,6 +8724,17 @@
       "source": "Storyteller Overland GXV | Tomás Del Coro | CC BY-SA 4.0 | [File:Storyteller Overland GXV HILT RAM 5500 (55469434620).jpg](https://commons.wikimedia.org/wiki/File:Storyteller_Overland_GXV_HILT_RAM_5500_(55469434620).jpg)",
       "license": "Wikimedia Commons (see credit row for the exact license)",
       "creditSection": "Vehicle and brand photos (Wikimedia Commons, added 25 Nov 2026)"
+    },
+    {
+      "key": "super73-official",
+      "kind": "official-product-or-brand",
+      "files": [
+        "/directory/photos/super73-official-480.webp",
+        "/directory/photos/super73-official-960.webp"
+      ],
+      "source": "`super73-official` | [File:Super73-R Adventure Electric Bike.jpg](https://commons.wikimedia.org/wiki/File:Super73-R_Adventure_Electric_Bike.jpg) | CC BY-SA 4.0, TaurusEmerald",
+      "license": "Wikimedia Commons (see credit row for the exact license)",
+      "creditSection": "Doomsday Prepper vehicle and shelter card photos, 29 November 2026 (`public/directory/photos/`)"
     },
     {
       "key": "surfshark",
@@ -8574,6 +8778,17 @@
       "source": "an above-ground steel storm shelter in a home garage",
       "license": "See IMAGE_CREDITS.md",
       "creditSection": "Concept images (illustration of product type)"
+    },
+    {
+      "key": "suzuki-cycles",
+      "kind": "official-product-or-brand",
+      "files": [
+        "/directory/photos/suzuki-cycles-480.webp",
+        "/directory/photos/suzuki-cycles-960.webp"
+      ],
+      "source": "`suzuki-cycles` | [File:Suzuki-king-quad-750-axi-4x4.jpg](https://commons.wikimedia.org/wiki/File:Suzuki-king-quad-750-axi-4x4.jpg) | CC BY-SA 4.0, Ministerie van Defensie",
+      "license": "Wikimedia Commons (see credit row for the exact license)",
+      "creditSection": "Doomsday Prepper vehicle and shelter card photos, 29 November 2026 (`public/directory/photos/`)"
     },
     {
       "key": "tap-score",
@@ -8791,6 +9006,17 @@
       "creditSection": "Official network product photos (added 23 Nov 2026, America/New_York)"
     },
     {
+      "key": "traxxas-official",
+      "kind": "official-product-or-brand",
+      "files": [
+        "/directory/photos/traxxas-official-480.webp",
+        "/directory/photos/traxxas-official-960.webp"
+      ],
+      "source": "`traxxas-official` | [File:Traxxas Slash 4x4 TSM OBA 68086-24 Model.jpg](https://commons.wikimedia.org/wiki/File:Traxxas_Slash_4x4_TSM_OBA_68086-24_Model.jpg) | CC BY-SA 4.0, Sim tcr",
+      "license": "Wikimedia Commons (see credit row for the exact license)",
+      "creditSection": "Doomsday Prepper vehicle and shelter card photos, 29 November 2026 (`public/directory/photos/`)"
+    },
+    {
       "key": "uco-stormproof-match-kit",
       "kind": "official-product-or-brand",
       "files": [
@@ -8810,6 +9036,17 @@
       "source": "red and blue playing card decks with poker chips",
       "license": "Brand or affiliate-program creative (used under the program’s publisher terms)",
       "creditSection": "Concept images (illustration of product type)"
+    },
+    {
+      "key": "utah-shelter-systems",
+      "kind": "official-product-or-brand",
+      "files": [
+        "/directory/photos/utah-shelter-systems-480.webp",
+        "/directory/photos/utah-shelter-systems-960.webp"
+      ],
+      "source": "`utah-shelter-systems` | Official interior photo from utahsheltersystems.com (`/wp-content/uploads/2018/05/1.png`), downloaded 29 Nov 2026 | Official product photo, hosted locally",
+      "license": "Brand or affiliate-program creative (used under the program’s publisher terms)",
+      "creditSection": "Doomsday Prepper vehicle and shelter card photos, 29 November 2026 (`public/directory/photos/`)"
     },
     {
       "key": "vevor-electric-winches",
@@ -9203,6 +9440,39 @@
       "creditSection": "Official photos"
     },
     {
+      "key": "yamaha-boats",
+      "kind": "official-product-or-brand",
+      "files": [
+        "/directory/photos/yamaha-boats-480.webp",
+        "/directory/photos/yamaha-boats-960.webp"
+      ],
+      "source": "`yamaha-boats` | Official Yamaha Boats hero still from yamahaboats.com (`/globalassets/media/my24/boats/mobile/hero-image-boats.png`), downloaded 29 Nov 2026 | Official product photo, hosted locally",
+      "license": "Brand or affiliate-program creative (used under the program’s publisher terms)",
+      "creditSection": "Doomsday Prepper vehicle and shelter card photos, 29 November 2026 (`public/directory/photos/`)"
+    },
+    {
+      "key": "yamaha-motorsports",
+      "kind": "official-product-or-brand",
+      "files": [
+        "/directory/photos/yamaha-motorsports-480.webp",
+        "/directory/photos/yamaha-motorsports-960.webp"
+      ],
+      "source": "`yamaha-motorsports` | [File:Yamaha Raptor.JPG](https://commons.wikimedia.org/wiki/File:Yamaha_Raptor.JPG) | CC BY-SA 3.0, 4028mdk09",
+      "license": "Wikimedia Commons (see credit row for the exact license)",
+      "creditSection": "Doomsday Prepper vehicle and shelter card photos, 29 November 2026 (`public/directory/photos/`)"
+    },
+    {
+      "key": "yamaha-waverunners",
+      "kind": "official-product-or-brand",
+      "files": [
+        "/directory/photos/yamaha-waverunners-480.webp",
+        "/directory/photos/yamaha-waverunners-960.webp"
+      ],
+      "source": "`yamaha-waverunners` | [File:2020 Yamaha FX SVHO WaveRunner.jpg](https://commons.wikimedia.org/wiki/File:2020_Yamaha_FX_SVHO_WaveRunner.jpg) | CC BY 2.0, Yamaha Watercraft",
+      "license": "Wikimedia Commons (see credit row for the exact license)",
+      "creditSection": "Doomsday Prepper vehicle and shelter card photos, 29 November 2026 (`public/directory/photos/`)"
+    },
+    {
       "key": "yeti-rambler-16-travel",
       "kind": "official-product-or-brand",
       "files": [
@@ -9224,6 +9494,17 @@
       "source": "YoLink Water Leak Sensor 5 | https://shop.yosmart.com/products/ys7986 | https://shop.yosmart.com/cdn/shop/files/yl-pair-9430259335419-15d76606e9d44731b4784851de4f0c099727eaf6f8e7c702dc00b4c69dd0c41a.webp",
       "license": "See IMAGE_CREDITS.md",
       "creditSection": "Official photos"
+    },
+    {
+      "key": "zero-motorcycles",
+      "kind": "official-product-or-brand",
+      "files": [
+        "/directory/photos/zero-motorcycles-480.webp",
+        "/directory/photos/zero-motorcycles-960.webp"
+      ],
+      "source": "`zero-motorcycles` | [File:Zero Motorcycles DSR 2018.jpg](https://commons.wikimedia.org/wiki/File:Zero_Motorcycles_DSR_2018.jpg) | CC BY 4.0, Lmenut",
+      "license": "Wikimedia Commons (see credit row for the exact license)",
+      "creditSection": "Doomsday Prepper vehicle and shelter card photos, 29 November 2026 (`public/directory/photos/`)"
     },
     {
       "key": "zippo-heatbank-9s",

@@ -214,7 +214,7 @@ const TOOLS_GEAR_IDS = new Set([
   'leatherman-wave-plus', 'leatherman-signal', 'leatherman-rebar', 'leatherman-wingman', 'leatherman-skeletool-cx', 'leatherman-raptor-rescue', 'leatherman-arc', 'leatherman-micra',
   'leatherman-surge', 'leatherman-free-p4', 'leatherman-bond', 'leatherman-super-tool-300', 'leatherman-crunch',
   'gerber-multi-plier-600-basic', 'snow-joe-shovelution-18',
-  'nitecore-edc29', 'nitecore-edc37', 'nitecore-hc65-uhe',
+  'nitecore-edc29', 'nitecore-edc37', 'nitecore-hc65-uhe', 'nitecore-edc25', 'nitecore-sc4',
 ]);
 const AUDIO_GEAR_IDS = new Set([
   'eton-elite-executive-radio', 'eton-elite-traveler-radio', 'eton-elite-field-radio', 'eton-red-cross-journey-radio', 'midland-t71vp3-xtalker',
@@ -617,6 +617,8 @@ const HOME_SHOP_EXCLUDED_IDS = new Set([
   'litime-24v-230ah',
   'litime-12v-100ah-trolling',
   'litime-diy-solar-generator-kit',
+  'nitecore-edc29', 'nitecore-edc37', 'nitecore-hc65-uhe', 'nitecore-edc25', 'nitecore-nu33', 'nitecore-lr70',
+  'nitecore-nb20000-gen3', 'nitecore-summit-10', 'nitecore-sc4',
   'wuben-official',
   'wuben-a1',
   'wuben-lightok-x1',

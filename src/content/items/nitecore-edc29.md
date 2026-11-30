@@ -4,17 +4,19 @@ brand: "NITECORE"
 lane: homestead-multi-purpose
 alsoIn: ["vehicle-emergency-kits", "power-outage-kits"]
 tags: ["flashlight", "EDC", "lighting", "tools"]
-description: "The NITECORE EDC29 USB-C rechargeable everyday-carry flashlight."
+description: "A flat, pocket-size rechargeable flashlight that NITECORE lists at 6,500 lumens, charged over USB-C."
 uses:
-  - "A flat everyday-carry light for a pocket or kit"
-  - "Outage lighting around the house or a vehicle"
-  - "Check the official page for battery and output details"
-officialUrl: "https://nitecorestore.com/collections/all-products/products/nitecore-edc29-usb-c-rechargeable-flat-edc-flashlight"
+  - "A pocket light that is bright enough for the yard or a roadside stop"
+  - "Outage lighting around the house or truck"
+  - "Charges from the same USB-C cable as your phone"
+officialUrl: "https://nitecorestore.com/products/nitecore-edc29-usb-c-rechargeable-flat-edc-flashlight"
 affiliateUrl: ""
 rank: 0
 featured: false
 season: ["all-season"]
-verified: "2026-11-21"
+price: "$109.95"
+priceDate: "2026-11-30"
+verified: "2026-11-30"
 ---
 
-NITECORE sells the EDC29 USB-C rechargeable flashlight through its official store. Output, run-time, and charging details are set by the manufacturer — use the official page for current specifications. Follow the maker’s battery and charging instructions.
+Thin enough to clip in a pocket but rated much brighter than most lights its size. Confirm modes, run-time and charging details on the official page, and follow the maker’s battery instructions.

@@ -294,7 +294,7 @@ export const doomsdayCrossList: Record<DoomsdaySectionId, string[]> = {
   tools: [
     'leatherman-super-tool-300', 'leatherman-wave-plus', 'leatherman-surge', 'leatherman-rebar', 'leatherman-skeletool-cx', 'leatherman-signal', 'gerber-multi-plier-600-basic',
     'lodge-classic-cast-iron-skillet', 'coleman-classic-propane-stove-2-burner', 'mr-heater-buddy-flex', 'mr-heater-portable-buddy', 'mr-heater-buddy-flex-cooker',
-    'black-diamond-spot-400', 'petzl-actik-core', 'nitecore-hc65-uhe', 'fenix-hm65r-v2', 'biolite-alpenglow-500',
+    'black-diamond-spot-400', 'petzl-actik-core', 'nitecore-hc65-uhe', 'nitecore-lr70', 'fenix-hm65r-v2', 'biolite-alpenglow-500',
     'darn-tough-hiker-boot-full-cushion', 'kahtoola-microspikes', 'sol-emergency-bivvy', 'sol-emergency-blanket', 'teton-sports-celsius-regular-0', 'therm-a-rest-z-lite-sol',
     'uco-stormproof-match-kit', 'hothands-hand-warmers', 'zippo-heatbank-9s', 'tidewe-inferno-heated-jacket', 'tidewe-thermcore-heated-vest', 'snow-joe-shovelution-18',
     'instafire', 'camping-survival',

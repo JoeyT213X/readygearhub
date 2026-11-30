@@ -4,17 +4,19 @@ brand: "NITECORE"
 lane: homestead-multi-purpose
 alsoIn: ["vehicle-emergency-kits", "power-outage-kits"]
 tags: ["headlamp", "lighting", "tools"]
-description: "The NITECORE HC65 UHE USB-C rechargeable headlamp."
+description: "A rechargeable work headlamp listed at 2,000 lumens, with a separate reading light and a red light."
 uses:
-  - "Hands-free lighting during an outage or a repair"
+  - "Hands-free light for repairs, chores or a breaker box in the dark"
+  - "Red light keeps your night vision for walking around camp"
   - "A kit or vehicle headlamp"
-  - "Check the official page for battery and output details"
-officialUrl: "https://nitecorestore.com/collections/all-products/products/nitecore-hc65-uhe-usb-c-rechargeable-headlamp"
+officialUrl: "https://nitecorestore.com/products/nitecore-hc65-uhe-usb-c-rechargeable-headlamp"
 affiliateUrl: ""
 rank: 0
 featured: false
 season: ["all-season"]
-verified: "2026-11-21"
+price: "$89.95"
+priceDate: "2026-11-30"
+verified: "2026-11-30"
 ---
 
-NITECORE sells the HC65 UHE USB-C rechargeable headlamp through its official store. Output, run-time, and charging details are set by the manufacturer — use the official page for current specifications. Follow the maker’s battery and charging instructions.
+A strong, simple headlamp for working with both hands. Confirm battery, run-time and charging details on the official page.

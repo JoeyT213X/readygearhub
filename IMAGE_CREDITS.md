@@ -371,6 +371,19 @@ Self-hosted in `public/directory/photos/{key}-{width}.webp`, flattened onto a so
 | `alfa-tube-uac2` | ALFA Tube-UAC2 outdoor USB Wi-Fi adapter (the device, not the box) | ALFA Network | Official product photo (`products/AlfaTube-UAC2802.11acDualBand2.4or5GHzoutdoorlongrange2.png?v=1587497562`), second image on the product page | Official catalog photo, source 500×500. Native 500 px used as the large srcset step (no 960 px, no upscaling). Image provided by ALFA Network / Rokland via GoAffPro. |
 | `alfa-aoa-2409n` | ALFA AOA-2409N 9 dBi outdoor Wi-Fi antenna with mount and connector inset | ALFA Network | Official product photo (`products/Alfa9dBiAOA-2409NoutdoorWi-Fiomni-directionalantenna_mountbracketkit00.png?v=1617907645`), first image on the product page | Official catalog photo, source 500×500. Native 500 px used as the large srcset step. Image provided by ALFA Network / Rokland via GoAffPro. |
 
+## Official product photos — NITECORE Store (Awin, November 30, 2026)
+
+Self-hosted in `public/directory/photos/{key}-{width}.webp`, flattened onto white (the official files have transparent backgrounds), never upscaled. Downloaded November 30, 2026 (America/Chicago) from the NITECORE Store (nitecorestore.com) official Shopify CDN product images, first image on each product page. Used under Awin publisher terms, advertiser 81173. These are official catalog photos of the exact models named below, not generic stock. The EDC29, EDC37 and HC65 UHE photos are credited in the Nov 27 photo pass table below.
+
+| File key | What it shows | Whose work | Source | Notes |
+|---|---|---|---|---|
+| `nitecore-edc25` | NITECORE EDC25 flat EDC flashlight | NITECORE | Official product photo (`files/FL-NITE-EDC25.png?v=1723483376`) | Official catalog photo, source 2,000×2,000. Largest self-hosted size 1,600 px. Image provided by NITECORE Store via Awin. |
+| `nitecore-nu33` | NITECORE NU33 headlamp | NITECORE | Official product photo (`files/FL-NITE-NU33.png?v=1723483589`) | Official catalog photo, source 2,000×2,000. Largest self-hosted size 1,600 px. Image provided by NITECORE Store via Awin. |
+| `nitecore-lr70` | NITECORE LR70 lantern, flashlight and power bank | NITECORE | Official product photo (`files/FL-NITE-LR70.png?v=1723483460`) | Official catalog photo, source 2,000×2,000. Largest self-hosted size 1,600 px. Image provided by NITECORE Store via Awin. |
+| `nitecore-nb20000-gen3` | NITECORE NB20000 Gen 3 power bank | NITECORE | Official product photo (`files/nb20g3-shopify.png?v=1742421807`) | Official catalog photo, source 2,000×2,000. Largest self-hosted size 1,600 px. Image provided by NITECORE Store via Awin. |
+| `nitecore-summit-10` | NITECORE SUMMIT 10 cold-resistant power bank | NITECORE | Official product photo (`files/BAT-NITE-SUMMIT10.png?v=1796050382`) | Official catalog photo, source 2,000×2,000. Largest self-hosted size 1,600 px. Image provided by NITECORE Store via Awin. |
+| `nitecore-sc4` | NITECORE SC4 four-slot battery charger | NITECORE | Official product photo (`files/CHG-NITE-SC4.png?v=1723483231`) | Official catalog photo, source 2,000×2,000. Largest self-hosted size 1,600 px. Image provided by NITECORE Store via Awin. |
+
 ## Official product photos — HOVERAir and robot dogs (November 25, 2026)
 
 Self-hosted in `public/directory/photos/{key}-{width}.webp`, flattened onto white for the card backdrop, never upscaled. Downloaded November 25, 2026. These are official catalog photos of the exact models named below, not generic stock.
@@ -637,9 +650,9 @@ Root cause of the blank-looking Ring and Nest covers: in `global.css` the direct
 | `mymedic-cat-tourniquet-gen-7` | My Medic C-A-T Tourniquet, Gen 7 | https://mymedic.com/products/cat-tourniquet-gen-7 | https://mymedic.com/cdn/shop/products/30-0001_g_1_2000x_2000x_55e8ea86-ff6e-4cb3-a5c2-6a08a819b654_1200x1200.jpg |
 | `mymedic-everyday-carry` | My Medic Everyday Carry First Aid Kit | https://mymedic.com/products/everyday-carry | https://mymedic.com/cdn/shop/files/Red-3-4--Right-EDC_1_1200x1200.png |
 | `mymedic-myfak` | My Medic MyFAK First Aid and Trauma Kit | https://mymedic.com/products/myfak-firstaidkit | https://mymedic.com/cdn/shop/products/red-myfak-ifak_1200x1200.png |
-| `nitecore-edc29` | NITECORE EDC29 USB-C Rechargeable EDC Flashlight | https://nitecorestore.com/collections/all-products/products/nitecore-edc29-usb-c-rechargeable-flat-edc-flashlight | https://nitecorestore.com/cdn/shop/files/FL-NITE-EDC29-BK_GN.png |
-| `nitecore-edc37` | NITECORE EDC37 USB-C Rechargeable Flashlight | https://nitecorestore.com/collections/all-products/products/edc37-usbc-rechargeable-bright-flat-flashlight | https://nitecorestore.com/cdn/shop/files/edc37.png |
-| `nitecore-hc65-uhe` | NITECORE HC65 UHE USB-C Rechargeable Headlamp | https://nitecorestore.com/collections/all-products/products/nitecore-hc65-uhe-usb-c-rechargeable-headlamp | https://nitecorestore.com/cdn/shop/files/black_hc65uhe.png |
+| `nitecore-edc29` | NITECORE EDC29 USB-C Rechargeable EDC Flashlight | https://nitecorestore.com/products/nitecore-edc29-usb-c-rechargeable-flat-edc-flashlight | https://nitecorestore.com/cdn/shop/files/FL-NITE-EDC29-BK_GN.png |
+| `nitecore-edc37` | NITECORE EDC37 USB-C Rechargeable Flashlight | https://nitecorestore.com/products/edc37-usbc-rechargeable-bright-flat-flashlight | https://nitecorestore.com/cdn/shop/files/edc37.png |
+| `nitecore-hc65-uhe` | NITECORE HC65 UHE USB-C Rechargeable Headlamp | https://nitecorestore.com/products/nitecore-hc65-uhe-usb-c-rechargeable-headlamp | https://nitecorestore.com/cdn/shop/files/black_hc65uhe.png |
 | `north-american-rescue` | North American Rescue | https://www.narescue.com/ | https://www.narescue.com/media/wysiwyg/FP_ARS_1210x910_4.jpg |
 | `olight-official` | Olight official shop | https://www.olight.com/all-products | https://cdn.olightstore.com/image/atubdt-iz2n6g.jpg |
 | `pelican-cases` | Pelican protective cases | https://www.pelican.com/us/en/product/cases/protector/1510 | https://pelicanweb-prod.s3.us-west-1.amazonaws.com/public/products/cases/1510/pelican-hard-rolling-travel-carry-on-case.jpg |

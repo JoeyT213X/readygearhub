@@ -18,6 +18,12 @@ export type ProductPhoto = {
 };
 
 const ENTRIES: Record<string, { alt: string; widths: number[] }> = {
+  'nitecore-edc25': { alt: 'NITECORE EDC25 flat rechargeable EDC flashlight, listed as 3,000 lumens', widths: [480, 960, 1600] },
+  'nitecore-nu33': { alt: 'NITECORE NU33 rechargeable headlamp with white and red light, listed as 700 lumens', widths: [480, 960, 1600] },
+  'nitecore-lr70': { alt: 'NITECORE LR70 rechargeable lantern, flashlight and power bank', widths: [480, 960, 1600] },
+  'nitecore-nb20000-gen3': { alt: 'NITECORE NB20000 Gen 3 carbon-fiber 20,000mAh power bank', widths: [480, 960, 1600] },
+  'nitecore-summit-10': { alt: 'NITECORE SUMMIT 10 cold-resistant 12,000mAh power bank', widths: [480, 960, 1600] },
+  'nitecore-sc4': { alt: 'NITECORE SC4 four-slot fast battery charger with screen', widths: [480, 960, 1600] },
   'anker-solix-ps400': { alt: 'Anker SOLIX PS400 bifacial portable solar panel', widths: [480, 960, 1000] },
   'anker-solix-ps100': { alt: 'Anker SOLIX PS100 bifacial portable solar panel', widths: [480, 960, 1600] },
   'anker-solix-c2000-gen2-400w-kit': { alt: 'Anker SOLIX C2000 Gen 2 portable energy reserve with a 400W solar panel kit', widths: [480, 960, 1600] },
@@ -170,6 +176,12 @@ const ENTRIES: Record<string, { alt: string; widths: number[] }> = {
 
 
 const BY_ID: Record<string, string> = {
+  'nitecore-edc25': 'nitecore-edc25',
+  'nitecore-nu33': 'nitecore-nu33',
+  'nitecore-lr70': 'nitecore-lr70',
+  'nitecore-nb20000-gen3': 'nitecore-nb20000-gen3',
+  'nitecore-summit-10': 'nitecore-summit-10',
+  'nitecore-sc4': 'nitecore-sc4',
   'anker-solix-ps400': 'anker-solix-ps400',
   'anker-solix-ps100': 'anker-solix-ps100',
   'anker-solix-c2000-gen2-400w-kit': 'anker-solix-c2000-gen2-400w-kit',
