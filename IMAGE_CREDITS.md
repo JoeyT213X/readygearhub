@@ -419,7 +419,7 @@ Each `amz-<asin>-960.webp` is the product's own listing image for the Amazon pro
 
 ## Doomsday Prepper storefront hero (public/videos/doomsday-hero-patrol-*)
 
-Updated 30 November 2026 (America/Chicago) to restore the approved v4 dusk patrol (drone formation and robot dogs with searchlights, recovered from commit 6b6c0fa) and composite the v5 mega-craft into that scene. No new GenerateVideo or InVideo renders were made. The original-design armored craft was cut from the v5 mobile loop and layered onto the v4 plates so it starts behind the mid-ground ridge, lifts off, and hovers in the center gap — above the dogs and below the drones. Drones and dogs are unchanged from v4. No text, logos, or brand-identifiable designs. Mobile is 720×1320; desktop is 1280×720. Posters are a settled hover frame.
+Updated again 30 November 2026 (America/Chicago) after the v6 ridge-lift composite was approved, with three tweaks: the craft is slightly larger, stood a bit more forward toward the viewer (perspective warp of a later v5 cutout — no new GenerateVideo or InVideo render), and it rises through most of the 8-second loop before a brief hover in the center gap. The v4 dusk patrol plates are unchanged (drone formation, robot dogs with searchlights, ridge start). No text, logos, or brand-identifiable designs. Mobile is 720×1320; desktop is 1280×720. Posters are a late-rise / hover frame.
 
 Older unused `doomsday-hero-mix-*` (jeep/bunker mix) and `doomsday-hero-rig-*` (rejected tire-crop) files were removed from `public/videos/` so they are no longer served.
 
