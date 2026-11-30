@@ -1,24 +1,49 @@
 ---
-interface Props { embedded?: boolean; variant?: 'banner' | 'hero'; href?: string }
-const { embedded = false, variant = 'banner', href = '/doomsday-prepper/' } = Astro.props;
+interface Props {
+  embedded?: boolean;
+  variant?: 'banner' | 'hero';
+  href?: string;
+  kicker?: string;
+  title?: string;
+  line?: string;
+  cta?: string;
+  label?: string;
+  videoSrc?: string;
+  videoSrcWebm?: string;
+  poster?: string;
+}
+const {
+  embedded = false,
+  variant = 'banner',
+  href = '/doomsday-prepper/',
+  kicker = 'Extreme',
+  title = 'Doomsday Prepper',
+  line = 'Bunkers and shelters, armored and overland rigs, perimeter security, NBC air, long-term food and supplies for the long haul. U.S. makers first.',
+  cta = 'Enter the section',
+  label,
+  videoSrc = '/videos/doomsday-extreme.mp4',
+  videoSrcWebm = '/videos/doomsday-extreme.webm',
+  poster = '/videos/doomsday-extreme-poster.jpg',
+} = Astro.props;
+const aria = label ?? `${kicker}: ${title}`;
 /**
  * Home page "Extreme" window: Doomsday Prepper. 5-second muted looping background video (no people, our own licensed photos),
  * dark overlay for contrast, one link to /doomsday-prepper/. prefers-reduced-motion shows the poster only.
  */
 ---
-<section class:list={["extreme-wrap", { "is-embedded": embedded }]} aria-label="Extreme: Doomsday Prepper">
+<section class:list={["extreme-wrap", { "is-embedded": embedded }]} aria-label={aria}>
   <div class:list={{ wrap: !embedded }}>
-    <a class:list={["extreme-window", { "is-hero": variant === "hero" }]} href={href} data-extreme aria-label="Extreme: Doomsday Prepper">
-      <video class="extreme-video" muted loop autoplay playsinline preload="auto" poster="/videos/doomsday-extreme-poster.jpg" aria-hidden="true" tabindex="-1" disablepictureinpicture>
-        <source src="/videos/doomsday-extreme.webm" type="video/webm" />
-        <source src="/videos/doomsday-extreme.mp4" type="video/mp4" />
+    <a class:list={["extreme-window", { "is-hero": variant === "hero" }]} href={href} data-extreme aria-label={aria} style={`--extreme-poster: url('${poster}')`}>
+      <video class="extreme-video" muted loop autoplay playsinline preload="auto" poster={poster} aria-hidden="true" tabindex="-1" disablepictureinpicture>
+        {videoSrcWebm && <source src={videoSrcWebm} type="video/webm" />}
+        {videoSrc && <source src={videoSrc} type="video/mp4" />}
       </video>
       <span class="extreme-shade" aria-hidden="true"></span>
       <span class="extreme-body">
-        <span class="extreme-kicker">Extreme</span>
-        <span class="extreme-title">Doomsday Prepper</span>
-        <span class="extreme-line">Bunkers and shelters, armored and overland rigs, perimeter security, NBC air, long-term food and supplies for the long haul. U.S. makers first.</span>
-        <span class="extreme-cta">Enter the section <span aria-hidden="true">→</span></span>
+        <span class="extreme-kicker">{kicker}</span>
+        <span class="extreme-title">{title}</span>
+        <span class="extreme-line">{line}</span>
+        <span class="extreme-cta">{cta} <span aria-hidden="true">→</span></span>
       </span>
     </a>
   </div>
@@ -36,7 +61,7 @@ const { embedded = false, variant = 'banner', href = '/doomsday-prepper/' } = As
   .extreme-wrap{padding:18px 0 8px}
   .extreme-wrap.is-embedded{padding:0}
   .shop-board .extreme-window{margin:4px 0 2px}
-  .extreme-window{position:relative;display:block;overflow:hidden;border-radius:8px;border:2px solid #b08d3c;min-height:320px;background:#0e1626 url('/videos/doomsday-extreme-poster.jpg') center/cover no-repeat;color:#f7f1dc;text-decoration:none;box-shadow:0 10px 28px rgba(8,14,26,.35)}
+  .extreme-window{position:relative;display:block;overflow:hidden;border-radius:8px;border:2px solid #b08d3c;min-height:320px;background:#0e1626 var(--extreme-poster, url('/videos/doomsday-extreme-poster.jpg')) center/cover no-repeat;color:#f7f1dc;text-decoration:none;box-shadow:0 10px 28px rgba(8,14,26,.35)}
   .extreme-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   .extreme-window.is-still .extreme-video{display:none}
   .extreme-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,14,26,.78) 0%,rgba(8,14,26,.52) 42%,rgba(8,14,26,.18) 100%);pointer-events:none}

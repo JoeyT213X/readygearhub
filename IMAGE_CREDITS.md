@@ -433,6 +433,40 @@ Storyteller Overland MODE, Sportsmobile, EarthRoamer, INKAS and other brands wit
 
 Each `amz-<asin>-960.webp` is the product's own listing image for the Amazon product it links to, stored locally (no hotlinking) and padded onto a white 16:9 card. The owner approved local storage; note that Amazon Associates terms restrict storing Amazon images, so consider swapping in brand-supplied press images over time. Source: https://www.amazon.com/dp/<asin>. Product names and logos belong to their owners.
 
+## Doomsday Prepper storefront hero (public/videos/doomsday-hero-patrol-*-v8*)
+
+Updated again 30 November 2026 (America/New_York) so the hero actually autoplays on phones: cache-busted `*-v8` filenames, H.264 Main yuv420p +faststart, mobile file under 3 MB, `<video autoplay muted playsinline loop preload=auto>` with muted+play() in JS, and no reduced-motion/CSS rule that hides or covers the Doomsday video with the poster. The approved v6/v7 scene is unchanged (v4 dusk patrol plates, slightly bigger forward-facing craft, ridge start, mid-gap hover between dogs and drones); the lift is now obvious from the first second of the 8-second loop. No new GenerateVideo or InVideo render. Mobile is 720×1320; desktop is 1280×720. Posters match the first frame.
+
+Older unused `doomsday-hero-mix-*` (jeep/bunker mix) and `doomsday-hero-rig-*` (rejected tire-crop) files were removed from `public/videos/` so they are no longer served.
+
+## Doomsday Prepper vehicle and shelter card photos, 29 November 2026 (`public/directory/photos/`)
+
+Hosted locally as `{id}-{480,960}.webp`. No hotlinks. Wikimedia Commons files keep their license and author. Official site images were downloaded from the maker’s own page this turn.
+
+| File key | Card id | Source | License / credit |
+| --- | --- | --- | --- |
+| `honda-powersports` | `honda-powersports` | Wikimedia Commons [File:Honda FourTrax Rancher.jpg](https://commons.wikimedia.org/wiki/File:Honda_FourTrax_Rancher.jpg) | Public domain (DoD photo by TSGT Joan D Anderson-Brown, USAF) |
+| `yamaha-motorsports` | `yamaha-motorsports` | [File:Yamaha Raptor.JPG](https://commons.wikimedia.org/wiki/File:Yamaha_Raptor.JPG) | CC BY-SA 3.0, 4028mdk09 |
+| `kawasaki-official` | `kawasaki-official` | [File:99th SFS Kawasaki Teryx - Aviation Nation 2019.jpg](https://commons.wikimedia.org/wiki/File:99th_SFS_Kawasaki_Teryx_-_Aviation_Nation_2019.jpg) | CC BY-SA 4.0, Noah Wulf |
+| `suzuki-cycles` | `suzuki-cycles` | [File:Suzuki-king-quad-750-axi-4x4.jpg](https://commons.wikimedia.org/wiki/File:Suzuki-king-quad-750-axi-4x4.jpg) | CC BY-SA 4.0, Ministerie van Defensie |
+| `zero-motorcycles` | `zero-motorcycles` | [File:Zero Motorcycles DSR 2018.jpg](https://commons.wikimedia.org/wiki/File:Zero_Motorcycles_DSR_2018.jpg) | CC BY 4.0, Lmenut |
+| `stark-future` | `stark-future` | [File:Stark Future - VARG.jpg](https://commons.wikimedia.org/wiki/File:Stark_Future_-_VARG.jpg) | CC BY-SA 4.0, Herodotptlomeu |
+| `sea-doo-official` | `sea-doo-official` | [File:Sea-Doo Spark.jpg](https://commons.wikimedia.org/wiki/File:Sea-Doo_Spark.jpg) | CC BY-SA 4.0, Cjp24 |
+| `yamaha-waverunners` | `yamaha-waverunners` | [File:2020 Yamaha FX SVHO WaveRunner.jpg](https://commons.wikimedia.org/wiki/File:2020_Yamaha_FX_SVHO_WaveRunner.jpg) | CC BY 2.0, Yamaha Watercraft |
+| `yamaha-boats` | `yamaha-boats` | Official Yamaha Boats hero still from yamahaboats.com (`/globalassets/media/my24/boats/mobile/hero-image-boats.png`), downloaded 29 Nov 2026 | Official product photo, hosted locally |
+| `gibbs-quadski` | `gibbs-quadski` | [File:Quadski on land.jpg](https://commons.wikimedia.org/wiki/File:Quadski_on_land.jpg) | CC BY-SA 3.0, Pocketwatch86 |
+| `traxxas-official` | `traxxas-official` | [File:Traxxas Slash 4x4 TSM OBA 68086-24 Model.jpg](https://commons.wikimedia.org/wiki/File:Traxxas_Slash_4x4_TSM_OBA_68086-24_Model.jpg) | CC BY-SA 4.0, Sim tcr |
+| `super73-official` | `super73-official` | [File:Super73-R Adventure Electric Bike.jpg](https://commons.wikimedia.org/wiki/File:Super73-R_Adventure_Electric_Bike.jpg) | CC BY-SA 4.0, TaurusEmerald |
+| `redcat-racing` | `redcat-racing` | Official Redcat Vertex-10W product photo from redcatracing.com CDN, downloaded 29 Nov 2026 | Official product photo, hosted locally |
+| `craftsman-tiny-homes` | `craftsman-tiny-homes` | Official Craftsman Tiny Homes exterior photo from the maker’s site CDN, downloaded 29 Nov 2026 | Official product photo, hosted locally |
+| `escape-campervans` | `escape-campervans` | Official Escape Campervans Voyager still (`escapecampervans.com/wp-content/uploads/2026/07/voyager-thumbnail.webp`), downloaded 29 Nov 2026 | Official product photo, hosted locally |
+| `utah-shelter-systems` | `utah-shelter-systems` | Official interior photo from utahsheltersystems.com (`/wp-content/uploads/2018/05/1.png`), downloaded 29 Nov 2026 | Official product photo, hosted locally |
+| `hardened-structures` | `hardened-structures` | Official project photo from hardenedstructures.com (`/wp-content/uploads/2025/06/HS136.jpg`), downloaded 29 Nov 2026 | Official product photo, hosted locally |
+| `alaska-structures` | `alaska-structures` | Official XPL shelter photo from alaskastructures.com (`.../alaska-structures-xpl-series-expeditionary-shelter-system-16x19.5-3.jpg`), downloaded 29 Nov 2026 | Official product photo, hosted locally |
+| `steelmaster-usa` | `steelmaster-usa` | [File:Quonset Cabin - Flickr - SteelMaster Buildings.jpg](https://commons.wikimedia.org/wiki/File:Quonset_Cabin_-_Flickr_-_SteelMaster_Buildings.jpg) | CC BY-SA 2.0, SteelMaster Buildings (Virginia Beach, VA) |
+
+`survival-condo` and `western-shelter` reuse already-credited ReadyGearHub stills (`stock-vault-doors` and `hero-tent-stars`); those cards say so in the blurb. `motion-rc-official` is a shop card pending an official product photo.
+
 ## Doomsday Prepper home window loop (public/videos/doomsday-extreme.*)
 
 Rebuilt 26 November 2026 as a 5-second muted loop from our own self-hosted, already-credited photos only: `hero-bunker-hatch`, `hero-overland-cruiser`, `hero-radios`, `hero-food-shelves`, `hero-utv-dunes`, `hero-overland-truck` (credits above). No power station, BLUETTI or EcoFlow product appears in the loop or the poster.

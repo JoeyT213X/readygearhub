@@ -1013,7 +1013,7 @@ export type HeroBentoId =
   | 'alerts';
 
 export type HeroBentoTile = {
-  id: HeroBentoId;
+  id: string;
   href: string;
   label: string;
   photoKey: string;

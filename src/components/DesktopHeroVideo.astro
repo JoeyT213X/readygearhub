@@ -9,22 +9,60 @@
  * hidden. 17.3 s, about 4.4 MB, 1280x720, no audio, our own generated imagery (no logos or readable text).
  */
 import UsFirstBadge from './UsFirstBadge.astro';
+
+export type ExtremeHeroCta = { href: string; label: string; primary?: boolean };
+
+interface Props {
+  tagline?: string;
+  videoSrc?: string;
+  poster?: string;
+  ctas?: ExtremeHeroCta[];
+  label?: string;
+  /** Immediate autoplay (no reduced-motion/Save-Data skip, no poster cover). Used on Doomsday. */
+  eagerPlay?: boolean;
+}
+const {
+  tagline = 'Storms. Outages. Off-grid.\nBe ready.',
+  videoSrc = '/videos/desktop-extreme-hero.mp4',
+  poster = '/videos/desktop-extreme-poster.jpg',
+  ctas = [
+    { href: '/directory/', label: 'Shop gear', primary: true },
+    { href: '/doomsday-prepper/', label: 'Doomsday prep' },
+    { href: '/winter-deals/', label: 'Winter deals' },
+    { href: '/guides/', label: 'Read the guides' },
+  ],
+  label = 'Start here',
+  eagerPlay = false,
+} = Astro.props;
+const tagLines = tagline.split('\n');
+const posterStyle = `--dx-hero-poster: url('${poster}')`;
 ---
-<section class="dx-hero" aria-label="Start here">
-  <div class="dx-hero-bg" data-dx-hero aria-hidden="true">
-    <video class="dx-hero-video" muted loop playsinline autoplay preload="none" tabindex="-1" disablepictureinpicture data-src="/videos/desktop-extreme-hero.mp4"></video>
+<section class="dx-hero" aria-label={label}>
+  <div class:list={["dx-hero-bg", { "is-eager": eagerPlay }]} data-dx-hero data-eager={eagerPlay ? "true" : undefined} aria-hidden="true" style={posterStyle}>
+    <video
+      class="dx-hero-video"
+      src={eagerPlay ? videoSrc : undefined}
+      data-src={eagerPlay ? undefined : videoSrc}
+      muted
+      loop
+      autoplay
+      playsinline
+      webkit-playsinline
+      preload={eagerPlay ? "auto" : "none"}
+      tabindex="-1"
+      disablepictureinpicture
+    ></video>
     <span class="dx-hero-shade"></span>
   </div>
   <div class="dx-hero-inner">
     <div class="dx-hero-topline">
       <UsFirstBadge />
     </div>
-    <p class="dx-hero-tag">Storms. Outages. Off-grid.<br />Be ready.</p>
-    <nav class="dx-hero-cta" aria-label="Start here">
-      <a class="dx-cta is-primary" href="/directory/">Shop gear</a>
-      <a class="dx-cta" href="/doomsday-prepper/">Doomsday prep</a>
-      <a class="dx-cta" href="/winter-deals/">Winter deals</a>
-      <a class="dx-cta" href="/guides/">Read the guides</a>
+    <p class="dx-hero-tag">{tagLines.map((line, i) => <>{i > 0 && <br />}{line}</>)}</p>
+    <nav class="dx-hero-cta" aria-label={label}>
+      {ctas.map((c) => (
+        <a class:list={['dx-cta', { 'is-primary': !!c.primary }]} href={c.href}>{c.label}</a>
+      ))}
     </nav>
   </div>
 </section>
@@ -32,26 +70,51 @@ import UsFirstBadge from './UsFirstBadge.astro';
   (function () {
     var box = document.querySelector('[data-dx-hero]');
     if (!box || !window.matchMedia) return;
-    if (!window.matchMedia('(min-width: 1024px)').matches) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var c = navigator.connection || {};
-    if (c.saveData === true || /(^|-)2g$/.test(c.effectiveType || '')) return;
     var v = box.querySelector('video');
-    var started = false;
+    if (!v) return;
+    if (!window.matchMedia('(min-width: 1024px)').matches) {
+      v.removeAttribute('src');
+      v.removeAttribute('preload');
+      try { v.load(); } catch (e) {}
+      return;
+    }
+    var eager = box.getAttribute('data-eager') === 'true';
+    if (!eager) {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var c = navigator.connection || {};
+      if (c.saveData === true || /(^|-)2g$/.test(c.effectiveType || '')) return;
+    }
     var start = function () {
-      if (started) return;
-      started = true;
+      v.muted = true;
+      v.defaultMuted = true;
+      v.playsInline = true;
+      v.setAttribute('playsinline', '');
+      v.setAttribute('webkit-playsinline', '');
+      v.autoplay = true;
+      v.loop = true;
+      if (!v.getAttribute('src')) {
+        var ds = v.getAttribute('data-src');
+        if (ds) v.src = ds;
+      }
+      if (eager) v.preload = 'auto';
       v.addEventListener('playing', function () { box.classList.add('is-playing'); }, { once: true });
-      v.src = v.getAttribute('data-src');
-      var p = v.play();
-      if (p && p.catch) p.catch(function () {});
-      if ('IntersectionObserver' in window) {
+      var tryPlay = function () {
+        var p = v.play();
+        if (p && p.catch) p.catch(function () {});
+      };
+      tryPlay();
+      v.addEventListener('canplay', tryPlay);
+      v.addEventListener('loadeddata', tryPlay);
+      document.addEventListener('visibilitychange', function () { if (!document.hidden) tryPlay(); });
+      document.addEventListener('touchstart', tryPlay, { once: true, passive: true });
+      document.addEventListener('click', tryPlay, { once: true });
+      if (!eager && 'IntersectionObserver' in window) {
         new IntersectionObserver(function (es) {
-          es.forEach(function (e) { if (e.isIntersecting) { v.play().catch(function () {}); } else { v.pause(); } });
+          es.forEach(function (e) { if (e.isIntersecting) { tryPlay(); } else { v.pause(); } });
         }, { threshold: 0.05 }).observe(box);
       }
-      document.addEventListener('visibilitychange', function () { if (document.hidden) v.pause(); else v.play().catch(function () {}); });
     };
+    if (eager) { start(); return; }
     var later = function () { if ('requestIdleCallback' in window) requestIdleCallback(start, { timeout: 2500 }); else setTimeout(start, 800); };
     if (document.readyState === 'complete') later(); else window.addEventListener('load', later, { once: true });
   })();
@@ -73,7 +136,7 @@ import UsFirstBadge from './UsFirstBadge.astro';
       position:absolute;
       inset:0;
       z-index:0;
-      background:#0e1626 url('/videos/desktop-extreme-poster.jpg') center center/cover no-repeat;
+      background:#0e1626 var(--dx-hero-poster, url('/videos/desktop-extreme-poster.jpg')) center center/cover no-repeat;
     }
     .dx-hero-video{
       position:absolute;
@@ -86,6 +149,7 @@ import UsFirstBadge from './UsFirstBadge.astro';
       transition:opacity .5s ease;
     }
     .dx-hero-bg.is-playing .dx-hero-video{opacity:1}
+    .dx-hero-bg.is-eager .dx-hero-video{opacity:1;transition:none}
     .dx-hero-shade{
       position:absolute;
       inset:0;
@@ -143,5 +207,5 @@ import UsFirstBadge from './UsFirstBadge.astro';
     .dx-cta.is-primary:hover{background:#c92b40}
     .dx-cta:focus-visible{outline:2px solid #f4d98a;outline-offset:2px}
   }
-  @media (prefers-reduced-motion: reduce){ .dx-hero-video{display:none} }
+  @media (prefers-reduced-motion: reduce){ .dx-hero-bg:not(.is-eager) .dx-hero-video{display:none} }
 </style>

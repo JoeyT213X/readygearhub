@@ -1,7 +1,10 @@
 ---
 import Photo from './Photo.astro';
-import type { SourceGroup } from '../data/source-directory';
-interface Props { group: SourceGroup; count: number; href?: string }
+interface Props {
+  group: { id: string; name: string; photo?: string; image?: string };
+  count: number;
+  href?: string;
+}
 const { group, count, href = `/directory/#${group.id}` } = Astro.props;
 ---
 <a class="card lane-card group-tile" href={href}>

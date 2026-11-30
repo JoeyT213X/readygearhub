@@ -4,14 +4,34 @@ import UsFirstBadge from './UsFirstBadge.astro';
 import type { HeroBentoTile } from '../data/full-catalog';
 import { shortById } from '../data/shorts';
 
+interface HeroLink { href: string; label: string }
+interface HeroAction extends HeroLink { class?: string }
+
 interface Props {
   title: string;
   lead: string;
   tiles: HeroBentoTile[];
+  actions?: HeroAction[];
+  quickLeft?: HeroLink[];
+  quickRight?: HeroLink[];
 }
 const { title, lead, tiles } = Astro.props;
+const actions = Astro.props.actions ?? [
+  { href: '/directory/', label: 'Ultimate Directory', class: 'btn hero-btn-dir' },
+  { href: '/alerts/', label: 'Outages, Alerts & Checklists', class: 'btn ghost light hero-btn-hub' },
+];
+const quickLeft = Astro.props.quickLeft ?? [
+  { href: '/guides/', label: 'Guides' },
+  { href: '/tools/', label: 'Free tools' },
+  { href: '/winter-storm-ready-checklist/', label: 'Checklists' },
+];
+const quickRight = Astro.props.quickRight ?? [
+  { href: '/storm-hurricane-prep/', label: 'Hurricane prep' },
+  { href: '/guides/', label: 'Guides' },
+  { href: '/local/', label: 'Local & county' },
+];
 const byId = Object.fromEntries(tiles.map((t) => [t.id, t]));
-const order: HeroBentoTile['id'][] = [
+const defaultOrder: string[] = [
   'winter',
   'water',
   'food',
@@ -25,13 +45,17 @@ const order: HeroBentoTile['id'][] = [
   'prepper',
   'alerts',
 ];
+const tileIds = tiles.map((t) => t.id);
+const useDefault = defaultOrder.every((id) => tileIds.includes(id));
+const order = useDefault ? defaultOrder : tileIds;
 ---
 <section class="hero is-bento">
   <div class="hero-bento">
     <div class="hero-bento-copy">
       <div class="hero-bento-actions">
-        <a class="btn hero-btn-dir" href="/directory/">Ultimate Directory</a>
-        <a class="btn ghost light hero-btn-hub" href="/alerts/">Outages, Alerts &amp; Checklists</a>
+        {actions.map((a) => (
+          <a class={a.class ?? 'btn'} href={a.href}>{a.label}</a>
+        ))}
       </div>
       <div class="hero-bento-copy-text">
         <UsFirstBadge compact />
@@ -39,14 +63,14 @@ const order: HeroBentoTile['id'][] = [
         <p class="lead">{lead}</p>
       </div>
       <nav class="hero-quick hero-quick-left" aria-label="Quick links">
-        <a class="hero-quick-link" href="/guides/">Guides<span class="hero-quick-arrow" aria-hidden="true">→</span></a>
-        <a class="hero-quick-link" href="/tools/">Free tools<span class="hero-quick-arrow" aria-hidden="true">→</span></a>
-        <a class="hero-quick-link" href="/winter-storm-ready-checklist/">Checklists<span class="hero-quick-arrow" aria-hidden="true">→</span></a>
+        {quickLeft.map((l) => (
+          <a class="hero-quick-link" href={l.href}>{l.label}<span class="hero-quick-arrow" aria-hidden="true">→</span></a>
+        ))}
       </nav>
       <nav class="hero-quick hero-quick-right" aria-label="More quick links">
-        <a class="hero-quick-link" href="/storm-hurricane-prep/">Hurricane prep<span class="hero-quick-arrow" aria-hidden="true">→</span></a>
-        <a class="hero-quick-link" href="/guides/">Guides<span class="hero-quick-arrow" aria-hidden="true">→</span></a>
-        <a class="hero-quick-link" href="/local/">Local &amp; county<span class="hero-quick-arrow" aria-hidden="true">→</span></a>
+        {quickRight.map((l) => (
+          <a class="hero-quick-link" href={l.href}>{l.label}<span class="hero-quick-arrow" aria-hidden="true">→</span></a>
+        ))}
       </nav>
     </div>
     {order.map((id) => {
