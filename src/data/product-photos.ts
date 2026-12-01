@@ -170,12 +170,16 @@ const ENTRIES: Record<string, { alt: string; widths: number[] }> = {
   'alfa-awus036axml': { alt: 'ALFA AWUS036AXML Wi-Fi 6 and 6E USB adapter with two external antennas', widths: [480, 700] },
   'alfa-tube-uac2': { alt: 'ALFA Tube-UAC2 outdoor USB Wi-Fi adapter', widths: [480, 500] },
   'alfa-aoa-2409n': { alt: 'ALFA AOA-2409N 9 dBi outdoor Wi-Fi antenna with a mount and connector inset', widths: [480, 500] },
+  'colabox-l2-plus': { alt: 'COLABOX L2 Plus Android 14 media player with remote, shown from the front', widths: [480, 960, 1600] },
+  'colastick-v1-plus': { alt: 'COLASTICK V1 Plus compact HDMI Android 14 media player stick', widths: [480, 960, 1600] },
 };
 
 
 
 
 const BY_ID: Record<string, string> = {
+  'colabox-l2-plus': 'colabox-l2-plus',
+  'colastick-v1-plus': 'colastick-v1-plus',
   'nitecore-edc25': 'nitecore-edc25',
   'nitecore-nu33': 'nitecore-nu33',
   'nitecore-lr70': 'nitecore-lr70',

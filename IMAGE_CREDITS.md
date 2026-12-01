@@ -909,3 +909,13 @@ Each file is the main product image from the product page on indestructibleshoes
 ## Generated media (desktop home hero)
 
 `public/videos/desktop-extreme-hero.mp4` and `desktop-extreme-poster.jpg` (added 2026-11-27) are a 16:9 widescreen cut of the same scenes, in the same order, made for the desktop home-page preview. Same constraints: no identifiable people, logos, readable text or real products, and no DJI- or Unitree-looking designs. The photographs above are unchanged and none of them are AI-generated.
+
+
+## COLABOX (ColabBoxus Global) product photos — December 1, 2026
+
+Self-hosted in `public/directory/photos/{key}-{width}.webp`, flattened onto white from official PNG product images with transparent or mixed backgrounds, never upscaled. Downloaded December 1, 2026 (America/Chicago) from the official COLABOX store (colaboxus.com). Used under Awin publisher terms, advertiser 131247. These are official catalog photos of the exact models named below, not generic stock.
+
+| Key | Product | Source file | Note |
+| --- | --- | --- | --- |
+| `colabox-l2-plus` | COLABOX L2 Plus Android 14 media player | https://colaboxus.com/wp-content/uploads/2026/07/33.png | Official catalog photo from the L2 Plus product page. Source 2,000×2,000. Largest self-hosted size 1,600 px. |
+| `colastick-v1-plus` | COLASTICK V1 Plus HDMI media-player stick | https://colaboxus.com/wp-content/uploads/2026/09/1.png | Official catalog photo, first gallery image on the V1 Plus product page. Source 2,000×2,000. Largest self-hosted size 1,600 px. |
