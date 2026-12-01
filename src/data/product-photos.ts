@@ -172,7 +172,14 @@ const ENTRIES: Record<string, { alt: string; widths: number[] }> = {
   'alfa-aoa-2409n': { alt: 'ALFA AOA-2409N 9 dBi outdoor Wi-Fi antenna with a mount and connector inset', widths: [480, 500] },
   'colabox-l2-plus': { alt: 'COLABOX L2 Plus Android 14 media player with remote, shown from the front', widths: [480, 960, 1600] },
   'colastick-v1-plus': { alt: 'COLASTICK V1 Plus compact HDMI Android 14 media player stick', widths: [480, 960, 1600] },
+  'traxxas-trx4-ford-bronco': { alt: 'Traxxas TRX-4 1/10-scale trail truck with a licensed 2021 Ford Bronco body, shown from the front three-quarter in orange', widths: [480, 960] },
+  'traxxas-maxx': { alt: 'Traxxas Maxx 1/10-scale 4WD monster truck, shown from the front three-quarter', widths: [480, 960] },
+  'traxxas-slash-2wd-xl5': { alt: 'Traxxas Slash 2WD XL-5 1/10-scale short-course truck in blue, shown from the front three-quarter', widths: [480, 960] },
+  'traxxas-x-maxx': { alt: 'Traxxas X-Maxx 8s-class 4WD monster truck in orange, shown from the front three-quarter', widths: [480, 960] },
+  'traxxas-rustler-4x4-vxl-ultimate': { alt: 'Traxxas Rustler 4X4 VXL Ultimate 1/10-scale stadium truck in green, shown from the front three-quarter', widths: [480, 960] },
+  'traxxas-2s-lipo-completer': { alt: 'Traxxas 2s LiPo completer pack with a 2-cell battery and an EZ-Peak charger', widths: [480] },
 };
+
 
 
 
@@ -180,6 +187,12 @@ const ENTRIES: Record<string, { alt: string; widths: number[] }> = {
 const BY_ID: Record<string, string> = {
   'colabox-l2-plus': 'colabox-l2-plus',
   'colastick-v1-plus': 'colastick-v1-plus',
+  'traxxas-trx4-ford-bronco': 'traxxas-trx4-ford-bronco',
+  'traxxas-maxx': 'traxxas-maxx',
+  'traxxas-slash-2wd-xl5': 'traxxas-slash-2wd-xl5',
+  'traxxas-x-maxx': 'traxxas-x-maxx',
+  'traxxas-rustler-4x4-vxl-ultimate': 'traxxas-rustler-4x4-vxl-ultimate',
+  'traxxas-2s-lipo-completer': 'traxxas-2s-lipo-completer',
   'nitecore-edc25': 'nitecore-edc25',
   'nitecore-nu33': 'nitecore-nu33',
   'nitecore-lr70': 'nitecore-lr70',
@@ -376,6 +389,7 @@ const BRAND_PHOTO: Record<string, string> = {
   'milwaukee-tool-official': 'milwaukee-2719-20',
   'yeti': 'yeti-rambler-16-travel',
   'rokland': 'rokland-meshtac-gooseneck',
+  'traxxas-official': 'traxxas-trx4-ford-bronco',
 };
 
 export function productPhotoFor(item: { id?: string }): ProductPhoto | undefined {

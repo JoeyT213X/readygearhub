@@ -919,3 +919,16 @@ Self-hosted in `public/directory/photos/{key}-{width}.webp`, flattened onto whit
 | --- | --- | --- | --- |
 | `colabox-l2-plus` | COLABOX L2 Plus Android 14 media player | https://colaboxus.com/wp-content/uploads/2026/07/33.png | Official catalog photo from the L2 Plus product page. Source 2,000×2,000. Largest self-hosted size 1,600 px. |
 | `colastick-v1-plus` | COLASTICK V1 Plus HDMI media-player stick | https://colaboxus.com/wp-content/uploads/2026/09/1.png | Official catalog photo, first gallery image on the V1 Plus product page. Source 2,000×2,000. Largest self-hosted size 1,600 px. |
+
+## Traxxas product photos — December 1, 2026
+
+Self-hosted in `public/directory/photos/{key}-{width}.webp`, flattened onto white from official Traxxas catalog packshots, never upscaled. Downloaded December 1, 2026 (America/Chicago). Used with the approved Rakuten Advertising program, MID 54367, publisher SID 4780263. These are official catalog photos of the exact models named below, not generic stock. Direct fetches of some traxxas.com media URLs from this machine were blocked or returned only a 600 px cache; larger official packshots with the same catalog filenames were used where noted.
+
+| Key | Product | Source file | Note |
+| --- | --- | --- | --- |
+| `traxxas-trx4-ford-bronco` | TRX-4 Ford Bronco (92076-4) | https://traxxas.com/media/catalog/product/9/2/92076-4-2021-Bronco-3qtr-Front-ORNG_54126920.jpg | Official catalog photo. Source 1,500×1,050. Largest self-hosted size 960 px. |
+| `traxxas-maxx` | Maxx (89086-4) | Official Traxxas catalog packshot `89086-4-Maxx-40TH-3qtr-front` (same 3/4-front official photo as the Traxxas product page). The 600 px media-cache URL on traxxas.com was the largest copy reachable on that host. | Official catalog photo. Source 1,500×1,050. Largest self-hosted size 960 px. |
+| `traxxas-slash-2wd-xl5` | Slash 2WD XL-5 with Battery (58234-8) | https://traxxas.com/media/catalog/product/5/8/58234-8-Slash-2WD-3qtr-Front-BLUE1_75316034.jpg | Official catalog photo. Source 1,500×1,050. Largest self-hosted size 960 px. |
+| `traxxas-x-maxx` | X-Maxx (77096-4) | https://traxxas.com/sites/default/files/images/products/77096-4.jpg | Official Traxxas product photo. Source 1,500×1,075. Largest self-hosted size 960 px. |
+| `traxxas-rustler-4x4-vxl-ultimate` | Rustler 4X4 VXL Ultimate (67097-4) | Official Traxxas catalog packshot `67096-4-Rustler-4X4-Ultimate-3qtr-Front-GRN`. The exact media-cache URL supplied for this model was not reachable from this machine (404). The catalog filename still uses 67096-4, which is the official green Ultimate packshot for this truck. | Official catalog photo. Source 1,500×1,050. Largest self-hosted size 960 px. |
+| `traxxas-2s-lipo-completer` | 2s LiPo Completer w/ EZ-Peak Charger (2992) | https://traxxas.com/sites/default/files/images/products/2992.jpg | Official Traxxas product photo. Source 600×430. Largest self-hosted size 480 px (not upscaled). |
