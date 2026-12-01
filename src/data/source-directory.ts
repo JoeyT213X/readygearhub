@@ -163,7 +163,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/bluetti-elite-200-v2.webp',
     imageKind: 'photo',
     offerLabel: 'Portable energy reserve',
-    price: '$899.00 as of Nov 30, 2026',
+    price: '$949.00 as of Dec 1, 2026',
     useItemLink: true,
   },
   {
@@ -180,7 +180,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/bluetti-ac180.webp',
     imageKind: 'photo',
     offerLabel: 'Portable energy reserve',
-    price: '$549.00 as of Nov 30, 2026',
+    price: '$499.00 as of Dec 1, 2026',
     useItemLink: true,
   },
   {
@@ -197,7 +197,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/bluetti-ac200l.webp',
     imageKind: 'photo',
     offerLabel: 'Portable energy reserve',
-    price: '$899.00 as of Nov 30, 2026',
+    price: '$899.00 as of Dec 1, 2026',
     useItemLink: true,
   },
   {
@@ -230,7 +230,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/bluetti-elite-100-v2.webp',
     imageKind: 'photo',
     offerLabel: 'Portable energy reserve',
-    price: '$549.00 as of Nov 30, 2026',
+    price: '$549.00 as of Dec 1, 2026',
     useItemLink: true,
   },
   {
@@ -278,7 +278,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/bluetti-sp200l-200w.webp',
     imageKind: 'photo',
     offerLabel: 'Solar panel',
-    price: '$329.99 as of Nov 30, 2026',
+    price: '$399.00 as of Dec 1, 2026',
     useItemLink: true,
   },
   {
@@ -311,7 +311,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/bluetti-elite-30-mini.webp',
     imageKind: 'photo',
     offerLabel: 'Portable energy reserve',
-    price: '$199.00 as of Nov 30, 2026',
+    price: '$249.99 as of Dec 1, 2026',
     useItemLink: true,
   },
   {
@@ -327,7 +327,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/bluetti-elite-100-mini.webp',
     imageKind: 'photo',
     offerLabel: 'Portable energy reserve',
-    price: '$379.00 as of Nov 30, 2026',
+    price: '$429.00 as of Dec 1, 2026',
     useItemLink: true,
   },
   {
@@ -343,7 +343,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/bluetti-elite-30-v2.webp',
     imageKind: 'photo',
     offerLabel: 'Portable energy reserve',
-    price: '$289.99 as of Nov 30, 2026',
+    price: '$289.99 as of Dec 1, 2026',
     useItemLink: true,
   },
   {
@@ -422,7 +422,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/bluetti-premium-100-v2.webp',
     imageKind: 'photo',
     offerLabel: 'Portable energy reserve',
-    price: '$849.00 as of Nov 30, 2026',
+    price: '$849.00 as of Dec 1, 2026',
     useItemLink: true,
   },
   {
@@ -500,7 +500,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/bluetti-pioneer-na.webp',
     imageKind: 'photo',
     offerLabel: 'Portable energy reserve',
-    price: '$700.00 as of Nov 30, 2026',
+    price: '$899.00 as of Dec 1, 2026',
     useItemLink: true,
   },
   {
@@ -515,7 +515,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/bluetti-bc200.webp',
     imageKind: 'photo',
     offerLabel: 'Battery',
-    price: '$899.00 as of Nov 30, 2026',
+    price: '$899.00 as of Dec 1, 2026',
     useItemLink: true,
   },
   {
@@ -531,7 +531,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/bluetti-fridgepower.webp',
     imageKind: 'photo',
     offerLabel: 'Fridge backup',
-    price: '$999.00 as of Nov 30, 2026',
+    price: '$999.00 as of Dec 1, 2026',
     useItemLink: true,
   },
   {
@@ -607,7 +607,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/bluetti-charger-1.webp',
     imageKind: 'photo',
     offerLabel: 'Charger',
-    price: '$199.99 as of Nov 30, 2026',
+    price: '$249.00 as of Dec 1, 2026',
     useItemLink: true,
   },
   {
@@ -623,7 +623,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/bluetti-350w-solar.webp',
     imageKind: 'photo',
     offerLabel: 'Solar panel',
-    price: '$649.00 as of Nov 30, 2026',
+    price: '$649.00 as of Dec 1, 2026',
     useItemLink: true,
   },
   {
@@ -655,7 +655,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/bluetti-sp100l.webp',
     imageKind: 'photo',
     offerLabel: 'Solar panel',
-    price: '$249.00 as of Nov 30, 2026',
+    price: '$249.00 as of Dec 1, 2026',
     useItemLink: true,
   },
   {
@@ -687,7 +687,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/bluetti-charger-2.webp',
     imageKind: 'photo',
     offerLabel: 'Charger',
-    price: '$399.99 as of Nov 30, 2026',
+    price: '$449.00 as of Dec 1, 2026',
     useItemLink: true,
   },
 
@@ -834,7 +834,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/anker-solix-bp2000-gen2-960.webp',
     imageKind: 'photo',
     offerLabel: 'Expansion battery',
-    price: '$749.99 as of Nov 27, 2026',
+    price: '$899.99 as of Dec 1, 2026',
   },
   {
     id: 'anker-solix-c300-dc-60w-kit',
@@ -883,7 +883,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/litime-12v-100ah-group24-960.webp',
     imageKind: 'photo',
     offerLabel: 'Battery',
-    price: '$409.99 as of Nov 27, 2026',
+    price: '$368.99 as of Dec 1, 2026',
   },
   {
     id: 'litime-24v-230ah',
@@ -899,7 +899,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/litime-24v-230ah-960.webp',
     imageKind: 'photo',
     offerLabel: 'Battery',
-    price: '$1,328.98 as of Nov 27, 2026',
+    price: 'See price',
   },
   {
     id: 'litime-12v-100ah-trolling',
@@ -915,7 +915,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/litime-12v-100ah-trolling-960.webp',
     imageKind: 'photo',
     offerLabel: 'Battery',
-    price: '$355.99 as of Nov 27, 2026',
+    price: '$320.39 as of Dec 1, 2026',
   },
   {
     id: 'litime-diy-solar-generator-kit',
@@ -931,7 +931,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/litime-diy-solar-generator-kit-960.webp',
     imageKind: 'photo',
     offerLabel: 'Solar kit',
-    price: '$533.87 as of Nov 27, 2026',
+    price: '$533.87 as of Dec 1, 2026',
   },
 
 
@@ -964,7 +964,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/litime-12v-200ah-bluetooth-960.webp',
     imageKind: 'photo',
     offerLabel: 'Battery',
-    price: '$519.99 as of Nov 27, 2026',
+    price: '$519.99 as of Dec 1, 2026',
   },
   {
     id: 'litime-1000w-12v-inverter',
@@ -980,7 +980,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/litime-1000w-12v-inverter-960.webp',
     imageKind: 'photo',
     offerLabel: 'Inverter',
-    price: '$149.99 as of Nov 27, 2026',
+    price: 'See price',
   },
   {
     id: 'litime-2000w-12v-inverter-ats',
@@ -996,7 +996,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/litime-2000w-12v-inverter-ats-960.webp',
     imageKind: 'photo',
     offerLabel: 'Inverter',
-    price: '$245.99 as of Nov 27, 2026',
+    price: '$219.99 as of Dec 1, 2026',
   },
   {
     id: 'litime-30a-mppt',
@@ -1012,7 +1012,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/litime-30a-mppt-960.webp',
     imageKind: 'photo',
     offerLabel: 'Charge controller',
-    price: '$144.99 as of Nov 27, 2026',
+    price: 'See price',
   },
   {
     id: 'litime-12v-10a-charger',
@@ -1028,7 +1028,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/litime-12v-10a-charger-960.webp',
     imageKind: 'photo',
     offerLabel: 'Charger',
-    price: '$79.99 as of Nov 27, 2026',
+    price: '$69.34 as of Dec 1, 2026',
   },
   {
     id: 'litime-12v-40a-dc-dc',
@@ -1044,7 +1044,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/litime-12v-40a-dc-dc-960.webp',
     imageKind: 'photo',
     offerLabel: 'Charger',
-    price: '$155.99 as of Nov 27, 2026',
+    price: '$148.19 as of Dec 1, 2026',
   },
 
   // ---- Power: OUPES (Awin 59365, approved Nov 30, 2026). Official prices checked Nov 30, 2026. ----
@@ -1062,7 +1062,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/oupes-exodus-350-960.webp',
     imageKind: 'photo',
     offerLabel: 'Portable energy reserve',
-    price: '$299 as of Nov 30, 2026',
+    price: '$299 as of Dec 1, 2026',
   },
   {
     id: 'oupes-exodus-700',
@@ -1078,7 +1078,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/oupes-exodus-700-960.webp',
     imageKind: 'photo',
     offerLabel: 'Portable energy reserve',
-    price: '$399 as of Nov 30, 2026',
+    price: '$399 as of Dec 1, 2026',
   },
   {
     id: 'oupes-mega-1',
@@ -1094,7 +1094,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/oupes-mega-1-768.webp',
     imageKind: 'photo',
     offerLabel: 'Portable energy reserve',
-    price: '$509 as of Nov 30, 2026',
+    price: '$509 as of Dec 1, 2026',
   },
   {
     id: 'oupes-mega-1-lite',
@@ -1110,7 +1110,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/oupes-mega-1-lite-960.webp',
     imageKind: 'photo',
     offerLabel: 'Portable energy reserve',
-    price: '$439 as of Nov 30, 2026',
+    price: '$489 as of Dec 1, 2026',
   },
   {
     id: 'oupes-mega-2-v2',
@@ -1126,7 +1126,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/oupes-mega-2-v2-960.webp',
     imageKind: 'photo',
     offerLabel: 'Portable energy reserve',
-    price: '$1,599 as of Nov 30, 2026',
+    price: '$1,599 as of Dec 1, 2026',
   },
   {
     id: 'oupes-guardian-6000-v2',
@@ -1142,7 +1142,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/oupes-guardian-6000-v2-960.webp',
     imageKind: 'photo',
     offerLabel: 'Portable energy reserve',
-    price: '$2,699 as of Nov 30, 2026',
+    price: '$2,699 as of Dec 1, 2026',
   },
   {
     id: 'oupes-exodus-700-100w-solar-kit',
@@ -1158,7 +1158,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/oupes-exodus-700-100w-solar-kit-960.webp',
     imageKind: 'photo',
     offerLabel: 'Solar kit',
-    price: '$579 as of Nov 30, 2026',
+    price: '$579 as of Dec 1, 2026',
   },
   {
     id: 'oupes-mega-1-240w-solar-kit',
@@ -1174,7 +1174,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/oupes-mega-1-240w-solar-kit-768.webp',
     imageKind: 'photo',
     offerLabel: 'Solar kit',
-    price: '$749 as of Nov 30, 2026',
+    price: '$749 as of Dec 1, 2026',
   },
   {
     id: 'oupes-mega-2-v2-240w-solar-kit',
@@ -1190,7 +1190,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/oupes-mega-2-v2-240w-solar-kit-960.webp',
     imageKind: 'photo',
     offerLabel: 'Solar kit',
-    price: '$2,079 as of Nov 30, 2026',
+    price: '$2,079 as of Dec 1, 2026',
   },
   {
     id: 'oupes-b2-v2-extra-battery',
@@ -1206,7 +1206,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/oupes-b2-v2-extra-battery-960.webp',
     imageKind: 'photo',
     offerLabel: 'Battery',
-    price: '$500 as of Nov 30, 2026',
+    price: '$500 as of Dec 1, 2026',
   },
   {
     id: 'oupes-240w-portable-solar-panel',
@@ -1222,7 +1222,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/oupes-240w-portable-solar-panel-960.webp',
     imageKind: 'photo',
     offerLabel: 'Solar panel',
-    price: '$357 as of Nov 30, 2026',
+    price: '$357 as of Dec 1, 2026',
   },
   {
     id: 'oupes-100w-portable-solar-panel',
@@ -1238,7 +1238,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/oupes-100w-portable-solar-panel-960.webp',
     imageKind: 'photo',
     offerLabel: 'Solar panel',
-    price: '$153 as of Nov 30, 2026',
+    price: '$153 as of Dec 1, 2026',
   },
   {
     id: 'oupes-ups-1200',
@@ -1254,7 +1254,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/oupes-ups-1200-960.webp',
     imageKind: 'photo',
     offerLabel: 'Backup battery',
-    price: '$379 as of Nov 30, 2026',
+    price: '$499 as of Dec 1, 2026',
   },
 
   // ---- Tech / comms: Rokland (GoAffPro, approved Nov 30, 2026). Official prices checked Nov 30, 2026. ----
@@ -1272,7 +1272,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/rokland-meshtac-gooseneck-700.webp',
     imageKind: 'photo',
     offerLabel: 'Meshtastic antenna',
-    price: '$34.97 as of Nov 30, 2026',
+    price: '$34.97 as of Dec 1, 2026',
   },
   {
     id: 'rokland-meshtac-whip',
@@ -1287,7 +1287,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/rokland-meshtac-whip-700.webp',
     imageKind: 'photo',
     offerLabel: 'Meshtastic antenna',
-    price: '$11.97 as of Nov 30, 2026',
+    price: '$11.97 as of Dec 1, 2026',
   },
   {
     id: 'rokland-8dbi-omni-915',
@@ -1303,7 +1303,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/rokland-8dbi-omni-915-700.webp',
     imageKind: 'photo',
     offerLabel: 'Outdoor LoRa antenna',
-    price: '$37.97 as of Nov 30, 2026',
+    price: '$37.97 as of Dec 1, 2026',
   },
   {
     id: 'rokland-3dbi-fiberglass',
@@ -1318,7 +1318,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/rokland-3dbi-fiberglass-700.webp',
     imageKind: 'photo',
     offerLabel: 'Outdoor LoRa antenna',
-    price: '$28.97 as of Nov 30, 2026',
+    price: '$28.97 as of Dec 1, 2026',
   },
   {
     id: 'rokland-wide-spectrum-antenna',
@@ -1333,7 +1333,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/rokland-wide-spectrum-antenna-700.webp',
     imageKind: 'photo',
     offerLabel: 'Cellular / Wi-Fi antenna',
-    price: '$29.97 as of Nov 30, 2026',
+    price: '$29.97 as of Dec 1, 2026',
   },
   {
     id: 'alfa-aoa-915-10acm',
@@ -1349,7 +1349,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/alfa-aoa-915-10acm-700.webp',
     imageKind: 'photo',
     offerLabel: 'Outdoor LoRa antenna',
-    price: '$129.97 as of Nov 30, 2026',
+    price: '$129.97 as of Dec 1, 2026',
   },
   {
     id: 'alfa-awus036axml',
@@ -1364,7 +1364,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/alfa-awus036axml-700.webp',
     imageKind: 'photo',
     offerLabel: 'Wi-Fi adapter',
-    price: '$69.97 as of Nov 30, 2026',
+    price: '$69.97 as of Dec 1, 2026',
   },
   {
     id: 'alfa-tube-uac2',
@@ -1380,7 +1380,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/alfa-tube-uac2-500.webp',
     imageKind: 'photo',
     offerLabel: 'Outdoor Wi-Fi adapter',
-    price: '$59.97 as of Nov 30, 2026',
+    price: '$59.97 as of Dec 1, 2026',
   },
   {
     id: 'alfa-aoa-2409n',
@@ -1395,7 +1395,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/alfa-aoa-2409n-500.webp',
     imageKind: 'photo',
     offerLabel: 'Outdoor Wi-Fi antenna',
-    price: '$34.97 as of Nov 30, 2026',
+    price: '$34.97 as of Dec 1, 2026',
   },
 
   // ---- Power / outdoor: BougeRV (Awin 52765, approved Nov 26, 2026). Pages and Awin deep links checked Nov 27, 2026. ----
@@ -1733,7 +1733,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/nitecore-edc29-960.webp',
     imageKind: 'photo',
     offerLabel: 'Flashlight',
-    price: '$109.95 as of Nov 30, 2026',
+    price: '$109.95 as of Dec 1, 2026',
   },
   {
     id: 'nitecore-edc37',
@@ -1749,7 +1749,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/nitecore-edc37-960.webp',
     imageKind: 'photo',
     offerLabel: 'Flashlight',
-    price: '$139.95 as of Nov 30, 2026',
+    price: '$139.95 as of Dec 1, 2026',
   },
   {
     id: 'nitecore-hc65-uhe',
@@ -1765,7 +1765,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/nitecore-hc65-uhe-960.webp',
     imageKind: 'photo',
     offerLabel: 'Headlamp',
-    price: '$89.95 as of Nov 30, 2026',
+    price: '$89.95 as of Dec 1, 2026',
   },
   {
     id: 'nitecore-edc25',
@@ -1781,7 +1781,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/nitecore-edc25-960.webp',
     imageKind: 'photo',
     offerLabel: 'Flashlight',
-    price: '$74.95 as of Nov 30, 2026',
+    price: '$74.95 as of Dec 1, 2026',
   },
   {
     id: 'nitecore-nu33',
@@ -1797,7 +1797,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/nitecore-nu33-960.webp',
     imageKind: 'photo',
     offerLabel: 'Headlamp',
-    price: '$49.95 as of Nov 30, 2026',
+    price: '$49.95 as of Dec 1, 2026',
   },
   {
     id: 'nitecore-lr70',
@@ -1813,7 +1813,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/nitecore-lr70-960.webp',
     imageKind: 'photo',
     offerLabel: 'Lantern',
-    price: '$79.95 as of Nov 30, 2026',
+    price: '$79.95 as of Dec 1, 2026',
   },
   {
     id: 'nitecore-nb20000-gen3',
@@ -1829,7 +1829,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/nitecore-nb20000-gen3-960.webp',
     imageKind: 'photo',
     offerLabel: 'Power bank',
-    price: '$99.95 as of Nov 30, 2026',
+    price: '$99.95 as of Dec 1, 2026',
   },
   {
     id: 'nitecore-summit-10',
@@ -1845,7 +1845,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/nitecore-summit-10-960.webp',
     imageKind: 'photo',
     offerLabel: 'Power bank',
-    price: '$119.95 as of Nov 30, 2026',
+    price: '$119.95 as of Dec 1, 2026',
   },
   {
     id: 'nitecore-sc4',
@@ -1861,7 +1861,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/nitecore-sc4-960.webp',
     imageKind: 'photo',
     offerLabel: 'Battery charger',
-    price: '$51.95 as of Nov 30, 2026',
+    price: '$51.95 as of Dec 1, 2026',
   },
 
   // ---- Water & Home: Aquasana (verified Rakuten item links + homepage) ----
@@ -2287,7 +2287,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/ispring-rcc7-960.webp',
     imageKind: 'photo',
     offerLabel: 'Under-sink RO',
-    price: '$229.99 as of Nov 27, 2026',
+    price: '$229.99 as of Dec 1, 2026',
     cta: 'See price at iSpring',
   },
   {
@@ -2304,7 +2304,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/ispring-rcc7ak-960.webp',
     imageKind: 'photo',
     offerLabel: 'Alkaline under-sink RO',
-    price: '$241.99 as of Nov 27, 2026',
+    price: '$241.99 as of Dec 1, 2026',
     cta: 'See price at iSpring',
   },
   {
@@ -2321,7 +2321,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/ispring-ro500-960.webp',
     imageKind: 'photo',
     offerLabel: 'Tankless RO',
-    price: '$659.99 as of Nov 30, 2026',
+    price: '$659.99 as of Dec 1, 2026',
     cta: 'See price at iSpring',
   },
   {
@@ -2338,7 +2338,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/ispring-rcd100-960.webp',
     imageKind: 'photo',
     offerLabel: 'Countertop RO',
-    price: '$419.99 as of Nov 27, 2026',
+    price: '$419.99 as of Dec 1, 2026',
     cta: 'See price at iSpring',
   },
   {
@@ -2355,7 +2355,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/ispring-wgb21b-960.webp',
     imageKind: 'photo',
     offerLabel: 'Whole-house filter',
-    price: '$173.99 as of Nov 27, 2026',
+    price: '$173.99 as of Dec 1, 2026',
     cta: 'See price at iSpring',
   },
   {
@@ -2372,7 +2372,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/ispring-wgb32b-960.webp',
     imageKind: 'photo',
     offerLabel: 'Whole-house filter',
-    price: '$516.99 as of Nov 27, 2026',
+    price: '$516.99 as of Dec 1, 2026',
     cta: 'See price at iSpring',
   },
   {
@@ -2389,7 +2389,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/ispring-sf2s-960.webp',
     imageKind: 'photo',
     offerLabel: 'Shower filter',
-    price: '$22.99 as of Nov 27, 2026',
+    price: '$22.99 as of Dec 1, 2026',
     cta: 'See price at iSpring',
   },
   {
@@ -2406,7 +2406,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/ispring-df1-960.webp',
     imageKind: 'photo',
     offerLabel: 'Faucet filter',
-    price: '$34.99 as of Nov 27, 2026',
+    price: '$34.99 as of Dec 1, 2026',
     cta: 'See price at iSpring',
   },
 
@@ -2424,7 +2424,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/epic-pure-xp-pitcher-960.webp',
     imageKind: 'photo',
     offerLabel: 'Filter pitcher',
-    price: 'From $63.20 as of Nov 27, 2026',
+    price: 'From $79.00 as of Dec 1, 2026',
     cta: 'See price at Epic Water Filters',
   },
   {
@@ -2441,7 +2441,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/epic-nano-xp-pitcher-960.webp',
     imageKind: 'photo',
     offerLabel: 'Filter pitcher',
-    price: '$63.20 as of Nov 27, 2026',
+    price: '$79.00 as of Dec 1, 2026',
     cta: 'See price at Epic Water Filters',
   },
   {
@@ -2458,7 +2458,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/epic-smart-shield-960.webp',
     imageKind: 'photo',
     offerLabel: 'Under-sink filter',
-    price: '$103.20 as of Nov 27, 2026',
+    price: '$129.00 as of Dec 1, 2026',
     cta: 'See price at Epic Water Filters',
   },
   {
@@ -2475,7 +2475,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/epic-smart-shield-max-960.webp',
     imageKind: 'photo',
     offerLabel: 'Under-sink filter',
-    price: '$119.20 as of Nov 27, 2026',
+    price: '$149.00 as of Dec 1, 2026',
     cta: 'See price at Epic Water Filters',
   },
   {
@@ -2492,7 +2492,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/epic-og-ultimate-travel-bottle-600.webp',
     imageKind: 'photo',
     offerLabel: 'Filter bottle',
-    price: '$40.00 as of Nov 27, 2026',
+    price: 'See price',
     cta: 'See price at Epic Water Filters',
   },
 
@@ -2509,7 +2509,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/tidewe-inferno-heated-jacket-800.webp',
     imageKind: 'photo',
     offerLabel: 'Heated jacket',
-    price: 'From $129.99 as of Nov 27, 2026',
+    price: 'From $124.99 as of Dec 1, 2026',
     cta: 'See price at TideWe',
   },
   {
@@ -2525,7 +2525,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/tidewe-silentrace-heated-jacket-800.webp',
     imageKind: 'photo',
     offerLabel: 'Heated jacket set',
-    price: '$159.99 as of Nov 27, 2026',
+    price: '$159.99 as of Dec 1, 2026',
     cta: 'See price at TideWe',
   },
   {
@@ -2541,7 +2541,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/tidewe-thermcore-heated-vest-960.webp',
     imageKind: 'photo',
     offerLabel: 'Heated vest',
-    price: 'From $99.99 as of Nov 27, 2026',
+    price: 'From $99.99 as of Dec 1, 2026',
     cta: 'See price at TideWe',
   },
   {
@@ -2557,7 +2557,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/tidewe-thermshift-heated-vest-960.webp',
     imageKind: 'photo',
     offerLabel: 'Heated vest',
-    price: 'From $108.00 as of Nov 27, 2026',
+    price: 'From $99.99 as of Dec 1, 2026',
     cta: 'See price at TideWe',
   },
   {
@@ -2573,7 +2573,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/tidewe-torridseeker-heated-waders-960.webp',
     imageKind: 'photo',
     offerLabel: 'Heated waders',
-    price: 'From $149.99 as of Nov 27, 2026',
+    price: 'From $149.99 as of Dec 1, 2026',
     cta: 'See price at TideWe',
   },
   {
@@ -2589,7 +2589,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/tidewe-aquawade-pro-waders-800.webp',
     imageKind: 'photo',
     offerLabel: 'Insulated waders',
-    price: 'From $239.99 as of Nov 27, 2026',
+    price: 'From $239.99 as of Dec 1, 2026',
     cta: 'See price at TideWe',
   },
 
@@ -2606,7 +2606,7 @@ export const sourceItems: SourceItem[] = [
     useItemLink: true,
     image: '/images/photos/stock-boots-960.webp',
     offerLabel: 'Winter boots',
-    price: '$185 regular list price as of Nov 27, 2026',
+    price: '$185 regular list price as of Dec 1, 2026',
     cta: 'See price at Bogs',
   },
   {
@@ -2621,7 +2621,7 @@ export const sourceItems: SourceItem[] = [
     useItemLink: true,
     image: '/images/photos/stock-boots-960.webp',
     offerLabel: 'Winter boots',
-    price: '$220 regular list price as of Nov 27, 2026',
+    price: '$220 regular list price as of Dec 1, 2026',
     cta: 'See price at Bogs',
   },
   {
@@ -2636,7 +2636,7 @@ export const sourceItems: SourceItem[] = [
     useItemLink: true,
     image: '/images/photos/stock-boots-960.webp',
     offerLabel: 'Winter boots',
-    price: '$180 regular list price as of Nov 27, 2026',
+    price: '$180 regular list price as of Dec 1, 2026',
     cta: 'See price at Bogs',
   },
   {
@@ -2651,7 +2651,7 @@ export const sourceItems: SourceItem[] = [
     useItemLink: true,
     image: '/images/photos/stock-boots-960.webp',
     offerLabel: 'Winter boots',
-    price: '$185 regular list price as of Nov 27, 2026',
+    price: '$185 regular list price as of Dec 1, 2026',
     cta: 'See price at Bogs',
   },
   {
@@ -2666,7 +2666,7 @@ export const sourceItems: SourceItem[] = [
     useItemLink: true,
     image: '/images/photos/stock-boots-960.webp',
     offerLabel: 'Winter boots',
-    price: '$165 regular list price as of Nov 27, 2026',
+    price: '$165 regular list price as of Dec 1, 2026',
     cta: 'See price at Bogs',
   },
   {
@@ -2681,7 +2681,7 @@ export const sourceItems: SourceItem[] = [
     useItemLink: true,
     image: '/images/photos/stock-boots-960.webp',
     offerLabel: 'Winter boots',
-    price: '$125 regular list price as of Nov 27, 2026',
+    price: '$125 regular list price as of Dec 1, 2026',
     cta: 'See price at Bogs',
   },
   {
@@ -2696,7 +2696,7 @@ export const sourceItems: SourceItem[] = [
     useItemLink: true,
     image: '/images/photos/stock-boots-960.webp',
     offerLabel: 'Winter boots',
-    price: '$75 regular list price as of Nov 27, 2026',
+    price: '$75 regular list price as of Dec 1, 2026',
     cta: 'See price at Bogs',
   },
 
@@ -2807,7 +2807,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/redi-the-roadie-960.webp',
     imageKind: 'photo',
     offerLabel: 'Ready kit',
-    price: '$143.10 as of Nov 27, 2026',
+    price: '$143.10 as of Dec 1, 2026',
     cta: 'See price at REDI',
   },
   {
@@ -2824,7 +2824,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/redi-roadie-plus-960.webp',
     imageKind: 'photo',
     offerLabel: 'Ready kit',
-    price: '$179.10 as of Nov 27, 2026',
+    price: '$179.10 as of Dec 1, 2026',
     cta: 'See price at REDI',
   },
   {
@@ -2841,7 +2841,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/redi-roadie-pro-960.webp',
     imageKind: 'photo',
     offerLabel: 'Ready kit',
-    price: '$449.10 as of Nov 27, 2026',
+    price: '$449.10 as of Dec 1, 2026',
     cta: 'See price at REDI',
   },
   {
@@ -2857,7 +2857,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/redi-trauma-pack-960.webp',
     imageKind: 'photo',
     offerLabel: 'Ready kit',
-    price: '$71.10 as of Nov 27, 2026',
+    price: '$71.10 as of Dec 1, 2026',
     cta: 'See price at REDI',
   },
   {
@@ -2874,7 +2874,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/berkey-big-berkey-390.webp',
     imageKind: 'photo',
     offerLabel: 'Gravity filter',
-    price: '$367.00 as of Nov 27, 2026',
+    price: '$367.00 as of Dec 1, 2026',
     cta: 'See price at TheBerkey.com',
   },
   {
@@ -2891,7 +2891,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/berkey-travel-berkey-390.webp',
     imageKind: 'photo',
     offerLabel: 'Gravity filter',
-    price: '$327.00 as of Nov 27, 2026',
+    price: '$327.00 as of Dec 1, 2026',
     cta: 'See price at TheBerkey.com',
   },
 ];

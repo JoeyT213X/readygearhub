@@ -3,11 +3,11 @@
   "propertyName": "ReadyGearHub (GA4)",
   "event": "affiliate_click",
   "window": {
-    "start": "2026-10-31",
-    "end": "2026-11-29",
+    "start": "2026-11-01",
+    "end": "2026-11-30",
     "days": 30
   },
-  "pulledAt": "2026-11-30",
+  "pulledAt": "2026-12-01",
   "note": "Aggregated counts only (no user data). Pulled with the Google Analytics connector (run_report): affiliate_click by pagePath + linkUrl, and screenPageViews by pagePath. linkUrl is truncated by GA at 100 characters. Refresh before each price run; scripts/price-priority.mjs reads this file.",
   "clicks": [
     {
@@ -38,6 +38,11 @@
     {
       "pagePath": "/gear/darn-tough-hiker-boot-full-cushion/",
       "linkUrl": "https://www.darntough.com/products/mens-merino-wool-hiker-boot-full-cushion-midweight-hiking-socks",
+      "count": 1
+    },
+    {
+      "pagePath": "/gear/ispring-rcc7/",
+      "linkUrl": "https://www.ispringfilter.com/products/5-stage-essence-ro-water-filtration-system-ispring-rcc7-5-sta",
       "count": 1
     },
     {
@@ -74,15 +79,15 @@
   "pageViews": [
     {
       "pagePath": "/",
-      "views": 155
+      "views": 171
     },
     {
       "pagePath": "/directory/doomsday-prepper/",
-      "views": 22
+      "views": 25
     },
     {
       "pagePath": "/doomsday-prepper/",
-      "views": 15
+      "views": 21
     },
     {
       "pagePath": "/gear/",
@@ -94,7 +99,7 @@
     },
     {
       "pagePath": "/directory/",
-      "views": 7
+      "views": 8
     },
     {
       "pagePath": "/tools/outage-timer/",
@@ -118,6 +123,10 @@
     },
     {
       "pagePath": "/directory/power/",
+      "views": 4
+    },
+    {
+      "pagePath": "/guides/",
       "views": 4
     },
     {
@@ -145,10 +154,6 @@
       "views": 3
     },
     {
-      "pagePath": "/guides/",
-      "views": 3
-    },
-    {
       "pagePath": "/guides/emergency-water-storage/",
       "views": 3
     },
@@ -158,6 +163,10 @@
     },
     {
       "pagePath": "/prepper-picks/",
+      "views": 3
+    },
+    {
+      "pagePath": "/tools/",
       "views": 3
     },
     {
@@ -209,10 +218,6 @@
       "views": 2
     },
     {
-      "pagePath": "/tools/",
-      "views": 2
-    },
-    {
       "pagePath": "/vehicle-emergency-kits/",
       "views": 2
     },
@@ -257,6 +262,10 @@
       "views": 1
     },
     {
+      "pagePath": "/gear/ispring-rcc7/",
+      "views": 1
+    },
+    {
       "pagePath": "/gear/ispring-ro500/",
       "views": 1
     },
@@ -281,7 +290,15 @@
       "views": 1
     },
     {
+      "pagePath": "/guides/generator-to-house-on-propane/",
+      "views": 1
+    },
+    {
       "pagePath": "/guides/generator-vs-energy-reserve/",
+      "views": 1
+    },
+    {
+      "pagePath": "/guides/home-water-filters-buyer-guide/",
       "views": 1
     },
     {
@@ -318,6 +335,10 @@
     },
     {
       "pagePath": "/kits/car-winter-kit/",
+      "views": 1
+    },
+    {
+      "pagePath": "/quote-preview/",
       "views": 1
     },
     {

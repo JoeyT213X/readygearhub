@@ -1,30 +1,62 @@
 {
-  "updated": "2026-11-30",
+  "updated": "2026-12-01",
   "cadence": "monthly",
   "about": "Product prices shown on ReadyGearHub, read from retailer product data feeds and product pages. Written by scripts/price-feed.mjs.",
   "items": [
+    {
+      "id": "alfa-aoa-2409n",
+      "price": 34.97,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-01",
+      "url": "https://store.rokland.com/products/alfa-9-dbi-aoa-2409n-outdoor-wi-fi-omni-directional-antenna-mount-bracket-kit"
+    },
+    {
+      "id": "alfa-aoa-915-10acm",
+      "price": 129.97,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-01",
+      "url": "https://store.rokland.com/products/alfa-network-aoa-915-10acm-10-dbi-n-male-omni-outdoor-lora-meshtastic-antenna"
+    },
+    {
+      "id": "alfa-awus036axml",
+      "price": 69.97,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-01",
+      "url": "https://store.rokland.com/products/alfa-awus036axml-802-11ax-wifi-6-1800-mbps-tri-band-wifi-usb-adapter-w-bluetooth"
+    },
+    {
+      "id": "alfa-tube-uac2",
+      "price": 59.97,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-01",
+      "url": "https://store.rokland.com/products/alfa-tube-uac2-802-11ac-dual-band-2-4-5-ghz-outdoor-long-range-client-usb-adapter"
+    },
     {
       "id": "alpine-armoring",
       "price": 75000,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://www.alpineco.com/"
     },
     {
       "id": "anker-solix-bp2000-gen2",
-      "price": 749.99,
+      "price": 899.99,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://www.ankersolix.com/products/c2000-gen2-expansion-battery"
     },
     {
       "id": "anker-solix-c2000-gen2",
-      "price": 849.99,
+      "price": 1199.99,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://www.ankersolix.com/products/c2000-gen2"
     },
     {
@@ -50,7 +82,7 @@
       "price": 375,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://aquatruwater.com/products/carafe-countertop"
     },
     {
@@ -58,7 +90,7 @@
       "price": 367,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://theberkey.com/products/big-berkey-water-filter"
     },
     {
@@ -66,7 +98,7 @@
       "price": 327,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://theberkey.com/products/travel-berkey-water-filter"
     },
     {
@@ -82,15 +114,15 @@
       "price": 649,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-30",
+      "checked": "2026-12-01",
       "url": "https://www.bluettipower.com/products/350w-solar-panel"
     },
     {
       "id": "bluetti-ac180",
-      "price": 549,
+      "price": 499,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-30",
+      "checked": "2026-12-01",
       "url": "https://www.bluettipower.com/products/ac180"
     },
     {
@@ -107,7 +139,7 @@
       "price": 899,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-30",
+      "checked": "2026-12-01",
       "url": "https://www.bluettipower.com/products/ac200l-portable-power-station"
     },
     {
@@ -189,23 +221,23 @@
       "price": 899,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-30",
+      "checked": "2026-12-01",
       "url": "https://www.bluettipower.com/products/bluetti-bluecell-200-battery"
     },
     {
       "id": "bluetti-charger-1",
-      "price": 199.99,
+      "price": 249,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-30",
+      "checked": "2026-12-01",
       "url": "https://www.bluettipower.com/products/bluetti-charger-1"
     },
     {
       "id": "bluetti-charger-2",
-      "price": 399.99,
+      "price": 449,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-30",
+      "checked": "2026-12-01",
       "url": "https://www.bluettipower.com/products/bluetti-charger-2-alternator-solar-charger"
     },
     {
@@ -218,10 +250,10 @@
     },
     {
       "id": "bluetti-elite-100-mini",
-      "price": 379,
+      "price": 429,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-30",
+      "checked": "2026-12-01",
       "url": "https://www.bluettipower.com/products/elite-100-mini-portable-power-station"
     },
     {
@@ -229,23 +261,23 @@
       "price": 549,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-30",
+      "checked": "2026-12-01",
       "url": "https://www.bluettipower.com/products/elite-100-v2-portable-power-station"
     },
     {
       "id": "bluetti-elite-200-v2",
-      "price": 899,
+      "price": 949,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-30",
+      "checked": "2026-12-01",
       "url": "https://www.bluettipower.com/products/elite-200-v2-portable-power-station"
     },
     {
       "id": "bluetti-elite-30-mini",
-      "price": 199,
+      "price": 249.99,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-30",
+      "checked": "2026-12-01",
       "url": "https://www.bluettipower.com/products/elite-30-mini-portable-power-station"
     },
     {
@@ -253,7 +285,7 @@
       "price": 289.99,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-30",
+      "checked": "2026-12-01",
       "url": "https://www.bluettipower.com/products/elite-30-v2-portable-power-station"
     },
     {
@@ -277,15 +309,15 @@
       "price": 999,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-30",
+      "checked": "2026-12-01",
       "url": "https://www.bluettipower.com/products/fridgepower-battery-backup"
     },
     {
       "id": "bluetti-pioneer-na",
-      "price": 700,
+      "price": 899,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-30",
+      "checked": "2026-12-01",
       "url": "https://www.bluettipower.com/products/sodium-ion-battery-pioneer-na"
     },
     {
@@ -293,7 +325,7 @@
       "price": 849,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-30",
+      "checked": "2026-12-01",
       "url": "https://www.bluettipower.com/products/bluetti-premium-100-v2-portable-power-station"
     },
     {
@@ -317,15 +349,15 @@
       "price": 249,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-30",
+      "checked": "2026-12-01",
       "url": "https://www.bluettipower.com/products/foldable-solar-panel-sp100l"
     },
     {
       "id": "bluetti-sp200l",
-      "price": 329.99,
+      "price": 399,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-30",
+      "checked": "2026-12-01",
       "url": "https://www.bluettipower.com/products/bluetti-sp200l-solar-panel-200w"
     },
     {
@@ -341,7 +373,7 @@
       "price": 125,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://www.bogsfootwear.com/shop/style/73118-001.html"
     },
     {
@@ -349,7 +381,7 @@
       "price": 180,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://www.bogsfootwear.com/shop/style/73589-001.html"
     },
     {
@@ -357,7 +389,7 @@
       "price": 185,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://www.bogsfootwear.com/shop/style/73597-302.html"
     },
     {
@@ -365,7 +397,7 @@
       "price": 165,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://www.bogsfootwear.com/shop/style/73592-009.html"
     },
     {
@@ -373,7 +405,7 @@
       "price": 185,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://www.bogsfootwear.com/shop/style/73452-001.html"
     },
     {
@@ -381,7 +413,7 @@
       "price": 220,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://www.bogsfootwear.com/shop/style/73421-001.html"
     },
     {
@@ -389,7 +421,7 @@
       "price": 75,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://www.bogsfootwear.com/shop/style/73377-409.html"
     },
     {
@@ -397,7 +429,7 @@
       "price": 110,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://clearlyfiltered.com/products/clean-water-pitcher"
     },
     {
@@ -405,47 +437,48 @@
       "price": 1029,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://us.ecoflow.com/products/delta-2-max-portable-power-station"
     },
     {
       "id": "epic-nano-xp-pitcher",
-      "price": 63.2,
+      "price": 79,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://www.epicwaterfilters.com/products/epic-nano-water-filter-pitcher"
     },
     {
       "id": "epic-og-ultimate-travel-bottle",
-      "price": 40,
+      "price": null,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
-      "url": "https://www.epicwaterfilters.com/products/ultimate-travel-bottle-og"
+      "checked": "2026-12-01",
+      "url": "https://www.epicwaterfilters.com/products/ultimate-travel-bottle-og",
+      "status": "removed"
     },
     {
       "id": "epic-pure-xp-pitcher",
-      "price": 63.2,
+      "price": 79,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://www.epicwaterfilters.com/products/pure-xp-water-filter-pitcher"
     },
     {
       "id": "epic-smart-shield",
-      "price": 103.2,
+      "price": 129,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://www.epicwaterfilters.com/products/epic-smart-shield-under-sink-water-filter-system"
     },
     {
       "id": "epic-smart-shield-max",
-      "price": 119.2,
+      "price": 149,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://www.epicwaterfilters.com/products/epic-smart-shield-max"
     },
     {
@@ -453,7 +486,7 @@
       "price": 219.99,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://www.eufy.com/products/t81701w1"
     },
     {
@@ -461,7 +494,7 @@
       "price": 149.99,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://www.garmin.com/en-US/p/1223369/"
     },
     {
@@ -469,7 +502,7 @@
       "price": 499.95,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://www.goalzero.com/products/yeti-500-portable-power-station-lfp-battery"
     },
     {
@@ -477,15 +510,23 @@
       "price": 699.95,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://www.goalzero.com/products/yeti-700-portable-power-station-lfp-batteries"
+    },
+    {
+      "id": "grid-doctor-3300-emp",
+      "price": 2997,
+      "currency": "USD",
+      "source": "unconfirmed",
+      "checked": "2026-11-27",
+      "url": "https://www.mypatriotsupply.com/products/grid-doctor-3300-emp-solar-generator"
     },
     {
       "id": "harvest-right-countertop-360",
       "price": 1295,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://harvestright.com/products/countertop-freeze-dryer"
     },
     {
@@ -493,7 +534,7 @@
       "price": 33.7477,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://www.hydroflask.com/32-oz-wide-mouth"
     },
     {
@@ -501,7 +542,7 @@
       "price": 37.5017,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://www.hydroflask.com/40-oz-wide-mouth"
     },
     {
@@ -509,7 +550,7 @@
       "price": 89,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://indestructibleshoes.com/products/ares-black"
     },
     {
@@ -517,7 +558,7 @@
       "price": 87,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://indestructibleshoes.com/products/armara"
     },
     {
@@ -525,7 +566,7 @@
       "price": 86,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://indestructibleshoes.com/products/aura-black"
     },
     {
@@ -533,7 +574,7 @@
       "price": 89,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://indestructibleshoes.com/products/steelure-pluse-1"
     },
     {
@@ -541,7 +582,7 @@
       "price": 88,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://indestructibleshoes.com/products/camox-black-red"
     },
     {
@@ -549,7 +590,7 @@
       "price": 83,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://indestructibleshoes.com/products/capped-black"
     },
     {
@@ -557,7 +598,7 @@
       "price": 15,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://indestructibleshoes.com/products/indestructible-compression-crew-socks"
     },
     {
@@ -565,7 +606,7 @@
       "price": 86,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://indestructibleshoes.com/products/conquer-beige"
     },
     {
@@ -573,7 +614,7 @@
       "price": 83,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://indestructibleshoes.com/products/dashguard-grey-black"
     },
     {
@@ -581,7 +622,7 @@
       "price": 89,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://indestructibleshoes.com/products/defendr-grey"
     },
     {
@@ -589,7 +630,7 @@
       "price": 19.99,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://indestructibleshoes.com/products/ems-foot-massager-pad"
     },
     {
@@ -597,7 +638,7 @@
       "price": 88,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://indestructibleshoes.com/products/fable-black"
     },
     {
@@ -605,7 +646,7 @@
       "price": 83,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://indestructibleshoes.com/products/fator-black"
     },
     {
@@ -613,7 +654,7 @@
       "price": 83,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://indestructibleshoes.com/products/flashwalk-black"
     },
     {
@@ -621,7 +662,7 @@
       "price": 85,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://indestructibleshoes.com/products/flux-indestructible-shoes"
     },
     {
@@ -629,7 +670,7 @@
       "price": 83,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://indestructibleshoes.com/products/flyer-white"
     },
     {
@@ -637,7 +678,7 @@
       "price": 89,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://indestructibleshoes.com/products/hummer-red"
     },
     {
@@ -645,7 +686,7 @@
       "price": 89,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://indestructibleshoes.com/products/hype-indestructible-shoes"
     },
     {
@@ -653,7 +694,7 @@
       "price": 19,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://indestructibleshoes.com/products/indestructible-insoles"
     },
     {
@@ -661,7 +702,7 @@
       "price": 86,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://indestructibleshoes.com/products/j3-black"
     },
     {
@@ -669,7 +710,7 @@
       "price": 87,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://indestructibleshoes.com/products/jet-black"
     },
     {
@@ -677,7 +718,7 @@
       "price": 83,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://indestructibleshoes.com/products/kivini-black-red"
     },
     {
@@ -685,7 +726,7 @@
       "price": 59,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://indestructibleshoes.com/products/kneetec-support-pads"
     },
     {
@@ -693,7 +734,7 @@
       "price": 9,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://indestructibleshoes.com/products/indestructible-no-tie-shoelaces"
     },
     {
@@ -701,7 +742,7 @@
       "price": 85,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://indestructibleshoes.com/products/onyx-grey"
     },
     {
@@ -709,7 +750,7 @@
       "price": 88,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://indestructibleshoes.com/products/origin-red-black"
     },
     {
@@ -717,7 +758,7 @@
       "price": 89,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://indestructibleshoes.com/products/protex-black"
     },
     {
@@ -725,7 +766,7 @@
       "price": 88,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://indestructibleshoes.com/products/retro-black-red"
     },
     {
@@ -733,7 +774,7 @@
       "price": 87,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://indestructibleshoes.com/products/ryder-black"
     },
     {
@@ -741,7 +782,7 @@
       "price": 89,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://indestructibleshoes.com/products/ryder-1-5-black"
     },
     {
@@ -749,7 +790,7 @@
       "price": 89,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://indestructibleshoes.com/products/s-series-black-red"
     },
     {
@@ -757,7 +798,7 @@
       "price": 85,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://indestructibleshoes.com/products/safetix-black"
     },
     {
@@ -765,7 +806,7 @@
       "price": 83,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://indestructibleshoes.com/products/space-black"
     },
     {
@@ -773,7 +814,7 @@
       "price": 88,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://indestructibleshoes.com/products/star-black"
     },
     {
@@ -781,7 +822,7 @@
       "price": 87,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://indestructibleshoes.com/products/117-steelure-pluse"
     },
     {
@@ -798,7 +839,7 @@
       "price": 89,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://indestructibleshoes.com/products/surge"
     },
     {
@@ -806,7 +847,7 @@
       "price": 85,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://indestructibleshoes.com/products/titan-brown"
     },
     {
@@ -814,7 +855,7 @@
       "price": 85,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://indestructibleshoes.com/products/trekfit-black"
     },
     {
@@ -822,7 +863,7 @@
       "price": 19.99,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://indestructibleshoes.com/products/urban-edge-sunglasses"
     },
     {
@@ -830,7 +871,7 @@
       "price": 89,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://indestructibleshoes.com/products/vigogun-v2"
     },
     {
@@ -838,7 +879,7 @@
       "price": 89,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://indestructibleshoes.com/products/vigoleg-air-massager"
     },
     {
@@ -846,7 +887,7 @@
       "price": 89,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://indestructibleshoes.com/products/xciter-black"
     },
     {
@@ -854,7 +895,7 @@
       "price": 89,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://indestructibleshoes.com/products/exciter-mesh-black"
     },
     {
@@ -862,7 +903,7 @@
       "price": 86,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://indestructibleshoes.com/products/xeno-black-green"
     },
     {
@@ -870,7 +911,7 @@
       "price": 89,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://indestructibleshoes.com/products/ziczac-black-red"
     },
     {
@@ -878,7 +919,7 @@
       "price": 83,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://indestructibleshoes.com/products/zip-black"
     },
     {
@@ -886,7 +927,7 @@
       "price": 109.99,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://instantpot.com/products/instant-pot-duo-6qt-multi-use-pressure-cooker"
     },
     {
@@ -894,7 +935,7 @@
       "price": 139.99,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://instantpot.com/products/instant-pot-duo-plus-6qt-multi-use-pressure-cooker-whisper-quiet"
     },
     {
@@ -902,7 +943,7 @@
       "price": 139.99,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://instantpot.com/products/instant-pot-vortex-plus-6qt-clearcook-air-fryer"
     },
     {
@@ -910,7 +951,7 @@
       "price": 34.99,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://www.ispringfilter.com/products/ispring-df1-faucet-mount-water-filter-150-contaminants-removal-500gal-filter-life-15gpm-filtration-rate"
     },
     {
@@ -918,7 +959,7 @@
       "price": 229.99,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://www.ispringfilter.com/products/5-stage-essence-ro-water-filtration-system-ispring-rcc7-5-stage-residential-under-sink-reverse-osmosis-water-filter-system-wqa-certified-75-gpd"
     },
     {
@@ -926,7 +967,7 @@
       "price": 241.99,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://www.ispringfilter.com/products/ispring-6-stage-75-gpd-high-capacity-under-sink-reverse-osmosis-drinking-water-filter-system-with-alkaline-remineralization"
     },
     {
@@ -934,7 +975,7 @@
       "price": 419.99,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://www.ispringfilter.com/products/ispring-rcd100-5-stage-countertop-reverse-osmosis-system-instant-hot-ro-water-dispenser-with-uv-251-pure-to-drain-100-gpd-portable-water-filtration-system-customizable-temperature-options-bpa-free-plug-and-play"
     },
     {
@@ -942,7 +983,7 @@
       "price": 659.99,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-30",
+      "checked": "2026-12-01",
       "url": "https://www.ispringfilter.com/products/ispring-ro500-bn-tankless-ro-reverse-osmosis-water-filtration-system-500-gpd-fast-flow-brushed-nickel-faucet-21-pure-to-drain-ratio-white-nsf-certified"
     },
     {
@@ -950,7 +991,7 @@
       "price": 22.99,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://www.ispringfilter.com/products/ispring-sf2s-stylish-multi-stage-high-output-shower-head-filter-with-replaceable-cartridge-to-remove-chlorine-sediment-and-heavy-minerals-chrome_782"
     },
     {
@@ -958,7 +999,7 @@
       "price": 173.99,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://www.ispringfilter.com/products/ispring-wgb21b-2-stage-heavy-duty-whole-house-water-filtration-system-10x45-in-sediment-filter-and-cto-filter1in-inletoutlet"
     },
     {
@@ -966,7 +1007,7 @@
       "price": 516.99,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://www.ispringfilter.com/products/ispring-whole-house-water-filtration-system-sediment-carbon-big-blue"
     },
     {
@@ -974,39 +1015,40 @@
       "price": 999,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://www.jackery.com/products/explorer-2000-v2-portable-power-station"
     },
     {
       "id": "litime-1000w-12v-inverter",
-      "price": 149.99,
+      "price": null,
       "currency": "USD",
       "source": "feed:awin",
-      "checked": "2026-11-27",
-      "url": "https://www.litime.com/products/litime-1000w-12v-pure-sine-wave-inverter"
+      "checked": "2026-12-01",
+      "url": "https://www.litime.com/products/litime-1000w-12v-pure-sine-wave-inverter",
+      "status": "removed"
     },
     {
       "id": "litime-12v-100ah-group24",
-      "price": 409.99,
+      "price": 368.99,
       "currency": "USD",
       "source": "feed:awin",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://www.litime.com/products/12v-100ah-group-24-bluetooth-self-heating-battery"
     },
     {
       "id": "litime-12v-100ah-trolling",
-      "price": 355.99,
+      "price": 320.39,
       "currency": "USD",
       "source": "feed:awin",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://www.litime.com/products/12v-100ah-lithium-trolling-motor-battery-with-bluetooth"
     },
     {
       "id": "litime-12v-10a-charger",
-      "price": 79.99,
+      "price": 69.34,
       "currency": "USD",
       "source": "feed:awin",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://www.litime.com/products/litime-12v-10a-lithium-battery-charger"
     },
     {
@@ -1014,47 +1056,49 @@
       "price": 519.99,
       "currency": "USD",
       "source": "feed:awin",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://www.litime.com/products/12v-200ah-bluetooth-lithium-battery"
     },
     {
       "id": "litime-12v-40a-dc-dc",
-      "price": 155.99,
+      "price": 148.19,
       "currency": "USD",
       "source": "feed:awin",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://www.litime.com/products/12v-40a-dc-to-dc-battery-charger"
     },
     {
       "id": "litime-2000w-12v-inverter-ats",
-      "price": 245.99,
+      "price": 219.99,
       "currency": "USD",
       "source": "feed:awin",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://www.litime.com/products/2000w-12v-pure-sine-wave-inverter-with-20ms-ats"
     },
     {
       "id": "litime-24v-230ah",
-      "price": 1328.98,
+      "price": null,
       "currency": "USD",
       "source": "feed:awin",
-      "checked": "2026-11-27",
-      "url": "https://www.litime.com/products/24v-230ah-smart-self-heating-lithium-battery"
+      "checked": "2026-12-01",
+      "url": "https://www.litime.com/products/24v-230ah-smart-self-heating-lithium-battery",
+      "status": "removed"
     },
     {
       "id": "litime-30a-mppt",
-      "price": 144.99,
+      "price": null,
       "currency": "USD",
       "source": "feed:awin",
-      "checked": "2026-11-27",
-      "url": "https://www.litime.com/products/30a-mppt-solar-charge-controller"
+      "checked": "2026-12-01",
+      "url": "https://www.litime.com/products/30a-mppt-solar-charge-controller",
+      "status": "removed"
     },
     {
       "id": "litime-diy-solar-generator-kit",
       "price": 533.87,
       "currency": "USD",
       "source": "feed:awin",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://www.litime.com/products/litime-diy-solar-generator-complete-power-kit-for-camping-rv-and-off-grid-living"
     },
     {
@@ -1065,6 +1109,126 @@
       "checked": "2026-11-27",
       "url": "https://mountainhouse.com/products/best-sellers-kit",
       "status": "removed"
+    },
+    {
+      "id": "my-patriot-supply-2-week-food",
+      "price": 147.95,
+      "currency": "USD",
+      "source": "unconfirmed",
+      "checked": "2026-11-27",
+      "url": "https://www.mypatriotsupply.com/products/2-week-food-supply-70"
+    },
+    {
+      "id": "my-patriot-supply-3-month-food",
+      "price": 797.95,
+      "currency": "USD",
+      "source": "unconfirmed",
+      "checked": "2026-11-27",
+      "url": "https://www.mypatriotsupply.com/products/3-month-emergency-food-supply-2-000-calories-day"
+    },
+    {
+      "id": "my-patriot-supply-4-week-food",
+      "price": 277.95,
+      "currency": "USD",
+      "source": "unconfirmed",
+      "checked": "2026-11-27",
+      "url": "https://www.mypatriotsupply.com/products/4-week-emergency-food-supply-2-000-calories-day"
+    },
+    {
+      "id": "my-patriot-supply-72-hour-go-bag",
+      "price": 236.44,
+      "currency": "USD",
+      "source": "unconfirmed",
+      "checked": "2026-11-27",
+      "url": "https://www.mypatriotsupply.com/products/go-bag"
+    },
+    {
+      "id": "my-patriot-supply-alexapure-pro",
+      "price": 279.99,
+      "currency": "USD",
+      "source": "unconfirmed",
+      "checked": "2026-11-27",
+      "url": "https://www.mypatriotsupply.com/products/alexapure-pro-water-filtration-system"
+    },
+    {
+      "id": "my-patriot-supply-gluten-free-kit",
+      "price": 149.99,
+      "currency": "USD",
+      "source": "unconfirmed",
+      "checked": "2026-11-27",
+      "url": "https://www.mypatriotsupply.com/products/gluten-free-kit"
+    },
+    {
+      "id": "nitecore-edc25",
+      "price": 74.95,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-01",
+      "url": "https://nitecorestore.com/products/nitecore-edc25-usb-c-rechargeable-flat-edc-flashlight"
+    },
+    {
+      "id": "nitecore-edc29",
+      "price": 109.95,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-01",
+      "url": "https://nitecorestore.com/products/nitecore-edc29-usb-c-rechargeable-flat-edc-flashlight"
+    },
+    {
+      "id": "nitecore-edc37",
+      "price": 139.95,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-01",
+      "url": "https://nitecorestore.com/products/edc37-usbc-rechargeable-bright-flat-flashlight"
+    },
+    {
+      "id": "nitecore-hc65-uhe",
+      "price": 89.95,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-01",
+      "url": "https://nitecorestore.com/products/nitecore-hc65-uhe-usb-c-rechargeable-headlamp"
+    },
+    {
+      "id": "nitecore-lr70",
+      "price": 79.95,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-01",
+      "url": "https://nitecorestore.com/products/nitecore-lr70-usb-c-rechargeable-lantern-flashlight"
+    },
+    {
+      "id": "nitecore-nb20000-gen3",
+      "price": 99.95,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-01",
+      "url": "https://nitecorestore.com/products/nitecore-nb20000-gen-3-dual-usb-c-power-bank"
+    },
+    {
+      "id": "nitecore-nu33",
+      "price": 49.95,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-01",
+      "url": "https://nitecorestore.com/products/nitecore-nu33-led-rechargeable-headlamp"
+    },
+    {
+      "id": "nitecore-sc4",
+      "price": 51.95,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-01",
+      "url": "https://nitecorestore.com/products/nitecore-sc4-superb-charger-4-slot-universal-charger"
+    },
+    {
+      "id": "nitecore-summit-10",
+      "price": 119.95,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-01",
+      "url": "https://nitecorestore.com/products/summit10-cold-resistant-usbc-power-bank"
     },
     {
       "id": "noco-air20",
@@ -1087,8 +1251,112 @@
       "price": 199.95,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://no.co/gb70"
+    },
+    {
+      "id": "oupes-100w-portable-solar-panel",
+      "price": 153,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-01",
+      "url": "https://www.oupes.com/products/oupes-100-portable-solar-panel"
+    },
+    {
+      "id": "oupes-240w-portable-solar-panel",
+      "price": 357,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-01",
+      "url": "https://www.oupes.com/products/oupes-portable-solar-panel-240w"
+    },
+    {
+      "id": "oupes-b2-v2-extra-battery",
+      "price": 500,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-01",
+      "url": "https://www.oupes.com/products/oupes-b2-v2-multi-functional-extra-battery"
+    },
+    {
+      "id": "oupes-exodus-350",
+      "price": 299,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-01",
+      "url": "https://www.oupes.com/products/oupes-exodus-350-portable-power-station-350w-288wh"
+    },
+    {
+      "id": "oupes-exodus-700",
+      "price": 399,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-01",
+      "url": "https://www.oupes.com/products/oupes-exodus-700-portable-power-station-700w-576wh"
+    },
+    {
+      "id": "oupes-exodus-700-100w-solar-kit",
+      "price": 579,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-01",
+      "url": "https://www.oupes.com/products/exodus-700-100w-solar-panel-solar-generator-kits"
+    },
+    {
+      "id": "oupes-guardian-6000-v2",
+      "price": 2699,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-01",
+      "url": "https://www.oupes.com/products/oupes-guardian-6000-v2-portable-power-station"
+    },
+    {
+      "id": "oupes-mega-1",
+      "price": 509,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-01",
+      "url": "https://www.oupes.com/products/oupes-mega-1-home-backup-portable-power-station-2000w-1024wh"
+    },
+    {
+      "id": "oupes-mega-1-240w-solar-kit",
+      "price": 749,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-01",
+      "url": "https://www.oupes.com/products/mega-1-240w-solar-panel-solar-generator-kit"
+    },
+    {
+      "id": "oupes-mega-1-lite",
+      "price": 489,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-01",
+      "url": "https://www.oupes.com/products/oupes-mega-1-lite-home-backup-portable-power-station-2000w-1024wh"
+    },
+    {
+      "id": "oupes-mega-2-v2",
+      "price": 1599,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-01",
+      "url": "https://www.oupes.com/products/oupes-mega-2-v2-home-backup-portable-power-station-2500w-2048wh"
+    },
+    {
+      "id": "oupes-mega-2-v2-240w-solar-kit",
+      "price": 2079,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-01",
+      "url": "https://www.oupes.com/products/mega-2-v2-240w-solar-panel-solar-generator-kit"
+    },
+    {
+      "id": "oupes-ups-1200",
+      "price": 499,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-01",
+      "url": "https://www.oupes.com/products/oupes-ups-1200-ups-battery-368wh-1200w"
     },
     {
       "id": "owala-freesip-24",
@@ -1103,7 +1371,7 @@
       "price": 14.99,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://www.peakrefuel.com/products/biscuits-sausage-gravy"
     },
     {
@@ -1111,7 +1379,7 @@
       "price": 169.99,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://www.peakrefuel.com/products/entree-essentials-bucket-2-0"
     },
     {
@@ -1119,7 +1387,7 @@
       "price": 13.99,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://www.peakrefuel.com/products/homestyle-chicken-rice"
     },
     {
@@ -1127,7 +1395,7 @@
       "price": 179.1,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://getredi.com/products/roadie-plus"
     },
     {
@@ -1135,7 +1403,7 @@
       "price": 449.1,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://getredi.com/products/roadie-pro"
     },
     {
@@ -1143,7 +1411,7 @@
       "price": 143.1,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://getredi.com/products/the-roadie"
     },
     {
@@ -1151,7 +1419,7 @@
       "price": 71.1,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://getredi.com/products/trauma-kit"
     },
     {
@@ -1159,7 +1427,7 @@
       "price": 4490,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://www.robotsinternational.com/FX-Aegis-Pro.htm"
     },
     {
@@ -1167,7 +1435,7 @@
       "price": 2490,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://www.robotsinternational.com/fx-aegis-quadruped-robot-dog.htm"
     },
     {
@@ -1175,7 +1443,7 @@
       "price": 12990,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://www.robotsinternational.com/FX-Aegis-Ultra.htm"
     },
     {
@@ -1183,7 +1451,7 @@
       "price": 22990,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://www.robotsinternational.com/FX-Aegis-Ultra-Plus.htm"
     },
     {
@@ -1191,7 +1459,7 @@
       "price": 24990,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://www.robotsinternational.com/FX-Aegis-Ultra-W-Plus.htm"
     },
     {
@@ -1199,7 +1467,7 @@
       "price": 12990,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://www.robotsinternational.com/fx-aegis-ultra-w-wheel-legged-robot-dog.htm"
     },
     {
@@ -1207,7 +1475,7 @@
       "price": 1990,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://www.robotsinternational.com/fx-navi-embodied-ai-quadruped-robot.htm"
     },
     {
@@ -1215,7 +1483,7 @@
       "price": 9999.99,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://www.robotsinternational.com/GALILEO-C1.htm"
     },
     {
@@ -1223,7 +1491,7 @@
       "price": 11995,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://www.robotsinternational.com/GALILEO-C1-W.htm"
     },
     {
@@ -1231,7 +1499,7 @@
       "price": 12500,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://www.robotsinternational.com/MagicLab-MagicDog-Quadruped-Robot.htm"
     },
     {
@@ -1239,7 +1507,7 @@
       "price": 7995,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://www.robotsinternational.com/MirrorMe-BPX-Pro.htm"
     },
     {
@@ -1247,7 +1515,7 @@
       "price": 69995,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://www.robotsinternational.com/PUDU-D5-Quadruped-Robot.htm"
     },
     {
@@ -1255,8 +1523,48 @@
       "price": 83995,
       "currency": "USD",
       "source": "page",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://www.robotsinternational.com/PUDU-D5-W-Wheeled-Quadruped-Robot.htm"
+    },
+    {
+      "id": "rokland-3dbi-fiberglass",
+      "price": 28.97,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-01",
+      "url": "https://store.rokland.com/products/3-dbi-n-male-fiberglass-outdoor-antenna-bracket-mount-for-usa-900-930-mhz-parley-labs"
+    },
+    {
+      "id": "rokland-8dbi-omni-915",
+      "price": 37.97,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-01",
+      "url": "https://store.rokland.com/products/8-dbi-omni-outdoor-915mhz-fiberglass-antenna-for-lora-halow-application"
+    },
+    {
+      "id": "rokland-meshtac-gooseneck",
+      "price": 34.97,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-01",
+      "url": "https://store.rokland.com/products/meshtac-gooseneck-tactical-antenna-4-dbi-gain-sma-male-915-mhz-flexible-for-meshtastic-lora"
+    },
+    {
+      "id": "rokland-meshtac-whip",
+      "price": 11.97,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-01",
+      "url": "https://store.rokland.com/products/2-5-dbi-sma-male-915-mhz-soft-flexible-whip-antenna-for-t-beam-t-echo-other-lora"
+    },
+    {
+      "id": "rokland-wide-spectrum-antenna",
+      "price": 29.97,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-01",
+      "url": "https://store.rokland.com/products/wide-spectrum-698-2700-mhz-frequency-cellular-wifi-antenna-w-rp-sma-male-pigtail"
     },
     {
       "id": "rs-deep-robotics-lite3-basic-quadruped-robot",
@@ -1303,15 +1611,15 @@
       "price": 239.99,
       "currency": "USD",
       "source": "feed:awin",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://www.tidewe.com/products/tidewe-breathable-insulated-chest-waders-1600g-waterproof-bootfoot-duck-hunting-waders-with-steel-shank-boots"
     },
     {
       "id": "tidewe-inferno-heated-jacket",
-      "price": 129.99,
+      "price": 124.99,
       "currency": "USD",
       "source": "feed:awin",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://www.tidewe.com/products/inferno-mens-camo-heated-hunting-jacket-with-battery-pack"
     },
     {
@@ -1319,7 +1627,7 @@
       "price": 159.99,
       "currency": "USD",
       "source": "feed:awin",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://www.tidewe.com/products/silentrace-heated-hunting-jacket"
     },
     {
@@ -1327,15 +1635,15 @@
       "price": 99.99,
       "currency": "USD",
       "source": "feed:awin",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://www.tidewe.com/products/heated-vest-double-sided-polar-fleece-hunting-vest-all-gender"
     },
     {
       "id": "tidewe-thermshift-heated-vest",
-      "price": 108,
+      "price": 99.99,
       "currency": "USD",
       "source": "feed:awin",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://www.tidewe.com/products/tidewe-heated-vest-with-battery-pack-lightweight-and-washable-vest"
     },
     {
@@ -1343,7 +1651,7 @@
       "price": 149.99,
       "currency": "USD",
       "source": "feed:awin",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://www.tidewe.com/products/tidewe-hunting-chest-waders-heated-with-800g-insulation-neoprene-duck-wader-for-men-realtree-max5-camo-waterproof-fishing-waders-size-7-14"
     },
     {
@@ -1357,34 +1665,34 @@
     },
     {
       "id": "wuben-c3",
-      "price": 24.22,
+      "price": 29.99,
       "currency": "USD",
       "source": "feed:awin",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://www.wubenlight.com/products/wuben-c3-1200-lumens-flashlight-for-everyday-carry"
     },
     {
       "id": "wuben-e12r",
-      "price": 47.19,
+      "price": 59.99,
       "currency": "USD",
       "source": "feed:awin",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://www.wubenlight.com/products/wuben-e12r-power-bank-flashlight"
     },
     {
       "id": "wuben-f5",
-      "price": 28.11,
+      "price": 38.99,
       "currency": "USD",
       "source": "feed:awin",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://www.wubenlight.com/products/wuben-f5-power-bank-camping-light"
     },
     {
       "id": "wuben-h4",
-      "price": 23.99,
+      "price": 29.99,
       "currency": "USD",
       "source": "feed:awin",
-      "checked": "2026-11-27",
+      "checked": "2026-12-01",
       "url": "https://www.wubenlight.com/products/wuben-h4-rechargeable-hunting-led-headlamp"
     },
     {

@@ -14,8 +14,8 @@ affiliateUrl: ""
 rank: 0
 featured: false
 season: ["all-season"]
-price: "From $63.20"
-priceDate: "2026-11-27"
+price: "From $79.00"
+priceDate: "2026-12-01"
 verified: "2026-11-24"
 ---
 

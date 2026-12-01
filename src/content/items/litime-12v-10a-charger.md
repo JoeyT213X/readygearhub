@@ -14,8 +14,8 @@ affiliateUrl: ""
 rank: 0
 featured: false
 season: ["all-season"]
-price: "$79.99"
-priceDate: "2026-11-27"
+price: "$69.34"
+priceDate: "2026-12-01"
 priceNote: "Source: LiTime’s official Awin product feed."
 verified: "2026-11-23"
 ---
