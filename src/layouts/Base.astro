@@ -30,7 +30,6 @@ const orgSchema = {
     '@type': 'PostalAddress',
     addressLocality: site.addressLocality,
     addressRegion: site.addressRegion,
-    postalCode: site.postalCode,
     addressCountry: site.addressCountry,
   },
 };
@@ -215,7 +214,7 @@ const menuJs = `(function(){var d=document,btn=d.querySelector('[data-menu-open]
       <li><a href="/alerts/">Official NWS alerts</a></li>
     </ul>
     <VisitorTicker />
-    <p class="wrap fine">© {year} {site.name}, operated by {site.legalName}, {site.streetAddress}, {site.addressLocality}, {site.addressRegion} {site.postalCode}. <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>. Product names and trademarks belong to their owners. Always follow manufacturer safety instructions. Photos from Unsplash, <a href="/about/#photo-credits">credits</a>. <a href="/accessibility/">Accessibility</a>. <a href="/terms/">Terms of Use</a>.</p>
+    <p class="wrap fine">© {year} {site.name}, operated by {site.legalName}, {site.addressLocality}, {site.addressRegion}. <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>. Product names and trademarks belong to their owners. Always follow manufacturer safety instructions. Photos from Unsplash, <a href="/about/#photo-credits">credits</a>. <a href="/accessibility/">Accessibility</a>. <a href="/terms/">Terms of Use</a>.</p>
   </footer>
   <script is:inline set:html={menuJs}></script>
 </body>
