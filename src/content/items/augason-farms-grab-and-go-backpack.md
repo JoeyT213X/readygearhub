@@ -14,7 +14,9 @@ affiliateUrl: ""
 rank: 0
 featured: false
 season: ["hurricane", "winter", "all-season"]
-verified: "2026-11-21"
+price: "$109.99"
+priceDate: "2026-12-04"
+verified: "2026-12-04"
 ---
 
 Augason Farms lists this Grab and Go Emergency Backpack with cook-in-pouch meals and essential survival gear on the official page. Contents can change, so use that page for the current packing list, food servings, and any stated shelf life. Treat it as a starting kit and add the water, medications, and documents your household actually needs.

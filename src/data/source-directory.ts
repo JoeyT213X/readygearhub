@@ -262,7 +262,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/bluetti-elite-300.webp',
     imageKind: 'photo',
     offerLabel: 'Portable energy reserve',
-    price: '}199.00 as of Nov 27, 2026',
+    price: '$1,299.00 as of Dec 4, 2026',
     useItemLink: true,
   },
   {
@@ -359,7 +359,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/bluetti-elite-10-mini.webp',
     imageKind: 'photo',
     offerLabel: 'Portable energy reserve',
-    price: '}29.99 as of Nov 27, 2026',
+    price: '$129.99 as of Dec 4, 2026',
     useItemLink: true,
   },
   {
@@ -374,7 +374,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/bluetti-elite-400.webp',
     imageKind: 'photo',
     offerLabel: 'Portable energy reserve',
-    price: '}399.00 as of Nov 27, 2026',
+    price: '$1,499.00 as of Dec 4, 2026',
     useItemLink: true,
   },
   {
@@ -390,7 +390,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/bluetti-apex-300.webp',
     imageKind: 'photo',
     offerLabel: 'Home battery backup',
-    price: '}699.00 as of Nov 27, 2026',
+    price: '$1,699.00 as of Dec 4, 2026',
     useItemLink: true,
   },
   {
@@ -406,7 +406,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/bluetti-apex-200.webp',
     imageKind: 'photo',
     offerLabel: 'Home battery backup',
-    price: '}399.00 as of Nov 27, 2026',
+    price: '$1,199.00 as of Dec 4, 2026',
     useItemLink: true,
   },
   {
@@ -437,7 +437,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/bluetti-premium-200-v2.webp',
     imageKind: 'photo',
     offerLabel: 'Portable energy reserve',
-    price: '}549.00 as of Nov 27, 2026',
+    price: '$1,549.00 as of Dec 4, 2026',
     useItemLink: true,
   },
   {
@@ -468,7 +468,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/bluetti-ac200p-l.webp',
     imageKind: 'photo',
     offerLabel: 'Portable energy reserve',
-    price: '}399.00 as of Nov 27, 2026',
+    price: '$1,399.00 as of Dec 4, 2026',
     useItemLink: true,
   },
   {
@@ -546,7 +546,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/bluetti-b300k.webp',
     imageKind: 'photo',
     offerLabel: 'Expansion battery',
-    price: '}199.00 as of Nov 27, 2026',
+    price: '$1,199.00 as of Dec 4, 2026',
     useItemLink: true,
   },
   {
@@ -561,7 +561,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/bluetti-b210.webp',
     imageKind: 'photo',
     offerLabel: 'Expansion battery',
-    price: '}499.00 as of Nov 27, 2026',
+    price: '$1,499.00 as of Dec 4, 2026',
     useItemLink: true,
   },
   {
@@ -591,7 +591,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/bluetti-b4810.webp',
     imageKind: 'photo',
     offerLabel: 'Battery',
-    price: '}999.00 as of Nov 27, 2026',
+    price: '$1,999.00 as of Dec 4, 2026',
     useItemLink: true,
   },
   {
@@ -639,7 +639,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/bluetti-sora-60.webp',
     imageKind: 'photo',
     offerLabel: 'Solar panel',
-    price: '}29.00 as of Nov 27, 2026',
+    price: '$129.00 as of Dec 4, 2026',
     useItemLink: true,
   },
   {
@@ -671,7 +671,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/bluetti-x20.webp',
     imageKind: 'photo',
     offerLabel: 'Power bank',
-    price: '}19.00 as of Nov 27, 2026',
+    price: '$119.00 as of Dec 4, 2026',
     useItemLink: true,
   },
   {
@@ -2807,7 +2807,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/redi-the-roadie-960.webp',
     imageKind: 'photo',
     offerLabel: 'Ready kit',
-    price: '$143.10 as of Nov 27, 2026',
+    price: '$143.10 as of Dec 4, 2026',
     cta: 'See price at REDI',
   },
   {
@@ -2824,7 +2824,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/redi-roadie-plus-960.webp',
     imageKind: 'photo',
     offerLabel: 'Ready kit',
-    price: '$179.10 as of Nov 27, 2026',
+    price: '$179.10 as of Dec 4, 2026',
     cta: 'See price at REDI',
   },
   {
@@ -2841,7 +2841,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/redi-roadie-pro-960.webp',
     imageKind: 'photo',
     offerLabel: 'Ready kit',
-    price: '$449.10 as of Nov 27, 2026',
+    price: '$449.10 as of Dec 4, 2026',
     cta: 'See price at REDI',
   },
   {
@@ -2857,7 +2857,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/redi-trauma-pack-960.webp',
     imageKind: 'photo',
     offerLabel: 'Ready kit',
-    price: '$71.10 as of Nov 27, 2026',
+    price: '$71.10 as of Dec 4, 2026',
     cta: 'See price at REDI',
   },
   {
@@ -2908,7 +2908,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/colabox-l2-plus-960.webp',
     imageKind: 'photo',
     offerLabel: 'Media player',
-    price: '$262 as of Dec 1, 2026',
+    price: '$262 as of Dec 4, 2026',
     cta: 'See details',
   },
   {
@@ -2925,7 +2925,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/colastick-v1-plus-960.webp',
     imageKind: 'photo',
     offerLabel: 'Media player',
-    price: '$249 as of Dec 1, 2026',
+    price: '$219 as of Dec 4, 2026',
     cta: 'Check the listing',
   },
   {

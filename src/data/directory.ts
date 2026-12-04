@@ -255,14 +255,15 @@ put('power', ['anker-prime-power-bank-20k-220w', 'nitecore-nb20000-gen3', 'nitec
   'ecoflow-400w-portable-solar-panel', 'ecoflow-delta-3-plus', 'ecoflow-river-3-plus', 'generac-iq3500', 'goal-zero-nomad-100-plus', 'goal-zero-nomad-50',
   'goal-zero-yeti-1500', 'honda-eu2200i', 'honda-eu3200i', 'jackery-explorer-1000-plus', 'jackery-explorer-300-v2', 'jackery-solarsaga-100-prime',
   'jackery-solarsaga-200', 'renogy-100w-12v-solar-kit',
-  'oupes-exodus-350', 'oupes-exodus-700', 'oupes-mega-1', 'oupes-mega-1-lite', 'oupes-mega-2-v2', 'oupes-guardian-6000-v2',
+  'oupes-exodus-350', 'oupes-exodus-700', 'oupes-mega-1', 'oupes-mega-1-lite', 'oupes-mega-2-v2',
   'oupes-exodus-700-100w-solar-kit', 'oupes-mega-1-240w-solar-kit', 'oupes-mega-2-v2-240w-solar-kit',
   'oupes-b2-v2-extra-battery', 'oupes-240w-portable-solar-panel', 'oupes-100w-portable-solar-panel', 'oupes-ups-1200']);
 put('water', ['datrex-emergency-water-dx1000w', 'grayl-geopress-24oz', 'grayl-ultrapress-16-9oz', 'katadyn-befree-0-6l', 'lifestraw-family', 'lifestraw-personal',
   'lifestraw-straw-emergency-pack', 'reliance-aqua-tainer', 'reliance-jumbo-tainer-2', 'sawyer-mini-water-filter', 'sawyer-squeeze-water-filter', 'waterbob',
   'ispring-rcc7', 'ispring-rcc7ak', 'ispring-ro500', 'ispring-rcd100', 'ispring-wgb21b', 'ispring-wgb32b', 'ispring-sf2s', 'ispring-df1',
   'epic-pure-xp-pitcher', 'epic-nano-xp-pitcher', 'epic-smart-shield', 'epic-smart-shield-max', 'epic-og-ultimate-travel-bottle']);
-put('food', ['augason-farms-30-day-1-person', 'augason-farms-3-month-emergency-food', 'augason-farms-lunch-dinner-variety-pail', 'augason-farms-grab-and-go-backpack', 'backpackers-pantry-3-day-meal-kit-meat', 'backpackers-pantry-14-day-emergency-kit-meat', 'mountain-house-classic-bucket', 'mountain-house-beef-stew-pouch', 'mountain-house-breakfast-skillet-pouch', 'mountain-house-macaroni-cheese-2-pack', 'readywise-4-week-food-supply', 'readywise-5-day-survival-backpack', 'readywise-72-hour-food-kit', 'readywise-1-month-two-bucket-bundle', 'readywise-powdered-eggs-144-servings', 'legacy-120-serving-entree-bucket', 'legacy-60-serving-entree-bucket', 'legacy-premium-240-serving-package', 'survival-frog-beef-canned-meat']);
+put('food', ['augason-farms-30-day-1-person', 'augason-farms-3-month-emergency-food', 'augason-farms-lunch-dinner-variety-pail', 'backpackers-pantry-3-day-meal-kit-meat', 'backpackers-pantry-14-day-emergency-kit-meat', 'mountain-house-classic-bucket', 'mountain-house-beef-stew-pouch', 'mountain-house-breakfast-skillet-pouch', 'mountain-house-macaroni-cheese-2-pack', 'readywise-4-week-food-supply', 'readywise-72-hour-food-kit', 'readywise-1-month-two-bucket-bundle', 'readywise-powdered-eggs-144-servings', 'legacy-120-serving-entree-bucket', 'legacy-60-serving-entree-bucket', 'legacy-premium-240-serving-package', 'survival-frog-beef-canned-meat']);
+put('kits', ['redi-the-roadie', 'redi-roadie-plus', 'redi-roadie-pro', 'redi-trauma-pack', 'readywise-5-day-survival-backpack', 'augason-farms-grab-and-go-backpack']);
 put('first-aid', ['amk-adventure-first-aid-family', 'amk-adventure-first-aid-2-0', 'amk-mountain-series-explorer', 'amk-mountain-series-hiker', 'amk-trauma-pak-quikclot', 'amk-ultralight-watertight-9',
   'amk-blister-medic-kit', 'amk-sports-first-aid-kit', 'amk-trauma-tourniquet', 'amk-dental-medic-kit', 'first-aid-only-50-person-272', 'mymedic-myfak', 'mymedic-bleeding-control-kit', 'mymedic-everyday-carry', 'mymedic-cat-tourniquet-gen-7', 'philips-heartstart-onsite', 'sam-splint', 'sam-chest-seals', 'leatherman-raptor-rescue']);
 put('lighting', ['biolite-alpenglow-500', 'black-diamond-spot-400', 'eton-blackout-buddy-h2o', 'fenix-hm65r-v2', 'goal-zero-lighthouse-600', 'petzl-actik-core', 'nitecore-edc29', 'nitecore-edc37', 'nitecore-hc65-uhe', 'nitecore-edc25', 'nitecore-nu33', 'nitecore-lr70', 'wuben-a1', 'wuben-lightok-x1', 'wuben-a22', 'wuben-h1', 'wuben-e7', 'wuben-lightok-x2', 'wuben-c2', 'wuben-c3', 'wuben-e12r', 'wuben-f5', 'wuben-g5', 'wuben-x1-pro', 'wuben-x2-pro', 'wuben-h4', 'wuben-lightok-x0']);
@@ -279,12 +280,13 @@ const putTech = (group: TechGroupId, ids: string[]) => ids.forEach((i) => (itemT
 putTech('portable-power', [
   'ecoflow-delta-3-plus', 'ecoflow-river-3-plus', 'ecoflow-400w-portable-solar-panel',
   'jackery-explorer-1000-plus', 'bluetti-ac180', 'anker-solix-c1000x', 'anker-solix-c1000x-gen2', 'anker-solix-c2000-gen2', 'anker-solix-c300-dc-60w-kit', 'anker-solix-bp2000-gen2', 'goal-zero-yeti-1500',
-  'oupes-exodus-350', 'oupes-exodus-700', 'oupes-mega-1', 'oupes-mega-1-lite', 'oupes-mega-2-v2', 'oupes-guardian-6000-v2',
+  'oupes-exodus-350', 'oupes-exodus-700', 'oupes-mega-1', 'oupes-mega-1-lite', 'oupes-mega-2-v2',
   'oupes-exodus-700-100w-solar-kit', 'oupes-mega-1-240w-solar-kit', 'oupes-mega-2-v2-240w-solar-kit',
-  'oupes-b2-v2-extra-battery', 'oupes-240w-portable-solar-panel', 'oupes-100w-portable-solar-panel', 'oupes-ups-1200',
+  'oupes-b2-v2-extra-battery', 'oupes-240w-portable-solar-panel', 'oupes-100w-portable-solar-panel',
 ]);
+putTech('home-backup', ['anker-solix-f3800-plus', 'anker-solix-f3800-10c-backup-kit', 'bluetti-apex-300-home-integration-kit', 'oupes-guardian-6000-v2', 'oupes-ups-1200', 'anker-solix-f2000']);
 putTech('satcom', ['garmin-inreach-mini-2']);
-putTech('weather-radios', ['midland-wr400', 'midland-er310-crank-radio', 'eton-red-cross-frx2']);
+putTech('weather-radios', ['midland-wr400', 'midland-er310-crank-radio', 'eton-red-cross-frx2', 'eton-red-cross-journey-radio', 'midland-er310pro']);
 putTech('water-tech', ['grayl-geopress-24oz', 'lifestraw-family', 'sawyer-mini-water-filter', 'katadyn-befree-0-6l',
   'ispring-rcc7', 'ispring-rcc7ak', 'ispring-ro500', 'ispring-rcd100', 'ispring-wgb21b', 'ispring-wgb32b', 'ispring-sf2s', 'ispring-df1',
   'epic-pure-xp-pitcher', 'epic-nano-xp-pitcher', 'epic-smart-shield', 'epic-smart-shield-max', 'epic-og-ultimate-travel-bottle']);

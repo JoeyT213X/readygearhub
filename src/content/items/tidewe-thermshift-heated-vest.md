@@ -2,7 +2,7 @@
 name: "TideWe ThermShift heated vest"
 brand: "TideWe"
 lane: cold-weather-gear
-alsoIn: ["winter-storm-prep"]
+alsoIn: ["home-heating-backup", "winter-storm-prep"]
 tags: ["heated vest", "hunting apparel", "cold weather"]
 description: "A heated vest from TideWe, the ThermShift, sold for men and women as a low-profile mid layer with a battery pack."
 uses:

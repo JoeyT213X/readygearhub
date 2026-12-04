@@ -2,7 +2,7 @@
 name: "HotHands Hand Warmers"
 brand: "HotHands"
 lane: cold-weather-gear
-alsoIn: ["vehicle-emergency-kits", "winter-storm-prep"]
+alsoIn: ["home-heating-backup", "vehicle-emergency-kits", "winter-storm-prep"]
 tags: ["hand warmers", "disposable", "personal warmth"]
 description: "Single-use, air-activated hand warmers from HotHands (Kobayashi). The manufacturer says they provide up to 10 hours of continuous warmth for the hands."
 uses:

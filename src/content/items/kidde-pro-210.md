@@ -2,7 +2,7 @@
 name: "Kidde Pro 210 Fire Extinguisher"
 brand: "Kidde"
 lane: winter-storm-prep
-alsoIn: ["homestead-multi-purpose", "power-outage-kits"]
+alsoIn: ["home-heating-backup", "homestead-multi-purpose", "power-outage-kits"]
 tags: ["fire extinguisher", "abc", "home safety"]
 description: "A rechargeable multi-purpose fire extinguisher from Kidde, model Pro 210 (PRO-4MP-1). Kidde lists a UL rating of 2-A:10-B:C for fires involving wood, paper, textiles, flammable liquids, and electrical equipment."
 uses:

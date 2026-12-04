@@ -14,8 +14,8 @@ rank: 0
 featured: false
 season: ["all-season"]
 price: "$262"
-priceDate: "2026-12-01"
-verified: "2026-12-01"
+priceDate: "2026-12-04"
+verified: "2026-12-04"
 ---
 
 A one-time hardware purchase from COLABOX: an Android 14 media player with 4GB of memory and 64GB of storage, HDMI, Wi-Fi, and Ethernet. It is meant for everyday home entertainment when the power and network are on, not as a no-power outage game. The store says a remote, HDMI cable, and power adapter are included, with shipping from a U.S. warehouse. Apps you install are subject to each provider's terms. Check the official page for the current price and what is in the box.

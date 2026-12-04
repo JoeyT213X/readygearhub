@@ -2,7 +2,7 @@
 name: "SOL Emergency Blanket"
 brand: "SOL (Survive Outdoors Longer)"
 lane: vehicle-emergency-kits
-alsoIn: ["winter-storm-prep"]
+alsoIn: ["home-heating-backup", "winter-storm-prep"]
 tags: ["emergency blanket", "heat reflective", "compact"]
 description: "A small, heat-reflective emergency blanket for car kits, first aid kits, and go-bags."
 uses:

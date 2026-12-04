@@ -2,7 +2,7 @@
 name: "Kidde Plug-in Carbon Monoxide Detector with AA Battery Backup, COPD"
 brand: "Kidde"
 lane: home-backup-power-solar
-alsoIn: ["winter-storm-prep", "power-outage-kits"]
+alsoIn: ["home-heating-backup", "winter-storm-prep", "power-outage-kits"]
 tags: ["carbon monoxide", "alarm"]
 description: "A Kidde plug-in carbon monoxide detector with AA battery backup, so it can keep working if household power drops."
 uses:

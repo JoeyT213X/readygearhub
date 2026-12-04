@@ -15,7 +15,9 @@ affiliateUrl: ""
 rank: 0
 featured: false
 season: ["hurricane", "all-season"]
-verified: "2026-11-15"
+price: "$129.99"
+priceDate: "2026-12-04"
+verified: "2026-12-04"
 ---
 
 A pre-packed bag is a fast way to check 'go-bag' off the list; add your own medications, documents, and clothing. See ReadyWise's page for full contents.
