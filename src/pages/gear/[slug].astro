@@ -9,6 +9,7 @@ import { render } from 'astro:content';
 import { getItems, laneBySlug, outUrl, isAffiliate, programIdForItem, getGuides } from '../../lib/data';
 import { cardImageFor } from '../../data/card-image';
 import { honestPrice } from '../../lib/price';
+import { couponCodeFor, couponTermsFor } from '../../data/listing-actions';
 import Photo from '../../components/Photo.astro';
 import { photoForLane } from '../../data/images';
 export async function getStaticPaths() {
@@ -35,6 +36,8 @@ const schema = [
     { '@type': 'ListItem', position: 3, name: d.name, item: url } ] },
 ];
 const program = programIdForItem(item.id);
+const coupon = couponCodeFor({ programId: program });
+const couponTerms = couponTermsFor({ programId: program });
 const photo = cardImageFor(item);
 // A price shows only with its checked date; otherwise the page just points to the official page.
 const priceLine = d.price ? honestPrice(d.price, d.priceDate) : undefined;
@@ -70,6 +73,7 @@ const desc = `${d.description} See uses, lanes, and where to check the current p
       <h2>Why it's on the list</h2>
       <div class="prose"><Content /></div>
       {priceLine && <p class="price-line"><strong>Price:</strong> {priceLine}.{d.priceNote && ` ${d.priceNote}`}</p>}
+      {coupon && <p class="listing-code">Code: <strong>{coupon}</strong>{couponTerms ? ` — ${couponTerms}` : ''}</p>}
       {priceLine && <PriceNote />}
       <p class="fine">{priceLine ? 'The price above is what the maker listed on the date shown and can change.' : 'We only show a price when we have a dated one.'} We don't publish star ratings. Always check the manufacturer's page for current price, specs and safety instructions.{d.verified && ` Official link last checked ${d.verified}.`}</p>
     </div>
@@ -79,6 +83,7 @@ const desc = `${d.description} See uses, lanes, and where to check the current p
       <p><strong>Season:</strong> {d.season.join(', ')}</p>
       {d.tags.length > 0 && <ul class="chip-list">{d.tags.map((t) => <li><span class="pill">{t}</span></li>)}</ul>}
       <a class="btn small" href={outUrl(item)} target="_blank" rel={isAffiliate(item) ? 'sponsored nofollow noopener' : 'noopener'} data-program={isAffiliate(item) && program ? program : undefined}>Official product page ↗</a>
+      {coupon && <p class="listing-code">Code: <strong>{coupon}</strong>{couponTerms ? ` — ${couponTerms}` : ''}</p>}
     </aside>
   </section>
   {moreGuides.length > 0 && (

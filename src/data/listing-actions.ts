@@ -12,7 +12,7 @@
  *   - View deal: only where the data records a verified sale (a list/sale pair seen on the brand's own page).
  *   - See details: a tool, resource or official-page card.
  */
-import { PROGRAM_COUPON_CODES } from './partner-codes';
+import { PROGRAM_COUPON_CODES, PROGRAM_COUPON_TERMS } from './partner-codes';
 
 /** True when a URL is a site's front page (path is empty, "/", or a bare locale like /en-us/). */
 export function isStoreFront(url: string): boolean {
@@ -27,7 +27,7 @@ export function isStoreFront(url: string): boolean {
 
 export type CtaKind = 'listing' | 'inquire' | 'discount' | 'details';
 
-export type ListingAction = { label: string; code?: string; kind: CtaKind };
+export type ListingAction = { label: string; code?: string; terms?: string; kind: CtaKind };
 
 const PRICED_LABELS = ['Check listing', 'See details', 'Buy now', 'Visit site'];
 const UNPRICED_LABELS = ['Check listing', 'See details', 'Visit site'];
@@ -56,6 +56,12 @@ export function couponCodeFor(item: { programId?: string; couponCode?: string })
   return fromProgram || undefined;
 }
 
+export function couponTermsFor(item: { programId?: string; couponTerms?: string }): string | undefined {
+  if (item.couponTerms && item.couponTerms.trim()) return item.couponTerms.trim();
+  const fromProgram = PROGRAM_COUPON_TERMS[item.programId || ''];
+  return fromProgram || undefined;
+}
+
 export function listingAction(item: {
   id?: string;
   title?: string;
@@ -63,6 +69,7 @@ export function listingAction(item: {
   blurb?: string;
   programId?: string;
   couponCode?: string;
+  couponTerms?: string;
   ctaKind?: CtaKind;
   ctaLabel?: string;
   offerLabel?: string;
@@ -94,7 +101,7 @@ export function listingAction(item: {
   }
   const code = couponCodeFor(item);
   if (code) {
-    return { label: 'Buy with discount code', code, kind: 'discount' };
+    return { label: 'Buy with discount code', code, terms: couponTermsFor(item), kind: 'discount' };
   }
   // Official brand pages with no listed price (vehicles, shelters, build-to-order): plain "Visit site".
   if (item.kind === 'brand' && !priced) {

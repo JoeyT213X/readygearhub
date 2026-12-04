@@ -19,4 +19,10 @@ export const PROGRAM_COUPON_CODES: Record<string, string> = {
   allpowers: 'ALLPOWERS26',
   ispring: 'REFISPRING',
   'elephant-robotics': PARTNER_REF_CODE,
+  'epic-water-filters': 'GEARUP33',
+};
+
+/** Optional plain-language terms shown next to a checkout code. */
+export const PROGRAM_COUPON_TERMS: Record<string, string> = {
+  'epic-water-filters': '15% off a first order, one use per customer. Confirm terms at checkout.',
 };

@@ -3,12 +3,14 @@ import { laneBySlug, outUrl, isAffiliate, programIdForItem, getGuides, type Item
 import { isNoPpcProgram } from '../data/affiliates';
 import { cardImageFor } from '../data/card-image';
 import NameCover from './NameCover.astro';
-import { retailLabel } from '../data/listing-actions';
+import { retailLabel, couponCodeFor, couponTermsFor } from '../data/listing-actions';
 interface Props { item: Item; showRank?: boolean; showGuide?: boolean }
 const { item, showRank = false, showGuide = true } = Astro.props;
 const guide = showGuide ? (await getGuides()).find((g) => g.data.relatedItems.includes(item.id)) : undefined;
 const lane = laneBySlug(item.data.lane);
 const program = programIdForItem(item.id);
+const coupon = couponCodeFor({ programId: program });
+const couponTerms = couponTermsFor({ programId: program });
 const photo = cardImageFor(item);
 ---
 <article class="card item-card" data-no-ppc={isNoPpcProgram(program) ? '' : undefined}>
@@ -33,4 +35,5 @@ const photo = cardImageFor(item);
     <a class="btn small ghost" href={`/gear/${item.id}/`}>Details</a>
     <a class="btn small" href={outUrl(item)} target="_blank" rel={isAffiliate(item) ? 'sponsored nofollow noopener' : 'noopener'} aria-label={`${retailLabel(item.id, false)}: ${item.data.name}`} data-program={isAffiliate(item) && program ? program : undefined}>{retailLabel(item.id, false)} ↗</a>
   </div>
+  {coupon && <p class="listing-code">Code: <strong>{coupon}</strong>{couponTerms ? ` — ${couponTerms}` : ''}</p>}
 </article>
