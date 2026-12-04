@@ -10,3 +10,6 @@ node_modules
 packages/catalog/dist/
 
 __pycache__/
+
+# Staff-only Payhip listing checkout links — never publish or commit
+PAID-LISTING-LINKS.md

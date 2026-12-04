@@ -54,12 +54,12 @@ const plans = [
   },
 ];
 ---
-<Base title="Advertise on ReadyGearHub | Paid Directory Listings" description="Brands, outfitters, and stores can pay for a Standard, Featured, or Spotlight listing on ReadyGearHub. We review fit, then send a secure payment link or invoice to start.">
+<Base title="Advertise on ReadyGearHub | Paid Directory Listings" description="Brands, outfitters, and stores can apply for a Standard, Featured, or Spotlight listing on ReadyGearHub. We review fit within a couple of business days, then send a secure monthly checkout link to start.">
   <section class="page-hero">
     <div class="wrap">
       <p class="eyebrow">Paid listings</p>
       <h1>Put your gear where people are already getting ready.</h1>
-      <p class="lead">ReadyGearHub is a preparedness directory for storm, outage, and outdoor gear. Brands, outfitters, and stores pay for a listing — not a review, rating, or “best of” claim. We review fit first, then send a secure payment link or invoice to start.</p>
+      <p class="lead">ReadyGearHub is a preparedness directory for storm, outage, and outdoor gear. Brands, outfitters, and stores pay for a listing — not a review, rating, or “best of” claim. Apply with the form, we review fit within a couple of business days, and approved businesses get a secure monthly checkout link. The listing goes live after payment.</p>
       <p class="lead-ctas is-inline">
         <a class="btn" href="#plans">See listing plans</a>
         <a class="btn ghost light" href="#signup">Request a listing</a>
@@ -73,16 +73,20 @@ const plans = [
     </div>
     <ol class="listing-steps">
       <li>
-        <strong>Choose a plan and send the form.</strong>
+        <strong>Apply with the form.</strong>
         <span>Tell us your business, website, products, and which plan you want. This form does not take payment.</span>
       </li>
       <li>
         <strong>We review fit.</strong>
-        <span>We list gear that fits our lanes and has a real product page. If it isn’t a fit, we’ll say so and you won’t be charged.</span>
+        <span>We reply within a couple of business days. We list gear that fits our lanes and has a real product page. If it isn’t a fit, we’ll say so and you won’t be charged.</span>
       </li>
       <li>
-        <strong>Pay, then we publish.</strong>
-        <span>If approved, we email a secure payment link or invoice. The listing goes live after payment is received.</span>
+        <strong>You get a checkout link.</strong>
+        <span>Approved businesses receive a secure monthly Payhip checkout link by email — card or PayPal, cancel anytime.</span>
+      </li>
+      <li>
+        <strong>The listing goes live after payment.</strong>
+        <span>Once the first month is paid, we publish the listing for the plan you chose.</span>
       </li>
     </ol>
   </section>
@@ -108,14 +112,14 @@ const plans = [
         </article>
       ))}
     </div>
-    <p class="fine plan-note">Prices are per month and may change. We’ll confirm the amount and billing period on the payment link or invoice. Listings stay up for the period you pay for. Featured and Spotlight labels stay on the card for the whole run.</p>
+    <p class="fine plan-note">Secure checkout by Payhip — card or PayPal, cancel anytime. Checkout links are sent after we approve a request; they are not on this page. Prices are per month and may change. Listings stay up for the period you pay for. Featured and Spotlight labels stay on the card for the whole run.</p>
   </section>
 
   <section class="wrap section narrow" id="signup">
     <div class="section-head">
       <div>
         <h2>Request a listing</h2>
-        <p>No payment is taken on this page. After we review fit, we’ll email a secure payment link or invoice to start.</p>
+        <p>No payment is taken on this page. We review each request within a couple of business days. If it’s a fit, we’ll email a secure monthly checkout link (card or PayPal, cancel anytime).</p>
       </div>
     </div>
     <form name="get-featured" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="bot-field" class="form card">
@@ -136,7 +140,7 @@ const plans = [
         </select>
       </label>
       <button class="btn" type="submit">Send listing request</button>
-      <p class="fine">We review every request. If it’s a fit, you’ll get a payment link or invoice by email — not a charge on this form. OMEGA UCO SOLUTIONS, LLC · Walnut Grove, MS.</p>
+      <p class="fine">We review every request within a couple of business days. If it’s a fit, you’ll get a secure Payhip checkout link by email — not a charge on this form. OMEGA UCO SOLUTIONS, LLC · Walnut Grove, MS.</p>
     </form>
   </section>
 
@@ -147,7 +151,7 @@ const plans = [
     <div class="faq-list">
       <details open>
         <summary>Do I pay on this page?</summary>
-        <p>No. Send the request first. If your products fit our lanes and have a real product page, we’ll email a secure payment link or invoice. The listing goes live after payment is received.</p>
+        <p>No. Send the request first. We review fit within a couple of business days. If your products fit our lanes and have a real product page, we’ll email a secure monthly Payhip checkout link (card or PayPal, cancel anytime). The listing goes live after payment is received.</p>
       </details>
       <details>
         <summary>Will my listing be labeled?</summary>
@@ -163,7 +167,7 @@ const plans = [
       </details>
       <details>
         <summary>Can I change or cancel a plan?</summary>
-        <p>Yes. Email us before the next billing period and we’ll stop the renewal. A period already paid stays live until it ends.</p>
+        <p>Yes. You can cancel anytime from the Payhip checkout or by emailing us before the next billing period. A period already paid stays live until it ends.</p>
       </details>
     </div>
     <p class="fine">Featured and Spotlight placements are always labeled. We never publish fake reviews or ratings. Payment buys placement only.</p>
@@ -230,8 +234,11 @@ const plans = [
   }
   .listing-steps strong { display: block; margin-bottom: 4px; }
   .listing-steps span { color: var(--muted); font-size: .95rem; }
-  @media (min-width: 800px) {
-    .listing-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @media (min-width: 700px) {
+    .listing-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 1024px) {
+    .listing-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   }
 
   .plans {
