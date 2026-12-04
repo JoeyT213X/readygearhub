@@ -1,0 +1,104 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base
+  title="Help us design a free food journal | ReadyGearHub"
+  description="An optional short form for adults 18 and older who want to help design PatternPlate, a free food journal from Omega UCO Solutions. This is not medical advice."
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <h1>Help us design a free food journal</h1>
+      <p class="lead">If food ever seems to affect how you feel, or if you watch a food budget closely, we would like to hear from you. This short form is optional. You must be 18 or older.</p>
+    </div>
+  </section>
+  <section class="wrap section narrow">
+    <p>Omega UCO Solutions, the Mississippi company that runs ReadyGearHub, is building PatternPlate, a free phone journal. We plan to enter it in a National Institutes of Health challenge called NOURISH. The NIH does not endorse this project.</p>
+
+    <h2>Consent and privacy notice</h2>
+    <ul>
+      <li>This form is voluntary. You can stop at any time.</li>
+      <li>We collect your email so we can contact you, your first name if you give it, and your answers to the questions below.</li>
+      <li>We will use this information only to design PatternPlate for the NIH NOURISH challenge, and to invite people who opt in to a 20-minute interview or app test.</li>
+      <li>We will not sell or share your information.</li>
+      <li>To ask us to delete your information, email <a href="mailto:info@omegaucosolutions.com">info@omegaucosolutions.com</a>.</li>
+      <li>This is not medical advice. PatternPlate is a journal, not a medical device. It does not diagnose or treat disease.</li>
+      <li>You must be 18 or older to take part.</li>
+      <li>We are not offering payment or gifts for filling out this form.</li>
+    </ul>
+
+    <form name="nourish-interest" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="bot-field" class="form card">
+      <input type="hidden" name="form-name" value="nourish-interest" />
+      <p class="hidden"><label>Don't fill this out: <input name="bot-field" /></label></p>
+
+      <label>Email (required)
+        <input type="email" name="email" autocomplete="email" required />
+      </label>
+      <label>First name (optional)
+        <input type="text" name="name" autocomplete="given-name" />
+      </label>
+
+      <fieldset>
+        <legend>Do you have diet-related symptoms, or autoimmune or food-sensitivity concerns? (self-reported only; please do not include a diagnosis or medical details)</legend>
+        <label><input type="radio" name="diet_related_concerns" value="Yes" /> Yes</label>
+        <label><input type="radio" name="diet_related_concerns" value="No" /> No</label>
+        <label><input type="radio" name="diet_related_concerns" value="Prefer not to say" /> Prefer not to say</label>
+      </fieldset>
+
+      <fieldset>
+        <legend>How tight is your food budget?</legend>
+        <label><input type="radio" name="food_budget" value="Often tight" /> It is often tight</label>
+        <label><input type="radio" name="food_budget" value="Sometimes tight" /> It is sometimes tight</label>
+        <label><input type="radio" name="food_budget" value="Rarely tight" /> It is rarely tight</label>
+        <label><input type="radio" name="food_budget" value="Prefer not to say" /> Prefer not to say</label>
+      </fieldset>
+
+      <label>State (optional)
+        <input type="text" name="state" autocomplete="address-level1" maxlength="40" />
+      </label>
+
+      <fieldset>
+        <legend>Do you live in a rural area?</legend>
+        <label><input type="radio" name="rural_area" value="Yes" /> Yes</label>
+        <label><input type="radio" name="rural_area" value="No" /> No</label>
+        <label><input type="radio" name="rural_area" value="Not sure or prefer not to say" /> Not sure / prefer not to say</label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Preferred language</legend>
+        <label><input type="radio" name="preferred_language" value="English" /> English</label>
+        <label><input type="radio" name="preferred_language" value="Spanish" /> Spanish</label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Would you like to opt in for a 20-minute interview or app test, by phone or video?</legend>
+        <label><input type="radio" name="interview_or_app_test" value="Yes" /> Yes, you may invite me</label>
+        <label><input type="radio" name="interview_or_app_test" value="No" /> No, just this form is enough</label>
+      </fieldset>
+
+      <fieldset>
+        <legend>If yes, which do you prefer?</legend>
+        <label><input type="radio" name="interview_method" value="Phone" /> Phone</label>
+        <label><input type="radio" name="interview_method" value="Video" /> Video</label>
+        <label><input type="radio" name="interview_method" value="Either" /> Either is fine</label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Agreement (required)</legend>
+        <label>
+          <input type="checkbox" name="consent" value="I am 18 or older, and I have read the notice above." required />
+          I am 18 or older, and I have read the notice above.
+        </label>
+      </fieldset>
+
+      <button class="btn" type="submit">Submit the form</button>
+    </form>
+    <p>Questions, or to ask us to delete your information: <a href="mailto:info@omegaucosolutions.com">info@omegaucosolutions.com</a>.</p>
+  </section>
+</Base>
+
+<style>
+  .form fieldset { border: 0; margin: 0 0 1.1rem; padding: 0; }
+  .form legend { font-weight: 600; font-size: .95rem; margin: 0 0 .4rem; }
+  .form fieldset label { display: flex; align-items: flex-start; gap: .5rem; font-weight: 400; margin: .25rem 0; }
+  .form fieldset input { width: auto; }
+</style>
