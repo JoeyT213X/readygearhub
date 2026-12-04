@@ -2,42 +2,318 @@
 import RelatedLinks from '../components/RelatedLinks.astro';
 import Base from '../layouts/Base.astro';
 import lanes from '../data/lanes.json';
+
+const plans = [
+  {
+    id: 'standard',
+    name: 'Standard listing',
+    price: '$19',
+    period: 'per month',
+    blurb: 'A clear listing card in a category that fits your gear.',
+    featured: false,
+    badge: '',
+    perks: [
+      'One listing card in a fitting lane',
+      'Business name and a short description',
+      'A real product link to your official page',
+      'Reviewed for fit before it goes live',
+    ],
+    option: 'Standard listing — $19/month',
+  },
+  {
+    id: 'featured',
+    name: 'Featured',
+    price: '$49',
+    period: 'per month',
+    blurb: 'A labeled Featured card with a stronger spot in its category.',
+    featured: true,
+    badge: 'Most chosen',
+    perks: [
+      'Everything in Standard',
+      'A “Featured” label on the card',
+      'Higher placement in the relevant category',
+      'Eligible for the homepage Featured strip when a spot is open',
+    ],
+    option: 'Featured — $49/month',
+  },
+  {
+    id: 'spotlight',
+    name: 'Spotlight',
+    price: '$129',
+    period: 'per month',
+    blurb: 'The top spot in one category, plus a mention in our newsletter and Shorts.',
+    featured: false,
+    badge: 'Category sponsor',
+    perks: [
+      'Everything in Featured',
+      'Top spot on one chosen category page (limited inventory)',
+      'A mention in a seasonal newsletter when we cover that lane',
+      'Inclusion in a related YouTube Short when we cover that category',
+    ],
+    option: 'Spotlight — $129/month',
+  },
+];
 ---
-<Base title="List Your Business or Get Featured | ReadyGearHub" description="Outfitters, makers, and gear brands: request a free listing or register interest in a featured spot on ReadyGearHub's preparedness gear directory.">
-  <section class="page-hero"><div class="wrap"><h1>⭐ List your business or get featured</h1><p class="lead">Outfitters, local hardware and farm stores, makers, and gear brands: tell us about your products. Basic listings are free for gear that fits our lanes.</p></div></section>
-  <section class="wrap section narrow">
-    <div class="prose">
+<Base title="Advertise on ReadyGearHub | Paid Directory Listings" description="Brands, outfitters, and stores can pay for a Standard, Featured, or Spotlight listing on ReadyGearHub. We review fit, then send a secure payment link or invoice to start.">
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Paid listings</p>
+      <h1>Put your gear where people are already getting ready.</h1>
+      <p class="lead">ReadyGearHub is a preparedness directory for storm, outage, and outdoor gear. Brands, outfitters, and stores pay for a listing — not a review, rating, or “best of” claim. We review fit first, then send a secure payment link or invoice to start.</p>
+      <p class="lead-ctas is-inline">
+        <a class="btn" href="#plans">See listing plans</a>
+        <a class="btn ghost light" href="#signup">Request a listing</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="wrap section tight" id="how-it-works">
+    <div class="section-head">
       <h2>How it works</h2>
-      <ol>
-        <li>Fill out the interest form below. No payment is collected.</li>
-        <li>We review fit and quality. We list gear from businesses with real product pages.</li>
-        <li>When featured placements open, we'll reach out first to businesses on this list with options.</li>
-      </ol>
-      <p class="fine">Featured placements are always labeled "Featured." We never publish fake reviews or ratings.</p>
+    </div>
+    <ol class="listing-steps">
+      <li>
+        <strong>Choose a plan and send the form.</strong>
+        <span>Tell us your business, website, products, and which plan you want. This form does not take payment.</span>
+      </li>
+      <li>
+        <strong>We review fit.</strong>
+        <span>We list gear that fits our lanes and has a real product page. If it isn’t a fit, we’ll say so and you won’t be charged.</span>
+      </li>
+      <li>
+        <strong>Pay, then we publish.</strong>
+        <span>If approved, we email a secure payment link or invoice. The listing goes live after payment is received.</span>
+      </li>
+    </ol>
+  </section>
+
+  <section class="wrap section" id="plans">
+    <div class="section-head">
+      <div>
+        <h2>Listing plans</h2>
+        <p>Monthly prices for a new, focused directory. Featured and Spotlight placements are always labeled. Payment buys placement only.</p>
+      </div>
+    </div>
+    <div class="plans">
+      {plans.map((plan) => (
+        <article class:list={['card', 'plan', plan.featured && 'is-featured']} id={`plan-${plan.id}`}>
+          {plan.badge && <p class="plan-badge">{plan.badge}</p>}
+          <h3>{plan.name}</h3>
+          <p class="plan-price">{plan.price} <span>{plan.period}</span></p>
+          <p class="plan-blurb">{plan.blurb}</p>
+          <ul class="plan-perks">
+            {plan.perks.map((perk) => <li>{perk}</li>)}
+          </ul>
+          <p class="card-actions"><a class="btn" href={`#signup`} data-plan={plan.option}>Choose {plan.name}</a></p>
+        </article>
+      ))}
+    </div>
+    <p class="fine plan-note">Prices are per month and may change. We’ll confirm the amount and billing period on the payment link or invoice. Listings stay up for the period you pay for. Featured and Spotlight labels stay on the card for the whole run.</p>
+  </section>
+
+  <section class="wrap section narrow" id="signup">
+    <div class="section-head">
+      <div>
+        <h2>Request a listing</h2>
+        <p>No payment is taken on this page. After we review fit, we’ll email a secure payment link or invoice to start.</p>
+      </div>
     </div>
     <form name="get-featured" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="bot-field" class="form card">
       <input type="hidden" name="form-name" value="get-featured" />
       <p class="hidden"><label>Don't fill this out: <input name="bot-field" /></label></p>
       <label>Your name<input name="name" autocomplete="name" required /></label>
       <label>Business name<input name="business" autocomplete="organization" required /></label>
-      <label>Email<input type="email" name="email" autocomplete="email" required /></label>
-      <label>Website<input type="url" name="website" placeholder="https://" /></label>
+      <label>Contact email<input type="email" name="email" autocomplete="email" required /></label>
+      <label>Website<input type="url" name="website" placeholder="https://" autocomplete="url" required /></label>
+      <label>Products to list<textarea name="products" rows="5" required placeholder="What you sell, and a product page or two we can check."></textarea></label>
       <label>Best-fit lane
         <select name="lane">{lanes.map((l) => <option value={l.slug}>{l.name}</option>)}<option value="other">Other / new niche</option></select>
       </label>
-      <label>I'm interested in
-        <select name="interest"><option>Free basic listing</option><option>Featured placement (when available)</option><option>Both</option></select>
+      <label>Plan
+        <select name="tier" id="listing-tier" required>
+          <option value="" disabled selected>Choose a plan</option>
+          {plans.map((plan) => <option value={plan.option}>{plan.option}</option>)}
+        </select>
       </label>
-      <label>Tell us about your products<textarea name="message" rows="5"></textarea></label>
-      <button class="btn" type="submit">Send interest form</button>
+      <button class="btn" type="submit">Send listing request</button>
+      <p class="fine">We review every request. If it’s a fit, you’ll get a payment link or invoice by email — not a charge on this form. OMEGA UCO SOLUTIONS, LLC · Walnut Grove, MS.</p>
     </form>
   </section>
+
+  <section class="wrap section narrow" id="faq">
+    <div class="section-head">
+      <h2>Questions</h2>
+    </div>
+    <div class="faq-list">
+      <details open>
+        <summary>Do I pay on this page?</summary>
+        <p>No. Send the request first. If your products fit our lanes and have a real product page, we’ll email a secure payment link or invoice. The listing goes live after payment is received.</p>
+      </details>
+      <details>
+        <summary>Will my listing be labeled?</summary>
+        <p>Yes. Featured and Spotlight placements are always labeled “Featured” (Spotlight also notes the category sponsorship). We never hide a paid placement.</p>
+      </details>
+      <details>
+        <summary>Does payment buy a review or a better rating?</summary>
+        <p>No. We don’t publish fake reviews, star ratings, or testimonials, and payment does not buy a recommendation or a “best of” claim. “Trending” is about seasonal timing, not payment.</p>
+      </details>
+      <details>
+        <summary>What if my products aren’t a fit?</summary>
+        <p>We’ll tell you. You won’t be asked to pay, and we won’t list gear that doesn’t belong in our lanes or that lacks a real product page.</p>
+      </details>
+      <details>
+        <summary>Can I change or cancel a plan?</summary>
+        <p>Yes. Email us before the next billing period and we’ll stop the renewal. A period already paid stays live until it ends.</p>
+      </details>
+    </div>
+    <p class="fine">Featured and Spotlight placements are always labeled. We never publish fake reviews or ratings. Payment buys placement only.</p>
+  </section>
+
   <RelatedLinks links={[
     { href: "/gear/", icon: "📚", title: "Gear directory", text: "Hand-picked gear sorted into simple lanes." },
     { href: "/about/", icon: "ℹ️", title: "About ReadyGearHub", text: "How we choose listings and stay independent." },
-    { href: "/affiliate-disclosure/", icon: "🏷️", title: "Affiliate disclosure", text: "How affiliate links work on this site." },
+    { href: "/affiliate-disclosure/", icon: "🏷️", title: "Affiliate disclosure", text: "How affiliate links and paid listings work." },
     { href: "/contact/", icon: "💬", title: "Contact us", text: "Questions, corrections, or product suggestions." },
     { href: "/guides/", icon: "📘", title: "Guides & checklists", text: "Plain-English prep guides for storms, outages, and water." },
     { href: "/local/", icon: "📍", title: "Local resources", text: "Official emergency offices and outage maps by state." }
   ]} />
 </Base>
+
+<script is:inline>
+(function () {
+  var sel = document.getElementById('listing-tier');
+  if (!sel) return;
+  document.querySelectorAll('[data-plan]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var value = a.getAttribute('data-plan');
+      if (!value) return;
+      sel.value = value;
+    });
+  });
+})();
+</script>
+
+<style>
+  .listing-steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 14px;
+    grid-template-columns: 1fr;
+    counter-reset: step;
+  }
+  .listing-steps li {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 18px 18px 18px 64px;
+    position: relative;
+  }
+  .listing-steps li::before {
+    counter-increment: step;
+    content: counter(step);
+    position: absolute;
+    left: 16px;
+    top: 18px;
+    width: 32px;
+    height: 32px;
+    border-radius: 999px;
+    background: var(--navy);
+    color: #fff;
+    font-weight: 800;
+    font-size: .95rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .listing-steps strong { display: block; margin-bottom: 4px; }
+  .listing-steps span { color: var(--muted); font-size: .95rem; }
+  @media (min-width: 800px) {
+    .listing-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+
+  .plans {
+    display: grid;
+    gap: 18px;
+    grid-template-columns: 1fr;
+    align-items: stretch;
+  }
+  @media (min-width: 860px) {
+    .plans { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  .plan {
+    display: flex;
+    flex-direction: column;
+    padding: 22px 20px 20px;
+  }
+  .plan.is-featured {
+    border-color: var(--accent);
+    box-shadow: var(--shadow-lg);
+    background: linear-gradient(180deg, #fff 0%, var(--accent-soft) 140%);
+  }
+  .plan-badge {
+    display: inline-block;
+    align-self: flex-start;
+    margin: 0 0 8px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent-d);
+    font-size: .78rem;
+    font-weight: 800;
+    letter-spacing: .02em;
+    text-transform: uppercase;
+  }
+  .plan.is-featured .plan-badge {
+    background: var(--accent);
+    color: #fff;
+  }
+  .plan h3 { margin: 0; font-size: 1.25rem; }
+  .plan-price {
+    margin: 8px 0 0;
+    font-size: 2.15rem;
+    font-weight: 800;
+    letter-spacing: -.03em;
+    line-height: 1;
+    color: var(--ink);
+  }
+  .plan-price span {
+    font-size: .95rem;
+    font-weight: 600;
+    color: var(--muted);
+    letter-spacing: 0;
+  }
+  .plan-blurb { color: var(--muted); margin: 12px 0 0; }
+  .plan-perks {
+    list-style: none;
+    margin: 16px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+    flex: 1;
+  }
+  .plan-perks li {
+    padding-left: 1.4em;
+    position: relative;
+    font-size: .95rem;
+  }
+  .plan-perks li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: .45em;
+    width: .7em;
+    height: .7em;
+    border-radius: 50%;
+    background: var(--green);
+  }
+  .plan .card-actions { margin-top: 18px; }
+  .plan .card-actions .btn { width: 100%; }
+  .plan-note { margin: 16px 0 0; }
+
+  @media (max-width: 859px) {
+    .page-hero h1 { max-width: 16ch; }
+  }
+</style>
