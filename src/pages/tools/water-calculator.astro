@@ -48,13 +48,13 @@ const relatedLanes = (waterLine?.relatedLanes || [])
       </ul>
       <p>For a full printable kit list that uses the same water math, use the <a href="/tools/kit-builder/">emergency kit builder</a>.</p>
       {(relatedLanes.length > 0 || relatedItems.length > 0) && (
-        <>
+        <div data-no-ppc>
           <h2>Related listings already on this site</h2>
           <div class="related-lanes">
             {relatedLanes.map((l) => l && <a class="pill" href={`/${l.slug}/`}>{l.icon} {l.name}</a>)}
             {relatedItems.map((i) => i && <a class="pill" href={`/gear/${i.id}/`}>{i.data.name}</a>)}
           </div>
-        </>
+        </div>
       )}
     </div>
     <div class="no-print">

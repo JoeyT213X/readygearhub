@@ -1181,7 +1181,6 @@ export const prepperPicks: PrepperPick[] = [
     sourceName: 'FireKing',
     affiliateUrl: null,
     fallbackUrl: 'https://www.fireking.com/products/fireking-1-hour-fire-rated-safe-with-enhanced-security-electronic-lock-adjustable-shelves-6-sizes',
-    catalogId: 'fireking-1hr-safe',
     image: '/directory/photos/fireking-1hr-safe-960.webp',
     imageKind: 'photo',
     offerLabel: 'Fire-rated safe',
