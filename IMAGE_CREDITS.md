@@ -952,18 +952,23 @@ Self-hosted in `public/directory/photos/kings-camo-*-{480,960}.webp`, flattened 
 
 ## Holiday 2026 workshop art — December 5, 2026
 
-Self-hosted in `public/images/holiday/`. These seasonal banner illustrations were generated for ReadyGearHub on December 5, 2026 (America/Chicago) and re-encoded as WebP (no hotlinking, never upscaled). They dress the `/xmas-deals/` and `/xmas-treats/` heroes and section headers, and the home Christmas banner, while the holiday toggle is on. They are decorative scenes only: cheerful elves, Santa's reindeer, a snowman, gift boxes, holly, string lights and generic unbranded gear (a lantern, boots, a power station, a flashlight). They are not photographs of the products on the cards, they carry no real brand logos or readable labels, and they never replace a product photo. Product-card images stay the official or Amazon listing photos credited elsewhere on this page. The stock photographs in `public/images/photos/` are unchanged and are not AI-generated.
+Self-hosted in `public/images/holiday/`. These seasonal banner illustrations were generated for ReadyGearHub on December 5, 2026 (America/Chicago) and re-encoded as WebP (no hotlinking, never upscaled). They dress the `/xmas-deals/` and `/xmas-treats/` heroes and section headers, and the compact home Christmas strip, while the holiday toggle is on (through January 3, 2027; off from January 4, 2027 00:00 CT). They are decorative scenes only, packed with generic unbranded examples of the gear and gifts sold on each page: elves and reindeer with power stations, lanterns, flashlights, boots, radios, water bottles, knives, heated vests and solar panels on Deals; a snowman, overflowing stockings, cocoa, cozy socks, mugs, food gifts and small gadgets on Treats. They are not photographs of the products on the cards, they carry no real brand logos or readable labels, and they never replace a product photo. Product-card images stay the official or Amazon listing photos credited elsewhere on this page. The stock photographs in `public/images/photos/` are unchanged and are not AI-generated.
 
 | File | Scene |
 |---|---|
-| `hero-desktop-{800,1280}.webp` | Wide workshop hero: two elves and two reindeer in the snow, presenting a lantern, boots, a power station and a flashlight beside a sleigh of gifts. |
-| `hero-phone-{576,864}.webp` | Tall crop of the same workshop story, for phones. |
-| `section-elf-gifts-{720,1200}.webp` | An elf with gift boxes, holly, a flashlight and a lantern. |
-| `section-snowman-{720,1200}.webp` | A snowman in a Santa hat and scarf, with boots, gifts and lights. |
-| `section-reindeer-{720,1200}.webp` | A reindeer with a lantern, holly and gifts by a lit cabin. |
-| `section-elves-power-{720,1200}.webp` | Two elves in a workshop with a plain unbranded power station, a lantern and gifts. |
-| `section-stocking-{720,1200}.webp` | An elf hanging stockings under string lights, with hats, a flashlight and gifts. |
-| `section-treats-{720,1200}.webp` | A cocoa-and-cookies table with a Santa hat, honey, gifts and a snowman at the window. |
+| `hero-desktop-{800,1280}.webp` | Wide workshop hero: two elves and two reindeer in the snow, with a sleigh and workshop shelves packed with lanterns, flashlights, boots, a power station, a solar panel, a radio, tools, a heated vest and gifts. |
+| `hero-phone-{576,864}.webp` | Tall workshop hero for phones: elves, a reindeer and a sleigh surrounded by the same unbranded preparedness gear. |
+| `section-elf-gifts-{720,1200}.webp` | An elf with a flashlight and lantern, surrounded by gift boxes, a radio, a headlamp, a multitool, gloves and a water bottle. |
+| `section-snowman-{720,1200}.webp` | A snowman in a Santa hat, packed with a heated vest, boots, a lantern, a radio, a water bottle, a backpack and gifts. |
+| `section-reindeer-{720,1200}.webp` | A reindeer by a lit cabin, with power stations, a solar panel, a heated vest, boots, radios, lanterns and gifts. |
+| `section-elves-power-{720,1200}.webp` | Two workshop elves presenting a power station, with solar panels, batteries, lanterns, flashlights, a radio and gifts. |
+| `section-stocking-{720,1200}.webp` | An elf hanging stockings under string lights, with hats, a flashlight and gifts. (Earlier section art, kept on disk.) |
+| `section-treats-{720,1200}.webp` | A cocoa-and-cookies table with a Santa hat, honey, gifts and a snowman at the window. (Earlier section art, kept on disk.) |
+| `treats-hero-desktop-{800,1280}.webp` | Wide cozy hearth hero in forest green and gold: a snowman, stockings overflowing with socks and small gifts, cocoa, food-gift jars, slippers, a lantern and wrapped gifts. |
+| `treats-hero-phone-{576,864}.webp` | Tall hearth hero for phones: snowman, overflowing stockings, cocoa, plain gift tins, slippers and wrapped gifts. |
+| `section-stockings-{720,1200}.webp` | Four knit stockings overflowing with socks, mugs, walkie-talkies, treat packets and candy canes. |
+| `section-cocoa-{720,1200}.webp` | A packed food-gift table: cocoa, gingerbread, candy canes, honey, peppermint bark, tins and wrapped treats. |
+| `section-cozy-snowman-{720,1200}.webp` | A snowman by a cabin porch with a blanket, wool socks, slippers, beanies, cocoa, lanterns and gifts. |
 
 ## About page home screenshots — December 5, 2026
 

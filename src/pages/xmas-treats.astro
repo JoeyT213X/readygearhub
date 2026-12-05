@@ -5,16 +5,12 @@ import XmasPageHero from '../components/XmasPageHero.astro';
 import XmasSectionArt from '../components/XmasSectionArt.astro';
 import SectionHead from '../components/SectionHead.astro';
 import Disclosure from '../components/Disclosure.astro';
-import MailerLiteSignup from '../components/MailerLiteSignup.astro';
-import SourceCard from '../components/SourceCard.astro';
-import PriceNote from '../components/PriceNote.astro';
+import XmasShopCard from '../components/XmasShopCard.astro';
 import XmasButtons from '../components/XmasButtons.astro';
-import { getItems, site } from '../lib/data';
+import { getItems } from '../lib/data';
 import { buildFullCatalog } from '../data/full-catalog';
-import { mailerlite } from '../data/mailerlite';
 import {
   isHolidaySeason,
-  holidayShippingNote,
   xmasTreatSections,
   resolveHolidayPicks,
 } from '../data/holiday';
@@ -26,7 +22,7 @@ const sections = xmasTreatSections.map((section) => ({
 }));
 const holiday = isHolidaySeason();
 const title = 'Xmas Treats: stocking stuffers, food gifts, and cozy picks';
-const description = 'Christmas stocking stuffers, food gifts, and a few cozy items from ReadyGearHub partner stores and Amazon listings. Prices are dated when we have them, and they may change.';
+const description = 'A Christmas shop of stocking stuffers, food gifts, warm layers, and cozy items from ReadyGearHub partner stores and Amazon listings. Each price shows the date we checked it, and it may change.';
 const pageSchema = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
@@ -37,29 +33,26 @@ const pageSchema = {
   about: { '@type': 'Thing', name: 'Christmas stocking stuffers and food gifts' },
 };
 ---
-<Base title={title} description={description} pageClass="xmas-page" schema={pageSchema}>
+<Base title={title} description={description} pageClass="xmas-page xmas-page-treats" schema={pageSchema}>
   {holiday ? (
     <XmasPageHero
-      eyebrow="Stocking stuffers and small gifts"
+      theme="treats"
       title="Xmas Treats"
-      lead="Fun, useful small gifts: beanies and lights, food treats, wool socks, a camp mug, and a couple of cozy items. Every shop link is a live partner or Amazon listing."
+      lead="Stockings, sweets, and cozy gifts."
       crumbs={[{ label: 'Xmas Treats' }]}
     />
   ) : (
     <PageHero
-      eyebrow="Stocking stuffers and small gifts"
       title="Xmas Treats"
-      lead="Fun, useful small gifts: beanies and lights, food treats, wool socks, a camp mug, and a couple of cozy items. Every shop link is a live partner or Amazon listing."
+      lead="Stockings, sweets, and cozy gifts."
       crumbs={[{ label: 'Xmas Treats' }]}
     >
       <XmasButtons variant="hero" />
     </PageHero>
   )}
 
-  <section class="wrap section">
+  <section class="wrap section xmas-shop-top">
     <Disclosure />
-    <PriceNote />
-    <p class="fine">{holidayShippingNote}</p>
     <ul class="xmas-chips" aria-label="Jump to a gift type">
       {sections.map((s) => (
         <li><a href={`#${s.id}`}>{s.title}</a></li>
@@ -69,28 +62,13 @@ const pageSchema = {
   </section>
 
   {sections.map((section) => (
-    <section class="wrap section" id={section.id}>
+    <section class="wrap section xmas-shop-band" id={section.id}>
       {holiday
-        ? <XmasSectionArt art={section.art} title={section.title} intro={section.intro} />
-        : <SectionHead title={section.title} intro={section.intro} />}
-      <div class="grid shop-grid source-grid">
-        {section.picks.map((item) => <SourceCard item={item} />)}
+        ? <XmasSectionArt art={section.art} title={section.title} />
+        : <SectionHead title={section.title} />}
+      <div class="xmas-shop-grid">
+        {section.picks.map((item) => <XmasShopCard item={item} />)}
       </div>
     </section>
   ))}
-
-  {mailerlite.enabled && (
-    <section class="wrap section band-stone">
-      <MailerLiteSignup heading="Get seasonal reminders" intro="Occasional checklists and gear notes. Unsubscribe anytime." />
-    </section>
-  )}
-
-  <section class="wrap section tight prose">
-    <h2>A note on these picks</h2>
-    <p>
-      This is a short, hand-picked list of small gifts, not a ranking and not a claim about sales or nutrition.
-      Food items are ordinary shelf-stable groceries and camp meals; check the product page for ingredients, allergens, and current price.
-      Every outbound shop link on this page is a tracked partner or Amazon Associates link. {site.legalName} may earn a commission if you buy, at no extra cost to you.
-    </p>
-  </section>
 </Base>

@@ -6,24 +6,31 @@ interface Props {
   lead?: string;
   eyebrow?: string;
   crumbs?: Crumb[];
+  theme?: 'deals' | 'treats';
 }
-const { title, lead, eyebrow, crumbs = [] } = Astro.props;
+const { title, lead, eyebrow, crumbs = [], theme = 'deals' } = Astro.props;
+const deals = theme !== 'treats';
+const desktopBase = deals ? '/images/holiday/hero-desktop' : '/images/holiday/treats-hero-desktop';
+const phoneBase = deals ? '/images/holiday/hero-phone' : '/images/holiday/treats-hero-phone';
+const alt = deals
+  ? "Cheerful elves and Santa's reindeer at a snowy workshop packed with unbranded gear: lanterns, flashlights, boots, a power station, a solar panel, a radio, a water-filter bottle, knives and a multitool, a heated vest, and a sleigh of gifts. Decorative scene only, no brand marks."
+  : 'A cozy green-and-gold Christmas hearth with a smiling snowman, knit stockings overflowing with socks, beanies and small gadgets, cocoa mugs, candy canes, gingerbread, food-gift tins, slippers by the fire and wrapped gifts. Decorative scene only, no brand marks.';
 ---
-<section class="xmas-shop-hero">
+<section class:list={['xmas-shop-hero', deals ? 'is-deals' : 'is-treats']}>
   <div class="xmas-shop-hero-media" aria-hidden="false">
     <picture>
       <source
         media="(min-width: 700px)"
-        srcset="/images/holiday/hero-desktop-800.webp 800w, /images/holiday/hero-desktop-1280.webp 1280w"
+        srcset={`${desktopBase}-800.webp 800w, ${desktopBase}-1280.webp 1280w`}
         sizes="100vw"
       />
       <img
-        src="/images/holiday/hero-phone-864.webp"
-        srcset="/images/holiday/hero-phone-576.webp 576w, /images/holiday/hero-phone-864.webp 864w"
+        src={`${phoneBase}-864.webp`}
+        srcset={`${phoneBase}-576.webp 576w, ${phoneBase}-864.webp 864w`}
         sizes="100vw"
         width="864"
         height="1152"
-        alt="Cheerful elves and Santa's reindeer in a snowy workshop, presenting a lantern, winter boots, a power station and a flashlight beside a sleigh of gifts. The gear is generic and unbranded."
+        alt={alt}
         fetchpriority="high"
         decoding="async"
       />

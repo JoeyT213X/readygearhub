@@ -29,6 +29,13 @@ const catalog = {
       <p>If you also want a free 6-page printable PDF checklist to keep on the fridge, use the <a href="/winter-storm-ready-checklist/">Winter Storm Ready Checklist</a>.</p>
       <p class="card-actions"><a class="btn small ghost" href="/winter-storm-ready-checklist/">Get the free checklist</a></p>
     </aside>
+    <div class="no-print">
+      <MailerLiteSignup
+        variant="card"
+        heading="Like a gentle nudge to refresh your kit?"
+        intro="Leave your email for our free printable Winter Storm Ready Checklist, plus an occasional seasonal reminder to swap water, check batteries, and update your list before storm season."
+      />
+    </div>
     <form class="card form no-print" id="kit-form" onsubmit="return false;">
       <div class="tool-toolbar cols-2" style="margin:0">
         <label>People in the household (including infants and children)
@@ -51,13 +58,6 @@ const catalog = {
       </div>
     </form>
     <div id="kit-output" class="prose" style="max-width:none;margin-top:22px"></div>
-    <div class="no-print">
-      <MailerLiteSignup
-        variant="card"
-        heading="Like a gentle nudge to refresh your kit?"
-        intro="Leave your email for our free printable Winter Storm Ready Checklist, plus an occasional seasonal reminder to swap water, check batteries, and update your list before storm season."
-      />
-    </div>
   </section>
 </Base>
 <script define:vars={{ catalog }}>

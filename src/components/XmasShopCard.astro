@@ -1,0 +1,54 @@
+---
+import type { CatalogItem } from '../data/full-catalog';
+import { productPhotoFor, photoBackdropClass } from '../data/product-photos';
+import { listingAction } from '../data/listing-actions';
+import { honestPriceFromLabel } from '../lib/price';
+import { shortHolidayName } from '../data/holiday';
+
+interface Props { item: CatalogItem }
+const { item } = Astro.props;
+const product = productPhotoFor(item);
+const realImage = item.image && !item.image.endsWith('.svg') && !item.image.startsWith('/images/photos/') ? item.image : undefined;
+const photo = product ?? (realImage && item.imageKind === 'photo' ? { src: realImage, srcset: undefined as string | undefined, alt: item.title } : undefined);
+const priceText = honestPriceFromLabel(item.priceLabel) ?? (item.priceLabel === 'See price' || item.priceLabel.includes('$') ? 'Price on the store page' : item.priceLabel);
+const ctaHref = item.href;
+const ctaInternal = ctaHref.startsWith('/');
+const ctaRel = ctaInternal ? undefined : (item.rel || undefined);
+const action = listingAction(item);
+const name = shortHolidayName(item);
+const backdrop = product || (realImage && item.imageKind === 'photo') ? photoBackdropClass(item) : '';
+---
+<article
+  id={item.id}
+  class:list={['xmas-shop-card', backdrop, product?.concept && 'is-concept']}
+  data-program={item.affiliate && item.programId ? item.programId : undefined}
+  data-no-ppc={item.hideOnPaid ? '' : undefined}
+>
+  <a class="xmas-shop-cover" href={ctaHref} aria-label={name} tabindex="-1" target={ctaInternal ? undefined : '_blank'} rel={ctaRel}>
+    {photo ? (
+      <img
+        src={photo.src}
+        srcset={'srcset' in photo && photo.srcset ? photo.srcset : undefined}
+        sizes="(min-width: 1200px) 18vw, (min-width: 800px) 22vw, 46vw"
+        alt={photo.alt}
+        width="480"
+        height="480"
+        loading="lazy"
+        decoding="async"
+      />
+    ) : (
+      <span class="xmas-shop-missing">{name}</span>
+    )}
+  </a>
+  <h3><a href={ctaHref} target={ctaInternal ? undefined : '_blank'} rel={ctaRel}>{name}</a></h3>
+  <p class="xmas-shop-price">{priceText}</p>
+  <a
+    class="btn xmas-shop-btn"
+    href={ctaHref}
+    target={ctaInternal ? undefined : '_blank'}
+    rel={ctaRel}
+    aria-label={`Shop it: ${name}`}
+    data-program={item.affiliate && item.programId ? item.programId : undefined}
+  >Shop it{ctaInternal ? '' : ' ↗'}</a>
+  {action.code && <p class="listing-code">Code: <strong>{action.code}</strong>{action.terms ? ` — ${action.terms}` : ''}</p>}
+</article>

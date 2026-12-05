@@ -12,6 +12,10 @@ import { photoForLane } from '../data/images';
 import { CALCULATORS } from '../lib/app-config';
 import WinterDealsCallout from '../components/WinterDealsCallout.astro';
 import { isWinterDealLane } from '../data/winter-deals';
+import MailerLiteSignup from '../components/MailerLiteSignup.astro';
+// Ad landing lane: show the email signup right under the hero and keep the picks button count-free
+// (paid sessions hide partner cards, so a fixed count would be wrong).
+const adLane = Astro.props.lane.slug === 'home-heating-backup';
 export async function getStaticPaths() {
   return lanes.map((lane) => ({ params: { lane: lane.slug }, props: { lane } }));
 }
@@ -51,14 +55,24 @@ const schema = [
     { '@type': 'ListItem', position: 2, name: lane.name, item: new URL(`/${lane.slug}/`, Astro.site).href } ] },
 ];
 ---
-<Base title={`${lane.title} | ReadyGearHub`} description={`${lane.summary} ${items.length} hand-picked items from trusted brands.`} schema={schema}>
+<Base footerSignup={!adLane} title={`${lane.title} | ReadyGearHub`} description={`${lane.summary} ${items.length} hand-picked items from trusted brands.`} schema={schema}>
   <PageHero title={`${lane.icon} ${lane.name}`} lead={lane.intro} photo={photoForLane(lane.slug)} crumbs={[{ href: '/gear/', label: 'Gear' }, { label: lane.name }]}>
     <div class="hero-actions">
-      <a class="btn" href="#picks">{lane.slug === 'home-heating-backup' ? 'See the picks' : `See ${items.length} picks`}</a>
+      <a class="btn" href="#picks">{adLane ? 'See the picks' : `See ${items.length} picks`}</a>
       {guides[0] && <a class="btn ghost light" href={`/guides/${guides[0].id}/`}>Read: {guides[0].data.title.replace(/\s*[:(].*$/, '')}</a>}
     </div>
     <CategoryShort path={`/${lane.slug}/`} />
   </PageHero>
+  {adLane && (
+    <section class="wrap section tight">
+      <MailerLiteSignup
+        variant="card"
+        heading="Get the free winter storm checklist"
+        intro="Enter your email and the printable checklist opens on the next page, including what to do during an outage."
+        perks={['The 6-page printable checklist, right away', 'An occasional seasonal reminder, never daily', 'One-click unsubscribe']}
+      />
+    </section>
+  )}
   {isWinterDealLane(lane.slug) && (
     <section class="wrap section tight">
       <WinterDealsCallout />

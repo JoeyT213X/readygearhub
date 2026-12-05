@@ -38,6 +38,13 @@ const relatedLanes = (waterLine?.relatedLanes || [])
       <p class="stat" id="water-gallons">—</p>
       <p class="fine" id="water-detail"></p>
     </div>
+    <div class="no-print">
+      <MailerLiteSignup
+        variant="card"
+        heading="Want an occasional reminder to check your water stores?"
+        intro="Leave your email for a calm seasonal nudge to rotate stored water and review your household plan. Unsubscribe anytime."
+      />
+    </div>
     <div class="prose">
       <h2>What Ready.gov states</h2>
       <ul>
@@ -56,13 +63,6 @@ const relatedLanes = (waterLine?.relatedLanes || [])
           </div>
         </div>
       )}
-    </div>
-    <div class="no-print">
-      <MailerLiteSignup
-        variant="card"
-        heading="Want an occasional reminder to check your water stores?"
-        intro="Leave your email for a calm seasonal nudge to rotate stored water and review your household plan. Unsubscribe anytime."
-      />
     </div>
   </section>
 </Base>

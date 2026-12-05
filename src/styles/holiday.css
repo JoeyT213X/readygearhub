@@ -656,3 +656,226 @@ body.season-xmas.xmas-page .site-footer {
 @media (prefers-reduced-motion: reduce) {
   .season-xmas .about-home-cta::before { box-shadow: 0 0 10px rgba(212, 160, 23, .3); }
 }
+
+/* ---- v3 dense shop: Deals (red gift shop) vs Treats (green & gold) ---- */
+
+body.season-xmas.xmas-page-deals {
+  background-color: #f8e9e4;
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(143, 29, 34, .14) 1.15px, transparent 1.45px),
+    repeating-linear-gradient(90deg, rgba(143, 29, 34, .07) 0 11px, transparent 11px 22px),
+    repeating-linear-gradient(0deg, rgba(212, 160, 23, .06) 0 11px, transparent 11px 22px);
+  background-size: 22px 22px, 22px 22px, 22px 22px;
+}
+body.season-xmas.xmas-page-treats {
+  background-color: #eef5ee;
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(47, 107, 79, .14) 1.15px, transparent 1.45px),
+    repeating-linear-gradient(90deg, rgba(47, 107, 79, .07) 0 11px, transparent 11px 22px),
+    repeating-linear-gradient(0deg, rgba(212, 160, 23, .07) 0 11px, transparent 11px 22px);
+  background-size: 22px 22px, 22px 22px, 22px 22px;
+}
+
+.xmas-page-deals .xmas-shop-hero-card {
+  box-shadow: 0 10px 28px rgba(8, 20, 30, .28), inset 0 0 0 3px rgba(143, 29, 34, .22);
+}
+.xmas-page-treats .xmas-shop-hero-card {
+  box-shadow: 0 10px 28px rgba(8, 20, 30, .28), inset 0 0 0 3px rgba(47, 107, 79, .22);
+}
+.xmas-page-treats .xmas-shop-hero-card .eyebrow {
+  color: var(--xmas-green-d);
+  background: rgba(47, 107, 79, .1);
+  border-color: rgba(47, 107, 79, .3);
+}
+.xmas-page-treats .xmas-section-art {
+  border-top-color: var(--xmas-gold);
+  border-bottom-color: var(--xmas-green);
+}
+@media (min-width: 760px) {
+  .xmas-page-treats .xmas-section-art { border-color: var(--xmas-gold); }
+}
+.xmas-page-deals .xmas-shop-hero.is-deals .xmas-shop-hero-media img { object-position: center 18%; }
+@media (min-width: 700px) {
+  .xmas-page-deals .xmas-shop-hero.is-deals .xmas-shop-hero-media img { object-position: 72% 50%; }
+}
+.xmas-page-treats .xmas-shop-hero.is-treats .xmas-shop-hero-media img { object-position: center 42%; }
+@media (min-width: 700px) {
+  .xmas-page-treats .xmas-shop-hero.is-treats .xmas-shop-hero-media img { object-position: 58% 48%; }
+}
+
+/* One-line hero: keep the card compact so the scene stays visible. */
+.xmas-shop-hero-card .lead { margin-bottom: 0.75rem; }
+.xmas-shop-top { padding-top: 1rem; padding-bottom: 0.4rem; }
+.xmas-shop-band { padding-top: 0.8rem; }
+
+.xmas-shop-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+@media (min-width: 800px) {
+  .xmas-shop-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.85rem; }
+}
+@media (min-width: 1200px) {
+  .xmas-shop-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+
+.xmas-shop-card {
+  display: flex;
+  flex-direction: column;
+  background: #fffdf8;
+  border: 1px solid #e2d3b6;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 2px 0 #8f1d22, 0 8px 18px rgba(15, 42, 61, .08);
+  min-width: 0;
+}
+.xmas-page-treats .xmas-shop-card {
+  box-shadow: 0 2px 0 #2f6b4f, 0 8px 18px rgba(15, 42, 61, .08);
+}
+.xmas-shop-cover {
+  display: block;
+  aspect-ratio: 1 / 1;
+  background: #f4efe6;
+  overflow: hidden;
+  border-bottom: 3px solid transparent;
+  border-image: linear-gradient(90deg, var(--xmas-red) 0 40%, var(--xmas-gold) 40% 60%, var(--xmas-green) 60% 100%) 1;
+}
+.xmas-page-treats .xmas-shop-cover {
+  border-image: linear-gradient(90deg, var(--xmas-green) 0 40%, var(--xmas-gold) 40% 70%, var(--xmas-green-d) 70% 100%) 1;
+}
+.xmas-shop-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 8px;
+}
+.xmas-shop-card h3 {
+  margin: 0.55rem 0.7rem 0.15rem;
+  font-size: 0.88rem;
+  line-height: 1.25;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+.xmas-shop-card h3 a {
+  color: inherit;
+  text-decoration: none;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.xmas-shop-price {
+  margin: 0 0.7rem 0.45rem;
+  color: #3a4650;
+  font-size: 0.72rem;
+  line-height: 1.3;
+  font-weight: 600;
+}
+.xmas-shop-btn {
+  margin: auto 0.7rem 0.75rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: calc(100% - 1.4rem);
+  min-height: 2.45rem;
+  font-weight: 800;
+  font-size: 0.95rem;
+  background: var(--xmas-red);
+  border-color: #e0b64f;
+  color: #fff;
+}
+.xmas-shop-btn:hover { background: var(--xmas-red-d); color: #fff; }
+.xmas-page-treats .xmas-shop-btn {
+  background: var(--xmas-green);
+  border-color: #e0b64f;
+}
+.xmas-page-treats .xmas-shop-btn:hover { background: var(--xmas-green-d); }
+.xmas-shop-card .listing-code {
+  margin: -0.35rem 0.7rem 0.7rem;
+  font-size: 0.68rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  .xmas-shop-card { transition: none; }
+}
+
+
+/* ---- Site-wide seasonal accents (buttons, dividers, header/footer) ----
+   All gated by body.season-xmas. Home hero layout is unchanged:
+   these rules do not restyle .dx-cta or the home hero stack. */
+
+/* String-light hairline under the sticky header. */
+.season-xmas .site-header::after {
+  height: 5px;
+  background:
+    radial-gradient(circle at 6px 2px, #f5e27a 1.15px, transparent 1.35px),
+    radial-gradient(circle at 18px 3px, #e25555 1.15px, transparent 1.35px),
+    radial-gradient(circle at 30px 2px, #6fbf8a 1.15px, transparent 1.35px),
+    linear-gradient(90deg, var(--xmas-gold) 0%, var(--xmas-red) 42%, var(--xmas-green) 100%);
+  background-size: 36px 5px, 36px 5px, 36px 5px, 100% 5px;
+  background-repeat: repeat-x;
+}
+
+/* Matching string-light bar at the top of the footer. */
+.season-xmas .site-footer::before {
+  height: 5px;
+  background:
+    radial-gradient(circle at 6px 2px, #f5e27a 1.15px, transparent 1.35px),
+    radial-gradient(circle at 18px 3px, #e25555 1.15px, transparent 1.35px),
+    radial-gradient(circle at 30px 2px, #6fbf8a 1.15px, transparent 1.35px),
+    linear-gradient(90deg, var(--xmas-green) 0%, var(--xmas-gold) 50%, var(--xmas-red) 100%);
+  background-size: 36px 5px, 36px 5px, 36px 5px, 100% 5px;
+  background-repeat: repeat-x;
+}
+
+/* Solid primary CTAs: keep the usual orange fill for contrast and the
+   paid-session guard, and add a thin cream + gold ring with a holly-red
+   base. Ghost and light buttons on dark heroes are left alone. */
+body.season-xmas .btn:not(.ghost):not(.link) {
+  position: relative;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, .2) inset,
+    0 0 0 2px var(--xmas-cream),
+    0 0 0 3px var(--xmas-gold),
+    0 2px 0 var(--xmas-red-d),
+    0 8px 18px rgba(194, 65, 12, .26);
+}
+body.season-xmas .btn:not(.ghost):not(.link):hover,
+body.season-xmas .btn:not(.ghost):not(.link):focus-visible {
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, .2) inset,
+    0 0 0 2px var(--xmas-cream),
+    0 0 0 3px var(--xmas-gold),
+    0 2px 0 var(--xmas-green-d),
+    0 12px 24px rgba(194, 65, 12, .32);
+}
+
+/* Tiny snowflake on regular (not compact) solid CTAs. */
+body.season-xmas .btn:not(.ghost):not(.link):not(.small)::before {
+  content: "❄";
+  font-size: 0.78em;
+  line-height: 1;
+  color: #fff8e7;
+  opacity: 0.95;
+  text-shadow: 0 0 4px rgba(212, 160, 23, .55);
+}
+
+/* Subtle gold / red / green rule on in-page section headings, not the home hero. */
+body.season-xmas main > .section > h2::after {
+  content: "";
+  display: block;
+  width: 48px;
+  height: 4px;
+  border-radius: 4px;
+  margin-top: 10px;
+  background: linear-gradient(90deg, var(--xmas-red) 0 32%, var(--xmas-gold) 32% 58%, var(--xmas-green) 58% 100%);
+}
+body.season-xmas .dir-section > h2::after {
+  background: linear-gradient(90deg, var(--xmas-red) 0 32%, var(--xmas-gold) 32% 58%, var(--xmas-green) 58% 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.season-xmas .btn:not(.ghost):not(.link) {
+    transition: none;
+  }
+}
