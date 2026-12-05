@@ -25,6 +25,13 @@ import MailerLiteSignup from '../../components/MailerLiteSignup.astro';
       </div>
     </form>
     <p class="fine">The start time is saved in this browser only so you can come back to the countdown.</p>
+    <div class="no-print" style="margin-top:22px">
+      <MailerLiteSignup
+        variant="card"
+        heading="Get the free winter storm checklist"
+        intro="A printable checklist, plus the fridge and freezer times on one page for the cabinet door. A few calm seasonal reminders, never daily. Unsubscribe anytime."
+      />
+    </div>
     <div class="timer-grid">
       <article class="card timer-card" id="timer-fridge">
         <h2>Refrigerator</h2>
@@ -44,13 +51,6 @@ import MailerLiteSignup from '../../components/MailerLiteSignup.astro';
         <p class="time">—</p>
         <p class="timer-state fine"></p>
       </article>
-    </div>
-    <div class="no-print" style="margin-top:22px">
-      <MailerLiteSignup
-        variant="card"
-        heading="Get the free winter storm checklist"
-        intro="A printable checklist, plus the fridge and freezer times on one page for the cabinet door. A few calm seasonal reminders, never daily. Unsubscribe anytime."
-      />
     </div>
     <aside class="card" style="margin-top:22px">
       <h2>Log actual temperatures with Cold Hold</h2>
