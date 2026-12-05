@@ -8,6 +8,8 @@ export type HeroTheme = 'deals' | 'treats';
 export interface HeroSpot {
   id: string;
   kind: 'pin' | 'chip';
+  /** one-word always-visible name under a pin (e.g. Lantern). Omit on chips. */
+  label?: string;
   p?: [number, number];
   d?: [number, number];
   /** chip width in px (max) */
@@ -34,20 +36,20 @@ export const heroSpots: Record<HeroTheme, HeroSpotSet> = {
     ],
     spots: [
       // b: cabin, top right
-      { id: 'wuben-f5', kind: 'pin', p: [0.73, 0.15], d: [0.83, 0.4] },
+      { id: 'wuben-f5', kind: 'pin', label: 'Light', p: [0.73, 0.15], d: [0.83, 0.4] },
       // c: down the right edge (flashlight in the gift pile, then the vest)
-      { id: 'nitecore-edc25', kind: 'pin', p: [0.82, 0.34], d: [0.92, 0.65] },
-      { id: 'tidewe-thermcore-heated-vest', kind: 'pin', p: [0.71, 0.46], d: [0.9, 0.52] },
+      { id: 'nitecore-edc25', kind: 'pin', label: 'Flashlight', p: [0.82, 0.34], d: [0.92, 0.65] },
+      { id: 'tidewe-thermcore-heated-vest', kind: 'pin', label: 'Vest', p: [0.71, 0.46], d: [0.9, 0.52] },
       // f: lower right, the boots
-      { id: 'bogs-snow-shell-cosmic-forest', kind: 'pin', p: [0.84, 0.6], d: [0.66, 0.62] },
+      { id: 'bogs-snow-shell-cosmic-forest', kind: 'pin', label: 'Boots', p: [0.84, 0.6], d: [0.66, 0.62] },
       // e: the power station
-      { id: 'bluetti-ac180', kind: 'pin', p: [0.44, 0.5], d: [0.52, 0.8] },
+      { id: 'bluetti-ac180', kind: 'pin', label: 'Power', p: [0.44, 0.5], d: [0.52, 0.8] },
       // d: the lantern, lower left
-      { id: 'nitecore-lr70', kind: 'pin', p: [0.16, 0.6], d: [0.81, 0.86] },
+      { id: 'nitecore-lr70', kind: 'pin', label: 'Lantern', p: [0.155, 0.575], d: [0.81, 0.86] },
       // g: three across the bottom
-      { id: 'wuben-c3', kind: 'pin', p: [0.47, 0.665], d: [0.67, 0.93] },
-      { id: 'nitecore-hc65-uhe', kind: 'pin', p: [0.59, 0.66], d: [0.74, 0.77] },
-      { id: 'nitecore-nu33', kind: 'pin', p: [0.76, 0.69], d: [0.62, 0.84] },
+      { id: 'wuben-c3', kind: 'pin', label: 'Flashlight', p: [0.385, 0.60], d: [0.67, 0.93] },
+      { id: 'nitecore-hc65-uhe', kind: 'pin', label: 'Headlamp', p: [0.585, 0.63], d: [0.74, 0.77] },
+      { id: 'nitecore-nu33', kind: 'pin', label: 'Headlamp', p: [0.78, 0.655], d: [0.62, 0.84] },
     ],
   },
   treats: {
@@ -62,15 +64,15 @@ export const heroSpots: Record<HeroTheme, HeroSpotSet> = {
     ],
     spots: [
       // a: top-left garland / window
-      { id: 'kings-camo-blaze-beanie', kind: 'pin', p: [0.22, 0.14], d: [0.88, 0.3] },
+      { id: 'kings-camo-blaze-beanie', kind: 'pin', label: 'Beanie', p: [0.22, 0.14], d: [0.88, 0.3] },
       // b: top-right garland, where the flashlight peeks out of a stocking
-      { id: 'epic-og-ultimate-travel-bottle', kind: 'pin', p: [0.76, 0.1], d: [0.68, 0.6] },
+      { id: 'epic-og-ultimate-travel-bottle', kind: 'pin', label: 'Bottle', p: [0.76, 0.1], d: [0.68, 0.6] },
       // snowman's hat
-      { id: 'kings-camo-115-hat', kind: 'pin', p: [0.25, 0.235] },
+      { id: 'kings-camo-115-hat', kind: 'pin', label: 'Hat', p: [0.25, 0.235] },
       // c: wide band across the stockings
       { id: 'amz-b09l9d5jtf', kind: 'chip', p: [0.62, 0.285], d: [0.79, 0.46], w: 272 },
       // d: slippers by the fire
-      { id: 'amz-b0dbwxq7cp', kind: 'pin', p: [0.62, 0.535] },
+      { id: 'amz-b0dbwxq7cp', kind: 'pin', label: 'Socks', p: [0.54, 0.505] },
       // e: bottom strip, right of the cocoa mugs
       { id: 'amz-b084bs1r8k', kind: 'chip', p: [0.74, 0.64], d: [0.76, 0.71], w: 224 },
     ],

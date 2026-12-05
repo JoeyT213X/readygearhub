@@ -135,6 +135,28 @@
 }
 .hs-pin[open] .hs-dot::after { animation: none; opacity: 0; }
 
+/* one-word label under each pin; always visible, sits in the summary so it stays when the card is closed */
+.hs-pin summary { position: relative; }
+.hs-tag {
+  position: absolute;
+  top: calc(100% - 5px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 1px 6px 2px;
+  border-radius: 999px;
+  background: rgba(16, 12, 8, .78);
+  color: #fff6e0;
+  font-weight: 800;
+  font-size: 10px;
+  line-height: 1.25;
+  letter-spacing: .03em;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 0 0 1px rgba(246, 199, 68, .45), 0 2px 6px rgba(0, 0, 0, .4);
+  text-shadow: 0 1px 1px rgba(0, 0, 0, .45);
+}
+.hs-pin[open] .hs-tag { opacity: .35; }
+
 .hs-panel {
   position: absolute;
   width: 192px;

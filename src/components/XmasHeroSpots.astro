@@ -76,7 +76,10 @@ const vert = (y: number | undefined) => ((y ?? 0.5) < 0.45 ? 'd' : 'u');
       data-no-ppc={s.v.noPpc}
       style={`${pos(s)};--i:${s.i}`}
     >
-      <summary aria-label={`Show ${s.v.name}`}><span class="hs-dot"></span></summary>
+      <summary aria-label={`Show ${s.v.name}`}>
+        <span class="hs-dot"></span>
+        {s.label && <span class="hs-tag" aria-hidden="true">{s.label}</span>}
+      </summary>
       <div class="hs-panel">
         <a href={s.v.href} target={s.v.target} rel={s.v.rel} data-program={s.v.program}>
           <strong>{s.v.name}</strong>
