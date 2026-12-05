@@ -21,6 +21,7 @@ const sections = xmasTreatSections.map((section) => ({
   picks: resolveHolidayPicks(catalog, section.ids),
 }));
 const holiday = isHolidaySeason();
+const heroItems = Object.fromEntries(sections.flatMap((s) => s.picks).map((i) => [i.id, i]));
 const title = 'Xmas Treats: stocking stuffers, food gifts, and cozy picks';
 const description = 'A Christmas shop of stocking stuffers, food gifts, warm layers, and cozy items from ReadyGearHub partner stores and Amazon listings. Each price shows the date we checked it, and it may change.';
 const pageSchema = {
@@ -37,6 +38,7 @@ const pageSchema = {
   {holiday ? (
     <XmasPageHero
       theme="treats"
+      items={heroItems}
       title="Xmas Treats"
       lead="Stockings, sweets, and cozy gifts."
       crumbs={[{ label: 'Xmas Treats' }]}

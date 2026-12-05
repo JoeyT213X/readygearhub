@@ -879,3 +879,16 @@ body.season-xmas .dir-section > h2::after {
     transition: none;
   }
 }
+
+/* About page: keep the giant Xmas home button (and its ribbon ring) off the screen edges on phones */
+body.season-xmas .about-home-cta:not(.is-sticky) {
+  width: calc(100% - 44px);
+  max-width: 38rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+body.season-xmas .about-home-cta.is-sticky {
+  width: calc(100% - 28px);
+  margin-left: auto;
+  margin-right: auto;
+}

@@ -30,6 +30,9 @@ Delete these holiday-only files:
 
 - `src/data/holiday.ts`
 - `src/styles/holiday.css`
+- `src/styles/holiday-hero.css` (hero ad layer: pins, chips, ribbon ticker, snow, twinkle lights)
+- `src/data/holiday-spots.ts` (which products sit on which spot of the hero art)
+- `src/components/XmasHeroSpots.astro` (renders the pins / chips / ribbon)
 - `src/components/XmasButtons.astro`
 - `src/components/XmasHat.astro`
 - `src/components/XmasHomeBanner.astro`
@@ -52,9 +55,10 @@ Then remove the seasonal hooks from ordinary site files:
 - `src/pages/about.astro` — `isHolidaySeason` import and the holiday
   branch of the home button (Santa hat, lights, festive classes). Keep
   the About hero, SEO title, and the year-round plain home button.
-- `src/pages/xmas-deals.astro` and `src/pages/xmas-treats.astro` — either
-  keep them as plain gift lists (swap the holiday hero/cards for the
-  ordinary `PageHero` / listing cards) or retire the routes with
+- `src/pages/xmas-deals.astro` and `src/pages/xmas-treats.astro` — drop
+  the `heroItems` line and the `items={heroItems}` prop on `XmasPageHero`,
+  then either keep them as plain gift lists (swap the holiday hero/cards
+  for the ordinary `PageHero` / listing cards) or retire the routes with
   redirects if those URLs should go away.
 - `IMAGE_CREDITS.md` — the “Holiday 2026 workshop art” section.
 - `src/components/ShopBoard.astro` — the named `actions` and
@@ -62,5 +66,11 @@ Then remove the seasonal hooks from ordinary site files:
 
 `public/images/about/` is not holiday art. It is the year-round About
 page background (a screenshot of the home page) and should be kept.
+
+The hero ad layer needs nothing else: it is rendered only inside
+`XmasPageHero`, which only renders while `isHolidaySeason()` is true, so it
+disappears on Jan 4, 2027 with the rest. Its links are the same tracked
+affiliate links as the page cards and carry `data-program` / `data-no-ppc`,
+so the paid-session guard still hides no-PPC programs there.
 
 Rebuild and deploy after the cleanup.

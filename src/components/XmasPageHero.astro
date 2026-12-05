@@ -1,5 +1,8 @@
 ---
 import XmasButtons from './XmasButtons.astro';
+import XmasHeroSpots from './XmasHeroSpots.astro';
+import type { CatalogItem } from '../data/full-catalog';
+import '../styles/holiday-hero.css';
 interface Crumb { href?: string; label: string }
 interface Props {
   title: string;
@@ -7,8 +10,10 @@ interface Props {
   eyebrow?: string;
   crumbs?: Crumb[];
   theme?: 'deals' | 'treats';
+  /** items on the page, by id, for the shoppable hero spots */
+  items?: Record<string, CatalogItem>;
 }
-const { title, lead, eyebrow, crumbs = [], theme = 'deals' } = Astro.props;
+const { title, lead, eyebrow, crumbs = [], theme = 'deals', items } = Astro.props;
 const deals = theme !== 'treats';
 const desktopBase = deals ? '/images/holiday/hero-desktop' : '/images/holiday/treats-hero-desktop';
 const phoneBase = deals ? '/images/holiday/hero-phone' : '/images/holiday/treats-hero-phone';
@@ -36,6 +41,7 @@ const alt = deals
       />
     </picture>
   </div>
+  <div class="hs-snow" aria-hidden="true"></div>
   <div class="xmas-shop-hero-shade" aria-hidden="true"></div>
   <div class="wrap xmas-shop-hero-inner">
     {crumbs.length > 0 && (
@@ -54,4 +60,5 @@ const alt = deals
       <slot />
     </div>
   </div>
+  {items && <XmasHeroSpots theme={deals ? 'deals' : 'treats'} items={items} />}
 </section>

@@ -1,0 +1,103 @@
+---
+// HOLIDAY-ONLY (see HOLIDAY-REMOVAL.md). Tappable pins, ad chips and a ribbon ticker over the Xmas hero art.
+// Reuses each item's tracked href/rel and the data-program / data-no-ppc hooks the paid-session guard looks for.
+import type { CatalogItem } from '../data/full-catalog';
+import { honestPriceFromLabel } from '../lib/price';
+import { shortHolidayName } from '../data/holiday';
+import { heroSpots, type HeroTheme } from '../data/holiday-spots';
+
+interface Props { theme: HeroTheme; items: Record<string, CatalogItem> }
+const { theme, items } = Astro.props;
+const set = heroSpots[theme];
+
+function need(id: string): CatalogItem {
+  const it = items[id];
+  if (!it) throw new Error(`Hero spot "${id}" is not an item on the ${theme} page`);
+  return it;
+}
+function view(id: string) {
+  const item = need(id);
+  const internal = item.href.startsWith('/');
+  return {
+    id,
+    name: shortHolidayName(item),
+    price: honestPriceFromLabel(item.priceLabel) ?? 'Price on the store page',
+    href: item.href,
+    target: internal ? undefined : '_blank',
+    rel: internal ? undefined : (item.rel || 'noopener'),
+    program: item.affiliate && item.programId ? item.programId : undefined,
+    noPpc: item.hideOnPaid ? '' : undefined,
+  };
+}
+const ticker = set.ticker.map(view);
+const spots = set.spots.map((s, i) => ({ ...s, v: view(s.id), i }));
+const f = (n: number) => String(Math.round(n * 1000) / 1000);
+function pos(s: { p?: [number, number]; d?: [number, number] }) {
+  const parts: string[] = [];
+  if (s.p) parts.push(`--hpx:${f(s.p[0])};--hpy:${f(s.p[1])}`);
+  if (s.d) parts.push(`--hdx:${f(s.d[0])};--hdy:${f(s.d[1])}`);
+  return parts.join(';');
+}
+const side = (x: number | undefined) => ((x ?? 0.5) < 0.5 ? 'r' : 'l');
+const vert = (y: number | undefined) => ((y ?? 0.5) < 0.45 ? 'd' : 'u');
+---
+<div class={`hs-overlay is-${theme}`}>
+  <div class="hs-lights" aria-hidden="true"></div>
+  <div class="hs-ribbon" role="region" aria-label="Gift picks">
+    <span class="hs-ribbon-tag">Gift picks</span>
+    <div class="hs-track">
+      <ul class="hs-ticker">
+        {ticker.map((t) => (
+          <li data-program={t.program} data-no-ppc={t.noPpc}>
+            <a href={t.href} target={t.target} rel={t.rel} data-program={t.program}>
+              <b>{t.name}</b><i>{t.price}</i><span class="hs-go">Shop ›</span>
+            </a>
+          </li>
+        ))}
+        {ticker.map((t) => (
+          <li data-program={t.program} data-no-ppc={t.noPpc} aria-hidden="true">
+            <a href={t.href} target={t.target} rel={t.rel} data-program={t.program} tabindex="-1">
+              <b>{t.name}</b><i>{t.price}</i><span class="hs-go">Shop ›</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+  {spots.map((s) => s.kind === 'pin' ? (
+    <details
+      class="hs-item hs-pin"
+      name={`hs-${theme}`}
+      data-side={side(s.p?.[0] ?? s.d?.[0])}
+      data-v={vert(s.p?.[1] ?? s.d?.[1])}
+      data-np={s.p ? undefined : ''}
+      data-nd={s.d ? undefined : ''}
+      data-program={s.v.program}
+      data-no-ppc={s.v.noPpc}
+      style={`${pos(s)};--i:${s.i}`}
+    >
+      <summary aria-label={`Show ${s.v.name}`}><span class="hs-dot"></span></summary>
+      <div class="hs-panel">
+        <a href={s.v.href} target={s.v.target} rel={s.v.rel} data-program={s.v.program}>
+          <strong>{s.v.name}</strong>
+          <small>{s.v.price}</small>
+          <span class="hs-go">Shop ↗</span>
+        </a>
+      </div>
+    </details>
+  ) : (
+    <div
+      class="hs-item hs-chip"
+      data-np={s.p ? undefined : ''}
+      data-nd={s.d ? undefined : ''}
+      data-program={s.v.program}
+      data-no-ppc={s.v.noPpc}
+      style={`${pos(s)};--w:${s.w ?? 300}px`}
+    >
+      <a href={s.v.href} target={s.v.target} rel={s.v.rel} data-program={s.v.program} aria-label={`Shop ${s.v.name}`}>
+        <span class="hs-chip-text"><strong>{s.v.name}</strong><small>{s.v.price}</small></span>
+        <span class="hs-go">Shop ↗</span>
+      </a>
+    </div>
+  ))}
+</div>
