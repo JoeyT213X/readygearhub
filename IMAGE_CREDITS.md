@@ -932,3 +932,10 @@ Self-hosted in `public/directory/photos/{key}-{width}.webp`, flattened onto whit
 | `traxxas-x-maxx` | X-Maxx (77096-4) | https://traxxas.com/sites/default/files/images/products/77096-4.jpg | Official Traxxas product photo. Source 1,500×1,075. Largest self-hosted size 960 px. |
 | `traxxas-rustler-4x4-vxl-ultimate` | Rustler 4X4 VXL Ultimate (67097-4) | Official Traxxas catalog packshot `67096-4-Rustler-4X4-Ultimate-3qtr-Front-GRN`. The exact media-cache URL supplied for this model was not reachable from this machine (404). The catalog filename still uses 67096-4, which is the official green Ultimate packshot for this truck. | Official catalog photo. Source 1,500×1,050. Largest self-hosted size 960 px. |
 | `traxxas-2s-lipo-completer` | 2s LiPo Completer w/ EZ-Peak Charger (2992) | https://traxxas.com/sites/default/files/images/products/2992.jpg | Official Traxxas product photo. Source 600×430. Largest self-hosted size 480 px (not upscaled). |
+
+
+## Amazon product photos — December 4, 2026
+
+Self-hosted in `public/directory/photos/amz-<asin>-{480,960}.webp`, flattened onto a white square from the official Amazon listing image (`https://m.media-amazon.com/images/I/<id>.jpg`), never upscaled. Downloaded December 4, 2026 (America/Chicago). Used to illustrate the exact ASIN each card links to. Product names and logos belong to their owners. Amazon Associates terms restrict storing Amazon images long-term; consider swapping in brand-supplied photos later.
+
+The FireKing 1-hour fire-rated safe photo (`fireking-1hr-safe-{480,960}.webp`) is the official product image from fireking.com, downloaded December 4, 2026, not upscaled beyond the source.

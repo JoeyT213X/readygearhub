@@ -45,6 +45,8 @@ type EntryLike = { id: string; name: string; category?: string };
 
 /** Directory "official page" entries (brands, retailers, services) on /gear/ and /gear/tech/. */
 export function entryImageFor(e: EntryLike): CardImage | undefined {
+  const photo = productPhotoFor({ id: e.id });
+  if (photo) return { src: photo.src, srcset: photo.srcset, alt: photo.alt, representative: false, backdrop: photoBackdropClass({ id: e.id, title: e.name, category: e.category }) };
   const stock = stockCoverFor({ id: e.id, title: e.name, category: e.category, kind: 'product' });
   if (!stock) return undefined;
   return { src: stock.src, srcset: stock.srcset, alt: stock.alt, representative: true, backdrop: '' };

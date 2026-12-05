@@ -60,6 +60,9 @@ type AmazonSpec = {
   blurb: string;
   section: BackupPowerSectionId;
   alsoIn?: SourceCategoryId[];
+  price?: string;
+  priceDate?: string;
+  image?: string;
 };
 
 const AMAZON: AmazonSpec[] = [
@@ -131,6 +134,13 @@ const AMAZON: AmazonSpec[] = [
   { id: 'ecoflow-smart-home-panel-2', asin: 'B0D14H686R', brand: 'EcoFlow', title: 'EcoFlow Smart Home Panel 2', blurb: 'An EcoFlow Smart Home Panel 2, sold as a whole-home backup system hub. Have a licensed electrician install it and follow EcoFlow’s instructions for the system you own.', section: 'energy-reserve', alsoIn: ['power'] },
   { id: 'ecoflow-smart-home-panel-10', asin: 'B0HJZCWMCP', brand: 'EcoFlow', title: 'EcoFlow Smart Home Panel 10', blurb: 'An EcoFlow Smart Home Panel 10, a 120/240-volt 10-circuit sub-panel for home backup. Have a licensed electrician install it.', section: 'energy-reserve', alsoIn: ['power'] },
   { id: 'ecoflow-delta-3800-gen4', asin: 'B0HLVRNZDC', brand: 'EcoFlow', title: 'EcoFlow DELTA 3800 Gen4 Portable Power Station', blurb: 'An EcoFlow DELTA 3800 Gen4 portable Energy Reserve. The battery stays indoors. Confirm current capacity and output on the product page.', section: 'energy-reserve', alsoIn: ['power'] },
+
+  // Added Dec 4, 2026: fill the thin propane-tanks section and related adapters.
+  { id: 'amz-b07dvtcq22', asin: 'B07DVTCQ22', brand: 'Worthington', title: 'Worthington 16.4 oz disposable propane cylinder', blurb: 'A 16.4-ounce disposable propane cylinder, often used with camp stoves and 1-pound-style portable heaters. Store upright and outdoors, and follow the appliance maker’s fuel notes.', section: 'tanks', alsoIn: ['outdoor'], price: '$29.99', priceDate: '2026-12-04', image: '/directory/photos/amz-b07dvtcq22-960.webp' },
+  { id: 'amz-b00dmicfq4', asin: 'B00DMICFQ4', brand: 'Coleman', title: 'Coleman 16 oz propane cylinder, 12-pack', blurb: 'A 12-pack of Coleman 16-ounce disposable propane cylinders for camp stoves and listed 1-pound appliances. Store upright and outdoors.', section: 'tanks', alsoIn: ['outdoor'], price: '$124.99', priceDate: '2026-12-04', image: '/directory/photos/amz-b00dmicfq4-960.webp' },
+  { id: 'amz-b08khxtpwz', asin: 'B08KHXTPWZ', brand: 'Flame King', title: 'Flame King 1-pound refill adapter valve', blurb: 'A Flame King adapter valve for refilling 1-pound-style cylinders from a larger tank. Follow the maker’s safety notes; overfilling is dangerous.', section: 'hoses', alsoIn: ['outdoor'], price: '$21.19', priceDate: '2026-12-04', image: '/directory/photos/amz-b08khxtpwz-960.webp' },
+  { id: 'amz-b089xf38j6', asin: 'B089XF38J6', brand: 'Flame King', title: 'Flame King 20-pound to 1-pound brass adapter', blurb: 'A Flame King brass adapter for running a 1-pound-style appliance from a 20-pound cylinder. Match the fittings to your tank and appliance, and check for leaks with soapy water, not a flame.', section: 'hoses', alsoIn: ['outdoor'], price: '$13.52', priceDate: '2026-12-04', image: '/directory/photos/amz-b089xf38j6-960.webp' },
+  { id: 'amz-b08fl9wg2z', asin: 'B08FL9WG2Z', brand: 'Flame King', title: 'Flame King POL to QCC1 adapter', blurb: 'A Flame King adapter from a POL fitting to a QCC1 (Type 1) connection. Match the fittings to your tank and hose, and check for leaks with soapy water, not a flame.', section: 'hoses', alsoIn: ['outdoor'], price: '$19.99', priceDate: '2026-12-04', image: '/directory/photos/amz-b08fl9wg2z-960.webp' },
   { id: 'jackery-homepower-3600-plus', asin: 'B0FM8653F1', brand: 'Jackery', title: 'Jackery HomePower 3600 Plus Power Station', blurb: 'A Jackery HomePower 3600 Plus portable Energy Reserve. The battery stays indoors. Confirm current capacity and output on the product page.', section: 'energy-reserve', alsoIn: ['power'] },
 ];
 
@@ -172,9 +182,11 @@ function amazonItem(p: AmazonSpec): CatalogItem {
     category: 'backup-power',
     alsoIn: p.alsoIn,
     section: p.section,
-    image: sectionImage,
+    image: p.image || sectionImage,
     imageKind: 'photo',
-    priceLabel: 'See price',
+    priceLabel: p.price && p.priceDate
+      ? `${p.price} as of ${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][Number(p.priceDate.slice(5,7))-1]} ${Number(p.priceDate.slice(8,10))}, ${p.priceDate.slice(0,4)}`
+      : 'See price',
     offerLabel: 'On Amazon',
     ctaLabel: 'Check listing',
     ctaKind: 'listing',

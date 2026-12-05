@@ -14,6 +14,7 @@ import { doomsdayCrossList, doomsdayUsCrossIds } from './doomsday-prepper';
 import { highTicketCatalogItems } from './high-ticket';
 import { amazonCatalogItems } from './amazon-picks';
 import { stockCoverFor } from './stock-covers';
+import { fmtDate } from '../lib/price';
 import { sourceCategories } from './source-directory';
 import { backupPowerCatalogItems, BACKUP_POWER_ALSO_IN } from './backup-power';
 import { footwearCatalogItems } from './indestructible-shoes';
@@ -259,7 +260,9 @@ function fromGear(item: GearInput): CatalogItem {
     category: gearCat,
     alsoIn,
     image: undefined,
-    priceLabel: 'See price',
+    priceLabel: (item.data.price && fmtDate(item.data.priceDate) && /\$\s?\d/.test(item.data.price))
+      ? `${item.data.price} as of ${fmtDate(item.data.priceDate)}`
+      : 'See price',
     offerLabel: 'Gear listing',
     ctaLabel: 'Check current price',
     trending: item.data.rank > 0,
@@ -273,7 +276,9 @@ function fromGear(item: GearInput): CatalogItem {
 function fromDirectoryEntry(idKnown: Set<string>): CatalogItem[] {
   const out: CatalogItem[] = [];
   for (const raw of entries) {
-    if (SKIP_IDS.has(raw.id) || idKnown.has(raw.id)) continue;
+    // amz-* official directory entries exist only so /gear/tech/ can list them;
+    // the priced Amazon pick with the same id is added later.
+    if (SKIP_IDS.has(raw.id) || idKnown.has(raw.id) || raw.id.startsWith('amz-')) continue;
     const e = resolveEntry(raw);
     const isResource = e.type === 'Free resource' || !e.program;
     const group = catToGroup(e.category);
