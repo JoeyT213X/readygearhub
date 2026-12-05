@@ -448,6 +448,33 @@ function rehome(item: CatalogItem): CatalogItem {
   const extra = KEPT_ALSO_IN[item.id];
   if (extra) item = { ...item, alsoIn: [...new Set([...(item.alsoIn ?? []), ...extra])] };
   if (SHOWPIECE_IDS.has(item.id)) item = { ...item, showpiece: true };
+
+  const CAMO_APPAREL_SECTION: Record<string, string> = {
+    'kings-camo-112-hat': 'hats',
+    'kings-camo-115-hat': 'hats',
+    'kings-camo-bighorn-shirt-jacket': 'jackets',
+    'kings-camo-blaze-poly-hoodie': 'visibility',
+    'kings-camo-blaze-soft-shell-vest': 'visibility',
+    'kings-camo-camp-hoodie': 'jackets',
+    'kings-camo-classic-full-zip-hoodie': 'jackets',
+    'kings-camo-classic-pullover-hoodie': 'jackets',
+    'kings-camo-classic-long-sleeve-tee': 'jackets',
+    'kings-camo-classic-cargo-pant': 'pants',
+    'kings-camo-classic-bomber-jacket': 'jackets',
+    'kings-camo-cover-up-jacket': 'jackets',
+    'kings-camo-leather-patch-beanie': 'hats',
+    'kings-camo-blaze-beanie': 'visibility',
+    'kings-camo-hunter-quarter-zip': 'jackets',
+    'kings-camo-climatex-rain-jacket': 'rain',
+    'kings-camo-hunter-loft-jacket': 'jackets',
+    'kings-camo-hunter-pant-2': 'pants',
+    'kings-camo-hunter-hoodie': 'jackets'
+  };
+  const ap = CAMO_APPAREL_SECTION[item.id];
+  if (ap) {
+    const alsoIn = [...new Set([...(item.alsoIn ?? [])])].filter((c) => c !== 'outdoor-apparel' && c !== 'outdoor' && c !== 'more' && c !== item.category);
+    item = { ...item, category: 'outdoor-apparel', alsoIn, section: item.section ?? ap };
+  }
   const FOOTWEAR_SECTION: Record<string, string> = {
     'darn-tough-hiker-boot-full-cushion': 'socks',
   };

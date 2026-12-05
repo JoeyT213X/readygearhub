@@ -379,6 +379,27 @@ export const CARD_PHOTOS: Record<string, CardPhotoEntry> = {
   'amz-b00kolf1iq': { alt: "Flame King 10-pound steel propane cylinder with OPD", widths: [480, 960] },
   'amz-b00o3gvppq': { alt: "Flame King 20-pound propane tank with OPD and built-in gauge", widths: [480, 960] },
   'amz-b00026l1p0': { alt: "Manchester 20-pound grill propane tank", widths: [480, 960] },
+
+  // Dec 5, 2026 Kings Camo official product photos (self-hosted, no hotlinking).
+  'kings-camo-112-hat': { alt: "Kings Camo 112 embroidered logo hat", widths: [480, 960] },
+  'kings-camo-115-hat': { alt: "Kings Camo 115 embroidered logo hat", widths: [480, 960] },
+  'kings-camo-bighorn-shirt-jacket': { alt: "Kings Camo Bighorn shirt jacket", widths: [480, 960] },
+  'kings-camo-blaze-poly-hoodie': { alt: "Kings Camo blaze orange poly hoodie", widths: [480, 960] },
+  'kings-camo-blaze-soft-shell-vest': { alt: "Kings Camo blaze orange soft shell vest", widths: [480, 960] },
+  'kings-camo-camp-hoodie': { alt: "Kings Camo Camp hoodie", widths: [480, 960] },
+  'kings-camo-classic-full-zip-hoodie': { alt: "Kings Camo Classic Cotton full-zip hoodie in a Realtree pattern", widths: [480, 960] },
+  'kings-camo-classic-pullover-hoodie': { alt: "Kings Camo Classic Cotton pullover hoodie in Classic Camo", widths: [480, 960] },
+  'kings-camo-classic-long-sleeve-tee': { alt: "Kings Camo Classic Cotton long-sleeve tee in Classic Camo", widths: [480, 960] },
+  'kings-camo-classic-cargo-pant': { alt: "Kings Camo Classic Cotton six-pocket cargo pant", widths: [480, 960] },
+  'kings-camo-classic-bomber-jacket': { alt: "Kings Camo Classic insulated bomber jacket in a Realtree pattern", widths: [480, 960] },
+  'kings-camo-cover-up-jacket': { alt: "Kings Camo Cover Up jacket in the KC Ultra Snow pattern", widths: [480, 960] },
+  'kings-camo-leather-patch-beanie': { alt: "Kings Camo cuffed leather patch beanie", widths: [480, 960] },
+  'kings-camo-blaze-beanie': { alt: "Kings Camo heavy knit blaze-orange beanie", widths: [480, 960] },
+  'kings-camo-hunter-quarter-zip': { alt: "Kings Camo Hunter 1/4 zip in the XK7 pattern", widths: [480, 960] },
+  'kings-camo-climatex-rain-jacket': { alt: "Kings Camo Hunter Climatex rain jacket in the XK7 pattern", widths: [480, 960] },
+  'kings-camo-hunter-loft-jacket': { alt: "Kings Camo Hunter insulated loft jacket in black", widths: [480, 960] },
+  'kings-camo-hunter-pant-2': { alt: "Kings Camo Hunter pant 2.0 in the XK7 pattern", widths: [480, 960] },
+  'kings-camo-hunter-hoodie': { alt: "Kings Camo Hunter hoodie in the XK7 pattern", widths: [480, 960] },
 };
 
 /** Brand or shop cards that show one of that same brand's own product photos. Card id -> photo key. */

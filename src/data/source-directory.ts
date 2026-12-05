@@ -33,7 +33,8 @@ export type SourceCategoryId =
   | 'doomsday-prepper'
   | 'food'
   | 'backup-power'
-  | 'footwear';
+  | 'footwear'
+  | 'outdoor-apparel';
 
 export type SourceLinkLevel = 'product' | 'merchant' | 'own';
 
@@ -76,6 +77,14 @@ export const sourceCategories: SourceCategory[] = [
       { name: 'Energy Reserve home-backup', blurb: 'Home-backup Energy Reserves and the transfer kits made for them. These stay indoors; fuel generators still stay outside.' },
     ] },
   { id: 'footwear', slug: 'footwear', name: 'Footwear & Work Gear', short: 'Footwear', blurb: 'Work shoes, high-top boots, socks and foot-care extras from Indestructible Shoes. Good to have on hand for yard work, storm cleanup and long days on your feet. Safety claims are the maker\u2019s own; check each product page.', photo: 'gear-flatlay' },
+  { id: 'outdoor-apparel', slug: 'outdoor-camo-apparel', name: 'Outdoor & Camo Apparel', short: 'Camo Apparel', blurb: 'Outdoor, cold-weather and visibility clothing from Kings Camo, a U.S. maker. Hats, jackets, rain gear, pants and blaze-orange layers that help you stay visible in the field. Pattern names are colorways; confirm sizing and weather ratings on each product page.', metaDescription: 'Outdoor and cold-weather apparel from Kings Camo, including rain gear and blaze-orange visibility layers, linked to official product pages with approximate prices checked December 5, 2026.', photo: 'gear-flatlay',
+    subsections: [
+      { name: 'Hats & beanies', blurb: 'Everyday caps and cold-weather beanies.' },
+      { name: 'Jackets, hoodies & tops', blurb: 'Shirt jackets, hoodies, tees and insulated jackets for cool and cold days outdoors.' },
+      { name: 'Rain gear', blurb: 'Rain shells for wet outdoor work or travel. Confirm the weather rating on the product page.' },
+      { name: 'Pants', blurb: 'Cargo and outdoor pants for work and cool-weather days.' },
+      { name: 'Visibility (blaze orange)', blurb: 'Blaze-orange layers that help you stay visible in the field.' },
+    ] },
   { id: 'food', slug: 'food', name: 'Food & pantry', short: 'Food', blurb: 'Shelf-stable kits and pantry supplies from brands we already list, plus official shops.', photo: 'hero-pantry-cans' },
 ];
 
@@ -95,7 +104,7 @@ export type SourceGroup = {
 export const sourceGroups: SourceGroup[] = [
   { id: 'power-tech', name: 'Power & Tech', short: 'Power & Tech', blurb: 'Portable power, solar, everyday tech, and backup power for the house.', categories: ['power', 'tech', 'audio', 'backup-power'], photo: 'solar-rooftops' },
   { id: 'home-water', name: 'Home & Water', short: 'Home & Water', blurb: 'Drinking-water filters and home setups from approved partners.', categories: ['home', 'water'], photo: 'water-bottles' },
-  { id: 'outdoor-auto', name: 'Outdoor & Auto', short: 'Outdoor & Auto', blurb: 'Gear for the trail, the shop, and the road, plus official vehicle shops.', categories: ['outdoor', 'auto', 'tools', 'vehicles', 'footwear'], photo: 'lantern-dusk' },
+  { id: 'outdoor-auto', name: 'Outdoor & Auto', short: 'Outdoor & Auto', blurb: 'Gear for the trail, the shop, and the road, plus official vehicle shops.', categories: ['outdoor', 'auto', 'tools', 'vehicles', 'footwear', 'outdoor-apparel'], photo: 'lantern-dusk' },
   { id: 'safety-prep', name: 'Safety & Prep', short: 'Safety & Prep', blurb: 'Ready kits, food stores, shelters, and official security pages, described plainly.', categories: ['safety', 'fun', 'security', 'food', 'drones-robotics', 'doomsday-prepper'], photo: 'first-aid-kit-open' },
 ];
 

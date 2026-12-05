@@ -19,7 +19,7 @@
  * lead boxes stay hidden — no sponsored label, no tracking, no invented affiliate URLs.
  *
  * ppcAllowed: set `ppcAllowed: false` for partners that bar paid-search promotion
- * (currently Choice Home Warranty, REDI, Waterdrop Filter, TideWe, Bogs, and Amazon, whose Associates terms bar Amazon links in paid ads). FunnelGuards hides
+ * (currently Choice Home Warranty, REDI, Waterdrop Filter, TideWe, Bogs, Kings Camo, and Amazon, whose Associates terms bar Amazon links in paid ads). FunnelGuards hides
  * those cards and links during an rgh_paid_search session; they stay visible on
  * ordinary organic visits. Omit the field or set it true when paid search is allowed
  * under the site Paid Advertising Policy. Use isPpcAllowed(id) and isProgramLive(id).
@@ -725,6 +725,53 @@ export const programs: Program[] = [
     },
     note: 'Awin advertiser 78182, publisher 3160581, 10% commission, 30-day cookie, joined Nov 24, 2026. TideWe bans all PPC, including Google, Bing, and paid social, plus brand/TM+ bidding. Keep TideWe permanently off all paid-search landing pages and paid-ad sessions, alongside Choice Home Warranty, REDI, and Waterdrop. Only coupons issued through the affiliate program may be used. Linked from /winter-deals/, /gear/ (Warmth, Vehicle, Tools & Retailers), and the Full Source Directory outdoor tab.' },
 
+
+  { id: 'kings-camo', name: 'Kings Camo', network: 'Awin', status: 'approved', kind: 'product', ppcAllowed: false,
+    officialUrl: 'https://kingscamo.com/',
+    link: 'https://www.awin1.com/cread.php?awinmid=116187&awinaffid=3160581&ued={url}',
+    items: [
+      'kings-camo-112-hat',
+      'kings-camo-115-hat',
+      'kings-camo-bighorn-shirt-jacket',
+      'kings-camo-blaze-poly-hoodie',
+      'kings-camo-blaze-soft-shell-vest',
+      'kings-camo-camp-hoodie',
+      'kings-camo-classic-full-zip-hoodie',
+      'kings-camo-classic-pullover-hoodie',
+      'kings-camo-classic-long-sleeve-tee',
+      'kings-camo-classic-cargo-pant',
+      'kings-camo-classic-bomber-jacket',
+      'kings-camo-cover-up-jacket',
+      'kings-camo-leather-patch-beanie',
+      'kings-camo-blaze-beanie',
+      'kings-camo-hunter-quarter-zip',
+      'kings-camo-climatex-rain-jacket',
+      'kings-camo-hunter-loft-jacket',
+      'kings-camo-hunter-pant-2',
+      'kings-camo-hunter-hoodie',
+    ],
+    itemLinks: {
+      'kings-camo-112-hat': 'https://www.awin1.com/cread.php?awinmid=116187&awinaffid=3160581&ued=https%3A%2F%2Fkingscamo.com%2Fproducts%2F112-embroidered-logo-hat-1',
+      'kings-camo-115-hat': 'https://www.awin1.com/cread.php?awinmid=116187&awinaffid=3160581&ued=https%3A%2F%2Fkingscamo.com%2Fproducts%2Fembroidered-logo-hat',
+      'kings-camo-bighorn-shirt-jacket': 'https://www.awin1.com/cread.php?awinmid=116187&awinaffid=3160581&ued=https%3A%2F%2Fkingscamo.com%2Fproducts%2Fbighorn-shirt-jacket',
+      'kings-camo-blaze-poly-hoodie': 'https://www.awin1.com/cread.php?awinmid=116187&awinaffid=3160581&ued=https%3A%2F%2Fkingscamo.com%2Fproducts%2Fblaze-orange-poly-hoodie',
+      'kings-camo-blaze-soft-shell-vest': 'https://www.awin1.com/cread.php?awinmid=116187&awinaffid=3160581&ued=https%3A%2F%2Fkingscamo.com%2Fproducts%2Fblaze-orange-soft-shell-vest',
+      'kings-camo-camp-hoodie': 'https://www.awin1.com/cread.php?awinmid=116187&awinaffid=3160581&ued=https%3A%2F%2Fkingscamo.com%2Fproducts%2Fcamp-hoodie',
+      'kings-camo-classic-full-zip-hoodie': 'https://www.awin1.com/cread.php?awinmid=116187&awinaffid=3160581&ued=https%3A%2F%2Fkingscamo.com%2Fproducts%2Fclassic-cotton-full-zip-hoodie-4',
+      'kings-camo-classic-pullover-hoodie': 'https://www.awin1.com/cread.php?awinmid=116187&awinaffid=3160581&ued=https%3A%2F%2Fkingscamo.com%2Fproducts%2Fclassic-cotton-pullover-hoodie-6',
+      'kings-camo-classic-long-sleeve-tee': 'https://www.awin1.com/cread.php?awinmid=116187&awinaffid=3160581&ued=https%3A%2F%2Fkingscamo.com%2Fproducts%2Fclassic-cotton-long-sleeve-tee-6',
+      'kings-camo-classic-cargo-pant': 'https://www.awin1.com/cread.php?awinmid=116187&awinaffid=3160581&ued=https%3A%2F%2Fkingscamo.com%2Fproducts%2Fclassic-cotton-six-pocket-cargo-pant-6',
+      'kings-camo-classic-bomber-jacket': 'https://www.awin1.com/cread.php?awinmid=116187&awinaffid=3160581&ued=https%3A%2F%2Fkingscamo.com%2Fproducts%2Fclassic-insulated-bomber-jacket-4',
+      'kings-camo-cover-up-jacket': 'https://www.awin1.com/cread.php?awinmid=116187&awinaffid=3160581&ued=https%3A%2F%2Fkingscamo.com%2Fproducts%2Fcover-up-jacket',
+      'kings-camo-leather-patch-beanie': 'https://www.awin1.com/cread.php?awinmid=116187&awinaffid=3160581&ued=https%3A%2F%2Fkingscamo.com%2Fproducts%2Fcuffed-leather-patch-beanie',
+      'kings-camo-blaze-beanie': 'https://www.awin1.com/cread.php?awinmid=116187&awinaffid=3160581&ued=https%3A%2F%2Fkingscamo.com%2Fproducts%2Fheavy-knit-blaze-beanie',
+      'kings-camo-hunter-quarter-zip': 'https://www.awin1.com/cread.php?awinmid=116187&awinaffid=3160581&ued=https%3A%2F%2Fkingscamo.com%2Fproducts%2Fhunter-1-4-zip-4',
+      'kings-camo-climatex-rain-jacket': 'https://www.awin1.com/cread.php?awinmid=116187&awinaffid=3160581&ued=https%3A%2F%2Fkingscamo.com%2Fproducts%2Fclimatex-rain-jacket',
+      'kings-camo-hunter-loft-jacket': 'https://www.awin1.com/cread.php?awinmid=116187&awinaffid=3160581&ued=https%3A%2F%2Fkingscamo.com%2Fproducts%2Fhunter-insulated-loft-jacket-2',
+      'kings-camo-hunter-pant-2': 'https://www.awin1.com/cread.php?awinmid=116187&awinaffid=3160581&ued=https%3A%2F%2Fkingscamo.com%2Fproducts%2Fhunter-pant-2-0',
+      'kings-camo-hunter-hoodie': 'https://www.awin1.com/cread.php?awinmid=116187&awinaffid=3160581&ued=https%3A%2F%2Fkingscamo.com%2Fproducts%2Fhunter-hoodie-2',
+    },
+    note: 'Awin advertiser 116187, publisher 3160581, Joined Dec 5, 2026. 5% commission, 30-day cookie. Joseph approved Dec 5, 2026 (t1201u). U.S. advertiser. Destination product URLs use https://kingscamo.com/products/<handle> with no www. Brand-term paid search is banned: never bid on “Kings Camo” or other Kings Camo brand or trademark terms in Google Ads or any paid-search or paid-social campaign, and do not add those terms to any ReadyGearHub ads account. Brand terms also ban discount-led messaging and “was $X” strike prices; cards use the standard dated “About $X” label only. Keep Kings Camo off paid-search landing pages and paid-ad sessions (ppcAllowed false), alongside Choice Home Warranty, REDI, Waterdrop, TideWe, and Bogs. Do not alter the logo, and do not put the brand trademark in domains or handles. Linked from /directory/outdoor-camo-apparel/, /cold-weather-gear/, and /gear/ (Warmth).' },
   { id: 'bogs', name: 'Bogs Footwear', network: 'Rakuten', status: 'approved', kind: 'product', ppcAllowed: false,
     officialUrl: 'https://www.bogsfootwear.com/',
     link: 'https://click.linksynergy.com/deeplink?id=j8aaZmp7txc&mid=37142&murl={url}',

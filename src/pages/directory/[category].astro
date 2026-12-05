@@ -23,6 +23,7 @@ import { brandPages } from '../../data/brands';
 import { doomsdaySections, doomsdaySectionOf, doomsdayRank, doomsdayEliteIds, doomsdayEliteSection, doomsdayGridSort, inDoomsdaySection } from '../../data/doomsday-prepper';
 import { backupPowerSections } from '../../data/backup-power';
 import { footwearSections, footwearRank } from '../../data/indestructible-shoes';
+import { apparelSections, apparelRank } from '../../data/kings-camo';
 
 export function getStaticPaths() {
   return sourceCategories.map((c) => ({ params: { category: c.slug } }));
@@ -42,6 +43,13 @@ const spotlights = spotlightCats.has(category.id) ? brandPages.filter((b) => cat
 const isDoomsday = category.id === 'doomsday-prepper';
 const isBackupPower = category.id === 'backup-power';
 const isFootwear = category.id === 'footwear';
+const isApparel = category.id === 'outdoor-apparel';
+const apparelGroups = isApparel
+  ? apparelSections.map((sec) => ({
+      sec,
+      items: primaryItems.filter((i) => i.section === sec.id).sort((a, b) => apparelRank(a.id) - apparelRank(b.id)),
+    })).filter((g) => g.items.length > 0)
+  : [];
 const footwearGroups = isFootwear
   ? footwearSections.map((sec) => ({
       sec,
@@ -221,7 +229,25 @@ const schema = {
           <p class="fine dd-disclosure">Links on this page go to the store's own product pages and are not affiliate links at this time. Prices are what the store listed when we checked, and may change. Safety and waterproof claims are the maker's own; check each product page and your workplace requirements.</p>
         </>
       )}
-      {!isDoomsday && !isBackupPower && !isFootwear && primaryItems.length > 0 ? (
+      
+      {isApparel && apparelGroups.length > 0 && (
+        <>
+          <nav class="dd-jump" aria-label="Apparel sections">
+            {apparelGroups.map((g) => <a class="pill" href={`#ap-${g.sec.id}`}>{g.sec.name} <span class="dd-count">{g.items.length}</span></a>)}
+          </nav>
+          {apparelGroups.map((g) => (
+            <section class="dd-section" id={`ap-${g.sec.id}`}>
+              <h2 class="section-title">{g.sec.name}</h2>
+              <p class="fine">{g.sec.blurb}</p>
+              <div class="grid shop-grid source-grid">
+                {g.items.map((item) => <SourceCard item={item} />)}
+              </div>
+            </section>
+          ))}
+          <p class="fine dd-disclosure">Some links may earn us a commission at no cost to you. Prices are what the store listed when we checked, and may change. Weather and visibility claims are the maker’s own; check each product page.</p>
+        </>
+      )}
+      {!isDoomsday && !isBackupPower && !isFootwear && !isApparel && primaryItems.length > 0 ? (
         <div class="grid shop-grid source-grid">
           {primaryItems.map((item) => <SourceCard item={item} />)}
         </div>

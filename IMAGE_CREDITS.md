@@ -944,3 +944,8 @@ The FireKing 1-hour fire-rated safe photo (`fireking-1hr-safe-{480,960}.webp`) i
 ## Amazon product photos — December 4, 2026 (round 3)
 
 Self-hosted in `public/directory/photos/amz-<asin>-{480,960}.webp`, flattened onto a white square from the official Amazon listing image, never upscaled. Downloaded December 4, 2026 (America/Chicago) for the propane-tank, cooking, sock, work-boot and insole cards added that evening.
+
+
+## Kings Camo product photos — December 5, 2026
+
+Self-hosted in `public/directory/photos/kings-camo-*-{480,960}.webp`, flattened onto a white square from official Kings Camo / Shopify product images (`https://cdn.shopify.com/s/files/1/2094/6599/...`), never upscaled. Downloaded December 5, 2026 (America/Chicago). Product names, patterns and logos belong to Kings Camo.
