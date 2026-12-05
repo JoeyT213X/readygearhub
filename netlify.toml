@@ -297,3 +297,13 @@
   from = "/guides/ice-storm-survival-checklist-for-the-south/"
   to = "/guides/ice-storm-prep-checklist-south/"
   status = 301
+
+# Dec 5, 2026: BTECH / BaofengTech listing retired (Baofeng is an excluded brand).
+[[redirects]]
+  from = "/gear/btech-uv-5x3/"
+  to = "/directory/tech/"
+  status = 301
+[[redirects]]
+  from = "/gear/btech-uv-5x3"
+  to = "/directory/tech/"
+  status = 301

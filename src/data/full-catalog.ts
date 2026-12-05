@@ -220,7 +220,7 @@ const TOOLS_GEAR_IDS = new Set([
 const AUDIO_GEAR_IDS = new Set([
   'eton-elite-executive-radio', 'eton-elite-traveler-radio', 'eton-elite-field-radio', 'eton-red-cross-journey-radio', 'midland-t71vp3-xtalker',
   'midland-gxt1000x3vp4', 'midland-gxt67-pro', 'midland-mxt115p', 'midland-cliptalk', 'midland-er310pro',
-  'cobra-75-allroad', 'cobra-29lx', 'cobra-29ltd', 'cobra-25ltd', 'btech-uv-5x3',
+  'cobra-75-allroad', 'cobra-29lx', 'cobra-29ltd', 'cobra-25ltd',
 ]);
 const FUN_GEAR_IDS = new Set([
   'midland-t71vp3-xtalker', 'midland-gxt1000x3vp4', 'midland-gxt67-pro', 'midland-cliptalk',
