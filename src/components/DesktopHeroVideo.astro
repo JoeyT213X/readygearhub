@@ -9,6 +9,7 @@
  * hidden. 17.3 s, about 4.4 MB, 1280x720, no audio, our own generated imagery (no logos or readable text).
  */
 import UsFirstBadge from './UsFirstBadge.astro';
+import { isHolidaySeason } from '../data/holiday';
 
 export type ExtremeHeroCta = { href: string; label: string; primary?: boolean };
 
@@ -36,6 +37,7 @@ const {
 } = Astro.props;
 const tagLines = tagline.split('\n');
 const posterStyle = `--dx-hero-poster: url('${poster}')`;
+const holiday = isHolidaySeason();
 ---
 <section class="dx-hero" aria-label={label}>
   <div class:list={["dx-hero-bg", { "is-eager": eagerPlay }]} data-dx-hero data-eager={eagerPlay ? "true" : undefined} aria-hidden="true" style={posterStyle}>
@@ -60,6 +62,8 @@ const posterStyle = `--dx-hero-poster: url('${poster}')`;
     </div>
     <p class="dx-hero-tag">{tagLines.map((line, i) => <>{i > 0 && <br />}{line}</>)}</p>
     <nav class="dx-hero-cta" aria-label={label}>
+      {holiday && <a class="dx-cta is-xmas-deals" href="/xmas-deals/">Xmas Deals</a>}
+      {holiday && <a class="dx-cta is-xmas-treats" href="/xmas-treats/">Xmas Treats</a>}
       {ctas.map((c) => (
         <a class:list={['dx-cta', { 'is-primary': !!c.primary }]} href={c.href}>{c.label}</a>
       ))}

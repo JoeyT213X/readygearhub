@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import '../styles/refresh.css';
+import '../styles/holiday.css';
 import site from '../data/site';
 import { AMAZON_DISCLOSURE } from '../data/affiliates';
 import lanesRaw from '../data/lanes.json';
@@ -10,6 +11,11 @@ import Analytics from '../components/Analytics.astro';
 import FunnelGuards from '../components/FunnelGuards.astro';
 import VisitorTicker from '../components/VisitorTicker.astro';
 import { getCollection } from 'astro:content';
+import { isHolidaySeason } from '../data/holiday';
+import XmasButtons from '../components/XmasButtons.astro';
+import XmasHat from '../components/XmasHat.astro';
+import XmasSnow from '../components/XmasSnow.astro';
+import XmasSnowman from '../components/XmasSnowman.astro';
 interface Props { title: string; description: string; image?: string; type?: string; schema?: object | object[]; noindex?: boolean; pageClass?: string; /** false on pages that already show their own sign-up box, so a page never has two. */ footerSignup?: boolean }
 const { title, description, image = '/og-default.png', type = 'website', schema, noindex = false, pageClass, footerSignup = true } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
@@ -36,6 +42,7 @@ const orgSchema = {
 const year = new Date().getFullYear();
 const path = Astro.url.pathname;
 const isCurrent = (href: string) => href === '/' ? path === '/' : path === href || path.startsWith(href);
+const holiday = isHolidaySeason();
 const allGuides = (await getCollection('guides', (e) => !e.data.draft)).sort((a, b) => b.data.published.valueOf() - a.data.published.valueOf());
 const footerGuides = allGuides.slice(0, 7);
 const primaryNav = [
@@ -55,6 +62,10 @@ const primaryNavExtra = [
 const menuGroups = [
   { title: 'Start here', links: [
     { href: '/', icon: '🏠', label: 'Home' },
+    ...(holiday ? [
+      { href: '/xmas-deals/', icon: '🎁', label: 'Xmas Deals' },
+      { href: '/xmas-treats/', icon: '🎄', label: 'Xmas Treats' },
+    ] : []),
     { href: '/alerts/', icon: '⚠️', label: 'Live weather alerts' },
     { href: '/storm-tracker/', icon: '🌀', label: 'Storm tracker' },
     { href: '/winter-storm-ready-checklist/', icon: '✅', label: 'Winter storm checklist' },
@@ -119,12 +130,13 @@ const menuJs = `(function(){var d=document,btn=d.querySelector('[data-menu-open]
   )}
   <Analytics />
 </head>
-<body class={pageClass}>
+<body class:list={[pageClass, holiday && 'season-xmas']}>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
+    {holiday && <XmasSnow />}
     <div class="wrap header-inner">
       <div class="brand">
-        <a href="/" class="logo" aria-label={`${site.name} home`}><span class="logo-mark" aria-hidden="true">⛺</span> Ready<span>Gear</span>Hub</a>
+        <a href="/" class="logo" aria-label={`${site.name} home`}><span class="logo-mark-wrap"><span class="logo-mark" aria-hidden="true">⛺</span>{holiday && <XmasHat />}</span> Ready<span>Gear</span>Hub</a>
         <a class="brand-tag" href="/about/">Unified Commerce Operations</a>
       </div>
       <nav class="primary-nav" aria-label="Primary">
@@ -140,6 +152,8 @@ const menuJs = `(function(){var d=document,btn=d.querySelector('[data-menu-open]
     </div>
     <nav class="site-rail" aria-label="Quick links">
       <div class="wrap site-rail-inner">
+        {holiday && <XmasButtons variant="rail" />}
+        {holiday && <span class="site-rail-dot" aria-hidden="true">·</span>}
         <a href="/alerts/">Live official alerts</a>
         <span class="site-rail-dot" aria-hidden="true">·</span>
         <a href="/prepper-picks/">Prepper’s Picks</a>
@@ -155,6 +169,7 @@ const menuJs = `(function(){var d=document,btn=d.querySelector('[data-menu-open]
       <button type="button" class="drawer-close" data-menu-close aria-label="Close menu">✕</button>
     </div>
     <nav class="drawer-nav" aria-label="Site menu">
+      {holiday && <XmasButtons variant="drawer" />}
       {menuGroups.map((g) => (
         <div class="drawer-group">
           <p class="drawer-group-h">{g.title}</p>
@@ -170,6 +185,7 @@ const menuJs = `(function(){var d=document,btn=d.querySelector('[data-menu-open]
     <div class="wrap footer-grid">
       <div class="footer-brand">
         <p class="logo small">Ready<span>Gear</span>Hub</p>
+        {holiday && <p class="xmas-footer-deco"><XmasSnowman size={36} /></p>}
         <p>{site.tagline}</p>
         <p class="fine">A site of {site.legalName} — Unified Commerce Operations.</p>
         <p class="fine">As an affiliate, ReadyGearHub may earn a commission from qualifying purchases at no extra cost to you. {AMAZON_DISCLOSURE} <a href="/affiliate-disclosure/">Learn more</a>.</p>
@@ -210,6 +226,8 @@ const menuJs = `(function(){var d=document,btn=d.querySelector('[data-menu-open]
     </div>
     <ul class="wrap footer-trust" aria-label="Source notes">
       <li><a href="/winter-storm-ready-checklist/">Free printable checklists</a></li>
+      {holiday && <li><a href="/xmas-deals/">Xmas Deals</a></li>}
+      {holiday && <li><a href="/xmas-treats/">Xmas Treats</a></li>}
       <li><a href="/refund-policy/">Refund policy</a></li>
       <li><a href="/alerts/">Official NWS alerts</a></li>
     </ul>

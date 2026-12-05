@@ -1,0 +1,232 @@
+/* Christmas dressing. All rules are under .season-xmas so flipping
+   HOLIDAY.enabled (or passing endsOn) removes the look in one place. */
+
+:root {
+  --xmas-red: #8f1d22;
+  --xmas-red-d: #6e1519;
+  --xmas-green: #2f6b4f;
+  --xmas-green-d: #24553e;
+  --xmas-cream: #f7f1e6;
+  --xmas-gold: #d4a017;
+}
+
+/* A slightly warmer header bar, still navy, with a holly-red/green hairline. */
+.season-xmas .site-header::after {
+  background: linear-gradient(90deg, var(--xmas-gold) 0%, var(--xmas-red) 42%, var(--xmas-green) 100%);
+}
+
+/* Santa hat perched on the tent mark. */
+.season-xmas .logo-mark-wrap {
+  position: relative;
+  display: inline-block;
+  margin-right: 4px;
+}
+.season-xmas .logo-mark-wrap .logo-mark {
+  margin-right: 0;
+}
+.season-xmas .xmas-hat {
+  position: absolute;
+  left: -0.15em;
+  top: -0.62em;
+  width: 1.05em;
+  height: 0.95em;
+  pointer-events: none;
+  z-index: 1;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .28));
+}
+
+/* Light snowfall, header only. */
+.season-xmas .xmas-snow {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+.season-xmas .xmas-snow i {
+  position: absolute;
+  top: -8px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .85);
+  box-shadow: 0 0 4px rgba(255, 255, 255, .45);
+  animation: xmas-fall 14s linear infinite;
+  opacity: .7;
+}
+.season-xmas .xmas-snow i:nth-child(2) { left: 12%; width: 3px; height: 3px; animation-duration: 16s; animation-delay: -3s; }
+.season-xmas .xmas-snow i:nth-child(3) { left: 24%; animation-duration: 12s; animation-delay: -6s; }
+.season-xmas .xmas-snow i:nth-child(4) { left: 38%; width: 4px; height: 4px; animation-duration: 18s; animation-delay: -2s; }
+.season-xmas .xmas-snow i:nth-child(5) { left: 51%; animation-duration: 13s; animation-delay: -8s; }
+.season-xmas .xmas-snow i:nth-child(6) { left: 63%; width: 3px; height: 3px; animation-duration: 15s; animation-delay: -4s; }
+.season-xmas .xmas-snow i:nth-child(7) { left: 74%; animation-duration: 17s; animation-delay: -9s; }
+.season-xmas .xmas-snow i:nth-child(8) { left: 86%; width: 4px; height: 4px; animation-duration: 11s; animation-delay: -5s; }
+.season-xmas .xmas-snow i:nth-child(9) { left: 6%; width: 3px; height: 3px; animation-duration: 19s; animation-delay: -11s; }
+.season-xmas .xmas-snow i:nth-child(10) { left: 93%; animation-duration: 14s; animation-delay: -7s; }
+@keyframes xmas-fall {
+  0% { transform: translateY(0) translateX(0); opacity: .75; }
+  100% { transform: translateY(120px) translateX(12px); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .season-xmas .xmas-snow i { animation: none; opacity: .45; top: 10px; }
+}
+
+.season-xmas .header-inner,
+.season-xmas .site-rail { position: relative; z-index: 2; }
+
+/* Holiday buttons — rail, hero, nav, drawer. */
+.xmas-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.xmas-btns.is-hero {
+  margin: 0.7rem 0 0;
+  gap: 10px;
+}
+.xmas-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35em;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  border: 1px solid transparent;
+  white-space: nowrap;
+  line-height: 1;
+}
+.xmas-btn-deals {
+  background: var(--xmas-red);
+  color: #fff;
+  border-color: var(--xmas-red-d);
+}
+.xmas-btn-deals:hover,
+.xmas-btn-deals:focus-visible {
+  background: var(--xmas-red-d);
+  color: #fff;
+}
+.xmas-btn-treats {
+  background: var(--xmas-green);
+  color: #fff;
+  border-color: var(--xmas-green-d);
+}
+.xmas-btn-treats:hover,
+.xmas-btn-treats:focus-visible {
+  background: var(--xmas-green-d);
+  color: #fff;
+}
+.xmas-btns.is-rail {
+  gap: 6px;
+  margin-right: 4px;
+}
+.xmas-btns.is-rail .xmas-btn {
+  min-height: 32px;
+  padding: 0 12px;
+  font-size: 0.8rem;
+}
+.xmas-btns.is-nav .xmas-btn {
+  min-height: 36px;
+  padding: 0 12px;
+  font-size: 0.82rem;
+}
+.xmas-btns.is-drawer {
+  margin: 0 0 1rem;
+  padding: 0 4px;
+}
+.xmas-btns.is-drawer .xmas-btn { flex: 1 1 auto; }
+
+/* Page chips, like retailer gift-guide category rows. */
+.xmas-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 1.4rem;
+  padding: 0;
+  list-style: none;
+}
+.xmas-chips a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--xmas-cream);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 650;
+  font-size: 0.9rem;
+}
+.xmas-chips a:hover,
+.xmas-chips a:focus-visible {
+  border-color: var(--xmas-red);
+  color: var(--xmas-red-d);
+}
+
+/* A quiet snowman accent, used once or twice per holiday page / footer. */
+.xmas-snowman {
+  display: inline-block;
+  vertical-align: middle;
+  pointer-events: none;
+}
+.xmas-hero-deco {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  margin: 0.6rem 0 0;
+}
+.xmas-footer-deco {
+  margin: 0.6rem 0 0;
+}
+
+/* A light cream band on the two holiday pages only. */
+.season-xmas .xmas-page .page-hero {
+  background:
+    radial-gradient(60% 80% at 100% 0%, rgba(47, 107, 79, .10), transparent 60%),
+    radial-gradient(50% 70% at 0% 100%, rgba(143, 29, 34, .08), transparent 62%),
+    var(--paper);
+}
+.season-xmas .xmas-page .page-hero .eyebrow {
+  color: var(--xmas-red);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 699px) {
+  .season-xmas .site-rail-inner {
+    justify-content: flex-start;
+  }
+}
+
+/* Keep the header nav buttons off mid-width screens so the bar does not overflow;
+   the rail, hero, and menu already show both. */
+.season-xmas .primary-nav .nav-xmas { display: none; }
+@media (min-width: 1280px) {
+  .season-xmas .primary-nav .nav-xmas {
+    display: flex;
+    align-items: center;
+    margin-left: 6px;
+  }
+}
+
+/* logo wrap is harmless off-season; keep the mark aligned */
+.logo-mark-wrap { display: inline-block; }
+
+/* Desktop hero video CTAs during the season. */
+.season-xmas .dx-cta.is-xmas-deals {
+  background: var(--xmas-red);
+  border-color: #e0b64f;
+}
+.season-xmas .dx-cta.is-xmas-deals:hover { background: var(--xmas-red-d); }
+.season-xmas .dx-cta.is-xmas-treats {
+  background: var(--xmas-green);
+  border-color: #e0b64f;
+}
+.season-xmas .dx-cta.is-xmas-treats:hover { background: var(--xmas-green-d); }

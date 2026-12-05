@@ -14,6 +14,8 @@ import { getGuides, getItems, site } from '../lib/data';
 import { sourceGroups } from '../data/source-directory';
 import { mailerlite } from '../data/mailerlite';
 import { buildFullCatalog, homeShopPicks, homeHeadingProducts, countsByCatalogGroup, shopBoardTiles, heroBentoTiles } from '../data/full-catalog';
+import { isHolidaySeason } from '../data/holiday';
+import XmasButtons from '../components/XmasButtons.astro';
 
 const guides = await getGuides();
 const guideById = Object.fromEntries(guides.map((g) => [g.id, g]));
@@ -64,6 +66,7 @@ import DesktopHeroVideo from '../components/DesktopHeroVideo.astro';
         <MobileHeroVideo slot="copy-bg" />
         <HomeHeroWindows slot="aside" products={headingProducts} />
         <ExtremeWindow slot="between" embedded />
+        {isHolidaySeason() && <XmasButtons slot="actions" variant="hero" />}
       </ShopBoard>
     </div>
   </section>

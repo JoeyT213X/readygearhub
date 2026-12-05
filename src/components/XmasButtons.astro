@@ -1,0 +1,10 @@
+---
+interface Props {
+  variant?: 'hero' | 'rail' | 'nav' | 'drawer';
+}
+const { variant = 'hero' } = Astro.props;
+---
+<div class={`xmas-btns is-${variant}`}>
+  <a class="xmas-btn xmas-btn-deals" href="/xmas-deals/">Xmas Deals</a>
+  <a class="xmas-btn xmas-btn-treats" href="/xmas-treats/">Xmas Treats</a>
+</div>
