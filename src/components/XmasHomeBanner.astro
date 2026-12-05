@@ -1,33 +1,21 @@
 ---
 import XmasButtons from './XmasButtons.astro';
 ---
-<section class="xmas-home-banner" aria-label="Christmas gift picks">
-  <div class="xmas-home-banner-media">
-    <picture>
-      <source
-        media="(min-width: 700px)"
-        srcset="/images/holiday/hero-desktop-800.webp 800w, /images/holiday/hero-desktop-1280.webp 1280w"
-        sizes="100vw"
-      />
-      <img
-        src="/images/holiday/hero-phone-864.webp"
-        srcset="/images/holiday/hero-phone-576.webp 576w, /images/holiday/hero-phone-864.webp 864w"
-        sizes="100vw"
-        width="1280"
-        height="720"
-        alt="Cheerful elves and Santa's reindeer in a snowy workshop, presenting a lantern, winter boots, a power station and a flashlight beside a sleigh of gifts."
-        loading="eager"
-        decoding="async"
-      />
-    </picture>
+<section class="xmas-home-strip" aria-label="Christmas shop">
+  <div class="xmas-home-strip-art">
+    <img
+      src="/images/holiday/section-elf-gifts-720.webp"
+      srcset="/images/holiday/section-elf-gifts-720.webp 720w, /images/holiday/section-elf-gifts-1200.webp 1200w"
+      sizes="(min-width: 1024px) 420px, 100vw"
+      width="1200"
+      height="461"
+      alt="A cheerful Christmas elf with wrapped gifts, holly, a flashlight and a lantern."
+      loading="lazy"
+      decoding="async"
+    />
   </div>
-  <div class="xmas-home-banner-shade" aria-hidden="true"></div>
-  <div class="wrap xmas-home-banner-inner">
-    <div class="xmas-shop-hero-card">
-      <p class="eyebrow">Christmas gift picks</p>
-      <h2>Xmas Deals and Xmas Treats</h2>
-      <p class="lead">Elves, reindeer and a short list of gift-worthy gear from partner stores, with dated prices.</p>
-      <XmasButtons variant="hero" />
-    </div>
+  <div class="xmas-home-strip-copy">
+    <p class="xmas-home-strip-kicker">Christmas shop</p>
+    <XmasButtons variant="hero" />
   </div>
 </section>

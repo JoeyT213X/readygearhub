@@ -19,5 +19,14 @@ export default defineConfig({
   site: 'https://readygearhub.com',
   trailingSlash: 'always',
   build: { format: 'directory' },
-  integrations: [sitemap({ filter: (page) => !sitemapExclude.some((p) => page.includes(p)) }), pwaIntegration()],
+  integrations: [sitemap({
+    filter: (page) => !sitemapExclude.some((p) => page.includes(p)),
+    serialize(item) {
+      const home = 'https://readygearhub.com/';
+      if (item.url === home || item.url === 'https://readygearhub.com') {
+        return { ...item, url: home, priority: 1.0 };
+      }
+      return item;
+    },
+  }), pwaIntegration()],
 });

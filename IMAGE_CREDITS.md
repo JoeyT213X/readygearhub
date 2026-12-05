@@ -964,3 +964,12 @@ Self-hosted in `public/images/holiday/`. These seasonal banner illustrations wer
 | `section-elves-power-{720,1200}.webp` | Two elves in a workshop with a plain unbranded power station, a lantern and gifts. |
 | `section-stocking-{720,1200}.webp` | An elf hanging stockings under string lights, with hats, a flashlight and gifts. |
 | `section-treats-{720,1200}.webp` | A cocoa-and-cookies table with a Santa hat, honey, gifts and a snowman at the window. |
+
+## About page home screenshots — December 5, 2026
+
+Self-hosted in `public/images/about/`. These are screenshots of the ReadyGearHub home page, taken locally on December 5, 2026 (America/Chicago) and re-encoded as WebP (no hotlinking, never upscaled). They are used only as a decorative background on `/about/`. They are not product photos.
+
+| File | Scene |
+|---|---|
+| `home-desktop-{800,1440}.webp` | Desktop crop of the ReadyGearHub home hero. |
+| `home-phone-{390,780}.webp` | Phone crop of the ReadyGearHub home hero. |

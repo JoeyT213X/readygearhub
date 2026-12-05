@@ -15,7 +15,6 @@ import { sourceGroups } from '../data/source-directory';
 import { mailerlite } from '../data/mailerlite';
 import { buildFullCatalog, homeShopPicks, homeHeadingProducts, countsByCatalogGroup, shopBoardTiles, heroBentoTiles } from '../data/full-catalog';
 import { isHolidaySeason } from '../data/holiday';
-import XmasButtons from '../components/XmasButtons.astro';
 import XmasHomeBanner from '../components/XmasHomeBanner.astro';
 
 const guides = await getGuides();
@@ -31,13 +30,15 @@ const boardTiles = shopBoardTiles(catalog);
 const heroTiles = heroBentoTiles();
 const groupCounts = countsByCatalogGroup(catalog);
 
+const homeUrl = new URL('/', Astro.site).href;
 const webSite = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
   '@id': new URL('/#website', Astro.site).href,
-  name: site.name,
-  url: site.url,
-  description: 'A hand-picked directory of winter storm, power outage, vehicle emergency, off-grid, and multi-purpose gear from trusted brands, plus guides, free tools, and live official alerts.',
+  name: 'ReadyGearHub',
+  alternateName: 'Ready Gear Hub',
+  url: homeUrl,
+  description: 'Hand-picked gear for winter storms, power outages, the road, and off-grid life, with dated prices, guides, and live official alerts.',
   inLanguage: 'en-US',
   publisher: { '@id': new URL('/#organization', Astro.site).href },
 };
@@ -59,19 +60,29 @@ import ExtremeWindow from '../components/ExtremeWindow.astro';
 import MobileHeroVideo from '../components/MobileHeroVideo.astro';
 import DesktopHeroVideo from '../components/DesktopHeroVideo.astro';
 ---
-<Base footerSignup={false} title="ReadyGearHub: Winter Storm, Power Outage & Survival Gear Directory" description="A hand-picked directory of winter storm, power outage, vehicle emergency, off-grid, and multi-purpose gear from trusted brands, plus guides, free tools, and live official alerts." schema={[webSite, navList]}>
-  {isHolidaySeason() && <XmasHomeBanner />}
-  <DesktopHeroVideo />
-  <section class="home-shop-hero" aria-label="Shop the Directory">
-    <div class="wrap">
-      <ShopBoard hero tiles={boardTiles} catalogCount={catalog.length}>
-        <MobileHeroVideo slot="copy-bg" />
-        <HomeHeroWindows slot="aside" products={headingProducts} />
-        <ExtremeWindow slot="between" embedded />
-        {isHolidaySeason() && <XmasButtons slot="actions" variant="hero" />}
-      </ShopBoard>
-    </div>
-  </section>
+<Base footerSignup={false} title="ReadyGearHub | Hand-picked gear for storms, outages, and off-grid life" description="ReadyGearHub is a hand-picked directory of gear for winter storms, power outages, the road, and off-grid life. Shop partner listings with dated prices, plus guides, free tools, and live official alerts." schema={[webSite, navList]}>
+  <div class="home-top">
+    <DesktopHeroVideo />
+    <section class="home-shop-hero" aria-label="Shop the Directory">
+      <div class="wrap">
+        <ShopBoard hero tiles={boardTiles} catalogCount={catalog.length}>
+          <MobileHeroVideo slot="copy-bg" />
+          {isHolidaySeason() && (
+            <div class="xmas-home-strip-slot is-mobile" slot="after-copy">
+              <XmasHomeBanner />
+            </div>
+          )}
+          <HomeHeroWindows slot="aside" products={headingProducts} />
+          <ExtremeWindow slot="between" embedded />
+        </ShopBoard>
+      </div>
+    </section>
+    {isHolidaySeason() && (
+      <div class="xmas-home-strip-slot is-desktop">
+        <XmasHomeBanner />
+      </div>
+    )}
+  </div>
 
   <HeroSpread
     title="Prepping & Survival Network"

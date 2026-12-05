@@ -1,50 +1,206 @@
 ---
 import Base from '../layouts/Base.astro';
 import site from '../data/site';
-import PageHero from '../components/PageHero.astro';
-import Photo from '../components/Photo.astro';
 import { photos } from '../data/images';
+import { isHolidaySeason } from '../data/holiday';
+import XmasHat from '../components/XmasHat.astro';
 const credits = Object.values(photos);
+const holiday = isHolidaySeason();
+const title = 'About ReadyGearHub | How we pick preparedness gear';
+const description = 'ReadyGearHub is a hand-picked directory of practical preparedness and multi-purpose gear. We link to official product pages, show dated prices, and label affiliate links.';
 ---
-<Base title="About ReadyGearHub: How We Pick Preparedness Gear" description="ReadyGearHub is a directory of practical preparedness and multi-purpose gear. Here's how we choose listings, how trending ranks work, and how we stay independent.">
-  <PageHero title="About ReadyGearHub" lead={site.tagline} photo="storm-barn" crumbs={[{ label: 'About' }]} />
-  <section class="wrap section">
-    <ul class="trust" aria-label="Our principles">
-      <li><span class="t-icon" aria-hidden="true">🔗</span><div><strong>Official product pages</strong><span>Every listing links to the maker's own page.</span></div></li>
-      <li><span class="t-icon" aria-hidden="true">🧾</span><div><strong>No made-up numbers</strong><span>No retailer prices, star ratings, or invented reviews.</span></div></li>
-      <li><span class="t-icon" aria-hidden="true">🏷️</span><div><strong>Labeled affiliate links</strong><span>Commissions never change what we list.</span></div></li>
-      <li><span class="t-icon" aria-hidden="true">🛡️</span><div><strong>Safety first</strong><span>CO, generator, and heater safety come from official sources.</span></div></li>
-    </ul>
+<Base title={title} description={description}>
+  <section class="about-hero" aria-label="About ReadyGearHub">
+    <div class="about-hero-bg" aria-hidden="true">
+      <picture>
+        <source
+          media="(min-width: 700px)"
+          srcset="/images/about/home-desktop-800.webp 800w, /images/about/home-desktop-1440.webp 1440w"
+          sizes="100vw"
+        />
+        <img
+          src="/images/about/home-phone-780.webp"
+          srcset="/images/about/home-phone-390.webp 390w, /images/about/home-phone-780.webp 780w"
+          sizes="100vw"
+          width="780"
+          height="1688"
+          alt=""
+          fetchpriority="high"
+          decoding="async"
+        />
+      </picture>
+    </div>
+    <div class="about-hero-shade" aria-hidden="true"></div>
+    <div class="wrap about-hero-inner">
+      <div class="about-home-cta">
+        {holiday && <span class="about-home-lights" aria-hidden="true"></span>}
+        <a class="about-home-btn" href="/">
+          {holiday && <span class="about-home-hat" aria-hidden="true"><XmasHat /></span>}
+          Go to ReadyGearHub Home
+          {holiday && <span class="about-home-holly" aria-hidden="true"></span>}
+        </a>
+      </div>
+      <div class="about-hero-copy">
+        <h1>About ReadyGearHub</h1>
+        <p>
+          A hand-picked directory of gear for winter storms, power outages, the road, and off-grid life.
+          Every listing links to the maker’s official page. A price appears only with the date we checked it, and it may change.
+          Affiliate links are labeled. We feature U.S. companies first.
+        </p>
+        <p class="about-hero-fine">
+          A site of {site.legalName}. <a href="/affiliate-disclosure/">Affiliate disclosure</a>
+          · <a href="/contact/">Contact</a>
+        </p>
+      </div>
+    </div>
   </section>
-  <section class="wrap section prose" style="padding-top:0">
-    <p>ReadyGearHub is a directory of practical gear for the moments that matter: winter storms, power outages, roadside breakdowns, hurricane season, and everyday life on the homestead. We sort everything into simple <strong>lanes</strong> so you can find what you need fast.</p>
-    <h2>How we choose listings</h2>
-    <ul>
-      <li><strong>Established brands with official product pages.</strong> Every listing links to the manufacturer's own page so you can check current specs, safety instructions, and price.</li>
-      <li><strong>Multi-purpose first.</strong> We favor gear you'll use all year, not just once in an emergency.</li>
-      <li><strong>No made-up numbers.</strong> We don't publish star ratings or "reviews" we didn't do for gear listings. A price only appears with the date we checked it and a note that it may change; retail prices move, so we send you to the source.</li>
-      <li><strong>Safety matters.</strong> For heaters, generators, and fuel-burning gear, we point to the manufacturer's instructions and carbon monoxide safety.</li>
-    </ul>
-    <h2 id="us-companies">Supporting U.S. companies first</h2>
-    <p>We feature U.S.-based brands first and only partner abroad with companies from allied countries.</p>
-    <h2>What "Trending" means</h2>
-    <p>Our listings are maintained with the help of automated tools that watch seasonal demand, weather, and outage news. When a winter storm is in the forecast, for example, radios, heaters, and energy reserves move up. Trending is a measure of timeliness, not a paid placement. Paid Standard, Featured, and Spotlight listings are always clearly labeled. Payment buys placement only, never a review or rating.</p>
-    <h2>How we make money</h2>
-    <p>Some links may be affiliate links, which means we may earn a commission if you buy, at no extra cost to you. See our <a href="/affiliate-disclosure/">Affiliate Disclosure</a>.</p>
-    <h2>Who runs ReadyGearHub</h2>
-    <p>ReadyGearHub is a site of {site.legalName} (Unified Commerce Operations) — one company running affiliate and content sites like ReadyGearHub, Omega App Studio custom apps, and digital products.</p>
-    <p>Email: <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>. The mailing address is on the <a href="/contact/">contact page</a>.</p>
-    <h2>Get in touch</h2>
-    <p>Questions, corrections, or a product we should look at? <a href="/contact/">Contact us</a>.</p>
-    <p class="fine">We also post short preparedness videos on <a href="https://www.youtube.com/@ReadyGearHub" rel="noopener" target="_blank">YouTube</a>.</p>
-    <h2>Where to start</h2>
-    <ul>
-      <li><a href="/guides/">Guides and checklists</a> for winter storms, outages, hurricanes, water, and first aid</li>
-      <li><a href="/gear/">The gear directory</a>, sorted into simple lanes</li>
-      <li><a href="/tools/">Free tools</a> and <a href="/alerts/">live weather alerts</a></li>
-    </ul>
+
+  <div class="about-home-sticky-wrap" aria-label="Go to the ReadyGearHub home page">
+    <div class="about-home-cta is-sticky">
+      {holiday && <span class="about-home-lights" aria-hidden="true"></span>}
+      <a class="about-home-btn is-compact" href="/">
+        {holiday && <span class="about-home-hat" aria-hidden="true"><XmasHat /></span>}
+        Go to ReadyGearHub Home
+        {holiday && <span class="about-home-holly" aria-hidden="true"></span>}
+      </a>
+    </div>
+  </div>
+
+  <section class="wrap section tight about-more">
+    <p>Questions or a product we should look at? Email <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a> or use the <a href="/contact/">contact page</a>. Short preparedness videos are on <a href="https://www.youtube.com/@ReadyGearHub" rel="noopener" target="_blank">YouTube</a>.</p>
     <h2 id="photo-credits">Photo credits</h2>
-    <p>Scene photos on ReadyGearHub are from <a href="https://unsplash.com" rel="noopener">Unsplash</a> (under the <a href="https://unsplash.com/license" rel="noopener">Unsplash License</a>) and <a href="https://www.pexels.com" rel="noopener">Pexels</a> (under the <a href="https://www.pexels.com/license/" rel="noopener">Pexels License</a>). They are self-hosted, and they are illustrative — not photos of a specific product we sell — unless the credit says otherwise. One photograph of a Ghost Robotics Vision 60 is a U.S. Army public-domain image via <a href="https://commons.wikimedia.org/" rel="noopener">Wikimedia Commons</a> and is used only on that listing. Official product photos in the directory come from advertiser dashboards (CJ and Rakuten) and are credited in the site’s image-credits file. Thank you to:</p>
+    <p class="fine">Scene photos are from <a href="https://unsplash.com" rel="noopener">Unsplash</a> and <a href="https://www.pexels.com" rel="noopener">Pexels</a>, self-hosted, and illustrative unless a credit says otherwise. Official product photos are credited in the site’s image-credits file. Thank you to:</p>
     <ul class="credit-list">{credits.map((c) => <li><a href={c.sourceUrl} rel="noopener">{c.alt}</a> by <a href={c.authorUrl} rel="noopener">{c.author}</a></li>)}</ul>
   </section>
 </Base>
+
+<style is:global>
+  .about-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: calc(100svh - 110px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #f7f1e6;
+  }
+  .about-hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+  .about-hero-bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+    filter: blur(1.6px) saturate(0.92);
+    transform: scale(1.04);
+  }
+  .about-hero-shade {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background:
+      linear-gradient(180deg, rgba(8, 16, 24, .42) 0%, rgba(8, 16, 24, .62) 45%, rgba(8, 16, 24, .78) 100%);
+  }
+  .about-hero-inner {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1.15rem;
+    padding: 2rem 0 2.2rem;
+    width: 100%;
+  }
+  .about-home-cta {
+    position: relative;
+    width: min(100%, 38rem);
+    margin: 0.6rem 0 0.2rem;
+  }
+  .about-home-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 4.1rem;
+    padding: 1.05rem 1.35rem;
+    border-radius: 18px;
+    border: 2px solid #d4a017;
+    background: #0f2a3d;
+    color: #fffdf8;
+    font-size: clamp(1.35rem, 5.2vw, 2.45rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    text-decoration: none;
+    text-align: center;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, .35);
+    animation: about-home-pulse 1.8s ease-in-out infinite;
+  }
+  .about-home-btn:hover,
+  .about-home-btn:focus-visible {
+    background: #16364d;
+    color: #fffdf8;
+  }
+  .about-hero-copy {
+    max-width: 38rem;
+  }
+  .about-hero-copy h1 {
+    margin: 0 0 0.4em;
+    color: #fffdf8;
+    font-size: clamp(1.35rem, 3.2vw, 1.85rem);
+    text-shadow: 0 1px 8px rgba(0, 0, 0, .55);
+  }
+  .about-hero-copy p {
+    margin: 0 0 0.65em;
+    color: #e8efe8;
+    font-size: 1.02rem;
+    line-height: 1.45;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, .55);
+  }
+  .about-hero-fine,
+  .about-hero-fine a {
+    color: #d5ddd8;
+    font-size: 0.9rem;
+  }
+  .about-hero-fine a { text-decoration: underline; text-underline-offset: 3px; }
+  .about-more { padding-top: 1.6rem; }
+  .about-home-sticky-wrap {
+    display: none;
+  }
+  @media (max-width: 699px) {
+    .about-home-cta:not(.is-sticky) { width: 100%; }
+    .about-home-sticky-wrap {
+      display: block;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 6;
+      padding: 0.55rem 0.9rem calc(0.55rem + env(safe-area-inset-bottom));
+      background: rgba(8, 16, 24, .88);
+      border-top: 1px solid rgba(212, 160, 23, .4);
+    }
+    .about-more { padding-bottom: 5.5rem; }
+    .about-home-cta.is-sticky { width: 100%; margin: 0 auto; }
+    .about-home-btn.is-compact {
+      min-height: 3.1rem;
+      font-size: 1.15rem;
+      padding: 0.75rem 1rem;
+    }
+  }
+  @keyframes about-home-pulse {
+    0%, 100% { transform: scale(1); filter: drop-shadow(0 0 0 rgba(212, 160, 23, 0)); }
+    50% { transform: scale(1.035); filter: drop-shadow(0 0 16px rgba(212, 160, 23, .55)); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .about-home-btn { animation: none; }
+    .about-hero-bg img { filter: saturate(0.92); transform: none; }
+  }
+</style>
