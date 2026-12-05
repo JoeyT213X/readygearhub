@@ -19,6 +19,13 @@ import SupporterNote from '../../../components/SupporterNote.astro';
       <p><strong>This is a manual log, not a connected thermometer or alarm.</strong> It does not measure temperature, detect a power outage on its own, or decide whether food is safe to eat. Keep appliance thermometers in the fridge and freezer, and follow official guidance from the <a href="https://www.fda.gov/food/buy-store-serve-safe-food/food-and-water-safety-during-power-outages-and-floods">FDA</a> and <a href="https://www.foodsafety.gov/food-safety-charts/food-safety-during-power-outage">FoodSafety.gov</a>.</p>
       <p>This is not medical, legal, or emergency advice. If someone may have eaten unsafe food, contact a medical professional or poison control.</p>
     </aside>
+    <div class="no-print">
+      <MailerLiteSignup
+        variant="card"
+        heading="Want a printable fridge & freezer safety card plus quiet storm-readiness reminders?"
+        intro="Leave your email and we'll hand you our free printable storm checklist, with the fridge and freezer times on one page you can tape inside a cabinet. A few times a season we'll send a calm reminder to check your thermometers and kit."
+      />
+    </div>
     <div class="tool-actions no-print" style="margin-bottom:16px">
       <button type="button" class="btn" id="install-app" hidden>Install Cold Hold</button>
     </div>
@@ -112,13 +119,6 @@ import SupporterNote from '../../../components/SupporterNote.astro';
         <details><summary>What helps before the next outage?</summary><p>Keep appliance thermometers in the fridge (40°F or below) and freezer (0°F or below), keep a few frozen water jugs or ice packs in the freezer, and keep the doors closed once the power goes out.</p></details>
       </div>
       <p class="fine">Sources: <a href="https://www.foodsafety.gov/food-safety-charts/food-safety-during-power-outage">FoodSafety.gov</a> and <a href="https://www.fda.gov/food/buy-store-serve-safe-food/food-and-water-safety-during-power-outages-and-floods">FDA</a>. General guidance, not a guarantee for your own appliances or food.</p>
-    </div>
-    <div class="no-print">
-      <MailerLiteSignup
-        variant="card"
-        heading="Want a printable fridge & freezer safety card plus quiet storm-readiness reminders?"
-        intro="Leave your email and we'll hand you our free printable storm checklist, with the fridge and freezer times on one page you can tape inside a cabinet. A few times a season we'll send a calm reminder to check your thermometers and kit."
-      />
     </div>
   </section>
 </Base>
