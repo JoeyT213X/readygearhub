@@ -43,7 +43,30 @@ export function isHolidaySeason(now = new Date()): boolean {
 export const holidayShippingNote =
   'Sellers set their own order-by dates for holiday arrival. We do not publish a cutoff, because it depends on the store and the shipping method. Check the product page before you buy, especially later in December.';
 
-export type HolidaySection = { id: string; title: string; intro: string; ids: string[] };
+export type HolidayArtId = 'elf-gifts' | 'snowman' | 'reindeer' | 'elves-power' | 'stocking' | 'treats';
+
+export const holidayArt: Record<HolidayArtId, { alt: string }> = {
+  'elf-gifts': {
+    alt: 'A cheerful Christmas elf sitting in the snow with wrapped gift boxes, holly, a flashlight and a lantern.',
+  },
+  snowman: {
+    alt: 'A cheerful snowman in a Santa hat and plaid scarf, standing in the snow with winter boots, gift boxes, holly and string lights.',
+  },
+  reindeer: {
+    alt: "One of Santa's reindeer in a red ribbon harness, standing in the snow by a hanging lantern, holly, gift boxes and a lit cabin.",
+  },
+  'elves-power': {
+    alt: 'Two cheerful Christmas elves in a snowy workshop presenting a plain unbranded power station and a lantern, with gift boxes and holly.',
+  },
+  stocking: {
+    alt: 'A cheerful Christmas elf hanging knit stockings under string lights, holding hats and a flashlight, with wrapped gifts and holly.',
+  },
+  treats: {
+    alt: 'A cozy holiday table with cocoa, cookies, a jar of honey, a Santa hat, gift boxes and holly, and a snowman outside the window.',
+  },
+};
+
+export type HolidaySection = { id: string; title: string; intro: string; ids: string[]; art: HolidayArtId };
 
 /**
  * Gift-worthy picks for /xmas-deals/, grouped the way large gift guides
@@ -53,6 +76,7 @@ export type HolidaySection = { id: string; title: string; intro: string; ids: st
 export const xmasDealSections: HolidaySection[] = [
   {
     id: 'under-50',
+    art: 'elf-gifts',
     title: 'Smaller gifts',
     intro:
       'Compact lights from Wuben, an approved partner. Each card shows the official-store price and the date we checked it.',
@@ -60,6 +84,7 @@ export const xmasDealSections: HolidaySection[] = [
   },
   {
     id: 'under-100',
+    art: 'snowman',
     title: 'Mid-size gifts',
     intro:
       'A winter boot, a rechargeable EDC light, and a heated vest from partner stores.',
@@ -67,6 +92,7 @@ export const xmasDealSections: HolidaySection[] = [
   },
   {
     id: 'under-250',
+    art: 'reindeer',
     title: 'Larger gifts',
     intro:
       'Heated jackets, winter boots — including a kids’ pair — and an under-sink water system.',
@@ -82,6 +108,7 @@ export const xmasDealSections: HolidaySection[] = [
   },
   {
     id: 'bigger',
+    art: 'elves-power',
     title: 'Bigger gifts',
     intro:
       'Home backup power, a mid-size Energy Reserve, a Traxxas RC truck, and a home freeze dryer. These cost more, so the dated price on each card matters.',
@@ -103,6 +130,7 @@ export const xmasDealSections: HolidaySection[] = [
 export const xmasTreatSections: HolidaySection[] = [
   {
     id: 'stocking',
+    art: 'stocking',
     title: 'Stocking stuffers',
     intro:
       'Small, useful items: a beanie, a compact light, a travel bottle, a shower filter, and a pack of hand warmers.',
@@ -121,6 +149,7 @@ export const xmasTreatSections: HolidaySection[] = [
   },
   {
     id: 'food',
+    art: 'treats',
     title: 'Food gifts and treats',
     intro:
       'Shelf-stable foods that make easy gifts: honey, trail bars, a granola pack, mac and cheese, tuna, and a classic canned-meat case. These are ordinary grocery and camp meals, not a diet plan.',
@@ -135,6 +164,7 @@ export const xmasTreatSections: HolidaySection[] = [
   },
   {
     id: 'cozy',
+    art: 'snowman',
     title: 'Cozy and close-at-hand',
     intro:
       'A heated throw, wool socks, a camp mug, a food jar, a compact lantern, and a wool blanket.',

@@ -949,3 +949,18 @@ Self-hosted in `public/directory/photos/amz-<asin>-{480,960}.webp`, flattened on
 ## Kings Camo product photos — December 5, 2026
 
 Self-hosted in `public/directory/photos/kings-camo-*-{480,960}.webp`, flattened onto a white square from official Kings Camo / Shopify product images (`https://cdn.shopify.com/s/files/1/2094/6599/...`), never upscaled. Downloaded December 5, 2026 (America/Chicago). Product names, patterns and logos belong to Kings Camo.
+
+## Holiday 2026 workshop art — December 5, 2026
+
+Self-hosted in `public/images/holiday/`. These seasonal banner illustrations were generated for ReadyGearHub on December 5, 2026 (America/Chicago) and re-encoded as WebP (no hotlinking, never upscaled). They dress the `/xmas-deals/` and `/xmas-treats/` heroes and section headers, and the home Christmas banner, while the holiday toggle is on. They are decorative scenes only: cheerful elves, Santa's reindeer, a snowman, gift boxes, holly, string lights and generic unbranded gear (a lantern, boots, a power station, a flashlight). They are not photographs of the products on the cards, they carry no real brand logos or readable labels, and they never replace a product photo. Product-card images stay the official or Amazon listing photos credited elsewhere on this page. The stock photographs in `public/images/photos/` are unchanged and are not AI-generated.
+
+| File | Scene |
+|---|---|
+| `hero-desktop-{800,1280}.webp` | Wide workshop hero: two elves and two reindeer in the snow, presenting a lantern, boots, a power station and a flashlight beside a sleigh of gifts. |
+| `hero-phone-{576,864}.webp` | Tall crop of the same workshop story, for phones. |
+| `section-elf-gifts-{720,1200}.webp` | An elf with gift boxes, holly, a flashlight and a lantern. |
+| `section-snowman-{720,1200}.webp` | A snowman in a Santa hat and scarf, with boots, gifts and lights. |
+| `section-reindeer-{720,1200}.webp` | A reindeer with a lantern, holly and gifts by a lit cabin. |
+| `section-elves-power-{720,1200}.webp` | Two elves in a workshop with a plain unbranded power station, a lantern and gifts. |
+| `section-stocking-{720,1200}.webp` | An elf hanging stockings under string lights, with hats, a flashlight and gifts. |
+| `section-treats-{720,1200}.webp` | A cocoa-and-cookies table with a Santa hat, honey, gifts and a snowman at the window. |

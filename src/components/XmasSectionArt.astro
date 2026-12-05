@@ -1,0 +1,29 @@
+---
+import XmasHat from './XmasHat.astro';
+import { holidayArt, type HolidayArtId } from '../data/holiday';
+interface Props {
+  art: HolidayArtId;
+  title: string;
+  intro?: string;
+}
+const { art, title, intro } = Astro.props;
+const meta = holidayArt[art];
+---
+<header class="xmas-section-head">
+  <div class="xmas-section-art">
+    <img
+      src={`/images/holiday/section-${art}-720.webp`}
+      srcset={`/images/holiday/section-${art}-720.webp 720w, /images/holiday/section-${art}-1200.webp 1200w`}
+      sizes="(min-width: 900px) 1100px, 100vw"
+      width="1200"
+      height="461"
+      alt={meta.alt}
+      loading="lazy"
+      decoding="async"
+    />
+  </div>
+  <div class="xmas-section-title">
+    <h2><span class="xmas-title-hat" aria-hidden="true"><XmasHat /></span>{title}</h2>
+    {intro && <p>{intro}</p>}
+  </div>
+</header>

@@ -1,13 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
+import XmasPageHero from '../components/XmasPageHero.astro';
+import XmasSectionArt from '../components/XmasSectionArt.astro';
 import SectionHead from '../components/SectionHead.astro';
 import Disclosure from '../components/Disclosure.astro';
 import MailerLiteSignup from '../components/MailerLiteSignup.astro';
 import SourceCard from '../components/SourceCard.astro';
 import PriceNote from '../components/PriceNote.astro';
 import XmasButtons from '../components/XmasButtons.astro';
-import XmasSnowman from '../components/XmasSnowman.astro';
 import { getItems, site } from '../lib/data';
 import { buildFullCatalog } from '../data/full-catalog';
 import { mailerlite } from '../data/mailerlite';
@@ -37,20 +38,23 @@ const pageSchema = {
 };
 ---
 <Base title={title} description={description} pageClass="xmas-page" schema={pageSchema}>
-  <PageHero
-    eyebrow="Stocking stuffers and small gifts"
-    title="Xmas Treats"
-    lead="Fun, useful small gifts: beanies and lights, food treats, wool socks, a camp mug, and a couple of cozy items. Every shop link is a live partner or Amazon listing."
-    crumbs={[{ label: 'Xmas Treats' }]}
-  >
-    {holiday && (
-      <div class="xmas-hero-deco">
-        <XmasButtons variant="hero" />
-        <XmasSnowman size={48} />
-      </div>
-    )}
-    {!holiday && <XmasButtons variant="hero" />}
-  </PageHero>
+  {holiday ? (
+    <XmasPageHero
+      eyebrow="Stocking stuffers and small gifts"
+      title="Xmas Treats"
+      lead="Fun, useful small gifts: beanies and lights, food treats, wool socks, a camp mug, and a couple of cozy items. Every shop link is a live partner or Amazon listing."
+      crumbs={[{ label: 'Xmas Treats' }]}
+    />
+  ) : (
+    <PageHero
+      eyebrow="Stocking stuffers and small gifts"
+      title="Xmas Treats"
+      lead="Fun, useful small gifts: beanies and lights, food treats, wool socks, a camp mug, and a couple of cozy items. Every shop link is a live partner or Amazon listing."
+      crumbs={[{ label: 'Xmas Treats' }]}
+    >
+      <XmasButtons variant="hero" />
+    </PageHero>
+  )}
 
   <section class="wrap section">
     <Disclosure />
@@ -66,7 +70,9 @@ const pageSchema = {
 
   {sections.map((section) => (
     <section class="wrap section" id={section.id}>
-      <SectionHead title={section.title} intro={section.intro} />
+      {holiday
+        ? <XmasSectionArt art={section.art} title={section.title} intro={section.intro} />
+        : <SectionHead title={section.title} intro={section.intro} />}
       <div class="grid shop-grid source-grid">
         {section.picks.map((item) => <SourceCard item={item} />)}
       </div>
