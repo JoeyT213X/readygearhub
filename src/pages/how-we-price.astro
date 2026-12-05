@@ -1,32 +1,441 @@
 ---
 import RelatedLinks from '../components/RelatedLinks.astro';
 import Base from '../layouts/Base.astro';
+import Disclosure from '../components/Disclosure.astro';
 import prices from '../data/prices.json';
+
 const items = (prices as { items: { price: number | null; source: string | null }[] }).items;
 const feedCount = items.filter((i) => i.price != null && i.source === 'feed:awin').length;
 const pageCount = items.filter((i) => i.price != null && i.source === 'page').length;
+const sampleLabel = 'About $89 · checked Dec 4, 2026 · may change';
 ---
 <Base title="How We Price | ReadyGearHub" description="Where the prices on ReadyGearHub come from, how they are kept up to date, and why the price at checkout is the one that counts.">
-  <section class="page-hero"><div class="wrap"><h1>How we price</h1></div></section>
-  <section class="wrap section prose">
-    <p><strong>The short version:</strong> when a listing shows a price, it was read from the retailer’s own data, with the date we checked it. The price at checkout is the one that counts.</p>
-    <h2>Where prices come from</h2>
-    <ul>
-      <li><strong>Retailer data feeds.</strong> Some brands share a product feed through the affiliate network we use. It lists each product’s current price and whether it is in stock.</li>
-      <li><strong>The product page.</strong> For other brands we read the price from the product page itself, using the price data the store publishes for search engines.</li>
-    </ul>
-    <p>Right now {feedCount} listed prices come from feeds and {pageCount} from product pages.</p>
-    <h2>How prices are kept current</h2>
-    <p>Prices are updated frequently, and the date on each price is the day we last confirmed it. If we can’t confirm a price, or the item is out of stock, we remove the price and the card says “Price on the store page.”</p>
-    <h2>What “About” and “may change” mean</h2>
-    <p>Stores change prices, run sales and update stock at any time, so a price here can be out of date by the time you read it. We only show a sale or “marked down” price when the store’s own page shows both the regular and the sale price. The price shown at checkout on the store’s site is what you pay.</p>
-    <h2>Do prices affect what we list?</h2>
-    <p>No. We don’t choose products based on price or on what we earn. See the <a href="/affiliate-disclosure/">affiliate disclosure</a> for how the site is paid.</p>
-    <p>Spot a wrong price? <a href="/contact/">Tell us</a> and we’ll fix it.</p>
+  <section class="page-hero price-hero">
+    <div class="wrap page-hero-inner price-hero-grid">
+      <div class="price-hero-copy">
+        <p class="eyebrow">How we price</p>
+        <h1>The price you see is the one we checked.</h1>
+        <p class="lead">When a listing shows a price, it came from the retailer’s own data, on the day we confirmed it. The price at checkout is the one that counts.</p>
+        <Disclosure onDark />
+        <p class="lead-ctas is-inline">
+          <a class="btn" href="/directory/">Browse the directory</a>
+          <a class="btn ghost light" href="/winter-deals/">See winter deals</a>
+        </p>
+      </div>
+      <aside class="price-hero-card" aria-label="Sample of how a price appears on a card">
+        <p class="price-kicker">Sample label</p>
+        <p class="price-sample-line">{sampleLabel}</p>
+        <p class="price-hero-card-note">This is the format you’ll see on a card — not a live product price. Every real price carries its own checked date.</p>
+      </aside>
+    </div>
   </section>
+
+  <section class="wrap section" id="how-it-works">
+    <div class="section-head">
+      <div>
+        <h2>How a price gets here</h2>
+        <p>Three quiet steps. No guessing, and no pretty numbers we didn’t actually read.</p>
+      </div>
+    </div>
+    <ol class="price-steps">
+      <li>
+        <span class="price-step-icon" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="14" cy="14" r="8" />
+            <path d="M20 20l7 7" />
+          </svg>
+        </span>
+        <strong>Find it</strong>
+        <span>Some brands share a product feed through the affiliate network we use. For others, we read the price the store publishes on its own product page.</span>
+      </li>
+      <li>
+        <span class="price-step-icon" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="6" y="8" width="20" height="18" rx="3" />
+            <path d="M6 13h20M11 8V6m10 2V6" />
+            <path d="M12 20l3 3 6-6" />
+          </svg>
+        </span>
+        <strong>Check it</strong>
+        <span>We only show a number we could confirm. Each price carries the date we checked it, written as “checked” plus that day.</span>
+      </li>
+      <li>
+        <span class="price-step-icon" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 16A9 9 0 0 1 22 9l3 1" />
+            <path d="M25 6v5h-5" />
+            <path d="M25 16A9 9 0 0 1 10 23l-3-1" />
+            <path d="M7 26v-5h5" />
+          </svg>
+        </span>
+        <strong>Keep it current</strong>
+        <span>Prices are updated frequently. If we can’t confirm a price, or the item is out of stock, we take the figure off and the card says “Price on the store page.”</span>
+      </li>
+    </ol>
+    <p class="fine price-count-note">Right now {feedCount} listed prices come from feeds and {pageCount} from product pages.</p>
+  </section>
+
+  <section class="wrap section" id="the-label">
+    <div class="section-head">
+      <div>
+        <h2>How to read a price</h2>
+        <p>Every priced card uses the same plain label. Here’s what each part is for.</p>
+      </div>
+    </div>
+    <div class="price-demo">
+      <p class="price-kicker">Sample label</p>
+      <p class="price-sample-line is-large">{sampleLabel}</p>
+      <p class="fine">This is a sample of the format, not a live product price.</p>
+    </div>
+    <ul class="price-parts">
+      <li>
+        <strong>About</strong>
+        <span>The figure we read from the store, with “About” in front because it can move. It isn’t a bid, a coupon, or a promise.</span>
+      </li>
+      <li>
+        <strong>checked Dec 4, 2026</strong>
+        <span>The day we last confirmed that figure. The date belongs to that price, not to the page as a whole.</span>
+      </li>
+      <li>
+        <strong>may change</strong>
+        <span>Stores change prices, run sales, and update stock at any time. A price here can be out of date by the time you read it. Checkout on the store’s site is what you pay.</span>
+      </li>
+    </ul>
+  </section>
+
+  <section class="band-dark price-never" id="what-we-never-do">
+    <div class="wrap section">
+      <div class="section-head">
+        <div>
+          <h2>What we never do</h2>
+          <p>A price is a fact we checked, not a sales pitch.</p>
+        </div>
+      </div>
+      <ul class="price-never-list">
+        <li>
+          <span class="price-never-x" aria-hidden="true">×</span>
+          <div>
+            <strong>No fake reviews</strong>
+            <span>We don’t publish made-up reviews, star ratings, or testimonials.</span>
+          </div>
+        </li>
+        <li>
+          <span class="price-never-x" aria-hidden="true">×</span>
+          <div>
+            <strong>No fake stats</strong>
+            <span>We don’t invent savings, rankings, or “tested by us” scores. If a number is on this site, it came from a source we can point to.</span>
+          </div>
+        </li>
+        <li>
+          <span class="price-never-x" aria-hidden="true">×</span>
+          <div>
+            <strong>No paid rankings</strong>
+            <span>Payment buys a labeled placement only — never a rank, a “best of” claim, or a better price on the card. We also don’t choose products based on price or on what we earn.</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap section narrow" id="faq">
+    <div class="section-head">
+      <h2>Questions</h2>
+    </div>
+    <div class="faq-list">
+      <details open>
+        <summary>Why does a price say “About”?</summary>
+        <p>Because the figure can move. “About” plus the dollar amount is the number we read from the store on the day we checked it, not a locked-in price or a discount we’re offering.</p>
+      </details>
+      <details>
+        <summary>What does “may change” mean?</summary>
+        <p>Stores change prices, run sales, and update stock at any time, so a price here can be out of date when you open the store page. The price shown at checkout on the store’s site is what you pay.</p>
+      </details>
+      <details>
+        <summary>How often are prices updated?</summary>
+        <p>Prices are updated frequently. Each price carries the date we last confirmed it, so you can see when that figure was checked. If we can’t confirm a price, we take it off the card.</p>
+      </details>
+      <details>
+        <summary>Why don’t some cards show a price?</summary>
+        <p>If we can’t confirm a price, or the item is out of stock, we remove the figure and the card says “Price on the store page.” We also don’t show an Amazon price on a card, because those change constantly — check the Amazon page for the current price.</p>
+      </details>
+      <details>
+        <summary>When do you show a sale or “marked down” price?</summary>
+        <p>Only when the store’s own page shows both the regular price and the sale price. We don’t mark something down on our own.</p>
+      </details>
+      <details>
+        <summary>Do prices or commissions affect what you list?</summary>
+        <p>No. We don’t choose products based on price or on what we earn. See the <a href="/affiliate-disclosure/">affiliate disclosure</a> for how the site is paid.</p>
+      </details>
+      <details>
+        <summary>Spot a wrong price?</summary>
+        <p><a href="/contact/">Tell us</a> and we’ll fix it.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="wrap section price-close">
+    <div class="price-close-card">
+      <h2>Ready to look around?</h2>
+      <p>Browse gear by category, or jump to this season’s winter deals. If a price looks off, <a href="/contact/">tell us</a>.</p>
+      <p class="lead-ctas is-inline">
+        <a class="btn" href="/directory/">Browse the directory</a>
+        <a class="btn ghost" href="/winter-deals/">See winter deals</a>
+      </p>
+    </div>
+  </section>
+
   <RelatedLinks links={[
     { href: "/affiliate-disclosure/", icon: "ℹ️", title: "Affiliate disclosure", text: "How ReadyGearHub earns money." },
     { href: "/directory/", icon: "📚", title: "Full source directory", text: "Gear and brands by category." },
+    { href: "/winter-deals/", icon: "❄️", title: "Winter deals", text: "Seasonal prep picks with dated prices." },
     { href: "/contact/", icon: "💬", title: "Contact us", text: "Corrections and product suggestions." }
   ]} />
 </Base>
+
+<style>
+  .price-hero-grid {
+    display: grid;
+    gap: 28px;
+    align-items: center;
+  }
+  .price-hero-copy h1 {
+    max-width: 16ch;
+  }
+  .price-hero-copy .lead {
+    max-width: 42ch;
+  }
+  .price-hero-copy .disclosure {
+    max-width: 52ch;
+  }
+  .price-hero-card,
+  .price-demo {
+    background: rgba(255, 255, 255, .08);
+    border: 1px solid rgba(255, 255, 255, .18);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-on-dark);
+    padding: 22px 20px 20px;
+  }
+  .price-hero-card {
+    position: relative;
+    overflow: hidden;
+  }
+  .price-hero-card::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 4px;
+    background: var(--bar-warm);
+  }
+  .price-kicker {
+    display: inline-block;
+    margin: 0 0 12px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgba(245, 158, 11, .16);
+    border: 1px solid rgba(245, 158, 11, .4);
+    color: var(--amber-on-dark);
+    font-size: .75rem;
+    font-weight: 800;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+  }
+  .price-sample-line {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 800;
+    letter-spacing: -.02em;
+    line-height: 1.35;
+    color: #fff;
+  }
+  .price-sample-line.is-large {
+    font-size: clamp(1.2rem, 3.4vw, 1.7rem);
+    color: var(--ink);
+  }
+  .price-hero-card-note {
+    margin: 12px 0 0;
+    color: var(--on-dark-muted);
+    font-size: .9rem;
+    line-height: 1.45;
+  }
+  .price-demo {
+    background: var(--card);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+    padding: 24px 22px 20px;
+    text-align: center;
+  }
+  .price-demo .price-kicker {
+    color: var(--accent-d);
+    background: var(--accent-soft);
+    border-color: transparent;
+  }
+  .price-demo .fine {
+    margin: 10px 0 0;
+  }
+
+  .price-steps,
+  .price-parts,
+  .price-never-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 14px;
+    grid-template-columns: 1fr;
+  }
+  .price-steps {
+    counter-reset: step;
+  }
+  .price-steps li,
+  .price-parts li {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 20px 18px 18px;
+  }
+  .price-steps li {
+    padding-top: 22px;
+  }
+  .price-step-icon {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    margin: 0 0 12px;
+    border-radius: 14px;
+    background: var(--navy);
+    color: var(--amber-on-dark);
+  }
+  .price-steps strong,
+  .price-parts strong,
+  .price-never-list strong {
+    display: block;
+    margin: 0 0 6px;
+    font-size: 1.08rem;
+  }
+  .price-steps span,
+  .price-parts span,
+  .price-never-list span {
+    color: var(--muted);
+    font-size: .95rem;
+    line-height: 1.5;
+  }
+  .price-steps li {
+    position: relative;
+  }
+  .price-steps li::after {
+    counter-increment: step;
+    content: counter(step);
+    position: absolute;
+    top: 18px;
+    right: 16px;
+    width: 28px;
+    height: 28px;
+    border-radius: 999px;
+    background: var(--amber-soft);
+    color: var(--accent-d);
+    font-size: .8rem;
+    font-weight: 800;
+    display: grid;
+    place-items: center;
+  }
+  .price-count-note {
+    margin: 16px 0 0;
+  }
+
+  .price-never {
+    background: var(--glow-amber), var(--glow-sky), var(--texture-lines), var(--grad-storm);
+  }
+  .price-never-list li {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    background: rgba(255, 255, 255, .05);
+    border: 1px solid rgba(255, 255, 255, .14);
+    border-radius: var(--radius);
+    padding: 18px 18px 16px;
+  }
+  .price-never-x {
+    flex: 0 0 36px;
+    height: 36px;
+    border-radius: 999px;
+    display: grid;
+    place-items: center;
+    background: rgba(194, 65, 12, .2);
+    border: 1px solid rgba(251, 191, 90, .45);
+    color: var(--amber-on-dark);
+    font-size: 1.35rem;
+    font-weight: 800;
+    line-height: 1;
+  }
+  .price-never-list strong {
+    color: #fff;
+  }
+  .price-never-list span {
+    color: var(--on-dark-muted);
+  }
+
+  .price-close {
+    padding-top: 8px;
+  }
+  .price-close-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 28px 22px;
+    text-align: center;
+  }
+  .price-close-card h2 {
+    margin: 0 0 8px;
+  }
+  .price-close-card p {
+    margin: 0 auto;
+    max-width: 46ch;
+  }
+  .price-close-card .lead-ctas {
+    margin-top: 18px;
+    justify-content: center;
+  }
+
+  @media (min-width: 700px) {
+    .price-steps,
+    .price-parts,
+    .price-never-list {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .price-hero-grid {
+      grid-template-columns: minmax(0, 1.15fr) minmax(240px, .85fr);
+      gap: 36px;
+      padding-top: 56px;
+      padding-bottom: 64px;
+    }
+    .price-hero-copy h1 {
+      font-size: clamp(2.2rem, 5vw, 3.2rem);
+    }
+    .price-hero-copy .lead-ctas.is-inline,
+    .price-close-card .lead-ctas.is-inline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .price-close-card {
+      padding: 36px 40px;
+    }
+  }
+
+  @media (max-width: 699px) {
+    .price-hero-copy h1 {
+      max-width: 14ch;
+    }
+    .price-sample-line {
+      font-size: 1.02rem;
+    }
+    .lead-ctas.is-inline .btn {
+      width: 100%;
+    }
+  }
+</style>
