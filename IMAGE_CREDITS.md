@@ -939,3 +939,8 @@ Self-hosted in `public/directory/photos/{key}-{width}.webp`, flattened onto whit
 Self-hosted in `public/directory/photos/amz-<asin>-{480,960}.webp`, flattened onto a white square from the official Amazon listing image (`https://m.media-amazon.com/images/I/<id>.jpg`), never upscaled. Downloaded December 4, 2026 (America/Chicago). Used to illustrate the exact ASIN each card links to. Product names and logos belong to their owners. Amazon Associates terms restrict storing Amazon images long-term; consider swapping in brand-supplied photos later.
 
 The FireKing 1-hour fire-rated safe photo (`fireking-1hr-safe-{480,960}.webp`) is the official product image from fireking.com, downloaded December 4, 2026, not upscaled beyond the source.
+
+
+## Amazon product photos — December 4, 2026 (round 3)
+
+Self-hosted in `public/directory/photos/amz-<asin>-{480,960}.webp`, flattened onto a white square from the official Amazon listing image, never upscaled. Downloaded December 4, 2026 (America/Chicago) for the propane-tank, cooking, sock, work-boot and insole cards added that evening.

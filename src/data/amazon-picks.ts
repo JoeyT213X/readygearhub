@@ -25,9 +25,11 @@ export type AmazonPick = {
   price?: string;
   /** Date that price was checked (YYYY-MM-DD). */
   priceDate?: string;
+  /** Footwear or backup-power subsection id (socks, boots, accessories, tanks, …). */
+  section?: string;
 };
 
-const GROUP: Record<string, SourceGroupId> = {"tech": "power-tech", "power": "power-tech", "audio": "power-tech", "home": "home-water", "water": "home-water", "outdoor": "outdoor-auto", "auto": "outdoor-auto", "tools": "outdoor-auto", "vehicles": "outdoor-auto", "safety": "safety-prep", "fun": "safety-prep", "security": "safety-prep", "food": "safety-prep", "drones-robotics": "safety-prep", "doomsday-prepper": "safety-prep", "backup-power": "power-tech"};
+const GROUP: Record<string, SourceGroupId> = {"tech": "power-tech", "power": "power-tech", "audio": "power-tech", "home": "home-water", "water": "home-water", "outdoor": "outdoor-auto", "auto": "outdoor-auto", "tools": "outdoor-auto", "vehicles": "outdoor-auto", "safety": "safety-prep", "fun": "safety-prep", "security": "safety-prep", "food": "safety-prep", "drones-robotics": "safety-prep", "doomsday-prepper": "safety-prep", "backup-power": "power-tech", "footwear": "outdoor-auto"};
 
 export const amazonPicks: AmazonPick[] = [
   { id: "amz-b0cpt83mtv", asin: "B0CPT83MTV", category: "power", brand: "Champion", title: "Champion 4500-Watt Dual Fuel Inverter Generator", blurb: "Runs on gasoline or propane and starts with a push button. Enough to keep a fridge, lights and a few devices going through a multi-day outage.", us: true },
@@ -258,6 +260,24 @@ export const amazonPicks: AmazonPick[] = [
   { id: "amz-b00jq753yq", asin: "B00JQ753YQ", category: "security", alsoIn: ['safety'], brand: "SentrySafe", title: "SentrySafe digital keypad home safe", blurb: "A SentrySafe home safe with a digital keypad. Confirm the official fire rating, interior size and whether it can be bolted down.", us: true, price: "$443.44", priceDate: "2026-12-04" },
   { id: "amz-b005mn86x8", asin: "B005MN86X8", category: "home", alsoIn: ['safety'], brand: "Mr. Heater", title: "Mr. Heater Big Buddy MH18B propane heater", blurb: "A portable propane heater from Mr. Heater. Use it only as the maker directs, with fresh air and a working carbon monoxide alarm. Never use a fuel heater in a tent or a sealed room.", us: true, price: "$159.00", priceDate: "2026-12-04" },
   { id: "amz-b00fqlps78", asin: "B00FQLPS78", category: "home", alsoIn: ['safety'], brand: "Mr. Heater", title: "Mr. Heater Big Buddy bundle with case", blurb: "A Mr. Heater Big Buddy heater sold as a bundle with a case. Use it only as the maker directs, with fresh air and a working carbon monoxide alarm.", us: true, price: "$219.88", priceDate: "2026-12-04" },
+
+  // Added Dec 4, 2026 (round 3): fill propane-adjacent cooking, socks, work boots and insoles.
+  { id: "amz-b09lzvc6t8", asin: "B09LZVC6T8", category: "footwear", alsoIn: ['outdoor'], section: "socks", brand: "Darn Tough", title: "Darn Tough Hiker Boot Midweight Cushion socks (1403)", blurb: "Midweight merino boot socks from Darn Tough, style 1403, with a cushioned foot. A spare pair for work boots or a go-bag.", us: true, price: "$27.95", priceDate: "2026-12-04" },
+  { id: "amz-b0dbwxq7cp", asin: "B0DBWXQ7CP", category: "footwear", alsoIn: ['outdoor'], section: "socks", brand: "Farm to Feet", title: "Farm to Feet Boulder Merino Crew socks", blurb: "A merino-wool crew sock from Farm to Feet, the Boulder, for boots or everyday wear. Check the listing for size and cushion level.", us: true, price: "$35.00", priceDate: "2026-12-04" },
+  { id: "amz-b0f211754y", asin: "B0F211754Y", category: "footwear", alsoIn: ['outdoor'], section: "socks", brand: "Farm to Feet", title: "Farm to Feet St. Louis Full Cushion 3/4 crew socks", blurb: "A full-cushion 3/4 crew sock from Farm to Feet, the St. Louis. The Amazon listing redirects to this page (ASIN B0F211754Y).", us: true, price: "$20.00", priceDate: "2026-12-04" },
+  { id: "amz-b000v5ammk", asin: "B000V5AMMK", category: "footwear", alsoIn: ['outdoor', 'safety'], section: "socks", brand: "Fox River", title: "Fox River steel-toe heavyweight work socks, 2-pack", blurb: "A two-pack of heavyweight Fox River work socks made to wear with steel-toe boots.", us: true, price: "$16.00", priceDate: "2026-12-04" },
+  { id: "amz-b0943kn3h3", asin: "B0943KN3H3", category: "footwear", alsoIn: ['outdoor'], section: "socks", brand: "Smartwool", title: "Smartwool Hike Light Cushion Crew socks", blurb: "A light-cushion merino crew hiking sock from Smartwool. A spare pair for boots on cool days.", us: true, price: "$25.00", priceDate: "2026-12-04" },
+  { id: "amz-b000ta8lj8", asin: "B000TA8LJ8", category: "footwear", alsoIn: ['outdoor', 'safety'], section: "socks", brand: "Wigwam", title: "Wigwam At Work crew socks, 3-pack", blurb: "A three-pack of Wigwam At Work crew socks for long shifts in work boots.", us: true, price: "$22.00", priceDate: "2026-12-04" },
+  { id: "amz-b09qljvg22", asin: "B09QLJVG22", category: "footwear", alsoIn: ['outdoor', 'safety'], section: "socks", brand: "Carhartt", title: "Carhartt heavyweight crew work socks, 4-pack", blurb: "A four-pack of heavyweight Carhartt crew work socks. Confirm current fiber content and size range on the product page.", us: true, price: "$27.99", priceDate: "2026-12-04" },
+  { id: "amz-b09l9d5jtf", asin: "B09L9D5JTF", category: "footwear", alsoIn: ['outdoor', 'safety'], section: "socks", brand: "Carhartt", title: "Carhartt Force midweight crew socks, 3-pack", blurb: "A three-pack of Carhartt Force midweight crew socks for work boots or everyday wear.", us: true, price: "$12.74", priceDate: "2026-12-04" },
+  { id: "amz-b0cvnmvdpv", asin: "B0CVNMVDPV", category: "footwear", alsoIn: ['outdoor', 'safety'], section: "boots", brand: "Timberland PRO", title: "Timberland PRO Pit Boss 6-inch steel-toe work boot", blurb: "A 6-inch Timberland PRO Pit Boss work boot with a steel toe. Check the listing for width, safety rating and current price.", us: true, price: "$111.97", priceDate: "2026-12-04" },
+  { id: "amz-b019t9ehc4", asin: "B019T9EHC4", category: "footwear", alsoIn: ['outdoor', 'safety'], section: "boots", brand: "Wolverine", title: "Wolverine Floorhand waterproof steel-toe 6-inch boot", blurb: "A 6-inch Wolverine Floorhand work boot listed as waterproof with a steel toe. Confirm the safety rating and sizing on the product page.", us: true, price: "$73.47", priceDate: "2026-12-04" },
+  { id: "amz-b004le7xgk", asin: "B004LE7XGK", category: "footwear", alsoIn: ['outdoor', 'safety'], section: "boots", brand: "KEEN Utility", title: "KEEN Utility Pittsburgh 6-inch waterproof steel-toe boot", blurb: "A 6-inch KEEN Utility Pittsburgh work boot listed as waterproof with a steel toe. Check the official safety rating and fit notes on the product page.", us: true, price: "$103.10", priceDate: "2026-12-04" },
+  { id: "amz-b0011yc2j6", asin: "B0011YC2J6", category: "footwear", alsoIn: ['outdoor'], section: "accessories", brand: "Superfeet", title: "Superfeet All-Purpose medium-arch insoles", blurb: "Trim-to-fit Superfeet All-Purpose insoles for a medium arch. Check the package for sizing before you trim them.", us: true, price: "$59.75", priceDate: "2026-12-04" },
+  { id: "amz-b0033bpbd4", asin: "B0033BPBD4", category: "footwear", alsoIn: ['outdoor'], section: "accessories", brand: "Superfeet", title: "Superfeet All-Purpose high-arch insoles", blurb: "Trim-to-fit Superfeet All-Purpose insoles for a high arch. Check the package for sizing before you trim them.", us: true, price: "$59.95", priceDate: "2026-12-04" },
+  { id: "amz-b09c2mq5c3", asin: "B09C2MQ5C3", category: "footwear", alsoIn: ['outdoor'], section: "accessories", brand: "PowerStep", title: "PowerStep Pulse Performance Neutral insoles", blurb: "PowerStep Pulse Performance Neutral insoles for everyday shoes or work boots. Check the listing for size and arch type.", us: true, price: "$50.00", priceDate: "2026-12-04" },
+  { id: "amz-b07r7bzcb3", asin: "B07R7BZCB3", category: "outdoor", alsoIn: ['safety'], brand: "SOTO", title: "SOTO WindMaster stove with 4Flex", blurb: "A compact canister stove from SOTO, sold with the 4Flex pot support. Use it only outdoors, and follow the maker’s fuel and clearance notes.", price: "$69.95", priceDate: "2026-12-04" },
+  { id: "amz-b08s46hlm1", asin: "B08S46HLM1", category: "outdoor", alsoIn: ['safety'], brand: "BioLite", title: "BioLite CampStove 2+", blurb: "A wood-burning camp stove from BioLite that can also charge a small device, per the maker. Use it only outdoors, and keep a working carbon monoxide alarm in any nearby enclosed space.", us: true, price: "$284.95", priceDate: "2026-12-04" },
 ];
 
 export function amazonPickToCatalogItem(p: AmazonPick): CatalogItem {
@@ -286,6 +306,7 @@ export function amazonPickToCatalogItem(p: AmazonPick): CatalogItem {
     kind: 'partner',
     origin: 'directory',
     usBadge: p.us || undefined,
+    section: p.section,
   };
 }
 

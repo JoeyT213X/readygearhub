@@ -356,6 +356,29 @@ export const CARD_PHOTOS: Record<string, CardPhotoEntry> = {
   'amz-b089xf38j6': { alt: "Flame King 20-pound to 1-pound brass adapter", widths: [480, 960] },
   'amz-b08fl9wg2z': { alt: "Flame King POL to QCC1 adapter", widths: [480, 960] },
   'fireking-1hr-safe': { alt: "FireKing 1-hour fire-rated safe", widths: [480, 960] },
+
+  // Dec 4, 2026 round 3 Amazon photos (self-hosted, no hotlinking).
+  'amz-b09lzvc6t8': { alt: "Darn Tough Hiker Boot Midweight Cushion socks (1403)", widths: [480, 960] },
+  'amz-b0dbwxq7cp': { alt: "Farm to Feet Boulder Merino Crew socks", widths: [480, 960] },
+  'amz-b0f211754y': { alt: "Farm to Feet St. Louis Full Cushion 3/4 crew socks", widths: [480, 960] },
+  'amz-b000v5ammk': { alt: "Fox River steel-toe heavyweight work socks, 2-pack", widths: [480, 960] },
+  'amz-b0943kn3h3': { alt: "Smartwool Hike Light Cushion Crew socks", widths: [480, 960] },
+  'amz-b000ta8lj8': { alt: "Wigwam At Work crew socks, 3-pack", widths: [480, 960] },
+  'amz-b09qljvg22': { alt: "Carhartt heavyweight crew work socks, 4-pack", widths: [480, 960] },
+  'amz-b09l9d5jtf': { alt: "Carhartt Force midweight crew socks, 3-pack", widths: [480, 960] },
+  'amz-b0cvnmvdpv': { alt: "Timberland PRO Pit Boss 6-inch steel-toe work boot", widths: [480, 960] },
+  'amz-b019t9ehc4': { alt: "Wolverine Floorhand waterproof steel-toe 6-inch boot", widths: [480, 960] },
+  'amz-b004le7xgk': { alt: "KEEN Utility Pittsburgh 6-inch waterproof steel-toe boot", widths: [480, 960] },
+  'amz-b0011yc2j6': { alt: "Superfeet All-Purpose medium-arch insoles", widths: [480, 960] },
+  'amz-b0033bpbd4': { alt: "Superfeet All-Purpose high-arch insoles", widths: [480, 960] },
+  'amz-b09c2mq5c3': { alt: "PowerStep Pulse Performance Neutral insoles", widths: [480, 960] },
+  'amz-b07r7bzcb3': { alt: "SOTO WindMaster stove with 4Flex", widths: [480, 960] },
+  'amz-b08s46hlm1': { alt: "BioLite CampStove 2+", widths: [480, 960] },
+  'amz-b077bldl7t': { alt: "Flame King 5-pound empty propane tank with OPD", widths: [480, 960] },
+  'amz-b0bkmt1ykp': { alt: "Flame King 5-pound propane tank with built-in gauge", widths: [480, 960] },
+  'amz-b00kolf1iq': { alt: "Flame King 10-pound steel propane cylinder with OPD", widths: [480, 960] },
+  'amz-b00o3gvppq': { alt: "Flame King 20-pound propane tank with OPD and built-in gauge", widths: [480, 960] },
+  'amz-b00026l1p0': { alt: "Manchester 20-pound grill propane tank", widths: [480, 960] },
 };
 
 /** Brand or shop cards that show one of that same brand's own product photos. Card id -> photo key. */

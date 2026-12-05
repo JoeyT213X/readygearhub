@@ -448,6 +448,14 @@ function rehome(item: CatalogItem): CatalogItem {
   const extra = KEPT_ALSO_IN[item.id];
   if (extra) item = { ...item, alsoIn: [...new Set([...(item.alsoIn ?? []), ...extra])] };
   if (SHOWPIECE_IDS.has(item.id)) item = { ...item, showpiece: true };
+  const FOOTWEAR_SECTION: Record<string, string> = {
+    'darn-tough-hiker-boot-full-cushion': 'socks',
+  };
+  const fw = FOOTWEAR_SECTION[item.id];
+  if (fw) {
+    const alsoIn = [...new Set([...(item.alsoIn ?? []), 'footwear'])].filter((c) => c !== item.category);
+    item = { ...item, alsoIn, section: item.section ?? fw };
+  }
   const bp = BACKUP_POWER_ALSO_IN[item.id];
   if (bp) {
     const alsoIn = [...new Set([...(item.alsoIn ?? []), 'backup-power'])].filter((c) => c !== item.category);
