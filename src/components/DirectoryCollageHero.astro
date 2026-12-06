@@ -1,0 +1,89 @@
+---
+import { collageKeys, collageCategories } from '../data/directory-collage';
+interface Props { title: string; eyebrow?: string; lead?: string; crumbs?: { href?: string; label: string }[] }
+const { title, eyebrow, lead, crumbs = [] } = Astro.props;
+
+// Wavy rows: every row gets a different slice of the (mixed) key list, a half-tile
+// offset on alternate rows, a sine-like vertical bob per tile, and a slight tilt.
+const ROWS = 11;
+const PER = 14;
+const rows = Array.from({ length: ROWS }, (_, r) => {
+  const tiles = Array.from({ length: PER }, (_, i) => {
+    const k = collageKeys[(r * 7 + i * 5) % collageKeys.length];
+    const dy = Math.round(Math.sin(i * 0.85 + r * 1.3) * 16);
+    const rot = Math.round(Math.sin(i * 1.7 + r) * 4);
+    return { k, dy, rot };
+  });
+  return { tiles, dir: r % 2 === 0 ? 'l' : 'r', dur: 70 + (r % 4) * 14 };
+});
+---
+<section class="page-hero dir-collage">
+  <div class="dc-bg" aria-hidden="true">
+    {rows.map((row, r) => (
+      <div class:list={['dc-row', { odd: r % 2 === 1 }]} style={`--dur:${row.dur}s`} data-dir={row.dir}>
+        <div class="dc-track">
+          {[0, 1].map(() => row.tiles.map((t) => (
+            <span class="dc-tile" style={`--dy:${t.dy}px;--rot:${t.rot}deg`}>
+              <img src={`/directory/photos/${t.k}-480.webp`} alt="" width="120" height="120" loading="lazy" decoding="async" />
+            </span>
+          )))}
+        </div>
+      </div>
+    ))}
+    <div class="dc-shade"></div>
+  </div>
+  <div class="wrap page-hero-inner dc-inner">
+    {crumbs.length > 0 && (
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          {crumbs.map((c) => <li>{c.href ? <a href={c.href}>{c.label}</a> : <span aria-current="page">{c.label}</span>}</li>)}
+        </ol>
+      </nav>
+    )}
+    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+    <h1>{title}</h1>
+    {lead && <p class="lead">{lead}</p>}
+    <nav class="dc-cats" aria-label="Main categories">
+      <ul>
+        {collageCategories.map((c) => (
+          <li><a href={c.href}><span class="dc-ico" aria-hidden="true">{c.icon}</span><span class="dc-lab">{c.label}</span></a></li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</section>
+
+<style is:global>
+.dir-collage{--tile:84px;--gap:10px;background:#0b1f2e}
+.dir-collage .dc-bg{position:absolute;inset:0;z-index:-1;overflow:hidden;display:flex;flex-direction:column;gap:var(--gap);padding-top:4px}
+.dir-collage .dc-row{flex:0 0 auto;height:var(--tile);overflow:visible;transform:rotate(-1.6deg);transform-origin:center}
+.dir-collage .dc-row.odd{transform:rotate(1.6deg)}
+.dir-collage .dc-track{display:flex;gap:var(--gap);width:max-content;margin-left:-20px;animation:dc-drift var(--dur,80s) linear infinite}
+.dir-collage .dc-row.odd .dc-track{margin-left:calc(var(--tile) / -2 - 20px)}
+.dir-collage .dc-row[data-dir="r"] .dc-track{animation-direction:reverse}
+.dir-collage .dc-tile{filter:saturate(1.1);flex:0 0 var(--tile);width:var(--tile);height:var(--tile);border-radius:14px;overflow:hidden;background:#e8eef2;box-shadow:0 4px 14px rgba(0,0,0,.35);transform:translateY(var(--dy)) rotate(var(--rot))}
+.dir-collage .dc-tile img{width:100%;height:100%;object-fit:cover;display:block}
+.dir-collage .dc-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,25,38,.84) 0%,rgba(9,25,38,.6) 36%,rgba(9,25,38,.5) 100%)}
+@keyframes dc-drift{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.dir-collage .dc-inner{padding-top:26px;padding-bottom:30px}
+.dir-collage h1{max-width:none}
+.dir-collage .lead{max-width:52ch;margin-bottom:18px}
+.dc-cats ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.dc-cats li{margin:0;padding:0;min-width:0}
+.dc-cats a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:76px;padding:8px 2px 7px;border-radius:14px;background:rgba(10,30,45,.78);border:1px solid rgba(191,230,251,.28);color:#fff !important;text-decoration:none;text-align:center;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 2px 10px rgba(0,0,0,.3);transition:transform .15s,background .15s,border-color .15s}
+.dc-cats a:hover,.dc-cats a:focus-visible{background:rgba(245,158,11,.9);border-color:#fff;transform:translateY(-2px);color:#1a1205 !important}
+.dc-cats a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.dc-ico{font-size:1.45rem;line-height:1}
+.dc-lab{font-size:.68rem;font-weight:700;line-height:1.1;letter-spacing:.01em;max-width:100%;overflow-wrap:anywhere}
+@media(min-width:760px){
+  .dir-collage{--tile:120px;--gap:14px}
+  .dir-collage .dc-inner{padding-top:40px;padding-bottom:48px}
+  .dc-cats ul{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;max-width:860px}
+  .dc-cats a{min-height:92px;gap:7px}
+  .dc-ico{font-size:1.8rem}
+  .dc-lab{font-size:.84rem}
+  .dir-collage .dc-shade{background:linear-gradient(90deg,rgba(9,25,38,.88) 0%,rgba(9,25,38,.6) 50%,rgba(9,25,38,.42) 100%)}
+}
+@media(prefers-reduced-motion:reduce){.dir-collage .dc-track{animation:none}.dc-cats a{transition:none}}
+</style>
