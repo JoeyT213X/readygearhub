@@ -245,6 +245,32 @@ export const xmasTreatSections: HolidaySection[] = [
   },
 ];
 
+/** Desktop-only hero pins that are live affiliate listings with photos, but not already in the section grids. */
+export const xmasDealHeroExtras: string[] = [
+  'litime-12v-40a-dc-dc',
+  'litime-12v-50ah',
+  'litime-1000w-12v-inverter',
+  'litime-30a-mppt',
+  'epic-og-ultimate-travel-bottle',
+  'oupes-ups-1200',
+  'rokland-8dbi-omni-915',
+  'amz-b0dy21v8mg',
+  'colastick-v1-plus',
+  'epic-smart-shield',
+  'wuben-a1',
+  'amz-b0dfhngdgm',
+];
+
+export const xmasTreatHeroExtras: string[] = [
+  'nitecore-lr70',
+  'nitecore-edc25',
+  'redi-trauma-pack',
+  'epic-pure-xp-pitcher',
+  'amz-b0011yc2j6',
+  'amz-b0dy21v8mg',
+  'amz-b0bg2ghy67',
+];
+
 type PriceRow = { id: string; price: number; checked?: string };
 
 function dollarFromNumber(n: number): string {
@@ -329,6 +355,10 @@ export function shortHolidayName(item: CatalogItem): string {
     'amz-b084bs1r8k': 'Mountain House Mac & Cheese, 6-pack',
     'amz-b004jtasak': 'ReadyWise Entrée Bucket, 60 servings',
     'amz-b009779dua': 'ReadyWise Prepper Pack, 52 servings',
+    'amz-b0dy21v8mg': 'First Alert 10-year smoke & CO alarm',
+    'amz-b0dfhngdgm': 'Garmin inReach Messenger Plus',
+    'amz-b0bg2ghy67': 'YoLink water leak sensors, 3-pack',
+    'amz-b0011yc2j6': 'Superfeet All-Purpose medium-arch insoles',
     'amz-b001csahw0': 'Datrex 3600-calorie food bar',
     'amz-b079tgptvn': 'SOS Food Labs 3600-calorie bars, 2-pack',
     'amz-b01h5scvj2': 'S.O.S. Rations 3600-calorie bars',

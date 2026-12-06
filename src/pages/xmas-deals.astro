@@ -13,6 +13,7 @@ import {
   isHolidaySeason,
   xmasDealSections,
   resolveHolidayPicks,
+  xmasDealHeroExtras,
 } from '../data/holiday';
 
 const catalog = buildFullCatalog(await getItems());
@@ -21,7 +22,10 @@ const sections = xmasDealSections.map((section) => ({
   picks: resolveHolidayPicks(catalog, section.ids),
 }));
 const holiday = isHolidaySeason();
-const heroItems = Object.fromEntries(sections.flatMap((s) => s.picks).map((i) => [i.id, i]));
+const heroItems = Object.fromEntries([
+  ...sections.flatMap((s) => s.picks),
+  ...resolveHolidayPicks(catalog, xmasDealHeroExtras),
+].map((i) => [i.id, i]));
 const title = 'Xmas Deals: Christmas gift shop from partner stores';
 const description = 'A Christmas gift shop of gear from ReadyGearHub partner stores: lights, winter wear, backup power, and bigger gifts. Each price shows the date we checked it, and it may change.';
 const pageSchema = {

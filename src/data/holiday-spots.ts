@@ -1,5 +1,5 @@
 // HOLIDAY-ONLY (see HOLIDAY-REMOVAL.md). Shoppable spots on the Xmas hero art.
-// Every id is an item already shown on that page, so the links are the same tracked affiliate links as the cards.
+// Every id is a live listing already on that page or in the site catalog, with a tracked affiliate link already in the repo.
 // p = [x, y] as a 0-1 fraction of the PHONE hero image (864x1152); d = same for the DESKTOP image (16:9).
 // Leave d out to hide a spot on desktop (e.g. it would sit behind the text card); leave p out for desktop-only.
 // Each pin on a page has a unique one-word label and a different product type — no two Flashlight/Headlamp/etc. pins.
@@ -68,6 +68,22 @@ export const heroSpots: Record<HeroTheme, HeroSpotSet> = {
       { id: 'nitecore-nb20000-gen3', kind: 'tile', label: 'Bank', dock: 4 },
       { id: 'epic-pure-xp-pitcher', kind: 'tile', label: 'Pitcher', dock: 5 },
       { id: 'litime-12v-10a-charger', kind: 'tile', label: 'Charger', dock: 6 },
+      // v11 desktop-only pins (no p): fill remaining gaps. Unique types, faces and title card stay clear.
+      { id: 'litime-diy-solar-generator-kit', kind: 'pin', label: 'Kit', d: [0.07, 0.28], dSide: 'r', dVert: 'd' },
+      { id: 'redi-the-roadie', kind: 'pin', label: 'Roadside', d: [0.055, 0.56], dSide: 'r', dVert: 'd' },
+      { id: 'litime-12v-40a-dc-dc', kind: 'pin', label: 'Converter', d: [0.16, 0.67], dSide: 'r' },
+      { id: 'litime-1000w-12v-inverter', kind: 'pin', label: 'Inverter', d: [0.08, 0.84], tag: 'u', dSide: 'r', dVert: 'u' },
+      { id: 'colastick-v1-plus', kind: 'pin', label: 'Stick', d: [0.23, 0.50], dSide: 'r' },
+      { id: 'litime-12v-50ah', kind: 'pin', label: 'Battery', d: [0.385, 0.535], tag: 'u' },
+      { id: 'amz-b0dy21v8mg', kind: 'pin', label: 'Alarm', d: [0.665, 0.09], dVert: 'd', dSide: 'l' },
+      { id: 'litime-30a-mppt', kind: 'pin', label: 'Control', d: [0.655, 0.28], dVert: 'd' },
+      { id: 'rokland-8dbi-omni-915', kind: 'pin', label: 'Antenna', d: [0.73, 0.14], dVert: 'd', dSide: 'l' },
+      { id: 'amz-b0dfhngdgm', kind: 'pin', label: 'Beacon', d: [0.58, 0.36], dVert: 'd' },
+      { id: 'oupes-ups-1200', kind: 'pin', label: 'UPS', d: [0.805, 0.48], tag: 'u', dSide: 'l' },
+      { id: 'epic-og-ultimate-travel-bottle', kind: 'pin', label: 'Bottle', d: [0.86, 0.655], dSide: 'l' },
+      { id: 'ispring-rcd100', kind: 'pin', label: 'Dispenser', d: [0.925, 0.50], dSide: 'l' },
+      { id: 'epic-smart-shield', kind: 'pin', label: 'Shield', d: [0.935, 0.82], tag: 'u', dSide: 'l', dVert: 'u' },
+      { id: 'wuben-a1', kind: 'pin', label: 'Spot', d: [0.355, 0.875], tag: 'u', dVert: 'u' },
     ],
   },
   treats: {
@@ -106,6 +122,22 @@ export const heroSpots: Record<HeroTheme, HeroSpotSet> = {
       { id: 'amz-b00uu7z0eo', kind: 'tile', label: 'Safe', dock: 3 },
       { id: 'amz-b0cvnmvdpv', kind: 'tile', label: 'Boots', dock: 4 },
       { id: 'kings-camo-classic-cargo-pant', kind: 'tile', label: 'Pants', dock: 5 },
+      // v11 desktop-only pins (no p): fill remaining gaps. Unique types, faces and title card stay clear.
+      { id: 'kings-camo-blaze-soft-shell-vest', kind: 'pin', label: 'Vest', d: [0.13, 0.40], dSide: 'r', dVert: 'd' },
+      { id: 'kings-camo-classic-long-sleeve-tee', kind: 'pin', label: 'Tee', d: [0.065, 0.52], dSide: 'r' },
+      { id: 'nitecore-lr70', kind: 'pin', label: 'Lantern', d: [0.105, 0.80], tag: 'u', dSide: 'r', dVert: 'u' },
+      { id: 'ispring-sf2s', kind: 'pin', label: 'Filter', d: [0.22, 0.70], dSide: 'r' },
+      { id: 'redi-trauma-pack', kind: 'pin', label: 'Aid', d: [0.405, 0.16], dVert: 'd' },
+      { id: 'nitecore-edc25', kind: 'pin', label: 'Flash', d: [0.615, 0.115], dVert: 'd' },
+      { id: 'amz-b0011yc2j6', kind: 'pin', label: 'Insoles', d: [0.745, 0.20], dVert: 'd', dSide: 'l' },
+      { id: 'amz-b0dy21v8mg', kind: 'pin', label: 'Alarm', d: [0.86, 0.155], dVert: 'd', dSide: 'l' },
+      { id: 'kings-camo-hunter-quarter-zip', kind: 'pin', label: 'Zip', d: [0.715, 0.455], dSide: 'l' },
+      { id: 'kings-camo-climatex-rain-jacket', kind: 'pin', label: 'Rain', d: [0.93, 0.38], dSide: 'l', dVert: 'd' },
+      { id: 'kings-camo-hunter-loft-jacket', kind: 'pin', label: 'Loft', d: [0.945, 0.54], dSide: 'l' },
+      { id: 'kings-camo-classic-bomber-jacket', kind: 'pin', label: 'Bomber', d: [0.90, 0.78], tag: 'u', dSide: 'l', dVert: 'u' },
+      { id: 'epic-pure-xp-pitcher', kind: 'pin', label: 'Pitcher', d: [0.635, 0.635] },
+      { id: 'amz-b0bg2ghy67', kind: 'pin', label: 'Sensor', d: [0.70, 0.80], tag: 'u', dSide: 'l', dVert: 'u' },
+      { id: 'amz-b009779dua', kind: 'pin', label: 'Pack', d: [0.50, 0.85], tag: 'u', dVert: 'u' },
     ],
   },
 };
