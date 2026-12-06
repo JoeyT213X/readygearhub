@@ -8,7 +8,7 @@ export type HeroTheme = 'deals' | 'treats';
 
 export interface HeroSpot {
   id: string;
-  kind: 'pin' | 'chip';
+  kind: 'pin' | 'chip' | 'tile';
   /** one-word always-visible name under a pin (e.g. Lantern). Omit on chips. Unique per page. */
   label?: string;
   p?: [number, number];
@@ -20,6 +20,8 @@ export interface HeroSpot {
   w?: number;
   /** put the one-word label above the pin (default is under it) */
   tag?: 'u';
+  /** slight tilt in degrees for scattered snow tiles */
+  tilt?: number;
 }
 
 export interface HeroSpotSet {
@@ -56,7 +58,14 @@ export const heroSpots: Record<HeroTheme, HeroSpotSet> = {
       { id: 'nitecore-lr70', kind: 'pin', label: 'Lantern', p: [0.155, 0.575], d: [0.81, 0.86] },
       { id: 'nitecore-hc65-uhe', kind: 'pin', label: 'Headlamp', p: [0.585, 0.63], d: [0.74, 0.77] },
       // desktop: fills the open snow beside the reindeer (jacket is a unique type)
-      { id: 'tidewe-inferno-heated-jacket', kind: 'chip', d: [0.28, 0.70], w: 260 },
+      { id: 'tidewe-inferno-heated-jacket', kind: 'chip', d: [0.305, 0.665], w: 260 },
+      // desktop-only photo tiles on the open snow (unique types, not on the phone hero)
+      { id: 'epic-pure-xp-pitcher', kind: 'tile', label: 'Pitcher', d: [0.09, 0.68], dSide: 'r', dVert: 'u', tilt: -6 },
+      { id: 'traxxas-slash-2wd-xl5', kind: 'tile', label: 'Truck', d: [0.105, 0.88], dSide: 'r', dVert: 'u', tilt: 7 },
+      { id: 'nitecore-nb20000-gen3', kind: 'tile', label: 'Bank', d: [0.21, 0.89], dSide: 'r', dVert: 'u', tilt: -4 },
+      { id: 'tidewe-torridseeker-heated-waders', kind: 'tile', label: 'Waders', d: [0.40, 0.87], dSide: 'r', dVert: 'u', tilt: 5 },
+      { id: 'litime-12v-10a-charger', kind: 'tile', label: 'Charger', d: [0.445, 0.92], dSide: 'l', dVert: 'u', tilt: -5 },
+      { id: 'harvest-right-countertop-360', kind: 'tile', label: 'Dryer', d: [0.67, 0.91], dSide: 'l', dVert: 'u', tilt: 4 },
     ],
   },
   treats: {
