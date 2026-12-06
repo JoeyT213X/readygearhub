@@ -12,8 +12,9 @@
 }
 .xmas-shop-hero.is-treats { --hs-fy: .42; }
 @media (min-width: 700px) {
-  .xmas-shop-hero { --hs-r: 1.77778; --hs-fx: .72; --hs-fy: .85; }   /* desktop image 1280x720 */
-  .xmas-shop-hero.is-treats { --hs-fx: .58; --hs-fy: .48; }
+  /* desktop: wide 16:9 art (hero-wide / treats-hero-wide), a text band under it like the phone card */
+  .xmas-shop-hero { --hs-r: 1.77778; --hs-fx: .5; --hs-fy: .08; }
+  .xmas-shop-hero.is-treats { --hs-fx: .5; --hs-fy: .4; }
 }
 .xmas-shop-hero .xmas-shop-hero-media img,
 .xmas-page-deals .xmas-shop-hero.is-deals .xmas-shop-hero-media img {
@@ -28,10 +29,11 @@
   container-type: size;
   pointer-events: none;
   overflow: hidden;
-  --W: max(100cqw, calc(100cqh * var(--hs-r)));
-  --H: max(100cqh, calc(100cqw / var(--hs-r)));
+  --ih: 100cqh;           /* height of the picture area (desktop: shorter than the hero, a text band sits below) */
+  --W: max(100cqw, calc(var(--ih) * var(--hs-r)));
+  --H: max(var(--ih), calc(100cqw / var(--hs-r)));
   --ox: calc((100cqw - var(--W)) * var(--hs-fx));
-  --oy: calc((100cqh - var(--H)) * var(--hs-fy));
+  --oy: calc((var(--ih) - var(--H)) * var(--hs-fy));
   --hs-gold: #f6c744;
   --hs-red: #b4232a;
   --hs-green: #2f6b4f;
@@ -449,6 +451,84 @@
   .hs-ticker a { height: 40px; font-size: 13px; }
   .hs-lights { top: 42px; }
 }
+
+/* ---- desktop layout: wide art on top, text band + product dock underneath (phone is untouched) ---- */
+@media (min-width: 700px) {
+  .xmas-shop-hero {
+    --hs-band: 148px;
+    --hs-h: clamp(23rem, 47vw, 44rem);
+    min-height: 0;
+    height: calc(var(--hs-h) + var(--hs-band));
+    background: #0d1a26;
+  }
+  .xmas-shop-hero.is-treats { background: #1d1209; }
+  .xmas-shop-hero .xmas-shop-hero-media,
+  .xmas-shop-hero .xmas-shop-hero-shade,
+  .xmas-shop-hero .hs-snow { bottom: var(--hs-band); }
+  .xmas-shop-hero .xmas-shop-hero-shade {
+    background: linear-gradient(180deg, rgba(8, 18, 28, .1) 0%, transparent 30%, transparent 78%, rgba(8, 18, 28, .35) 100%);
+  }
+  .xmas-shop-hero .hs-overlay { --ih: var(--hs-h); }
+  .xmas-shop-hero::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0;
+    top: var(--hs-h);
+    height: 3px;
+    z-index: 3;
+    background: linear-gradient(90deg, #8f1d22, #f6c744 50%, #2f6b4f);
+    pointer-events: none;
+  }
+  .xmas-shop-hero .xmas-shop-hero-inner {
+    position: absolute;
+    inset: 0;
+    min-height: 0;
+    padding: 0;
+    display: block;
+    pointer-events: none;
+    z-index: 5;
+  }
+  .xmas-shop-hero .crumbs {
+    position: absolute;
+    top: 4.5rem;
+    left: 24px;
+    margin: 0;
+    pointer-events: auto;
+  }
+  .xmas-shop-hero .xmas-shop-hero-card {
+    position: absolute;
+    left: 24px;
+    bottom: 14px;
+    width: min(46%, 38rem);
+    max-width: none;
+    height: calc(var(--hs-band) - 28px);
+    padding: .55rem 1rem .6rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    align-content: center;
+    column-gap: 14px;
+    row-gap: 0;
+    pointer-events: auto;
+  }
+  .xmas-shop-hero .xmas-shop-hero-card .eyebrow { display: none; }
+  .xmas-shop-hero .xmas-shop-hero-card h1 { grid-column: 1; grid-row: 1; margin: 0; font-size: clamp(1.5rem, 2.6vw, 2.1rem); max-width: none; }
+  .xmas-shop-hero .xmas-shop-hero-card .lead { grid-column: 1; grid-row: 2; margin: 0; font-size: .92rem; line-height: 1.3; }
+  .xmas-shop-hero .xmas-shop-hero-card .xmas-btns { grid-column: 2; grid-row: 1 / span 2; align-self: center; margin: 0; }
+
+  /* dock tiles: a row of product photos in the band, rightmost first */
+  .hs-tile[data-dock] {
+    left: auto;
+    right: calc(24px + var(--dk, 0) * 96px);
+    top: calc(var(--hs-h) + var(--hs-band) / 2);
+    translate: 0 -50%;
+    z-index: 5;
+  }
+  .hs-tile[data-dock] .hs-tag { font-size: 11px; padding: 2px 8px 3px; }
+}
+@media (min-width: 700px) and (max-width: 1359px) { .hs-tile[data-dock="6"] { display: none; } }
+@media (min-width: 700px) and (max-width: 1179px) { .hs-tile[data-dock="4"], .hs-tile[data-dock="5"] { display: none; } }
+@media (min-width: 700px) and (max-width: 799px) { .hs-tile[data-dock="2"], .hs-tile[data-dock="3"] { display: none; } }
 
 @keyframes hs-scroll { to { transform: translateX(-50%); } }
 @keyframes hs-sheen { 0%, 55% { transform: translateX(-130%); } 100% { transform: translateX(330%); } }

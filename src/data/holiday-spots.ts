@@ -20,8 +20,10 @@ export interface HeroSpot {
   w?: number;
   /** put the one-word label above the pin (default is under it) */
   tag?: 'u';
-  /** slight tilt in degrees for scattered snow tiles */
+  /** slight tilt in degrees for scattered tiles */
   tilt?: number;
+  /** desktop only: dock this tile in the strip under the art, 0 = rightmost */
+  dock?: number;
 }
 
 export interface HeroSpotSet {
@@ -44,28 +46,28 @@ export const heroSpots: Record<HeroTheme, HeroSpotSet> = {
       'nitecore-hc65-uhe',
     ],
     spots: [
-      // far-left pack on the phone art; on desktop, the olive pouch on the crate
-      { id: 'redi-trauma-pack', kind: 'pin', label: 'Pack', p: [0.10, 0.44], d: [0.87, 0.88] },
-      // canteen on the phone art; on desktop, the silver bottle in the crate
-      { id: 'berkey-travel-berkey', kind: 'pin', label: 'Filter', p: [0.22, 0.50], d: [0.785, 0.76] },
-      // gift-pile flashlight (the one Flashlight pin; the solar-panel one was removed)
-      { id: 'nitecore-edc25', kind: 'pin', label: 'Flashlight', p: [0.82, 0.34], d: [0.92, 0.65] },
-      { id: 'tidewe-thermcore-heated-vest', kind: 'pin', label: 'Vest', p: [0.71, 0.46], d: [0.9, 0.52] },
-      // boots the green elf is holding (desktop) / boot pile (phone)
-      { id: 'bogs-snow-shell-cosmic-forest', kind: 'pin', label: 'Boots', p: [0.66, 0.555], d: [0.66, 0.62] },
-      { id: 'bluetti-ac180', kind: 'pin', label: 'Power', p: [0.42, 0.475], d: [0.52, 0.8] },
-      { id: 'bluetti-sp200l', kind: 'pin', label: 'Solar', p: [0.49, 0.565], d: [0.61, 0.86] },
-      { id: 'nitecore-lr70', kind: 'pin', label: 'Lantern', p: [0.155, 0.575], d: [0.81, 0.86] },
-      { id: 'nitecore-hc65-uhe', kind: 'pin', label: 'Headlamp', p: [0.585, 0.63], d: [0.74, 0.77] },
-      // desktop: fills the open snow beside the reindeer (jacket is a unique type)
-      { id: 'tidewe-inferno-heated-jacket', kind: 'chip', d: [0.305, 0.665], w: 260 },
-      // desktop-only photo tiles on the open snow (unique types, not on the phone hero)
-      { id: 'epic-pure-xp-pitcher', kind: 'tile', label: 'Pitcher', d: [0.09, 0.68], dSide: 'r', dVert: 'u', tilt: -6 },
-      { id: 'traxxas-slash-2wd-xl5', kind: 'tile', label: 'Truck', d: [0.105, 0.88], dSide: 'r', dVert: 'u', tilt: 7 },
-      { id: 'nitecore-nb20000-gen3', kind: 'tile', label: 'Bank', d: [0.21, 0.89], dSide: 'r', dVert: 'u', tilt: -4 },
-      { id: 'tidewe-torridseeker-heated-waders', kind: 'tile', label: 'Waders', d: [0.40, 0.87], dSide: 'r', dVert: 'u', tilt: 5 },
-      { id: 'litime-12v-10a-charger', kind: 'tile', label: 'Charger', d: [0.445, 0.92], dSide: 'l', dVert: 'u', tilt: -5 },
-      { id: 'harvest-right-countertop-360', kind: 'tile', label: 'Dryer', d: [0.67, 0.91], dSide: 'l', dVert: 'u', tilt: 4 },
+      // Desktop uses the wide 16:9 art (hero-wide-*.webp): d = fraction of that image. p = phone art.
+      // Backpack top-left on the wide art; the olive pouch on the crate in the older art
+      { id: 'redi-trauma-pack', kind: 'pin', label: 'Pack', p: [0.10, 0.44], d: [0.12, 0.42] },
+      // clear water bottle (Travel Berkey)
+      { id: 'berkey-travel-berkey', kind: 'pin', label: 'Filter', p: [0.22, 0.50], d: [0.555, 0.655] },
+      // light sitting on the gift pile (the one Flashlight pin)
+      { id: 'nitecore-edc25', kind: 'pin', label: 'Flashlight', p: [0.82, 0.34], d: [0.735, 0.385] },
+      { id: 'tidewe-thermcore-heated-vest', kind: 'pin', label: 'Vest', p: [0.71, 0.46], d: [0.665, 0.54] },
+      // brown boot row at lower right
+      { id: 'bogs-snow-shell-cosmic-forest', kind: 'pin', label: 'Boots', p: [0.66, 0.555], d: [0.74, 0.735] },
+      { id: 'bluetti-ac180', kind: 'pin', label: 'Power', p: [0.42, 0.475], d: [0.46, 0.60] },
+      { id: 'bluetti-sp200l', kind: 'pin', label: 'Solar', p: [0.49, 0.565], d: [0.49, 0.725] },
+      { id: 'nitecore-lr70', kind: 'pin', label: 'Lantern', p: [0.155, 0.575], d: [0.275, 0.775] },
+      { id: 'nitecore-hc65-uhe', kind: 'pin', label: 'Headlamp', p: [0.585, 0.63], d: [0.585, 0.78] },
+      // desktop-only product dock under the art (rightmost first). Each is a type not pinned above.
+      { id: 'harvest-right-countertop-360', kind: 'tile', label: 'Dryer', dock: 0 },
+      { id: 'tidewe-inferno-heated-jacket', kind: 'tile', label: 'Jacket', dock: 1 },
+      { id: 'tidewe-torridseeker-heated-waders', kind: 'tile', label: 'Waders', dock: 2 },
+      { id: 'traxxas-slash-2wd-xl5', kind: 'tile', label: 'Truck', dock: 3 },
+      { id: 'nitecore-nb20000-gen3', kind: 'tile', label: 'Bank', dock: 4 },
+      { id: 'epic-pure-xp-pitcher', kind: 'tile', label: 'Pitcher', dock: 5 },
+      { id: 'litime-12v-10a-charger', kind: 'tile', label: 'Charger', dock: 6 },
     ],
   },
   treats: {
@@ -80,23 +82,30 @@ export const heroSpots: Record<HeroTheme, HeroSpotSet> = {
       'amz-b09l9d5jtf',
     ],
     spots: [
-      { id: 'kings-camo-blaze-beanie', kind: 'pin', label: 'Beanie', p: [0.22, 0.14], d: [0.88, 0.3] },
-      { id: 'epic-og-ultimate-travel-bottle', kind: 'pin', label: 'Bottle', p: [0.76, 0.1], d: [0.68, 0.6] },
-      // snowman's hat on the phone art; on desktop, the knit cap by the hearth
-      { id: 'kings-camo-115-hat', kind: 'pin', label: 'Hat', p: [0.25, 0.235], d: [0.315, 0.60] },
-      // socks chip: on the hanging knit stockings on desktop, so the left side is shoppable
-      { id: 'amz-b09l9d5jtf', kind: 'chip', p: [0.62, 0.285], d: [0.15, 0.72], w: 272 },
-      // fireplace / hearth (Mr. Heater). Socks stay on the chip only.
-      { id: 'amz-b005mn86x8', kind: 'pin', label: 'Heater', p: [0.64, 0.43], d: [0.25, 0.52], dSide: 'r', dVert: 'd' },
-      // wrapped gifts at the snowman's left (phone) / right-hand gifts (desktop)
-      { id: 'kings-camo-classic-pullover-hoodie', kind: 'pin', label: 'Hoodie', p: [0.10, 0.50], d: [0.86, 0.55] },
-      { id: 'kings-camo-cover-up-jacket', kind: 'pin', label: 'Jacket', p: [0.90, 0.50], d: [0.93, 0.42] },
-      // green food tin on the phone; cookie plate on desktop (kept in the frame, not cropped at .9)
-      { id: 'amz-b001csahw0', kind: 'pin', label: 'Bars', p: [0.17, 0.625], d: [0.48, 0.84], tag: 'u' },
-      // mac & cheese chip sits on the pantry jars, clear of the Hoodie/Beanie cards
-      { id: 'amz-b084bs1r8k', kind: 'chip', p: [0.74, 0.64], d: [0.58, 0.78], w: 224 },
-      // desktop: ReadyWise bucket on the mason jars
-      { id: 'amz-b004jtasak', kind: 'chip', d: [0.54, 0.52], w: 240 },
+      { id: 'kings-camo-blaze-beanie', kind: 'pin', label: 'Beanie', p: [0.22, 0.14], d: [0.33, 0.76] },
+      // glass jar on the table (phone: bottle by the stockings)
+      { id: 'epic-og-ultimate-travel-bottle', kind: 'pin', label: 'Bottle', p: [0.76, 0.1], d: [0.47, 0.69] },
+      // snowman's hat
+      { id: 'kings-camo-115-hat', kind: 'pin', label: 'Hat', p: [0.25, 0.235], d: [0.31, 0.21] },
+      // phone: ad chip over the stockings. Desktop: the same socks as a pin on a hanging stocking.
+      { id: 'amz-b09l9d5jtf', kind: 'chip', p: [0.62, 0.285], w: 272 },
+      { id: 'amz-b09l9d5jtf', kind: 'pin', label: 'Socks', d: [0.50, 0.25] },
+      // fireplace / hearth (Mr. Heater). Socks stay on the chip/pin only.
+      { id: 'amz-b005mn86x8', kind: 'pin', label: 'Heater', p: [0.64, 0.43], d: [0.565, 0.52] },
+      // wrapped gifts at the snowman's left (phone) / green hoodie on the gift pile (desktop)
+      { id: 'kings-camo-classic-pullover-hoodie', kind: 'pin', label: 'Hoodie', p: [0.10, 0.50], d: [0.83, 0.62] },
+      // folded knit layer beside the snowman (desktop)
+      { id: 'kings-camo-cover-up-jacket', kind: 'pin', label: 'Jacket', p: [0.90, 0.50], d: [0.25, 0.58] },
+      // green food tin
+      { id: 'amz-b001csahw0', kind: 'pin', label: 'Bars', p: [0.17, 0.625], d: [0.19, 0.79], tag: 'u' },
+      { id: 'amz-b084bs1r8k', kind: 'chip', p: [0.74, 0.64], w: 224 },
+      // desktop-only product dock under the art (rightmost first); each type is not pinned above
+      { id: 'amz-b084bs1r8k', kind: 'tile', label: 'Meal', dock: 0 },
+      { id: 'amz-b004jtasak', kind: 'tile', label: 'Bucket', dock: 1 },
+      { id: 'amz-b07r7bzcb3', kind: 'tile', label: 'Stove', dock: 2 },
+      { id: 'amz-b00uu7z0eo', kind: 'tile', label: 'Safe', dock: 3 },
+      { id: 'amz-b0cvnmvdpv', kind: 'tile', label: 'Boots', dock: 4 },
+      { id: 'kings-camo-classic-cargo-pant', kind: 'tile', label: 'Pants', dock: 5 },
     ],
   },
 };

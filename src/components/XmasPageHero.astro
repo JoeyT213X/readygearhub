@@ -15,7 +15,8 @@ interface Props {
 }
 const { title, lead, eyebrow, crumbs = [], theme = 'deals', items } = Astro.props;
 const deals = theme !== 'treats';
-const desktopBase = deals ? '/images/holiday/hero-desktop' : '/images/holiday/treats-hero-desktop';
+// Desktop uses the wide 16:9 version of the dense phone scene (hero-wide / treats-hero-wide).
+const desktopBase = deals ? '/images/holiday/hero-wide' : '/images/holiday/treats-hero-wide';
 const phoneBase = deals ? '/images/holiday/hero-phone' : '/images/holiday/treats-hero-phone';
 const alt = deals
   ? "Cheerful elves and Santa's reindeer at a snowy workshop packed with unbranded gear: lanterns, flashlights, boots, a power station, a solar panel, a radio, a water-filter bottle, knives and a multitool, a heated vest, and a sleigh of gifts. Decorative scene only, no brand marks."

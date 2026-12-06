@@ -35,10 +35,11 @@ function view(id: string) {
 const ticker = set.ticker.map(view);
 const spots = set.spots.map((s, i) => ({ ...s, v: view(s.id), i }));
 const f = (n: number) => String(Math.round(n * 1000) / 1000);
-function pos(s: { p?: [number, number]; d?: [number, number] }) {
+function pos(s: { p?: [number, number]; d?: [number, number]; dock?: number }) {
   const parts: string[] = [];
   if (s.p) parts.push(`--hpx:${f(s.p[0])};--hpy:${f(s.p[1])}`);
   if (s.d) parts.push(`--hdx:${f(s.d[0])};--hdy:${f(s.d[1])}`);
+  if (s.dock !== undefined) parts.push(`--dk:${s.dock}`);
   return parts.join(';');
 }
 const side = (x: number | undefined) => ((x ?? 0.5) < 0.5 ? 'r' : 'l');
@@ -90,7 +91,8 @@ const vert = (y: number | undefined) => ((y ?? 0.5) < 0.45 ? 'd' : 'u');
       data-dside={s.dSide ?? side(s.d?.[0] ?? s.p?.[0])}
       data-dv={s.dVert ?? vert(s.d?.[1] ?? s.p?.[1])}
       data-np={s.p ? undefined : ''}
-      data-nd={s.d ? undefined : ''}
+      data-nd={s.d || s.dock !== undefined ? undefined : ''}
+      data-dock={s.dock}
       data-tag={s.tag}
       data-program={s.v.program}
       data-no-ppc={s.v.noPpc}
