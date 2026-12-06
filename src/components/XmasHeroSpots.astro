@@ -70,6 +70,8 @@ const vert = (y: number | undefined) => ((y ?? 0.5) < 0.45 ? 'd' : 'u');
       name={`hs-${theme}`}
       data-side={side(s.p?.[0] ?? s.d?.[0])}
       data-v={vert(s.p?.[1] ?? s.d?.[1])}
+      data-dside={s.dSide ?? side(s.d?.[0] ?? s.p?.[0])}
+      data-dv={s.dVert ?? vert(s.d?.[1] ?? s.p?.[1])}
       data-np={s.p ? undefined : ''}
       data-nd={s.d ? undefined : ''}
       data-tag={s.tag}
@@ -105,3 +107,13 @@ const vert = (y: number | undefined) => ((y ?? 0.5) < 0.45 ? 'd' : 'u');
     </div>
   ))}
 </div>
+
+<script is:inline>
+(function () {
+  var fine = window.matchMedia('(hover: hover) and (min-width: 700px)');
+  document.querySelectorAll('.hs-overlay details.hs-pin').forEach(function (el) {
+    el.addEventListener('pointerenter', function () { if (fine.matches) el.open = true; });
+    el.addEventListener('pointerleave', function () { if (fine.matches) el.open = false; });
+  });
+})();
+</script>

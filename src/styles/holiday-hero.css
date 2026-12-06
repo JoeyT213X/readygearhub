@@ -170,6 +170,22 @@
 .hs-pin[data-v="u"] .hs-panel { bottom: calc(100% - 6px); }
 .hs-pin[data-side="r"] .hs-panel { left: 8px; }
 .hs-pin[data-side="l"] .hs-panel { right: 8px; }
+@media (min-width: 700px) {
+  .hs-pin[data-dv="d"] .hs-panel { top: calc(100% - 6px); bottom: auto; }
+  .hs-pin[data-dv="u"] .hs-panel { bottom: calc(100% - 6px); top: auto; }
+  .hs-pin[data-dside="r"] .hs-panel { left: 8px; right: auto; }
+  .hs-pin[data-dside="l"] .hs-panel { right: 8px; left: auto; }
+}
+@media (min-width: 700px) and (hover: hover) {
+  .hs-pin:hover,
+  .hs-pin:focus-within { z-index: 6; }
+  .hs-pin:hover .hs-panel,
+  .hs-pin:focus-within .hs-panel { display: block; }
+  .hs-pin:hover .hs-tag,
+  .hs-pin:focus-within .hs-tag { opacity: .35; }
+  .hs-pin:hover .hs-dot::before,
+  .hs-pin:focus-within .hs-dot::before { transform: rotate(45deg); }
+}
 .hs-panel a {
   display: grid;
   gap: 5px;

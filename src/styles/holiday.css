@@ -269,6 +269,18 @@ body.season-xmas.xmas-page .site-footer {
   .xmas-shop-hero-media img { object-position: 72% 50%; }
   .xmas-home-banner { min-height: 20rem; }
   .xmas-home-banner-media img { object-position: 70% 46%; }
+  .xmas-shop-hero .xmas-shop-hero-inner {
+    justify-content: flex-start;
+    padding-top: 4.1rem;
+    padding-bottom: 1.4rem;
+  }
+  .xmas-shop-hero .xmas-shop-hero-card {
+    max-width: 24.5rem;
+    padding: 0.75rem 0.95rem 0.85rem;
+  }
+  .xmas-shop-hero-card h1,
+  .xmas-shop-hero-card h2 { font-size: clamp(1.55rem, 3vw, 2.15rem); margin-bottom: 0.25em; }
+  .xmas-shop-hero-card .lead { font-size: 0.95rem; margin-bottom: 0.65rem; }
 }
 @media (min-width: 1100px) {
   .xmas-shop-hero { min-height: 36rem; }
