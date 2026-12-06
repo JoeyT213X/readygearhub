@@ -705,6 +705,34 @@ body.season-xmas.xmas-page-treats {
 
 /* One-line hero: keep the card compact so the scene stays visible. */
 .xmas-shop-hero-card .lead { margin-bottom: 0.75rem; }
+
+/* Phone only: Xmas Deals / Treats title-card buttons span the screen 50/50. Desktop unchanged. */
+@media (max-width: 699px) {
+  .xmas-page-deals .xmas-shop-hero .xmas-shop-hero-card,
+  .xmas-page-treats .xmas-shop-hero .xmas-shop-hero-card {
+    width: calc(100% + 40px);
+    max-width: none;
+    margin-left: -20px;
+    margin-right: -20px;
+    padding: 1.05rem 8px 10px;
+    box-sizing: border-box;
+  }
+  .xmas-page-deals .xmas-shop-hero .xmas-shop-hero-card .xmas-btns.is-hero,
+  .xmas-page-treats .xmas-shop-hero .xmas-shop-hero-card .xmas-btns.is-hero {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 6px;
+    width: 100%;
+    margin: 0.65rem 0 0;
+  }
+  .xmas-page-deals .xmas-shop-hero .xmas-shop-hero-card .xmas-btns.is-hero .xmas-btn,
+  .xmas-page-treats .xmas-shop-hero .xmas-shop-hero-card .xmas-btns.is-hero .xmas-btn {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 0 8px;
+  }
+}
+
 .xmas-shop-top { padding-top: 1rem; padding-bottom: 0.4rem; }
 .xmas-shop-band { padding-top: 0.8rem; }
 
