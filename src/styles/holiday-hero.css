@@ -156,6 +156,10 @@
   text-shadow: 0 1px 1px rgba(0, 0, 0, .45);
 }
 .hs-pin[open] .hs-tag { opacity: .35; }
+.hs-pin[data-tag="u"] .hs-tag {
+  top: auto;
+  bottom: calc(100% - 5px);
+}
 
 .hs-panel {
   position: absolute;
@@ -194,7 +198,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 7px 7px 7px 12px;
+  padding: 8px 7px 8px 12px;
   border-radius: 12px;
   background: linear-gradient(180deg, #fffdf6, #fbefd2);
   border: 2px dashed #d4a017;
@@ -203,7 +207,7 @@
   text-decoration: none;
 }
 .hs-chip a::before {
-  content: "Gift pick";
+  content: "Holiday savings";
   position: absolute;
   top: -10px;
   left: 10px;
@@ -263,13 +267,13 @@
   flex: none;
   display: flex;
   align-items: center;
-  padding: 0 12px 0 10px;
+  padding: 0 16px 0 9px;
   background: #f6c744;
   color: #5b1216;
   font-weight: 900;
-  font-size: 11px;
+  font-size: 9.5px;
   line-height: 1;
-  letter-spacing: .08em;
+  letter-spacing: .05em;
   text-transform: uppercase;
   clip-path: polygon(0 0, 100% 0, calc(100% - 9px) 50%, 100% 100%, 0 100%);
   padding-right: 18px;

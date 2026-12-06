@@ -43,21 +43,21 @@ const vert = (y: number | undefined) => ((y ?? 0.5) < 0.45 ? 'd' : 'u');
 ---
 <div class={`hs-overlay is-${theme}`}>
   <div class="hs-lights" aria-hidden="true"></div>
-  <div class="hs-ribbon" role="region" aria-label="Gift picks">
-    <span class="hs-ribbon-tag">Gift picks</span>
+  <div class="hs-ribbon" role="region" aria-label="Holiday savings">
+    <span class="hs-ribbon-tag">Holiday savings</span>
     <div class="hs-track">
       <ul class="hs-ticker">
         {ticker.map((t) => (
           <li data-program={t.program} data-no-ppc={t.noPpc}>
             <a href={t.href} target={t.target} rel={t.rel} data-program={t.program}>
-              <b>{t.name}</b><i>{t.price}</i><span class="hs-go">Shop ›</span>
+              <b>{t.name}</b><span class="hs-go">Shop ›</span>
             </a>
           </li>
         ))}
         {ticker.map((t) => (
           <li data-program={t.program} data-no-ppc={t.noPpc} aria-hidden="true">
             <a href={t.href} target={t.target} rel={t.rel} data-program={t.program} tabindex="-1">
-              <b>{t.name}</b><i>{t.price}</i><span class="hs-go">Shop ›</span>
+              <b>{t.name}</b><span class="hs-go">Shop ›</span>
             </a>
           </li>
         ))}
@@ -72,6 +72,7 @@ const vert = (y: number | undefined) => ((y ?? 0.5) < 0.45 ? 'd' : 'u');
       data-v={vert(s.p?.[1] ?? s.d?.[1])}
       data-np={s.p ? undefined : ''}
       data-nd={s.d ? undefined : ''}
+      data-tag={s.tag}
       data-program={s.v.program}
       data-no-ppc={s.v.noPpc}
       style={`${pos(s)};--i:${s.i}`}
@@ -98,7 +99,7 @@ const vert = (y: number | undefined) => ((y ?? 0.5) < 0.45 ? 'd' : 'u');
       style={`${pos(s)};--w:${s.w ?? 300}px`}
     >
       <a href={s.v.href} target={s.v.target} rel={s.v.rel} data-program={s.v.program} aria-label={`Shop ${s.v.name}`}>
-        <span class="hs-chip-text"><strong>{s.v.name}</strong><small>{s.v.price}</small></span>
+        <span class="hs-chip-text"><strong>{s.v.name}</strong></span>
         <span class="hs-go">Shop ↗</span>
       </a>
     </div>
