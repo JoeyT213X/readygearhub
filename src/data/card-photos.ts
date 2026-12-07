@@ -380,6 +380,12 @@ export const CARD_PHOTOS: Record<string, CardPhotoEntry> = {
   'amz-b00026l1p0': { alt: "Manchester 20-pound grill propane tank", widths: [480, 960] },
 
   // Dec 5, 2026 Kings Camo official product photos (self-hosted, no hotlinking).
+  // Dec 6, 2026 AlorAir official product photos (self-hosted, no hotlinking).
+  'alorair-helios-d35': { alt: "AlorAir Helios D35 white crawl space dehumidifier", widths: [480, 960] },
+  'alorair-helios-mp35': { alt: "AlorAir Helios MP35 crawl space dehumidifier with drain hose", widths: [480, 960] },
+  'alorair-sentinel-hd55-blue': { alt: "AlorAir Sentinel HD55 blue crawl space dehumidifier", widths: [480, 960] },
+  'alorair-helios-mp55': { alt: "AlorAir Helios MP55 crawl space dehumidifier with drain hose", widths: [480, 960] },
+
   'kings-camo-112-hat': { alt: "Kings Camo 112 embroidered logo hat", widths: [480, 960] },
   'kings-camo-115-hat': { alt: "Kings Camo 115 embroidered logo hat", widths: [480, 960] },
   'kings-camo-bighorn-shirt-jacket': { alt: "Kings Camo Bighorn shirt jacket", widths: [480, 960] },

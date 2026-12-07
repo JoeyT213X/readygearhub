@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>Coloring</title><meta name="theme-color" content="#1f455f"><meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><link rel="stylesheet" href="app.css"></head><body>
+<header class="bar"><button id="back" class="hide" aria-label="All pages">◀ Library</button><h1 id="ttl">Coloring</h1>
+<span id="edbtns" class="hide" style="display:flex;gap:6px"><button id="undo" aria-label="Undo">↶</button><button id="redo" aria-label="Redo">↷</button><button id="zreset" aria-label="Fit page">⤢</button><button id="save" aria-label="Save picture">💾</button><button id="print" aria-label="Print">🖨</button></span></header>
+<main id="home"><p class="intro" id="intro"></p>
+<nav id="filters" class="filters hide"></nav>
+<div id="lib"></div>
+<div id="upsell"></div></main>
+<section id="editor"><div id="stage"></div>
+<div class="tools">
+<div class="row"><button id="t-fill" aria-pressed="true">🪣 Fill</button><button id="t-pen" aria-pressed="false">🖍 Marker</button><button id="t-erase" aria-pressed="false">🧽 Eraser</button>
+<input id="size" type="range" min="4" max="60" value="16" aria-label="Marker size" class="hide"><button id="t-mix" aria-pressed="false">🎚 Mix</button><button id="clear">Clear</button></div>
+<div class="sliders hide" id="mix"><span>Color</span><input id="h" type="range" min="0" max="360" value="200"><span>Bright</span><input id="s" type="range" min="0" max="100" value="80"><span>Light</span><input id="l" type="range" min="5" max="95" value="55"></div>
+<div class="row"><span id="cur"></span><span id="pal"></span></div>
+</div></section><div class="toast" id="toast"></div>
+<script src="data.js"></script><script src="app.js"></script></body></html>

@@ -56,6 +56,7 @@ const posterStyle = `--dx-hero-poster: url('${poster}')`;
   <div class="dx-hero-inner">
     <div class="dx-hero-topline">
       <UsFirstBadge />
+      <slot name="topline-end" />
     </div>
     <p class="dx-hero-tag">{tagLines.map((line, i) => <>{i > 0 && <br />}{line}</>)}</p>
     <nav class="dx-hero-cta" aria-label={label}>
@@ -167,7 +168,7 @@ const posterStyle = `--dx-hero-poster: url('${poster}')`;
       padding:22px 28px 32px;
       box-sizing:border-box;
     }
-    .dx-hero-topline{flex:0 0 auto}
+    .dx-hero-topline{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
     .dx-hero-tag{
       display:block;
       margin:auto 0 18px;

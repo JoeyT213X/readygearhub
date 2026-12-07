@@ -266,15 +266,7 @@
   status = 301
 
 # Site structure cleanup (Nov 27, 2026).
-# /coloring/ (retired) still gets visits and was a 404: send it home.
-[[redirects]]
-  from = "/coloring"
-  to = "/"
-  status = 301
-[[redirects]]
-  from = "/coloring/*"
-  to = "/"
-  status = 301
+# /coloring/ came back Dec 6, 2026 as the Coloring Library app page; its old retire-to-home redirects are gone.
 
 # /directory/drones/ was folded into /directory/drones-robotics/.
 [[redirects]]
@@ -307,3 +299,16 @@
   from = "/gear/btech-uv-5x3"
   to = "/directory/tech/"
   status = 301
+
+
+# Coloring apps: demo and hidden buyer copies are not for search results.
+[[headers]]
+  for = "/coloring/demo/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+
+[[headers]]
+  for = "/coloring/play/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Referrer-Policy = "no-referrer"

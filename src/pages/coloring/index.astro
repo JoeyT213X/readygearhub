@@ -1,0 +1,130 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import { coloringApp as app, coloringCategories } from '../../data/coloring-app';
+
+const live = app.checkoutUrl !== '';
+const kids = coloringCategories.filter((c) => c.who === 'Kids');
+const adults = coloringCategories.filter((c) => c.who === 'Adults');
+const pageUrl = new URL('/coloring/', Astro.site).href;
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: app.title,
+  description: app.summary,
+  url: pageUrl,
+  primaryImageOfPage: new URL(app.cover, Astro.site).href,
+};
+const features = [
+  ['Tap to fill', 'Tap any shape to pour in color.'],
+  ['Color mixer', 'Slide Color, Bright and Light to make any shade.'],
+  ['Marker and eraser', 'Draw freehand; the slider sets the size.'],
+  ['Undo, redo and zoom', 'Pinch or scroll to zoom; one button fits the page again.'],
+  ['Save and print', 'Download your picture as a PNG or print the page.'],
+  ['Works offline', 'Add it to a home screen and color with no signal. Your work saves on that device.'],
+];
+---
+<Base title="Coloring Library App: 130 Original Pages for Kids and Adults | ReadyGearHub" description="An interactive coloring app you play in the browser: 130 original pages across 12 kids and adult categories. Tap to fill, mix any color, draw, zoom, save and print. Try a free sample; the full app is $5 one-time." schema={schema}>
+  <PageHero
+    title="Coloring Library"
+    eyebrow="Interactive coloring app"
+    lead="Tap to fill, mix any color, draw with a marker, then save or print your picture. 130 original pages for kids and grown-ups, all ReadyGearHub art with no licensed characters. A good quiet thing to have on a tablet when the power is out."
+    crumbs={[{ href: '/apps/', label: 'Apps' }, { label: 'Coloring Library' }]}
+  >
+    <div class="color-buy">
+      <p class="color-price"><strong>{app.price}</strong> {app.priceNote} · full app, {app.pages} pages</p>
+      <div class="card-actions">
+        <a class="btn ghost" href="#try">Try the free sample</a>
+        {live
+          ? <a class="btn" href={app.checkoutUrl} rel="noopener" data-color-buy>Get the full app · {app.price}</a>
+          : <span class="btn coming-soon" aria-disabled="true" data-todo-payhip={app.slug}>Checkout opening soon · {app.price}</span>}
+      </div>
+      <p class="fine">{live ? 'Secure checkout by Payhip. You get a download you keep, plus a link to a hosted copy you can add to your home screen.' : 'Checkout is not open yet. The free sample works now.'}</p>
+    </div>
+  </PageHero>
+
+  <section class="wrap section tight" id="try">
+    <SectionHead title="Free sample" intro="One page from each of the 12 categories. Filter kids or adults in the app, then tap a picture to color. Your work saves on this device." />
+    <div class="color-demo card">
+      <iframe src={app.demoPath} title="ReadyGearHub Coloring Library free sample" loading="lazy" allow="fullscreen"></iframe>
+      <p class="product-meta"><a href={app.demoPath} target="_blank" rel="noopener">Open the sample full screen</a>. Works best on a phone or tablet.</p>
+    </div>
+  </section>
+
+  <section class="band-stone">
+    <div class="wrap section">
+      <SectionHead title="What the full app unlocks" intro={`All ${app.pages} pages in one app, in ${app.categories} categories. Here is a sample page from each.`} />
+      <h3 class="who-head">Kids</h3>
+      <div class="cat-grid">
+        {kids.map((c) => (
+          <article class="card cat-card">
+            <img src={c.preview} alt={`${c.title} sample coloring page`} width="400" height="500" loading="lazy" decoding="async" />
+            <span class="cat-copy"><strong>{c.title}</strong><em>{c.pages} pages</em><span>{c.blurb}</span></span>
+          </article>
+        ))}
+      </div>
+      <h3 class="who-head">Adults</h3>
+      <div class="cat-grid">
+        {adults.map((c) => (
+          <article class="card cat-card">
+            <img src={c.preview} alt={`${c.title} sample coloring page`} width="400" height="500" loading="lazy" decoding="async" />
+            <span class="cat-copy"><strong>{c.title}</strong><em>{c.pages} pages</em><span>{c.blurb}</span></span>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="color-split">
+      <div>
+        <SectionHead title="How it works" />
+        <ul class="feature-list">
+          {features.map(([t, d]) => <li><strong>{t}.</strong> {d}</li>)}
+        </ul>
+      </div>
+      <aside class="card color-card">
+        <img src={app.cover} alt="ReadyGearHub Coloring Library sample pages" width="400" height="550" loading="lazy" decoding="async" />
+        <h3>{app.title}</h3>
+        <p class="color-price"><strong>{app.price}</strong> {app.priceNote}</p>
+        <ul class="fine-list">
+          <li>{app.pages} original pages, {app.categories} categories</li>
+          <li>Phones, tablets and computers, in any modern browser</li>
+          <li>No account, no app store, no ads inside</li>
+          <li>Personal and classroom use</li>
+        </ul>
+        <div class="card-actions">
+          {live
+            ? <a class="btn" href={app.checkoutUrl} rel="noopener">Get the full app · {app.price}</a>
+            : <span class="btn coming-soon" aria-disabled="true" data-todo-payhip={app.slug}>Checkout opening soon</span>}
+        </div>
+        <p class="fine">Questions: <a href="mailto:info@readygearhub.com">info@readygearhub.com</a>. See our <a href="/refund-policy/">refund policy</a>.</p>
+      </aside>
+    </div>
+  </section>
+</Base>
+<style>
+.color-buy{margin-top:14px}
+.color-price{margin:0 0 8px;font-size:1rem}
+.color-price strong{font-size:1.5rem;margin-right:2px}
+.color-demo{padding:10px;max-width:720px;margin:0 auto}
+.color-demo iframe{display:block;width:100%;height:min(820px,82vh);border:0;border-radius:12px;background:#f4efe6}
+.color-demo p{text-align:center;margin:8px 0 2px}
+.who-head{margin:8px 0 12px;font-size:1.05rem}
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-bottom:22px}
+.cat-card{display:flex;flex-direction:column;padding:0;overflow:hidden}
+.cat-card img{width:100%;aspect-ratio:4/5;object-fit:cover;background:#fff;border-bottom:1px solid rgba(0,0,0,.06)}
+.cat-card .cat-copy{display:flex;flex-direction:column;gap:2px;padding:10px 12px 12px}
+.cat-card strong{font-size:.95rem}
+.cat-card em{font-style:normal;opacity:.75;font-size:.82rem}
+.cat-card .cat-copy span:last-child{font-size:.82rem;opacity:.85}
+.color-split{display:grid;grid-template-columns:1fr minmax(260px,340px);gap:28px;align-items:start}
+.feature-list{padding-left:1.1em;line-height:1.6}
+.color-card{padding:16px}
+.color-card img{width:100%;height:auto;border-radius:10px;background:#fff}
+.color-card h3{margin:12px 0 4px}
+.fine-list{padding-left:1.1em;font-size:.9rem;line-height:1.55}
+@media(max-width:800px){.color-split{grid-template-columns:1fr}}
+@media(max-width:480px){.cat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>

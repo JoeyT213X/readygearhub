@@ -31,18 +31,28 @@ export const STORAGE_KEYS = {
 } as const;
 
 /**
+ * Payhip checkout for the $5 supporter unlock. Paste the live product link here once the
+ * Payhip product exists (Product: "ReadyGearHub Supporter Unlock", $5.00, one-time digital
+ * download). Until then it stays empty and every app shows calm "coming soon" copy.
+ * PUBLIC_SUPPORTER_PREVIEW_URL is only for local preview builds; never set it on Netlify.
+ */
+export const PAYHIP_SUPPORTER_URL = '';
+const SUPPORTER_PREVIEW_URL = String(import.meta.env.PUBLIC_SUPPORTER_PREVIEW_URL ?? '').trim();
+
+/**
  * Optional supporter unlock — the one place to change its price, link, and
  * on/off state across all six offline apps, /apps/, and the app pages.
- * Leave `available: false` (or `url` empty) to show calm "coming soon" copy.
- * Set `available: true` and paste a checkout link (for example a $5 Payhip
- * product, https://payhip.com/b/XXXX) to show a "Support ReadyGearHub" link.
- * This does not turn any extras on; APP_FEATURES still controls those.
+ * It switches on only when a checkout URL exists (PAYHIP_SUPPORTER_URL, or the
+ * local preview variable). Flip `available` to false to hide it again.
+ * This does not turn any extras on; APP_FEATURES still controls those, and the
+ * copy below never promises extras while APP_FEATURES.proEnabled is false.
  */
+const SUPPORTER_CHECKOUT_URL = PAYHIP_SUPPORTER_URL || SUPPORTER_PREVIEW_URL;
 export const SUPPORTER_UNLOCK = {
-  available: false,
+  available: SUPPORTER_CHECKOUT_URL !== '',
   price: '$5',
   priceNote: 'one-time',
-  url: '',
+  url: SUPPORTER_CHECKOUT_URL,
   linkLabel: 'Support ReadyGearHub',
 } as const;
 
@@ -61,13 +71,20 @@ export const PRICES = {
 
 const SUPPORTER_LIVE = SUPPORTER_UNLOCK.available && SUPPORTER_UNLOCK.url.trim() !== '';
 
+const EXTRAS_ON = APP_FEATURES.proEnabled;
+
 /** Shared, calm copy for the optional supporter unlock. */
 export const SUPPORTER_COPY = {
   live: SUPPORTER_LIVE,
+  extrasOn: EXTRAS_ON,
   url: SUPPORTER_LIVE ? SUPPORTER_UNLOCK.url.trim() : '',
   linkLabel: SUPPORTER_UNLOCK.linkLabel,
-  short: `Optional ${PRICES.supporter} supporter unlock${SUPPORTER_LIVE ? '' : ' coming soon'}`,
-  intro: `The core app is free, works offline on this device, and does not need an account. An optional ${PRICES.supporter} supporter unlock ${SUPPORTER_LIVE ? 'is available' : 'is coming soon'} — a simple way to support ReadyGearHub and turn on a few extra local conveniences.`,
+  short: SUPPORTER_LIVE ? `Optional ${PRICES.supporter} supporter unlock` : `Optional ${PRICES.supporter} supporter unlock coming soon`,
+  intro: SUPPORTER_LIVE
+    ? (EXTRAS_ON
+        ? `The core app is free, works offline on this device, and does not need an account. An optional ${PRICES.supporter} supporter unlock is available — a simple way to support ReadyGearHub and turn on a few extra local conveniences.`
+        : `The core app is free, works offline on this device, and does not need an account. If it helped you, an optional ${PRICES.supporter} supporter unlock helps keep ReadyGearHub's free tools going. The app stays fully usable either way. Supporter extras are planned but not switched on yet.`)
+    : `The core app is free, works offline on this device, and does not need an account. An optional ${PRICES.supporter} supporter unlock is coming soon — a simple way to support ReadyGearHub and turn on a few extra local conveniences.`,
   noPayments: SUPPORTER_LIVE ? '' : 'No payments are taken yet.',
   noServer:
     'Live multi-device sync or push alerts would need a server, and are not part of this unlock.',

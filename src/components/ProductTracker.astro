@@ -1,0 +1,62 @@
+---
+/**
+ * Directory tracker pill. `footer` sits beside the visitor ticker at the bottom of
+ * every page; `hero` is the compact chip in a spare corner of the home hero.
+ * Count comes from src/lib/product-tracker.ts (build time, steps every 50).
+ */
+import { getTracker } from '../lib/product-tracker';
+interface Props { variant?: 'footer' | 'hero'; class?: string }
+const { variant = 'footer', class: extra } = Astro.props;
+const t = await getTracker();
+const label = `${t.countText} listings live in the directory. Next milestone: ${t.nextText}.`;
+---
+{variant === 'footer' ? (
+  <div class:list={['product-tracker', extra]}>
+    <a class="product-tracker-pill" href="/directory/" aria-label={label}>
+      <span class="product-tracker-kicker">Directory tracker</span>
+      <span class="product-tracker-count">{t.countText}</span>
+      <span>listed</span>
+      <span class="product-tracker-sep" aria-hidden="true">·</span>
+      <span class="product-tracker-next">next milestone {t.nextText}</span>
+      <span class="product-tracker-bar" aria-hidden="true"><span style={`width:${t.pct}%`}></span></span>
+    </a>
+  </div>
+) : (
+  <a class:list={['product-tracker-chip', extra]} href="/directory/" aria-label={label}>
+    <span class="ptc-num">{t.countText}</span>
+    <span class="ptc-word">listed</span>
+    <span class="ptc-next"><span aria-hidden="true">·</span> next {t.nextText}</span>
+    <span class="ptc-bar" aria-hidden="true"><span style={`width:${t.pct}%`}></span></span>
+  </a>
+)}
+<style is:global>
+  .product-tracker{display:flex;justify-content:center;align-items:center;margin:10px auto 0;padding:0 20px;box-sizing:border-box}
+  .product-tracker-pill{position:relative;display:inline-flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:4px 6px;padding:6px 14px 9px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#c7d6e0;font-size:.82rem;letter-spacing:.01em;text-decoration:none;overflow:hidden}
+  .product-tracker-pill:hover,.product-tracker-pill:focus-visible{border-color:rgba(246,185,140,.55);color:#e8f3f8}
+  .product-tracker-kicker{font-size:.66rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#f6b98c}
+  .product-tracker-count{font-variant-numeric:tabular-nums;font-weight:800;color:#e8f3f8}
+  .product-tracker-next{font-variant-numeric:tabular-nums}
+  .product-tracker-sep{opacity:.6}
+  .product-tracker-bar{position:absolute;left:14px;right:14px;bottom:3px;height:2px;border-radius:2px;background:rgba(255,255,255,.12)}
+  .product-tracker-bar span{display:block;height:100%;border-radius:2px;background:#f6b98c}
+
+  .product-tracker-chip{position:relative;display:inline-flex;align-items:baseline;gap:4px;padding:4px 10px 6px;border-radius:999px;background:rgba(8,16,28,.72);border:1px solid rgba(217,178,79,.6);color:#dfe9ef;font-size:.74rem;line-height:1.2;text-decoration:none;white-space:nowrap;overflow:hidden;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+  .product-tracker-chip:hover,.product-tracker-chip:focus-visible{border-color:#f6b98c;color:#fff}
+  .product-tracker-chip .ptc-num{font-weight:800;color:#fff;font-variant-numeric:tabular-nums}
+  .product-tracker-chip .ptc-next{color:#f6b98c;font-variant-numeric:tabular-nums}
+  .product-tracker-chip .ptc-bar{position:absolute;left:10px;right:10px;bottom:2px;height:2px;border-radius:2px;background:rgba(255,255,255,.14)}
+  .product-tracker-chip .ptc-bar span{display:block;height:100%;border-radius:2px;background:#f6b98c}
+</style>
+<style is:global>
+  /* Home hero placement: the board chip shows below desktop (phone video card and tablet board);
+     the desktop video hero carries its own chip, opposite the U.S. Companies badge. */
+  @media (min-width: 1024px) { .product-tracker-chip.is-board{display:none} }
+  @media (max-width: 768px) {
+    .home-shop-hero .shop-board-copy.has-mx-hero .shop-board-topline{position:static}
+    .product-tracker-chip.is-board{position:absolute;top:12px;right:14px;z-index:2;font-size:.68rem;padding:4px 9px 6px;gap:3px}
+    .product-tracker-chip.is-board .ptc-next{display:none}
+  }
+  @media (max-width: 359px) { .product-tracker-chip.is-board{display:none} }
+  .product-tracker-chip.is-dx{font-size:.8rem;padding:5px 12px 7px;margin-left:auto}
+  @media (min-width: 1024px) { .dx-hero-topline{align-self:stretch;width:100%} }
+</style>

@@ -19,7 +19,7 @@
  * lead boxes stay hidden — no sponsored label, no tracking, no invented affiliate URLs.
  *
  * ppcAllowed: set `ppcAllowed: false` for partners that bar paid-search promotion
- * (currently Choice Home Warranty, REDI, Waterdrop Filter, TideWe, Bogs, Kings Camo, and Amazon, whose Associates terms bar Amazon links in paid ads). FunnelGuards hides
+ * (currently Choice Home Warranty, REDI, Waterdrop Filter, TideWe, Bogs, Kings Camo, AlorAir, and Amazon, whose Associates terms bar Amazon links in paid ads). FunnelGuards hides
  * those cards and links during an rgh_paid_search session; they stay visible on
  * ordinary organic visits. Omit the field or set it true when paid search is allowed
  * under the site Paid Advertising Policy. Use isPpcAllowed(id) and isProgramLive(id).
@@ -772,6 +772,22 @@ export const programs: Program[] = [
       'kings-camo-hunter-hoodie': 'https://www.awin1.com/cread.php?awinmid=116187&awinaffid=3160581&ued=https%3A%2F%2Fkingscamo.com%2Fproducts%2Fhunter-hoodie-2',
     },
     note: 'Awin advertiser 116187, publisher 3160581, Joined Dec 5, 2026. 5% commission, 30-day cookie. Joseph approved Dec 5, 2026 (t1201u). U.S. advertiser. Destination product URLs use https://kingscamo.com/products/<handle> with no www. Brand-term paid search is banned: never bid on “Kings Camo” or other Kings Camo brand or trademark terms in Google Ads or any paid-search or paid-social campaign, and do not add those terms to any ReadyGearHub ads account. Brand terms also ban discount-led messaging and “was $X” strike prices; cards use the standard dated “About $X” label only. Keep Kings Camo off paid-search landing pages and paid-ad sessions (ppcAllowed false), alongside Choice Home Warranty, REDI, Waterdrop, TideWe, and Bogs. Do not alter the logo, and do not put the brand trademark in domains or handles. Linked from /directory/outdoor-camo-apparel/, /cold-weather-gear/, and /gear/ (Warmth).' },
+  { id: 'alorair', name: 'AlorAir', network: 'Awin', status: 'approved', kind: 'product', ppcAllowed: false,
+    officialUrl: 'https://www.aloraircrawlspace.com/',
+    link: 'https://www.awin1.com/cread.php?awinmid=104549&awinaffid=3160581&ued={url}',
+    items: [
+      'alorair-helios-d35',
+      'alorair-helios-mp35',
+      'alorair-sentinel-hd55-blue',
+      'alorair-helios-mp55',
+    ],
+    itemLinks: {
+      'alorair-helios-d35': 'https://www.awin1.com/cread.php?awinmid=104549&awinaffid=3160581&ued=https%3A%2F%2Fwww.aloraircrawlspace.com%2Fproducts%2Falorair-70-ppd-crawl-space-dehumidifier-with-drain-hose-helios-d35-size-for-1000-sq-ft',
+      'alorair-helios-mp35': 'https://www.awin1.com/cread.php?awinmid=104549&awinaffid=3160581&ued=https%3A%2F%2Fwww.aloraircrawlspace.com%2Fproducts%2Falorair-70-ppd-crawl-space-dehumidifier-with-pump-and-drain-hose-helios-mp35-size-for-1000-sq-ft',
+      'alorair-sentinel-hd55-blue': 'https://www.awin1.com/cread.php?awinmid=104549&awinaffid=3160581&ued=https%3A%2F%2Fwww.aloraircrawlspace.com%2Fproducts%2Falorair-113-ppd-crawl-space-dehumidifiers-sentinel-hd55-blue',
+      'alorair-helios-mp55': 'https://www.awin1.com/cread.php?awinmid=104549&awinaffid=3160581&ued=https%3A%2F%2Fwww.aloraircrawlspace.com%2Fproducts%2Falorair-120-ppd-crawl-space-dehumidifier-with-pump-and-drain-hose-helios-mp55-size-for-1500-sq-ft',
+    },
+    note: 'Awin advertiser 104549 (AlorairCrawlspace), publisher 3160581, Joined Dec 6, 2026. 13–15% commission, 90-day cookie, U.S. only. Joseph approved Dec 6, 2026 (t1286u). Destination product URLs use https://www.aloraircrawlspace.com/products/<handle>. Program terms ban bidding on Alorair-branded keywords (e.g. "Alorair", "Alorair dehumidifier") in Google Ads, Bing Ads or any PPC platform: never add those terms to any ReadyGearHub ads account. Only coupon codes issued through Awin may be used. Promote honestly: no invented capacity, price or warranty claims. Keep AlorAir off paid-search landing pages and paid-ad sessions (ppcAllowed false). Linked from /directory/home/ and the Homestead & Multi-Purpose lane.' },
   { id: 'bogs', name: 'Bogs Footwear', network: 'Rakuten', status: 'approved', kind: 'product', ppcAllowed: false,
     officialUrl: 'https://www.bogsfootwear.com/',
     link: 'https://click.linksynergy.com/deeplink?id=j8aaZmp7txc&mid=37142&murl={url}',

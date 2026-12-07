@@ -7,5 +7,6 @@ Disallow: /widgets/alert/
 Disallow: /card-styles-preview/
 Disallow: /shorts-preview/
 Disallow: /image-credits/
+Disallow: /coloring/play/
 
 Sitemap: https://readygearhub.com/sitemap-index.xml

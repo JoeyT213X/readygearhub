@@ -43,6 +43,7 @@ function isInternal(href: string) {
       <div class="shop-board-topline">
         <span class="bento-kicker">{kicker}</span>
         {hero && <UsFirstBadge />}
+        <slot name="topline-end" />
       </div>
       {hero ? <h1 class="shop-board-heading"><a class="shop-board-title" href={titleHref}>{title}</a></h1> : <a class="shop-board-title" href={titleHref}>{title}</a>}
       <p class="shop-board-text">{intro}</p>
