@@ -1,157 +1,227 @@
 {
-  "generated": "2026-11-30",
+  "generated": "2026-12-07",
   "event": "affiliate_click",
   "property": "properties/565093262",
   "window": {
-    "start": "2026-10-31",
-    "end": "2026-11-29",
+    "start": "2026-11-07",
+    "end": "2026-12-06",
     "days": 30
   },
   "counts": {
-    "hot": 21,
-    "warm": 91,
-    "cold": 63
+    "hot": 31,
+    "warm": 114,
+    "cold": 97
   },
   "items": {
-    "bluetti-fridgepower": {
+    "bluetti-b4810": {
       "tier": "hot",
-      "clicks": 1,
+      "clicks": 2,
       "views": 0,
       "categoryViews": 4,
-      "score": 10.4
+      "score": 20.4
+    },
+    "bluetti-apex-300": {
+      "tier": "hot",
+      "clicks": 2,
+      "views": 0,
+      "categoryViews": 4,
+      "score": 20.4
+    },
+    "bluetti-premium-200-v2": {
+      "tier": "hot",
+      "clicks": 2,
+      "views": 0,
+      "categoryViews": 4,
+      "score": 20.4
+    },
+    "bluetti-b210": {
+      "tier": "hot",
+      "clicks": 2,
+      "views": 0,
+      "categoryViews": 4,
+      "score": 20.4
+    },
+    "bluetti-elite-400": {
+      "tier": "hot",
+      "clicks": 2,
+      "views": 0,
+      "categoryViews": 4,
+      "score": 20.4
+    },
+    "bluetti-ac200p-l": {
+      "tier": "hot",
+      "clicks": 2,
+      "views": 0,
+      "categoryViews": 4,
+      "score": 20.4
+    },
+    "bluetti-elite-300": {
+      "tier": "hot",
+      "clicks": 2,
+      "views": 0,
+      "categoryViews": 4,
+      "score": 20.4
+    },
+    "bluetti-apex-200": {
+      "tier": "hot",
+      "clicks": 2,
+      "views": 0,
+      "categoryViews": 4,
+      "score": 20.4
+    },
+    "bluetti-b300k": {
+      "tier": "hot",
+      "clicks": 2,
+      "views": 0,
+      "categoryViews": 4,
+      "score": 20.4
+    },
+    "bluetti-fridgepower": {
+      "tier": "hot",
+      "clicks": 2,
+      "views": 0,
+      "categoryViews": 4,
+      "score": 20.4
     },
     "bluetti-ac200l": {
       "tier": "hot",
-      "clicks": 1,
+      "clicks": 2,
       "views": 0,
       "categoryViews": 4,
-      "score": 10.4
+      "score": 20.4
     },
     "bluetti-bc200": {
       "tier": "hot",
-      "clicks": 1,
+      "clicks": 2,
       "views": 0,
       "categoryViews": 4,
-      "score": 10.4
+      "score": 20.4
     },
     "bluetti-elite-200-v2": {
       "tier": "hot",
-      "clicks": 1,
+      "clicks": 2,
       "views": 0,
       "categoryViews": 4,
-      "score": 10.4
-    },
-    "bluetti-pioneer-na": {
-      "tier": "hot",
-      "clicks": 1,
-      "views": 0,
-      "categoryViews": 4,
-      "score": 10.4
+      "score": 20.4
     },
     "bluetti-premium-100-v2": {
       "tier": "hot",
-      "clicks": 1,
+      "clicks": 2,
       "views": 0,
       "categoryViews": 4,
-      "score": 10.4
+      "score": 20.4
+    },
+    "bluetti-pioneer-na": {
+      "tier": "hot",
+      "clicks": 2,
+      "views": 0,
+      "categoryViews": 4,
+      "score": 20.4
     },
     "bluetti-350w-solar": {
       "tier": "hot",
-      "clicks": 1,
+      "clicks": 2,
       "views": 0,
       "categoryViews": 4,
-      "score": 10.4
-    },
-    "bluetti-ac180p": {
-      "tier": "hot",
-      "clicks": 1,
-      "views": 0,
-      "categoryViews": 4,
-      "score": 10.4
+      "score": 20.4
     },
     "bluetti-ac180": {
       "tier": "hot",
-      "clicks": 1,
+      "clicks": 2,
       "views": 0,
       "categoryViews": 4,
-      "score": 10.4
+      "score": 20.4
     },
     "bluetti-elite-100-v2": {
       "tier": "hot",
-      "clicks": 1,
+      "clicks": 2,
       "views": 0,
       "categoryViews": 4,
-      "score": 10.4
+      "score": 20.4
     },
     "bluetti-charger-2": {
       "tier": "hot",
-      "clicks": 1,
+      "clicks": 2,
       "views": 0,
       "categoryViews": 4,
-      "score": 10.4
+      "score": 20.4
     },
     "bluetti-elite-100-mini": {
       "tier": "hot",
-      "clicks": 1,
+      "clicks": 2,
       "views": 0,
       "categoryViews": 4,
-      "score": 10.4
-    },
-    "bluetti-ac50b": {
-      "tier": "hot",
-      "clicks": 1,
-      "views": 0,
-      "categoryViews": 4,
-      "score": 10.4
+      "score": 20.4
     },
     "bluetti-sp200l": {
       "tier": "hot",
-      "clicks": 1,
+      "clicks": 2,
       "views": 0,
       "categoryViews": 4,
-      "score": 10.4
-    },
-    "bluetti-ac70": {
-      "tier": "hot",
-      "clicks": 1,
-      "views": 0,
-      "categoryViews": 4,
-      "score": 10.4
-    },
-    "bluetti-elite-30-v2": {
-      "tier": "hot",
-      "clicks": 1,
-      "views": 0,
-      "categoryViews": 4,
-      "score": 10.4
+      "score": 20.4
     },
     "bluetti-b1210": {
       "tier": "hot",
-      "clicks": 1,
+      "clicks": 2,
       "views": 0,
       "categoryViews": 4,
-      "score": 10.4
+      "score": 20.4
     },
-    "bluetti-elite-30-mini": {
+    "bluetti-elite-30-v2": {
       "tier": "hot",
-      "clicks": 1,
+      "clicks": 2,
       "views": 0,
       "categoryViews": 4,
-      "score": 10.4
-    },
-    "bluetti-charger-1": {
-      "tier": "hot",
-      "clicks": 1,
-      "views": 0,
-      "categoryViews": 4,
-      "score": 10.4
+      "score": 20.4
     },
     "bluetti-sp100l": {
       "tier": "hot",
-      "clicks": 1,
+      "clicks": 2,
       "views": 0,
       "categoryViews": 4,
-      "score": 10.4
+      "score": 20.4
+    },
+    "bluetti-charger-1": {
+      "tier": "hot",
+      "clicks": 2,
+      "views": 0,
+      "categoryViews": 4,
+      "score": 20.4
+    },
+    "bluetti-elite-30-mini": {
+      "tier": "hot",
+      "clicks": 2,
+      "views": 0,
+      "categoryViews": 4,
+      "score": 20.4
+    },
+    "bluetti-elite-10-mini": {
+      "tier": "hot",
+      "clicks": 2,
+      "views": 0,
+      "categoryViews": 4,
+      "score": 20.4
+    },
+    "bluetti-sora-60": {
+      "tier": "hot",
+      "clicks": 2,
+      "views": 0,
+      "categoryViews": 4,
+      "score": 20.4
+    },
+    "bluetti-x20": {
+      "tier": "hot",
+      "clicks": 2,
+      "views": 0,
+      "categoryViews": 4,
+      "score": 20.4
+    },
+    "ispring-rcc7": {
+      "tier": "hot",
+      "clicks": 1,
+      "views": 1,
+      "categoryViews": 3,
+      "score": 12.3
     },
     "ispring-ro500": {
       "tier": "hot",
@@ -419,7 +489,28 @@
       "categoryViews": 4,
       "score": 0.4
     },
+    "nitecore-summit-10": {
+      "tier": "warm",
+      "clicks": 0,
+      "views": 0,
+      "categoryViews": 4,
+      "score": 0.4
+    },
+    "nitecore-nb20000-gen3": {
+      "tier": "warm",
+      "clicks": 0,
+      "views": 0,
+      "categoryViews": 4,
+      "score": 0.4
+    },
     "litime-12v-10a-charger": {
+      "tier": "warm",
+      "clicks": 0,
+      "views": 0,
+      "categoryViews": 4,
+      "score": 0.4
+    },
+    "nitecore-sc4": {
       "tier": "warm",
       "clicks": 0,
       "views": 0,
@@ -448,13 +539,6 @@
       "score": 0.3
     },
     "ispring-rcc7ak": {
-      "tier": "warm",
-      "clicks": 0,
-      "views": 0,
-      "categoryViews": 3,
-      "score": 0.3
-    },
-    "ispring-rcc7": {
       "tier": "warm",
       "clicks": 0,
       "views": 0,
@@ -650,6 +734,41 @@
       "categoryViews": 2,
       "score": 0.2
     },
+    "traxxas-x-maxx": {
+      "tier": "warm",
+      "clicks": 0,
+      "views": 0,
+      "categoryViews": 2,
+      "score": 0.2
+    },
+    "traxxas-maxx": {
+      "tier": "warm",
+      "clicks": 0,
+      "views": 0,
+      "categoryViews": 2,
+      "score": 0.2
+    },
+    "traxxas-rustler-4x4-vxl-ultimate": {
+      "tier": "warm",
+      "clicks": 0,
+      "views": 0,
+      "categoryViews": 2,
+      "score": 0.2
+    },
+    "traxxas-trx4-ford-bronco": {
+      "tier": "warm",
+      "clicks": 0,
+      "views": 0,
+      "categoryViews": 2,
+      "score": 0.2
+    },
+    "traxxas-slash-2wd-xl5": {
+      "tier": "warm",
+      "clicks": 0,
+      "views": 0,
+      "categoryViews": 2,
+      "score": 0.2
+    },
     "tidewe-aquawade-pro-waders": {
       "tier": "warm",
       "clicks": 0,
@@ -706,6 +825,13 @@
       "categoryViews": 2,
       "score": 0.2
     },
+    "nitecore-edc37": {
+      "tier": "warm",
+      "clicks": 0,
+      "views": 0,
+      "categoryViews": 2,
+      "score": 0.2
+    },
     "tidewe-inferno-heated-jacket": {
       "tier": "warm",
       "clicks": 0,
@@ -713,7 +839,28 @@
       "categoryViews": 2,
       "score": 0.2
     },
+    "alfa-aoa-915-10acm": {
+      "tier": "warm",
+      "clicks": 0,
+      "views": 0,
+      "categoryViews": 2,
+      "score": 0.2
+    },
+    "traxxas-2s-lipo-completer": {
+      "tier": "warm",
+      "clicks": 0,
+      "views": 0,
+      "categoryViews": 2,
+      "score": 0.2
+    },
     "bogs-arcata-ii-dash-kids": {
+      "tier": "warm",
+      "clicks": 0,
+      "views": 0,
+      "categoryViews": 2,
+      "score": 0.2
+    },
+    "nitecore-edc29": {
       "tier": "warm",
       "clicks": 0,
       "views": 0,
@@ -734,6 +881,20 @@
       "categoryViews": 2,
       "score": 0.2
     },
+    "nitecore-hc65-uhe": {
+      "tier": "warm",
+      "clicks": 0,
+      "views": 0,
+      "categoryViews": 2,
+      "score": 0.2
+    },
+    "nitecore-lr70": {
+      "tier": "warm",
+      "clicks": 0,
+      "views": 0,
+      "categoryViews": 2,
+      "score": 0.2
+    },
     "bogs-snow-shell-cosmic-forest": {
       "tier": "warm",
       "clicks": 0,
@@ -741,7 +902,42 @@
       "categoryViews": 2,
       "score": 0.2
     },
+    "nitecore-edc25": {
+      "tier": "warm",
+      "clicks": 0,
+      "views": 0,
+      "categoryViews": 2,
+      "score": 0.2
+    },
+    "alfa-awus036axml": {
+      "tier": "warm",
+      "clicks": 0,
+      "views": 0,
+      "categoryViews": 2,
+      "score": 0.2
+    },
+    "alfa-tube-uac2": {
+      "tier": "warm",
+      "clicks": 0,
+      "views": 0,
+      "categoryViews": 2,
+      "score": 0.2
+    },
+    "nitecore-nu33": {
+      "tier": "warm",
+      "clicks": 0,
+      "views": 0,
+      "categoryViews": 2,
+      "score": 0.2
+    },
     "wuben-e12r": {
+      "tier": "warm",
+      "clicks": 0,
+      "views": 0,
+      "categoryViews": 2,
+      "score": 0.2
+    },
+    "rokland-8dbi-omni-915": {
       "tier": "warm",
       "clicks": 0,
       "views": 0,
@@ -762,7 +958,35 @@
       "categoryViews": 2,
       "score": 0.2
     },
+    "alfa-aoa-2409n": {
+      "tier": "warm",
+      "clicks": 0,
+      "views": 0,
+      "categoryViews": 2,
+      "score": 0.2
+    },
+    "rokland-meshtac-gooseneck": {
+      "tier": "warm",
+      "clicks": 0,
+      "views": 0,
+      "categoryViews": 2,
+      "score": 0.2
+    },
     "hydro-flask-32-wide": {
+      "tier": "warm",
+      "clicks": 0,
+      "views": 0,
+      "categoryViews": 2,
+      "score": 0.2
+    },
+    "rokland-wide-spectrum-antenna": {
+      "tier": "warm",
+      "clicks": 0,
+      "views": 0,
+      "categoryViews": 2,
+      "score": 0.2
+    },
+    "rokland-3dbi-fiberglass": {
       "tier": "warm",
       "clicks": 0,
       "views": 0,
@@ -791,6 +1015,13 @@
       "score": 0.2
     },
     "wuben-h4": {
+      "tier": "warm",
+      "clicks": 0,
+      "views": 0,
+      "categoryViews": 2,
+      "score": 0.2
+    },
+    "rokland-meshtac-whip": {
       "tier": "warm",
       "clicks": 0,
       "views": 0,
@@ -867,7 +1098,42 @@
       "categoryViews": 0,
       "score": 0
     },
+    "alorair-mp55-ventirpro-s2-combo": {
+      "tier": "cold",
+      "clicks": 0,
+      "views": 0,
+      "categoryViews": 0,
+      "score": 0
+    },
+    "alorair-helios-mp55": {
+      "tier": "cold",
+      "clicks": 0,
+      "views": 0,
+      "categoryViews": 0,
+      "score": 0
+    },
+    "alorair-sentinel-hd55-blue": {
+      "tier": "cold",
+      "clicks": 0,
+      "views": 0,
+      "categoryViews": 0,
+      "score": 0
+    },
+    "alorair-helios-mp35": {
+      "tier": "cold",
+      "clicks": 0,
+      "views": 0,
+      "categoryViews": 0,
+      "score": 0
+    },
     "sony-wh-1000xm6": {
+      "tier": "cold",
+      "clicks": 0,
+      "views": 0,
+      "categoryViews": 0,
+      "score": 0
+    },
+    "alorair-helios-d35": {
       "tier": "cold",
       "clicks": 0,
       "views": 0,
@@ -888,7 +1154,21 @@
       "categoryViews": 0,
       "score": 0
     },
+    "colabox-l2-plus": {
+      "tier": "cold",
+      "clicks": 0,
+      "views": 0,
+      "categoryViews": 0,
+      "score": 0
+    },
     "my-patriot-supply-72-hour-go-bag": {
+      "tier": "cold",
+      "clicks": 0,
+      "views": 0,
+      "categoryViews": 0,
+      "score": 0
+    },
+    "colastick-v1-plus": {
       "tier": "cold",
       "clicks": 0,
       "views": 0,
@@ -910,6 +1190,69 @@
       "score": 0
     },
     "garmin-dash-cam-mini-3": {
+      "tier": "cold",
+      "clicks": 0,
+      "views": 0,
+      "categoryViews": 0,
+      "score": 0
+    },
+    "kings-camo-climatex-rain-jacket": {
+      "tier": "cold",
+      "clicks": 0,
+      "views": 0,
+      "categoryViews": 0,
+      "score": 0
+    },
+    "readywise-5-day-survival-backpack": {
+      "tier": "cold",
+      "clicks": 0,
+      "views": 0,
+      "categoryViews": 0,
+      "score": 0
+    },
+    "augason-farms-grab-and-go-backpack": {
+      "tier": "cold",
+      "clicks": 0,
+      "views": 0,
+      "categoryViews": 0,
+      "score": 0
+    },
+    "kings-camo-hunter-loft-jacket": {
+      "tier": "cold",
+      "clicks": 0,
+      "views": 0,
+      "categoryViews": 0,
+      "score": 0
+    },
+    "alorair-dehumidifier-hanging-kit": {
+      "tier": "cold",
+      "clicks": 0,
+      "views": 0,
+      "categoryViews": 0,
+      "score": 0
+    },
+    "alorair-sentinel-remote-controller": {
+      "tier": "cold",
+      "clicks": 0,
+      "views": 0,
+      "categoryViews": 0,
+      "score": 0
+    },
+    "kings-camo-bighorn-shirt-jacket": {
+      "tier": "cold",
+      "clicks": 0,
+      "views": 0,
+      "categoryViews": 0,
+      "score": 0
+    },
+    "kings-camo-blaze-soft-shell-vest": {
+      "tier": "cold",
+      "clicks": 0,
+      "views": 0,
+      "categoryViews": 0,
+      "score": 0
+    },
+    "kings-camo-hunter-quarter-zip": {
       "tier": "cold",
       "clicks": 0,
       "views": 0,
@@ -1140,6 +1483,13 @@
       "categoryViews": 0,
       "score": 0
     },
+    "kings-camo-classic-bomber-jacket": {
+      "tier": "cold",
+      "clicks": 0,
+      "views": 0,
+      "categoryViews": 0,
+      "score": 0
+    },
     "indestructible-capped": {
       "tier": "cold",
       "clicks": 0,
@@ -1196,7 +1546,98 @@
       "categoryViews": 0,
       "score": 0
     },
+    "kings-camo-hunter-pant-2": {
+      "tier": "cold",
+      "clicks": 0,
+      "views": 0,
+      "categoryViews": 0,
+      "score": 0
+    },
+    "alorair-10in-intake-duct": {
+      "tier": "cold",
+      "clicks": 0,
+      "views": 0,
+      "categoryViews": 0,
+      "score": 0
+    },
+    "kings-camo-hunter-hoodie": {
+      "tier": "cold",
+      "clicks": 0,
+      "views": 0,
+      "categoryViews": 0,
+      "score": 0
+    },
+    "alorair-ventirpro-260-fan": {
+      "tier": "cold",
+      "clicks": 0,
+      "views": 0,
+      "categoryViews": 0,
+      "score": 0
+    },
+    "alorair-helios-mp55-filter-3pack": {
+      "tier": "cold",
+      "clicks": 0,
+      "views": 0,
+      "categoryViews": 0,
+      "score": 0
+    },
     "indestructible-kneetec": {
+      "tier": "cold",
+      "clicks": 0,
+      "views": 0,
+      "categoryViews": 0,
+      "score": 0
+    },
+    "alorair-sentinel-hd55-merv8-filter-4pack": {
+      "tier": "cold",
+      "clicks": 0,
+      "views": 0,
+      "categoryViews": 0,
+      "score": 0
+    },
+    "kings-camo-cover-up-jacket": {
+      "tier": "cold",
+      "clicks": 0,
+      "views": 0,
+      "categoryViews": 0,
+      "score": 0
+    },
+    "kings-camo-blaze-poly-hoodie": {
+      "tier": "cold",
+      "clicks": 0,
+      "views": 0,
+      "categoryViews": 0,
+      "score": 0
+    },
+    "kings-camo-classic-full-zip-hoodie": {
+      "tier": "cold",
+      "clicks": 0,
+      "views": 0,
+      "categoryViews": 0,
+      "score": 0
+    },
+    "kings-camo-classic-pullover-hoodie": {
+      "tier": "cold",
+      "clicks": 0,
+      "views": 0,
+      "categoryViews": 0,
+      "score": 0
+    },
+    "kings-camo-leather-patch-beanie": {
+      "tier": "cold",
+      "clicks": 0,
+      "views": 0,
+      "categoryViews": 0,
+      "score": 0
+    },
+    "kings-camo-112-hat": {
+      "tier": "cold",
+      "clicks": 0,
+      "views": 0,
+      "categoryViews": 0,
+      "score": 0
+    },
+    "kings-camo-classic-cargo-pant": {
       "tier": "cold",
       "clicks": 0,
       "views": 0,
@@ -1217,6 +1658,13 @@
       "categoryViews": 0,
       "score": 0
     },
+    "kings-camo-blaze-beanie": {
+      "tier": "cold",
+      "clicks": 0,
+      "views": 0,
+      "categoryViews": 0,
+      "score": 0
+    },
     "indestructible-insoles": {
       "tier": "cold",
       "clicks": 0,
@@ -1224,7 +1672,28 @@
       "categoryViews": 0,
       "score": 0
     },
+    "kings-camo-classic-long-sleeve-tee": {
+      "tier": "cold",
+      "clicks": 0,
+      "views": 0,
+      "categoryViews": 0,
+      "score": 0
+    },
     "indestructible-compression-crew-socks": {
+      "tier": "cold",
+      "clicks": 0,
+      "views": 0,
+      "categoryViews": 0,
+      "score": 0
+    },
+    "kings-camo-115-hat": {
+      "tier": "cold",
+      "clicks": 0,
+      "views": 0,
+      "categoryViews": 0,
+      "score": 0
+    },
+    "kings-camo-camp-hoodie": {
       "tier": "cold",
       "clicks": 0,
       "views": 0,

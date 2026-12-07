@@ -179,7 +179,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/bluetti-elite-200-v2.webp',
     imageKind: 'photo',
     offerLabel: 'Portable energy reserve',
-    price: '$899.00 as of Nov 30, 2026',
+    price: '$949.00 as of Dec 7, 2026',
     useItemLink: true,
   },
   {
@@ -196,7 +196,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/bluetti-ac180.webp',
     imageKind: 'photo',
     offerLabel: 'Portable energy reserve',
-    price: '$549.00 as of Nov 30, 2026',
+    price: '$499.00 as of Dec 7, 2026',
     useItemLink: true,
   },
   {
@@ -213,7 +213,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/bluetti-ac200l.webp',
     imageKind: 'photo',
     offerLabel: 'Portable energy reserve',
-    price: '$899.00 as of Nov 30, 2026',
+    price: '$899.00 as of Dec 7, 2026',
     useItemLink: true,
   },
   {
@@ -246,7 +246,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/bluetti-elite-100-v2.webp',
     imageKind: 'photo',
     offerLabel: 'Portable energy reserve',
-    price: '$549.00 as of Nov 30, 2026',
+    price: '$549.00 as of Dec 7, 2026',
     useItemLink: true,
   },
   {
@@ -278,7 +278,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/bluetti-elite-300.webp',
     imageKind: 'photo',
     offerLabel: 'Portable energy reserve',
-    price: '$1,299.00 as of Dec 4, 2026',
+    price: '$1,299.00 as of Dec 7, 2026',
     useItemLink: true,
   },
   {
@@ -294,7 +294,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/bluetti-sp200l-200w.webp',
     imageKind: 'photo',
     offerLabel: 'Solar panel',
-    price: '$329.99 as of Nov 30, 2026',
+    price: '$399.00 as of Dec 7, 2026',
     useItemLink: true,
   },
   {
@@ -327,7 +327,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/bluetti-elite-30-mini.webp',
     imageKind: 'photo',
     offerLabel: 'Portable energy reserve',
-    price: '$199.00 as of Nov 30, 2026',
+    price: '$249.99 as of Dec 7, 2026',
     useItemLink: true,
   },
   {
@@ -343,7 +343,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/bluetti-elite-100-mini.webp',
     imageKind: 'photo',
     offerLabel: 'Portable energy reserve',
-    price: '$379.00 as of Nov 30, 2026',
+    price: '$399.00 as of Dec 7, 2026',
     useItemLink: true,
   },
   {
@@ -359,7 +359,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/bluetti-elite-30-v2.webp',
     imageKind: 'photo',
     offerLabel: 'Portable energy reserve',
-    price: '$289.99 as of Nov 30, 2026',
+    price: '$289.99 as of Dec 7, 2026',
     useItemLink: true,
   },
   {
@@ -375,7 +375,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/bluetti-elite-10-mini.webp',
     imageKind: 'photo',
     offerLabel: 'Portable energy reserve',
-    price: '$129.99 as of Dec 4, 2026',
+    price: '$129.99 as of Dec 7, 2026',
     useItemLink: true,
   },
   {
@@ -390,7 +390,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/bluetti-elite-400.webp',
     imageKind: 'photo',
     offerLabel: 'Portable energy reserve',
-    price: '$1,499.00 as of Dec 4, 2026',
+    price: '$1,399.00 as of Dec 7, 2026',
     useItemLink: true,
   },
   {
@@ -406,7 +406,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/bluetti-apex-300.webp',
     imageKind: 'photo',
     offerLabel: 'Home battery backup',
-    price: '$1,699.00 as of Dec 4, 2026',
+    price: '$1,699.00 as of Dec 7, 2026',
     useItemLink: true,
   },
   {
@@ -422,7 +422,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/bluetti-apex-200.webp',
     imageKind: 'photo',
     offerLabel: 'Home battery backup',
-    price: '$1,199.00 as of Dec 4, 2026',
+    price: '$1,399.00 as of Dec 7, 2026',
     useItemLink: true,
   },
   {
@@ -438,7 +438,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/bluetti-premium-100-v2.webp',
     imageKind: 'photo',
     offerLabel: 'Portable energy reserve',
-    price: '$849.00 as of Nov 30, 2026',
+    price: '$849.00 as of Dec 7, 2026',
     useItemLink: true,
   },
   {
@@ -453,7 +453,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/bluetti-premium-200-v2.webp',
     imageKind: 'photo',
     offerLabel: 'Portable energy reserve',
-    price: '$1,549.00 as of Dec 4, 2026',
+    price: '$1,549.00 as of Dec 7, 2026',
     useItemLink: true,
   },
   {
@@ -484,7 +484,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/bluetti-ac200p-l.webp',
     imageKind: 'photo',
     offerLabel: 'Portable energy reserve',
-    price: '$1,399.00 as of Dec 4, 2026',
+    price: 'See price',
     useItemLink: true,
   },
   {
@@ -516,7 +516,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/bluetti-pioneer-na.webp',
     imageKind: 'photo',
     offerLabel: 'Portable energy reserve',
-    price: '$700.00 as of Nov 30, 2026',
+    price: '$799.00 as of Dec 7, 2026',
     useItemLink: true,
   },
   {
@@ -531,7 +531,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/bluetti-bc200.webp',
     imageKind: 'photo',
     offerLabel: 'Battery',
-    price: '$899.00 as of Nov 30, 2026',
+    price: '$899.00 as of Dec 7, 2026',
     useItemLink: true,
   },
   {
@@ -547,7 +547,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/bluetti-fridgepower.webp',
     imageKind: 'photo',
     offerLabel: 'Fridge backup',
-    price: '$999.00 as of Nov 30, 2026',
+    price: '$999.00 as of Dec 7, 2026',
     useItemLink: true,
   },
   {
@@ -562,7 +562,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/bluetti-b300k.webp',
     imageKind: 'photo',
     offerLabel: 'Expansion battery',
-    price: '$1,199.00 as of Dec 4, 2026',
+    price: '$1,199.00 as of Dec 7, 2026',
     useItemLink: true,
   },
   {
@@ -577,7 +577,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/bluetti-b210.webp',
     imageKind: 'photo',
     offerLabel: 'Expansion battery',
-    price: '$1,499.00 as of Dec 4, 2026',
+    price: 'See price',
     useItemLink: true,
   },
   {
@@ -607,7 +607,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/bluetti-b4810.webp',
     imageKind: 'photo',
     offerLabel: 'Battery',
-    price: '$1,999.00 as of Dec 4, 2026',
+    price: '$1,899.00 as of Dec 7, 2026',
     useItemLink: true,
   },
   {
@@ -623,7 +623,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/bluetti-charger-1.webp',
     imageKind: 'photo',
     offerLabel: 'Charger',
-    price: '$199.99 as of Nov 30, 2026',
+    price: '$219.00 as of Dec 7, 2026',
     useItemLink: true,
   },
   {
@@ -639,7 +639,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/bluetti-350w-solar.webp',
     imageKind: 'photo',
     offerLabel: 'Solar panel',
-    price: '$649.00 as of Nov 30, 2026',
+    price: '$649.00 as of Dec 7, 2026',
     useItemLink: true,
   },
   {
@@ -655,7 +655,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/bluetti-sora-60.webp',
     imageKind: 'photo',
     offerLabel: 'Solar panel',
-    price: '$129.00 as of Dec 4, 2026',
+    price: '$129.00 as of Dec 7, 2026',
     useItemLink: true,
   },
   {
@@ -671,7 +671,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/bluetti-sp100l.webp',
     imageKind: 'photo',
     offerLabel: 'Solar panel',
-    price: '$249.00 as of Nov 30, 2026',
+    price: '$249.00 as of Dec 7, 2026',
     useItemLink: true,
   },
   {
@@ -687,7 +687,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/bluetti-x20.webp',
     imageKind: 'photo',
     offerLabel: 'Power bank',
-    price: '$119.00 as of Dec 4, 2026',
+    price: '$119.00 as of Dec 7, 2026',
     useItemLink: true,
   },
   {
@@ -703,7 +703,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/bluetti-charger-2.webp',
     imageKind: 'photo',
     offerLabel: 'Charger',
-    price: '$399.99 as of Nov 30, 2026',
+    price: '$429.00 as of Dec 7, 2026',
     useItemLink: true,
   },
 
@@ -2303,7 +2303,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/ispring-rcc7-960.webp',
     imageKind: 'photo',
     offerLabel: 'Under-sink RO',
-    price: '$229.99 as of Nov 27, 2026',
+    price: '$229.99 as of Dec 7, 2026',
     cta: 'See price at iSpring',
   },
   {
@@ -2337,7 +2337,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/ispring-ro500-960.webp',
     imageKind: 'photo',
     offerLabel: 'Tankless RO',
-    price: '$659.99 as of Nov 30, 2026',
+    price: '$659.99 as of Dec 7, 2026',
     cta: 'See price at iSpring',
   },
   {

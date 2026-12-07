@@ -3,17 +3,32 @@
   "propertyName": "ReadyGearHub (GA4)",
   "event": "affiliate_click",
   "window": {
-    "start": "2026-10-31",
-    "end": "2026-11-29",
+    "start": "2026-11-07",
+    "end": "2026-12-06",
     "days": 30
   },
-  "pulledAt": "2026-11-30",
+  "pulledAt": "2026-12-07",
   "note": "Aggregated counts only (no user data). Pulled with the Google Analytics connector (run_report): affiliate_click by pagePath + linkUrl, and screenPageViews by pagePath. linkUrl is truncated by GA at 100 characters. Refresh before each price run; scripts/price-priority.mjs reads this file.",
   "clicks": [
+    {
+      "pagePath": "/xmas-treats/",
+      "linkUrl": "https://www.awin1.com/cread.php?awinmid=116187&awinaffid=3160581&ued=https%3A%2F%2Fkingscamo.com%2Fp",
+      "count": 3
+    },
     {
       "pagePath": "/gear/leatherman-wave-plus/",
       "linkUrl": "https://www.leatherman.com/products/wave",
       "count": 2
+    },
+    {
+      "pagePath": "/gear/mountain-house-classic-bucket/",
+      "linkUrl": "https://mountainhouse.com/products/classic-assortment-bucket",
+      "count": 2
+    },
+    {
+      "pagePath": "/directory/doomsday-prepper/",
+      "linkUrl": "https://www.amazon.com/dp/B073SDLWXD?tag=readygearhub-20",
+      "count": 1
     },
     {
       "pagePath": "/directory/power/",
@@ -41,13 +56,13 @@
       "count": 1
     },
     {
-      "pagePath": "/gear/lifestraw-personal/",
-      "linkUrl": "https://lifestraw.com/products/lifestraw",
+      "pagePath": "/gear/ispring-rcc7/",
+      "linkUrl": "https://www.ispringfilter.com/products/5-stage-essence-ro-water-filtration-system-ispring-rcc7-5-sta",
       "count": 1
     },
     {
-      "pagePath": "/gear/mountain-house-classic-bucket/",
-      "linkUrl": "https://mountainhouse.com/products/classic-assortment-bucket",
+      "pagePath": "/gear/lifestraw-personal/",
+      "linkUrl": "https://lifestraw.com/products/lifestraw",
       "count": 1
     },
     {
@@ -69,36 +84,99 @@
       "pagePath": "/power-outage-kits/",
       "linkUrl": "https://midlandusa.com/products/er310-portable-emergency-crank-weather-radio",
       "count": 1
+    },
+    {
+      "pagePath": "/prepper-picks/",
+      "linkUrl": "https://www.anrdoezrs.net/click-101929817-15314358?url=https%3A%2F%2Fwww.bluettipower.com%2Fproducts",
+      "count": 1
+    },
+    {
+      "pagePath": "/prepper-picks/",
+      "linkUrl": "https://www.sammedical.com/products/sam-splint",
+      "count": 1
+    },
+    {
+      "pagePath": "/winter-deals/",
+      "linkUrl": "https://www.awin1.com/cread.php?awinmid=92053&awinaffid=3160581&ued=https%3A%2F%2Fwww.wubenlight.com",
+      "count": 1
+    },
+    {
+      "pagePath": "/xmas-deals/",
+      "linkUrl": "https://click.linksynergy.com/deeplink?id=j8aaZmp7txc&mid=37142&murl=https%3A%2F%2Fwww.bogsfootwear.",
+      "count": 1
+    },
+    {
+      "pagePath": "/xmas-deals/",
+      "linkUrl": "https://www.awin1.com/cread.php?awinmid=71451&awinaffid=3160581&ued=https%3A%2F%2Fwww.litime.com%2Fp",
+      "count": 1
+    },
+    {
+      "pagePath": "/xmas-deals/",
+      "linkUrl": "https://www.awin1.com/cread.php?awinmid=78182&awinaffid=3160581&ued=https%3A%2F%2Fwww.tidewe.com%2Fp",
+      "count": 1
+    },
+    {
+      "pagePath": "/xmas-treats/",
+      "linkUrl": "https://www.amazon.com/dp/B000TA8LJ8?tag=readygearhub-20",
+      "count": 1
     }
   ],
   "pageViews": [
     {
       "pagePath": "/",
-      "views": 155
+      "views": 223
     },
     {
       "pagePath": "/directory/doomsday-prepper/",
-      "views": 22
+      "views": 29
     },
     {
-      "pagePath": "/doomsday-prepper/",
-      "views": 15
+      "pagePath": "/xmas-deals/",
+      "views": 27
     },
     {
-      "pagePath": "/gear/",
-      "views": 12
-    },
-    {
-      "pagePath": "/about/",
-      "views": 10
-    },
-    {
-      "pagePath": "/directory/",
-      "views": 7
+      "pagePath": "/tools/kit-builder/",
+      "views": 25
     },
     {
       "pagePath": "/tools/outage-timer/",
-      "views": 7
+      "views": 25
+    },
+    {
+      "pagePath": "/winter-storm-ready-checklist/",
+      "views": 25
+    },
+    {
+      "pagePath": "/doomsday-prepper/",
+      "views": 23
+    },
+    {
+      "pagePath": "/about/",
+      "views": 19
+    },
+    {
+      "pagePath": "/gear/",
+      "views": 15
+    },
+    {
+      "pagePath": "/xmas-treats/",
+      "views": 14
+    },
+    {
+      "pagePath": "/directory/",
+      "views": 13
+    },
+    {
+      "pagePath": "/contact/",
+      "views": 9
+    },
+    {
+      "pagePath": "/alerts/",
+      "views": 6
+    },
+    {
+      "pagePath": "/guides/",
+      "views": 6
     },
     {
       "pagePath": "/coloring/",
@@ -113,7 +191,11 @@
       "views": 5
     },
     {
-      "pagePath": "/winter-storm-ready-checklist/",
+      "pagePath": "/prepper-picks/",
+      "views": 5
+    },
+    {
+      "pagePath": "/tools/",
       "views": 5
     },
     {
@@ -121,19 +203,27 @@
       "views": 4
     },
     {
+      "pagePath": "/power-outage-kits/",
+      "views": 4
+    },
+    {
+      "pagePath": "/thank-you/",
+      "views": 4
+    },
+    {
       "pagePath": "/widgets/",
       "views": 4
     },
     {
-      "pagePath": "/alerts/",
-      "views": 3
+      "pagePath": "/winter-deals/",
+      "views": 4
     },
     {
       "pagePath": "/apps/",
       "views": 3
     },
     {
-      "pagePath": "/contact/",
+      "pagePath": "/apps/cold-hold/",
       "views": 3
     },
     {
@@ -145,7 +235,7 @@
       "views": 3
     },
     {
-      "pagePath": "/guides/",
+      "pagePath": "/gear/mountain-house-classic-bucket/",
       "views": 3
     },
     {
@@ -153,15 +243,11 @@
       "views": 3
     },
     {
-      "pagePath": "/power-outage-kits/",
+      "pagePath": "/local/",
       "views": 3
     },
     {
-      "pagePath": "/prepper-picks/",
-      "views": 3
-    },
-    {
-      "pagePath": "/apps/cold-hold/",
+      "pagePath": "/apps/all-accounted/",
       "views": 2
     },
     {
@@ -177,10 +263,6 @@
       "views": 2
     },
     {
-      "pagePath": "/gear/mountain-house-classic-bucket/",
-      "views": 2
-    },
-    {
       "pagePath": "/guides/how-to-stay-warm-without-power/",
       "views": 2
     },
@@ -189,11 +271,23 @@
       "views": 2
     },
     {
+      "pagePath": "/home-heating-backup/",
+      "views": 2
+    },
+    {
+      "pagePath": "/homestead-multi-purpose/",
+      "views": 2
+    },
+    {
+      "pagePath": "/how-we-price/",
+      "views": 2
+    },
+    {
       "pagePath": "/kits/",
       "views": 2
     },
     {
-      "pagePath": "/local/",
+      "pagePath": "/resources/",
       "views": 2
     },
     {
@@ -201,15 +295,11 @@
       "views": 2
     },
     {
-      "pagePath": "/thank-you/",
+      "pagePath": "/storm-tracker/",
       "views": 2
     },
     {
       "pagePath": "/thanks/",
-      "views": 2
-    },
-    {
-      "pagePath": "/tools/",
       "views": 2
     },
     {
@@ -221,7 +311,7 @@
       "views": 2
     },
     {
-      "pagePath": "/apps/all-accounted/",
+      "pagePath": "/affiliate-disclosure/",
       "views": 1
     },
     {
@@ -253,11 +343,39 @@
       "views": 1
     },
     {
+      "pagePath": "/emergency-water/",
+      "views": 1
+    },
+    {
+      "pagePath": "/first-aid-medical-prep/",
+      "views": 1
+    },
+    {
       "pagePath": "/gear/darn-tough-hiker-boot-full-cushion/",
       "views": 1
     },
     {
+      "pagePath": "/gear/eton-red-cross-frx2/",
+      "views": 1
+    },
+    {
+      "pagePath": "/gear/grayl-geopress-24oz/",
+      "views": 1
+    },
+    {
+      "pagePath": "/gear/honda-eu2200i/",
+      "views": 1
+    },
+    {
+      "pagePath": "/gear/ispring-rcc7/",
+      "views": 1
+    },
+    {
       "pagePath": "/gear/ispring-ro500/",
+      "views": 1
+    },
+    {
+      "pagePath": "/gear/katadyn-befree-0-6l/",
       "views": 1
     },
     {
@@ -281,7 +399,23 @@
       "views": 1
     },
     {
+      "pagePath": "/get-featured/",
+      "views": 1
+    },
+    {
+      "pagePath": "/guides/carbon-monoxide-safety-during-an-outage/",
+      "views": 1
+    },
+    {
+      "pagePath": "/guides/generator-to-house-on-propane/",
+      "views": 1
+    },
+    {
       "pagePath": "/guides/generator-vs-energy-reserve/",
+      "views": 1
+    },
+    {
+      "pagePath": "/guides/home-water-filters-buyer-guide/",
       "views": 1
     },
     {
@@ -290,6 +424,10 @@
     },
     {
       "pagePath": "/guides/ice-storm-prep-checklist-south/",
+      "views": 1
+    },
+    {
+      "pagePath": "/guides/outage-flashlights-and-headlamps/",
       "views": 1
     },
     {
@@ -313,11 +451,11 @@
       "views": 1
     },
     {
-      "pagePath": "/homestead-multi-purpose/",
+      "pagePath": "/kits/car-winter-kit/",
       "views": 1
     },
     {
-      "pagePath": "/kits/car-winter-kit/",
+      "pagePath": "/quote-preview/",
       "views": 1
     },
     {
@@ -333,15 +471,19 @@
       "views": 1
     },
     {
-      "pagePath": "/storm-tracker/",
-      "views": 1
-    },
-    {
       "pagePath": "/tools/solar-sizer/",
       "views": 1
     },
     {
-      "pagePath": "/winter-deals/",
+      "pagePath": "/tools/water-calculator/",
+      "views": 1
+    },
+    {
+      "pagePath": "/updates/",
+      "views": 1
+    },
+    {
+      "pagePath": "/winter-storm-prep/",
       "views": 1
     }
   ]
