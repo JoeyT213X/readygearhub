@@ -40,6 +40,8 @@ const year = new Date().getFullYear();
 const path = Astro.url.pathname;
 const isCurrent = (href: string) => href === '/' ? path === '/' : path === href || path.startsWith(href);
 const holiday = isHolidaySeason();
+/** Home passes a compact live ticker for the top-right slot of the quick-links rail; the links then sit on their own second row. */
+const railTicker = Astro.slots.has('rail-ticker');
 const allGuides = (await getCollection('guides', (e) => !e.data.draft)).sort((a, b) => b.data.published.valueOf() - a.data.published.valueOf());
 const footerGuides = allGuides.slice(0, 7);
 const primaryNav = [
@@ -147,14 +149,25 @@ const menuJs = `(function(){var d=document,btn=d.querySelector('[data-menu-open]
       </button>
     </div>
     <nav class="site-rail" aria-label="Quick links">
-      <div class="wrap site-rail-inner">
-        {holiday && <XmasButtons variant="rail" />}
-        {holiday && <span class="site-rail-dot" aria-hidden="true">·</span>}
-        <a href="/alerts/">Live official alerts</a>
-        <span class="site-rail-dot" aria-hidden="true">·</span>
-        <a href="/prepper-picks/">Prepper’s Picks</a>
-        <span class="site-rail-dot" aria-hidden="true">·</span>
-        <a href="/directory/">Full directory</a>
+      <div class:list={["wrap site-rail-inner", { "has-ticker": railTicker }]}>
+        {railTicker ? (
+          <div class="site-rail-row1">
+            {holiday && <XmasButtons variant="rail" />}
+            <slot name="rail-ticker" />
+          </div>
+        ) : (
+          <>
+            {holiday && <XmasButtons variant="rail" />}
+            {holiday && <span class="site-rail-dot" aria-hidden="true">·</span>}
+          </>
+        )}
+        <div class:list={[railTicker ? "site-rail-row2" : "site-rail-links"]}>
+          <a href="/alerts/">Live official alerts</a>
+          <span class="site-rail-dot" aria-hidden="true">·</span>
+          <a href="/prepper-picks/">Prepper’s Picks</a>
+          <span class="site-rail-dot" aria-hidden="true">·</span>
+          <a href="/directory/">Full directory</a>
+        </div>
       </div>
     </nav>
   </header>

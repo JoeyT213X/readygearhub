@@ -36,6 +36,18 @@ img{max-width:100%;height:auto}
 .site-rail a{color:#d7eef8;text-decoration:none}
 .site-rail a:hover,.site-rail a:focus-visible{color:#fff;text-decoration:underline;text-underline-offset:3px}
 .site-rail-dot{color:rgba(255,255,255,.4)}
+.site-rail-links{display:contents}
+/* Home: row 1 = holiday buttons + live ticker (top-right slot); row 2 = quick links. One line on wide screens. */
+.site-rail-inner.has-ticker{flex-direction:column;align-items:stretch;justify-content:center;gap:4px;padding:6px 12px}
+.site-rail-row1{display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:wrap}
+.site-rail-row2{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-height:22px}
+.site-rail-row1 .xmas-btns.is-rail{margin-right:0;flex:none;gap:5px}
+@media (max-width:899px){.site-rail-row1 .xmas-btns.is-rail .xmas-btn{padding:0 10px;font-size:.76rem}}
+@media (min-width:900px){
+  .site-rail-inner.has-ticker{flex-direction:row;align-items:center;justify-content:center;gap:10px;padding:4px 12px}
+  .site-rail-row1,.site-rail-row2{display:contents}
+  .site-rail-inner.has-ticker .rail-ticker{order:5;margin-left:8px}
+}
 .menu-toggle{margin-left:auto;display:inline-flex;align-items:center;gap:10px;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer;min-height:44px}
 .menu-toggle:hover{background:rgba(255,255,255,.08)}
 .menu-icon{display:inline-flex;flex-direction:column;gap:4px;width:18px}

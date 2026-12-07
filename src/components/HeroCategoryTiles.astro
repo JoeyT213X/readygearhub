@@ -1,0 +1,76 @@
+---
+/**
+ * Four main-category tiles for the home hero. Each tile is one link to its group in the directory and holds a
+ * gentle, slow auto-scrolling strip of real product photos already on the site (self-hosted, no hotlinks).
+ * The strip is a CSS marquee over a doubled track (the second copy is aria-hidden and not focusable).
+ * prefers-reduced-motion: no animation; the strip becomes a plain swipeable row of the first copy only.
+ */
+import type { HeroCategoryTile } from '../data/full-catalog';
+interface Props { tiles: HeroCategoryTile[]; variant?: 'phone' | 'desktop' }
+const { tiles, variant = 'phone' } = Astro.props;
+// Slightly different speeds and start points so the four strips do not move in lockstep.
+const dur = [34, 40, 37, 43];
+const delay = [0, -11, -23, -6];
+---
+<div class:list={['hct', `hct-${variant}`]} role="group" aria-label="Main categories">
+  {tiles.map((t, i) => (
+    <a class="hct-tile" href={t.href} aria-label={`${t.name}, ${t.count} listings`} style={`--hct-dur:${dur[i % 4]}s;--hct-delay:${delay[i % 4]}s`}>
+      <span class="hct-head">
+        <span class="hct-name">{t.name}</span>
+        <span class="hct-count">{t.count} listings →</span>
+      </span>
+      <span class="hct-strip" aria-hidden="true">
+        <span class="hct-track">
+          {[0, 1].map((copy) => (
+            <span class:list={['hct-set', { 'is-copy': copy === 1 }]}>
+              {t.photos.map((p) => (
+                <span class="hct-item">
+                  <img src={p.src} srcset={p.srcset} sizes="72px" alt="" width="72" height="72" loading="lazy" decoding="async" />
+                </span>
+              ))}
+            </span>
+          ))}
+        </span>
+      </span>
+    </a>
+  ))}
+</div>
+<style is:global>
+  .hct{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0}
+  .hct-tile{
+    display:flex;flex-direction:column;gap:6px;min-width:0;
+    padding:8px 0 8px;border-radius:12px;overflow:hidden;
+    background:rgba(8,14,26,.80);
+    border:1px solid rgba(224,182,79,.6);
+    box-shadow:0 4px 14px rgba(0,0,0,.4);
+    color:#fff;text-decoration:none;
+    -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+  }
+  .hct-tile:hover,.hct-tile:focus-visible{border-color:#f4d98a;background:rgba(12,22,38,.9);color:#fff}
+  .hct-tile:focus-visible{outline:2px solid #f4d98a;outline-offset:2px}
+  .hct-head{display:flex;flex-direction:column;gap:1px;padding:0 10px}
+  .hct-name{font:800 .92rem/1.15 var(--font-sans,system-ui);color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hct-count{font:600 .72rem/1.2 var(--font-sans,system-ui);color:#f3e2b8;white-space:nowrap}
+  .hct-strip{display:block;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 8%,#000 92%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 8%,#000 92%,transparent 100%)}
+  .hct-track{display:flex;width:max-content;animation:hct-scroll var(--hct-dur,36s) linear var(--hct-delay,0s) infinite;will-change:transform}
+  .hct-tile:hover .hct-track,.hct-tile:focus-visible .hct-track{animation-play-state:paused}
+  .hct-set{display:flex;gap:6px;padding-right:6px}
+  .hct-item{flex:none;display:block;width:60px;height:60px;border-radius:9px;overflow:hidden;background:#f2efe8}
+  .hct-item img{display:block;width:100%;height:100%;object-fit:contain;padding:3px;box-sizing:border-box}
+  @keyframes hct-scroll{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+  @media (prefers-reduced-motion: reduce){
+    .hct-track{animation:none;will-change:auto}
+    .hct-set.is-copy{display:none}
+    .hct-strip{overflow-x:auto;-webkit-mask-image:none;mask-image:none;scrollbar-width:none}
+    .hct-strip::-webkit-scrollbar{display:none}
+  }
+  @media (max-width: 389px){ .hct-name{font-size:.84rem} .hct-count{font-size:.68rem} }
+  /* Desktop: four across, larger photos. */
+  .hct-desktop{grid-template-columns:repeat(4,1fr);gap:14px;width:100%;max-width:1120px}
+  .hct-desktop .hct-tile{padding:12px 0 12px;gap:9px}
+  .hct-desktop .hct-head{padding:0 14px}
+  .hct-desktop .hct-name{font-size:1.05rem}
+  .hct-desktop .hct-count{font-size:.8rem}
+  .hct-desktop .hct-item{width:84px;height:84px;border-radius:10px}
+  .hct-desktop .hct-set{gap:8px;padding-right:8px}
+</style>

@@ -25,6 +25,7 @@ import { RETIRED_LISTINGS } from './retired-listings';
 import { productPhotoFor } from './product-photos';
 import {
   sourceGroups,
+  groupForCategory,
   resolvedSourceItems,
   itemMatchesGroup,
   type SourceGroupId,
@@ -1097,4 +1098,53 @@ export function heroBentoTiles(): HeroBentoTile[] {
     { id: 'prepper', href: '/prepper-picks/', label: "Prepper's Picks", photoKey: 'hero-prepper-collage' },
     { id: 'alerts', href: '/alerts/', label: 'Live alerts', photoKey: 'lightning-road' },
   ];
+}
+
+
+export type HeroCategoryPhoto = { id: string; src: string; srcset: string; name: string };
+export type HeroCategoryTile = {
+  id: SourceGroupId;
+  name: string;
+  /** Short line under the name (the real listing count for the group, same number as the directory tile). */
+  count: number;
+  href: string;
+  photos: HeroCategoryPhoto[];
+};
+
+/**
+ * Home hero category tiles: the main directory groups ranked by how many paying (affiliate, non-filler)
+ * listings they hold, biggest first. Each tile scrolls real product photos already on the site (official
+ * self-hosted photos only: no concept images, no portable energy reserves, no drones, no tools/resources),
+ * one per brand. Every tile links to its group in the directory.
+ */
+export function heroCategoryTiles(items: CatalogItem[], perTile = 8): HeroCategoryTile[] {
+  const counts = countsByCatalogGroup(items);
+  const usedIds = new Set<string>();
+  const tiles = sourceGroups.map((g) => {
+    // Primary group only (an item that is also listed elsewhere shows once, in the group its own category belongs to).
+    const inGroup = items.filter((i) => groupForCategory(i.category as never)?.id === g.id || (!groupForCategory(i.category as never) && i.groups[0] === g.id));
+    const paying = inGroup.filter((i) => i.affiliate && !i.filler).length;
+    const seenBrand = new Set<string>();
+    const photos: HeroCategoryPhoto[] = [];
+    for (const item of inGroup) {
+      if (photos.length >= perTile) break;
+      if (!item.affiliate || item.filler || item.category === 'drones-robotics' || usedIds.has(item.id)) continue;
+      if (item.kind === 'tool' || item.kind === 'resource') continue;
+      if (isHeadingPowerGear(item)) continue;
+      if (/^1password/.test(item.id) || /password manager/i.test(item.title)) continue;
+      if (/toilet|porta[\s-]?potti/i.test(item.title)) continue;
+      const photo = productPhotoFor(item);
+      if (!photo || photo.concept || photo.scene) continue;
+      const brand = (item.sourceName || item.title.split(/\s+/)[0] || item.id).toLowerCase();
+      if (seenBrand.has(brand)) continue;
+      seenBrand.add(brand);
+      usedIds.add(item.id);
+      photos.push({ id: item.id, src: photo.src, srcset: photo.srcset, name: shortProductName(item.title) });
+    }
+    return { id: g.id, name: g.name, count: counts[g.id], href: `/directory/#${g.id}`, photos, paying };
+  });
+  return tiles
+    .sort((a, b) => b.paying - a.paying)
+    .slice(0, 4)
+    .map(({ paying: _p, ...t }) => t);
 }

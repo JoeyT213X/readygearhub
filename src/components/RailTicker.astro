@@ -1,0 +1,85 @@
+---
+/**
+ * Compact live ticker for the top-right slot of the header quick-links rail (home page).
+ * Real numbers only: the visitor count comes from the existing /api/visitors source (shown once it loads, nothing padded),
+ * and the product / brand-partner counts come from getTracker() at build time (rounded down, same as the directory).
+ * Phones: a slow marquee in a small window (two copies of the text, the second hidden from assistive tech).
+ * Desktop: the same line, static. prefers-reduced-motion: no movement; the text wraps on a line of its own.
+ */
+import { getTracker } from '../lib/product-tracker';
+const t = await getTracker();
+const label = `${t.roundedText} products listed in the directory, alongside ${t.partnersText} brand partners.`;
+---
+<div
+  class="rail-ticker"
+  data-rgh-stats
+  data-products={t.count}
+  data-products-rounded={t.milestone}
+  data-partners={t.partners}
+  data-partners-rounded={t.partnersText}
+>
+  <div class="rt-window">
+    <div class="rt-track">
+      {[0, 1].map((copy) => (
+        <span class:list={['rt-set', { 'is-copy': copy === 1 }]} aria-hidden={copy === 1 ? 'true' : undefined}>
+          <span class="rt-dot" aria-hidden="true"></span>
+          <span class="rt-visitors" data-visitor-ticker={copy === 0 ? '' : undefined}>
+            <b class="rt-num" data-visitor-count={copy === 0 ? '' : undefined}></b>&nbsp;visitors<span class="rt-sep" aria-hidden="true">·</span>
+          </span>
+          <a class="rt-products" href="/directory/" aria-label={copy === 0 ? label : undefined} tabindex={copy === 1 ? -1 : undefined}><b>{t.roundedText}</b> products<span class="rt-sep" aria-hidden="true">·</span><b>{t.partnersText}</b> brand partners</a>
+          <span class="rt-gap" aria-hidden="true">&nbsp;&nbsp;&nbsp;•&nbsp;&nbsp;&nbsp;</span>
+        </span>
+      ))}
+    </div>
+  </div>
+</div>
+<script>
+  import '../scripts/visitor-ticker';
+  // The marquee shows the visitor count in both copies once the first one is filled in.
+  const first = document.querySelector<HTMLElement>('.rail-ticker [data-visitor-count]');
+  const mirror = document.querySelector<HTMLElement>('.rail-ticker .rt-set.is-copy .rt-num');
+  const mirrorBox = document.querySelector<HTMLElement>('.rail-ticker .rt-set.is-copy .rt-visitors');
+  if (first && mirror && mirrorBox) {
+    new MutationObserver(() => { mirror.textContent = first.textContent; mirrorBox.classList.add('is-ready'); }).observe(first, { childList: true, characterData: true, subtree: true });
+  }
+</script>
+<style is:global>
+  .rail-ticker{flex:1 1 118px;min-width:0;max-width:100%}
+  .rt-window{
+    overflow:hidden;position:relative;
+    border-radius:999px;
+    background:rgba(255,255,255,.07);
+    border:1px solid rgba(217,178,79,.5);
+    height:30px;display:flex;align-items:center;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 8%,#000 92%,transparent 100%);
+    mask-image:linear-gradient(90deg,transparent 0,#000 8%,#000 92%,transparent 100%);
+  }
+  .rt-track{display:flex;width:max-content;animation:rt-scroll 24s linear infinite;will-change:transform}
+  .rt-window:hover .rt-track{animation-play-state:paused}
+  .rt-set{display:inline-flex;align-items:center;white-space:nowrap;font:600 .74rem/1 var(--font-sans,system-ui);color:#dfe9ef;padding-left:10px}
+  .site-rail .rt-products,.site-rail .rt-products:hover{color:#dfe9ef;text-decoration:none}
+  .rt-set b{color:#fff;font-weight:800;font-variant-numeric:tabular-nums}
+  .rt-dot{flex:none;width:7px;height:7px;border-radius:50%;background:#5fd08a;margin-right:6px;box-shadow:0 0 0 0 rgba(95,208,138,.6);animation:rt-pulse 2.4s ease-out infinite}
+  .rt-visitors{display:none}
+  .rt-visitors.is-ready{display:inline}
+  .rt-sep{opacity:.6;margin:0 .4em}
+  .rt-gap{color:rgba(223,233,239,.45)}
+  @keyframes rt-scroll{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+  @keyframes rt-pulse{0%{box-shadow:0 0 0 0 rgba(95,208,138,.55)}70%{box-shadow:0 0 0 6px rgba(95,208,138,0)}100%{box-shadow:0 0 0 0 rgba(95,208,138,0)}}
+  /* Desktop: plenty of room, so the line sits still. */
+  @media (min-width: 900px){
+    .rail-ticker{flex:0 0 auto}
+    .rt-window{-webkit-mask-image:none;mask-image:none;overflow:visible;height:30px;padding-right:12px}
+    .rt-track{animation:none;width:auto}
+    .rt-set.is-copy,.rt-gap{display:none}
+    .rt-set{font-size:.8rem}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .rt-track{animation:none;width:auto}
+    .rt-set.is-copy,.rt-gap{display:none}
+    .rt-dot{animation:none}
+    .rt-window{-webkit-mask-image:none;mask-image:none;overflow:visible;height:auto;min-height:28px;padding:6px 12px 6px 0;border-radius:14px}
+    .rt-set{white-space:normal;flex-wrap:wrap;row-gap:3px;line-height:1.2}
+    .rail-ticker{flex:1 1 100%}
+  }
+</style>

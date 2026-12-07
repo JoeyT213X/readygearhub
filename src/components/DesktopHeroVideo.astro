@@ -21,6 +21,8 @@ interface Props {
   label?: string;
   /** Immediate autoplay (no reduced-motion/Save-Data skip, no poster cover). Used on Doomsday. */
   eagerPlay?: boolean;
+  /** Home: headline and buttons on their own dark panel, with room above for the category tiles slot. */
+  panel?: boolean;
 }
 const {
   tagline = 'Storms. Outages. Off-grid.\nBe ready.',
@@ -35,11 +37,12 @@ const {
   ],
   label = 'Start here',
   eagerPlay = false,
+  panel = false,
 } = Astro.props;
 const tagLines = tagline.split('\n');
 const posterStyle = `--dx-hero-poster: url('${poster}')`;
 ---
-<section class="dx-hero" aria-label={label}>
+<section class:list={["dx-hero", { "has-panel": panel }]} aria-label={label}>
   <div class:list={["dx-hero-bg", { "is-eager": eagerPlay }]} data-dx-hero data-eager={eagerPlay ? "true" : undefined} aria-hidden="true" style={posterStyle}>
     <video
       class="dx-hero-video"
@@ -61,13 +64,16 @@ const posterStyle = `--dx-hero-poster: url('${poster}')`;
       <UsFirstBadge />
       <slot name="topline-end" />
     </div>
-    <p class="dx-hero-tag">{tagLines.map((line, i) => <>{i > 0 && <br />}{line}</>)}</p>
-    {subline && <p class="dx-hero-sub">{subline}</p>}
-    <nav class="dx-hero-cta" aria-label={label}>
-      {ctas.map((c) => (
-        <a class:list={['dx-cta', { 'is-primary': !!c.primary }]} href={c.href}>{c.label}</a>
-      ))}
-    </nav>
+    <div class="dx-hero-tiles"><slot name="tiles" /></div>
+    <div class="dx-hero-panel">
+      <p class="dx-hero-tag">{tagLines.map((line, i) => <>{i > 0 && <br />}{line}</>)}</p>
+      {subline && <p class="dx-hero-sub">{subline}</p>}
+      <nav class="dx-hero-cta" aria-label={label}>
+        {ctas.map((c) => (
+          <a class:list={['dx-cta', { 'is-primary': !!c.primary }]} href={c.href}>{c.label}</a>
+        ))}
+      </nav>
+    </div>
   </div>
 </section>
 <script is:inline>
@@ -191,6 +197,24 @@ const posterStyle = `--dx-hero-poster: url('${poster}')`;
       width:100%;
       max-width:920px;
     }
+    .dx-hero-tiles{display:none}
+    .dx-hero-panel{display:contents}
+    .dx-hero.has-panel{height:max(700px,calc(100svh - 103px))}
+    .dx-hero.has-panel .dx-hero-tiles{display:block;width:100%;margin-top:14px}
+    .dx-hero.has-panel .dx-hero-panel{
+      display:block;
+      margin-top:auto;
+      width:100%;
+      max-width:960px;
+      box-sizing:border-box;
+      padding:20px 24px 22px;
+      border-radius:16px;
+      background:rgba(8,14,26,.88);
+      border:1px solid rgba(224,182,79,.5);
+      box-shadow:0 8px 24px rgba(0,0,0,.45);
+    }
+    .dx-hero.has-panel .dx-hero-panel .dx-hero-tag{margin:0 0 8px;font-size:clamp(1.8rem,3.2vw,2.5rem);text-shadow:none}
+    .dx-hero.has-panel .dx-hero-panel .dx-hero-sub{margin:0 0 16px;text-shadow:none}
     .dx-cta{
       display:inline-flex;
       align-items:center;

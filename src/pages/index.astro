@@ -13,10 +13,11 @@ import DirectoryGroupTile from '../components/DirectoryGroupTile.astro';
 import { getGuides, getItems, site } from '../lib/data';
 import { sourceGroups } from '../data/source-directory';
 import { mailerlite } from '../data/mailerlite';
-import { buildFullCatalog, homeShopPicks, homeHeadingProducts, countsByCatalogGroup, shopBoardTiles, heroBentoTiles } from '../data/full-catalog';
+import { buildFullCatalog, heroCategoryTiles, homeShopPicks, homeHeadingProducts, countsByCatalogGroup, shopBoardTiles, heroBentoTiles } from '../data/full-catalog';
 import { isHolidaySeason } from '../data/holiday';
 import XmasHomeBanner from '../components/XmasHomeBanner.astro';
-import HomeStatsStrip from '../components/HomeStatsStrip.astro';
+import RailTicker from '../components/RailTicker.astro';
+import HeroCategoryTiles from '../components/HeroCategoryTiles.astro';
 import { getTracker } from '../lib/product-tracker';
 
 const guides = await getGuides();
@@ -30,9 +31,11 @@ const shopPicks = homeShopPicks(catalog, 16);
 const headingProducts = homeHeadingProducts(catalog);
 const boardTiles = shopBoardTiles(catalog);
 const heroTiles = heroBentoTiles();
+const categoryTiles = heroCategoryTiles(catalog);
 const groupCounts = countsByCatalogGroup(catalog);
 const tracker = await getTracker();
-const heroSubline = `A full gear directory, partnered with ${tracker.partnersText} brands · ${tracker.roundedText} products listed`;
+const heroTagline = 'Be ready for storms, outages, and off-grid life.';
+const heroSubline = `A hand-picked gear directory, partnered with ${tracker.partnersText} brands · ${tracker.roundedText} products listed`;
 
 const homeUrl = new URL('/', Astro.site).href;
 const webSite = {
@@ -65,10 +68,14 @@ import MobileHeroVideo from '../components/MobileHeroVideo.astro';
 import DesktopHeroVideo from '../components/DesktopHeroVideo.astro';
 ---
 <Base footerSignup={false} title="ReadyGearHub | Hand-picked gear for storms, outages, and off-grid life" description="ReadyGearHub is a hand-picked directory of gear for winter storms, power outages, the road, and off-grid life. Shop partner listings with dated prices, plus guides, free tools, and live official alerts." schema={[webSite, navList]}>
+  <RailTicker slot="rail-ticker" />
   <div class="home-top">
-    <DesktopHeroVideo subline={heroSubline} />
-    <MobileHeroVideo standalone subline={heroSubline} />
-    <HomeStatsStrip />
+    <DesktopHeroVideo panel tagline={heroTagline} subline={heroSubline}>
+      <HeroCategoryTiles slot="tiles" tiles={categoryTiles} variant="desktop" />
+    </DesktopHeroVideo>
+    <MobileHeroVideo standalone tagline={heroTagline} subline={heroSubline}>
+      <HeroCategoryTiles slot="tiles" tiles={categoryTiles} variant="phone" />
+    </MobileHeroVideo>
     <section class="home-shop-hero" aria-label="Shop the Directory">
       <div class="wrap">
         <ShopBoard hero tiles={boardTiles} catalogCount={catalog.length}>
