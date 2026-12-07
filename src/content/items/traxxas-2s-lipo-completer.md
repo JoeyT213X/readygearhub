@@ -14,8 +14,8 @@ rank: 0
 featured: false
 season: ["all-season"]
 price: "$129.95"
-priceDate: "2026-12-01"
-verified: "2026-12-01"
+priceDate: "2026-12-07"
+verified: "2026-12-07"
 ---
 
 This completer pack pairs a Traxxas 2843X 2-cell 5800 mAh 7.4-volt LiPo with an EZ-Peak 4-amp charger (2970). The charger recognizes Traxxas iD batteries and can be started with one button, so you do not have to set charge menus for those packs. The official page also says it can charge 2s and 3s LiPo packs and 5–8 cell NiMH packs, and it has a one-button storage charge. Confirm fitment for your model on the official page, along with the current price and what is in the box.

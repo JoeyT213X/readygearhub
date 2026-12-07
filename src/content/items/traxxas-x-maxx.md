@@ -14,8 +14,8 @@ rank: 0
 featured: false
 season: ["all-season"]
 price: "$1,199.95"
-priceDate: "2026-12-01"
-verified: "2026-12-01"
+priceDate: "2026-12-07"
+verified: "2026-12-07"
 ---
 
 The X-Maxx is Traxxas’s big 8s-class monster truck: the official page lists it at about 30.7 inches long and 19.1 pounds, with a Velineon 8s brushless system. Traxxas lists 50+ mph with two 4s LiPo batteries and the optional speed gear that comes with the truck. Batteries, a charger, and AA cells for the transmitter are sold separately. Traxxas rates this as skill level 6, so it is aimed at experienced drivers with room to run. Check the official page for the current price, colors, and what is in the box.

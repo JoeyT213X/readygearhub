@@ -177,6 +177,10 @@ const ENTRIES: Record<string, { alt: string; widths: number[] }> = {
   'traxxas-slash-2wd-xl5': { alt: 'Traxxas Slash 2WD XL-5 1/10-scale short-course truck in blue, shown from the front three-quarter', widths: [480, 960] },
   'traxxas-x-maxx': { alt: 'Traxxas X-Maxx 8s-class 4WD monster truck in orange, shown from the front three-quarter', widths: [480, 960] },
   'traxxas-rustler-4x4-vxl-ultimate': { alt: 'Traxxas Rustler 4X4 VXL Ultimate 1/10-scale stadium truck in green, shown from the front three-quarter', widths: [480, 960] },
+  'traxxas-rustler-2wd-brushless': { alt: 'Traxxas Rustler 2WD Brushless 1/10-scale stadium truck in black, shown from the front three-quarter', widths: [480, 960] },
+  'traxxas-trx4-land-rover-defender': { alt: 'Traxxas TRX-4 1/10-scale trail truck with a licensed Land Rover Defender body, shown from the front three-quarter in blue', widths: [480, 960] },
+  'traxxas-slash-4x4-brushless': { alt: 'Traxxas Slash 4X4 Brushless 1/10-scale short-course truck in black, shown from the front three-quarter', widths: [480, 960] },
+  'traxxas-stampede-2wd-brushless': { alt: 'Traxxas Stampede 2WD Brushless 1/10-scale monster truck in red, shown from the front three-quarter', widths: [480, 960] },
   'traxxas-2s-lipo-completer': { alt: 'Traxxas 2s LiPo completer pack with a 2-cell battery and an EZ-Peak charger', widths: [480] },
 };
 
@@ -192,6 +196,10 @@ const BY_ID: Record<string, string> = {
   'traxxas-slash-2wd-xl5': 'traxxas-slash-2wd-xl5',
   'traxxas-x-maxx': 'traxxas-x-maxx',
   'traxxas-rustler-4x4-vxl-ultimate': 'traxxas-rustler-4x4-vxl-ultimate',
+  'traxxas-rustler-2wd-brushless': 'traxxas-rustler-2wd-brushless',
+  'traxxas-trx4-land-rover-defender': 'traxxas-trx4-land-rover-defender',
+  'traxxas-slash-4x4-brushless': 'traxxas-slash-4x4-brushless',
+  'traxxas-stampede-2wd-brushless': 'traxxas-stampede-2wd-brushless',
   'traxxas-2s-lipo-completer': 'traxxas-2s-lipo-completer',
   'nitecore-edc25': 'nitecore-edc25',
   'nitecore-nu33': 'nitecore-nu33',

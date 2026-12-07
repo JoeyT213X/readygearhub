@@ -988,3 +988,14 @@ Self-hosted in `public/directory/photos/alorair-*-{480,960}.webp` (480 only wher
 
 `public/coloring/` and `public/images/coloring/` are original ReadyGearHub art generated for the Coloring Library app (source: /workspace/product-studio/coloring-apps). No licensed characters.
 
+## Traxxas product photos — December 7, 2026
+
+Self-hosted in `public/directory/photos/{key}-{width}.webp` from official Traxxas catalog packshots, never upscaled. Downloaded December 7, 2026 (America/New_York). Used with the approved Rakuten Advertising program, MID 54367, publisher SID 4780263. These are official catalog photos of the exact models named below, not generic stock. HTML product pages on traxxas.com were blocked from this host (HTTP 405); catalog media was fetched from the official Traxxas Direct Magento path, or from a dealer-hosted copy of the same catalog filename when that path only returned a 600 px file.
+
+| Key | Subject | Source | Notes |
+| --- | --- | --- | --- |
+| `traxxas-trx4-land-rover-defender` | TRX-4 Land Rover Defender (82256-4) | https://traxxasdirect.com/media/catalog/product/8/2/82256-4-Defender-3qtr-front-2026-BLUE1_79733111.jpg | Official catalog photo (blue 2026 body). Source 1,500×1,050. Largest self-hosted size 960 px. |
+| `traxxas-rustler-2wd-brushless` | Rustler 2WD Brushless (37454-4) | https://traxxasdirect.com/media/catalog/product/3/7/37454-4-Rustler-VX3-2WD-3qtr-Front-BLK_60134068.jpg | Official catalog photo (black). Source 1,500×1,050. Largest self-hosted size 960 px. Copyright Traxxas LLC in the file metadata. |
+| `traxxas-slash-4x4-brushless` | Slash 4X4 Brushless (68454-4) | https://traxxasdirect.com/media/catalog/product/6/8/68454-4-Slash-4x4-VX3-3qtr-Front-BLK_60923003.jpg | Official catalog photo (black). Source 1,500×1,050. Largest self-hosted size 960 px. Copyright Traxxas LLC in the file metadata. |
+| `traxxas-stampede-2wd-brushless` | Stampede 2WD Brushless (136454-4) | Official Traxxas catalog packshot `136454-4-Stampede-2WD-VX3-3Qtr-Front-RED_64783244.jpg` (same 3/4-front official photo as the Traxxas product page). The Traxxas Direct catalog path only returned a 600×420 copy; the full 1,500×1,050 official packshot with that catalog filename was used. | Official catalog photo (red). Source 1,500×1,050. Largest self-hosted size 960 px. |
+

@@ -13,9 +13,9 @@ affiliateUrl: ""
 rank: 0
 featured: false
 season: ["all-season"]
-price: "$259.95"
-priceDate: "2026-12-01"
-verified: "2026-12-01"
+price: "$229.95"
+priceDate: "2026-12-07"
+verified: "2026-12-07"
 ---
 
 This Slash 2WD comes with a Traxxas 7-cell 3000 mAh NiMH battery and a 4-amp USB-C charger, so you do not have to buy a pack and charger first. You still need four AA cells for the transmitter and a USB-C power source for the charger. Traxxas lists 30+ mph with the included 7-cell pack. Extreme Heavy Duty suspension parts are already installed, and the XL-5 speed control has a training mode that cuts power in half for new drivers. Check the official page for the current price, colors, and what is in the box.
