@@ -11,7 +11,7 @@
  * PAYHIP_COLORING_URL. Until then the buy button shows "Checkout opening soon".
  * PUBLIC_COLORING_PREVIEW_URL is only for local preview builds; never set it on Netlify.
  */
-export const PAYHIP_COLORING_URL = '';
+export const PAYHIP_COLORING_URL = 'https://payhip.com/b/wlRF2';
 const PREVIEW_URL = String(import.meta.env.PUBLIC_COLORING_PREVIEW_URL ?? '').trim();
 
 export const coloringApp = {

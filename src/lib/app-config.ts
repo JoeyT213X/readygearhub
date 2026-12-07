@@ -36,7 +36,7 @@ export const STORAGE_KEYS = {
  * download). Until then it stays empty and every app shows calm "coming soon" copy.
  * PUBLIC_SUPPORTER_PREVIEW_URL is only for local preview builds; never set it on Netlify.
  */
-export const PAYHIP_SUPPORTER_URL = '';
+export const PAYHIP_SUPPORTER_URL = 'https://payhip.com/b/JgL6n';
 const SUPPORTER_PREVIEW_URL = String(import.meta.env.PUBLIC_SUPPORTER_PREVIEW_URL ?? '').trim();
 
 /**
