@@ -850,8 +850,6 @@ export const prepperPicks: PrepperPick[] = [
     image: '/directory/photos/amz-b004jtasak-960.webp',
     imageKind: 'photo',
     offerLabel: 'Entrée bucket',
-    price: '$119.99',
-    priceDate: '2026-12-04',
   },
   {
     id: 'pick-amz-b009779dua',
@@ -866,8 +864,6 @@ export const prepperPicks: PrepperPick[] = [
     image: '/directory/photos/amz-b009779dua-960.webp',
     imageKind: 'photo',
     offerLabel: 'Food kit',
-    price: '$88.99',
-    priceDate: '2026-12-04',
   },
   {
     id: 'pick-amz-b001csahw0',
@@ -882,8 +878,6 @@ export const prepperPicks: PrepperPick[] = [
     image: '/directory/photos/amz-b001csahw0-960.webp',
     imageKind: 'photo',
     offerLabel: 'Food bar',
-    price: '$19.78',
-    priceDate: '2026-12-04',
   },
   {
     id: 'pick-amz-b079tgptvn',
@@ -898,8 +892,6 @@ export const prepperPicks: PrepperPick[] = [
     image: '/directory/photos/amz-b079tgptvn-960.webp',
     imageKind: 'photo',
     offerLabel: 'Food bar',
-    price: '$33.94',
-    priceDate: '2026-12-04',
   },
   {
     id: 'pick-amz-b084bs1r8k',
@@ -914,8 +906,6 @@ export const prepperPicks: PrepperPick[] = [
     image: '/directory/photos/amz-b084bs1r8k-960.webp',
     imageKind: 'photo',
     offerLabel: 'Pouch meals',
-    price: '$64.99',
-    priceDate: '2026-12-04',
   },
   {
     id: 'pick-amz-b01h5scvj2',
@@ -930,8 +920,6 @@ export const prepperPicks: PrepperPick[] = [
     image: '/directory/photos/amz-b01h5scvj2-960.webp',
     imageKind: 'photo',
     offerLabel: 'Food bars',
-    price: '$183.99',
-    priceDate: '2026-12-04',
   },
   {
     id: 'pick-amz-b08kskc8nm',
@@ -946,8 +934,6 @@ export const prepperPicks: PrepperPick[] = [
     image: '/directory/photos/amz-b08kskc8nm-960.webp',
     imageKind: 'photo',
     offerLabel: 'Protein bucket',
-    price: '$245.99',
-    priceDate: '2026-12-04',
   },
   {
     id: 'pick-amz-b0024oaq3q',
@@ -962,8 +948,6 @@ export const prepperPicks: PrepperPick[] = [
     image: '/directory/photos/amz-b0024oaq3q-960.webp',
     imageKind: 'photo',
     offerLabel: 'Portable toilet',
-    price: '$47.99',
-    priceDate: '2026-12-04',
   },
   {
     id: 'pick-amz-b001tkgako',
@@ -978,8 +962,6 @@ export const prepperPicks: PrepperPick[] = [
     image: '/directory/photos/amz-b001tkgako-960.webp',
     imageKind: 'photo',
     offerLabel: 'Portable toilet',
-    price: '$85.98',
-    priceDate: '2026-12-04',
   },
   {
     id: 'pick-amz-b089qrh56f',
@@ -994,8 +976,6 @@ export const prepperPicks: PrepperPick[] = [
     image: '/directory/photos/amz-b089qrh56f-960.webp',
     imageKind: 'photo',
     offerLabel: 'Toilet refill',
-    price: '$43.99',
-    priceDate: '2026-12-04',
   },
   {
     id: 'pick-amz-b001p6zfg2',
@@ -1010,8 +990,6 @@ export const prepperPicks: PrepperPick[] = [
     image: '/directory/photos/amz-b001p6zfg2-960.webp',
     imageKind: 'photo',
     offerLabel: 'Waste bags',
-    price: '$35.95',
-    priceDate: '2026-12-04',
   },
   {
     id: 'pick-amz-b075bzvvld',
@@ -1026,8 +1004,6 @@ export const prepperPicks: PrepperPick[] = [
     image: '/directory/photos/amz-b075bzvvld-960.webp',
     imageKind: 'photo',
     offerLabel: 'Toilet bucket',
-    price: '$38.66',
-    priceDate: '2026-12-04',
   },
   {
     id: 'pick-amz-b004rnov9m',
@@ -1042,8 +1018,6 @@ export const prepperPicks: PrepperPick[] = [
     image: '/directory/photos/amz-b004rnov9m-960.webp',
     imageKind: 'photo',
     offerLabel: 'Portable toilet',
-    price: '$89.99',
-    priceDate: '2026-12-04',
   },
   {
     id: 'pick-amz-b07chlvs16',
@@ -1058,8 +1032,6 @@ export const prepperPicks: PrepperPick[] = [
     image: '/directory/photos/amz-b07chlvs16-960.webp',
     imageKind: 'photo',
     offerLabel: 'Portable toilet',
-    price: '$109.98',
-    priceDate: '2026-12-04',
   },
   {
     id: 'pick-amz-b07ckr3vyt',
@@ -1074,8 +1046,6 @@ export const prepperPicks: PrepperPick[] = [
     image: '/directory/photos/amz-b07ckr3vyt-960.webp',
     imageKind: 'photo',
     offerLabel: 'Portable toilet',
-    price: '$178.47',
-    priceDate: '2026-12-04',
   },
   {
     id: 'pick-amz-b00uu7z0eo',
@@ -1090,8 +1060,6 @@ export const prepperPicks: PrepperPick[] = [
     image: '/directory/photos/amz-b00uu7z0eo-960.webp',
     imageKind: 'photo',
     offerLabel: 'Document safe',
-    price: '$69.88',
-    priceDate: '2026-12-04',
   },
   {
     id: 'pick-amz-b00koo594o',
@@ -1106,8 +1074,6 @@ export const prepperPicks: PrepperPick[] = [
     image: '/directory/photos/amz-b00koo594o-960.webp',
     imageKind: 'photo',
     offerLabel: 'Document box',
-    price: '$62.99',
-    priceDate: '2026-12-04',
   },
   {
     id: 'pick-amz-b00ge57dfk',
@@ -1122,8 +1088,6 @@ export const prepperPicks: PrepperPick[] = [
     image: '/directory/photos/amz-b00ge57dfk-960.webp',
     imageKind: 'photo',
     offerLabel: 'Document box',
-    price: '$52.79',
-    priceDate: '2026-12-04',
   },
   {
     id: 'pick-amz-b005p12f2k',
@@ -1138,8 +1102,6 @@ export const prepperPicks: PrepperPick[] = [
     image: '/directory/photos/amz-b005p12f2k-960.webp',
     imageKind: 'photo',
     offerLabel: 'Home safe',
-    price: '$189.99',
-    priceDate: '2026-12-04',
   },
   {
     id: 'pick-amz-b0bq8lpbv7',
@@ -1154,8 +1116,6 @@ export const prepperPicks: PrepperPick[] = [
     image: '/directory/photos/amz-b0bq8lpbv7-960.webp',
     imageKind: 'photo',
     offerLabel: 'Home safe',
-    price: '$183.89',
-    priceDate: '2026-12-04',
   },
   {
     id: 'pick-amz-b00jq753yq',
@@ -1170,8 +1130,6 @@ export const prepperPicks: PrepperPick[] = [
     image: '/directory/photos/amz-b00jq753yq-960.webp',
     imageKind: 'photo',
     offerLabel: 'Home safe',
-    price: '$443.44',
-    priceDate: '2026-12-04',
   },
   {
     id: 'pick-fireking-1hr-safe',
@@ -1630,8 +1588,6 @@ export const prepperPicks: PrepperPick[] = [
     image: '/directory/photos/amz-b07r7bzcb3-960.webp',
     imageKind: 'photo',
     offerLabel: 'Canister stove',
-    price: '$69.95',
-    priceDate: '2026-12-04',
   },
   {
     id: 'pick-amz-b08s46hlm1',
@@ -1646,8 +1602,6 @@ export const prepperPicks: PrepperPick[] = [
     image: '/directory/photos/amz-b08s46hlm1-960.webp',
     imageKind: 'photo',
     offerLabel: 'Camp stove',
-    price: '$284.95',
-    priceDate: '2026-12-04',
   },
   {
     id: 'pick-amz-b0dxqcvvyb',

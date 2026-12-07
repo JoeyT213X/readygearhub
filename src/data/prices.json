@@ -45,7 +45,7 @@
     },
     {
       "id": "amk-mountain-series-explorer",
-      "price": 86.49,
+      "price": null,
       "currency": "USD",
       "source": "page",
       "checked": "2026-12-07",
@@ -53,7 +53,7 @@
     },
     {
       "id": "amk-mountain-series-hiker",
-      "price": 34.49,
+      "price": null,
       "currency": "USD",
       "source": "page",
       "checked": "2026-12-07",
@@ -271,7 +271,7 @@
     },
     {
       "id": "black-diamond-spot-400",
-      "price": 59.95,
+      "price": null,
       "currency": "USD",
       "source": "page",
       "checked": "2026-12-07",
@@ -684,7 +684,7 @@
     },
     {
       "id": "darn-tough-hiker-boot-full-cushion",
-      "price": 30,
+      "price": null,
       "currency": "USD",
       "source": "page",
       "checked": "2026-12-07",
@@ -772,7 +772,7 @@
     },
     {
       "id": "fenix-hm65r-v2",
-      "price": 99.95,
+      "price": null,
       "currency": "USD",
       "source": "page",
       "checked": "2026-12-07",
@@ -780,7 +780,7 @@
     },
     {
       "id": "first-aid-only-50-person-272",
-      "price": 81.53,
+      "price": null,
       "currency": "USD",
       "source": "page",
       "checked": "2026-12-07",
@@ -812,7 +812,7 @@
     },
     {
       "id": "goal-zero-lighthouse-600",
-      "price": 79.95,
+      "price": null,
       "currency": "USD",
       "source": "page",
       "checked": "2026-12-07",
@@ -828,7 +828,7 @@
     },
     {
       "id": "goal-zero-yeti-1500",
-      "price": 1499.95,
+      "price": null,
       "currency": "USD",
       "source": "page",
       "checked": "2026-12-07",
@@ -860,7 +860,7 @@
     },
     {
       "id": "grayl-ultrapress-16-9oz",
-      "price": 89.95,
+      "price": null,
       "currency": "USD",
       "source": "page",
       "checked": "2026-12-07",
@@ -1373,7 +1373,7 @@
     },
     {
       "id": "kidde-kn-cob-lp2",
-      "price": 23.97,
+      "price": null,
       "currency": "USD",
       "source": "page",
       "checked": "2026-12-07",
@@ -1381,7 +1381,7 @@
     },
     {
       "id": "kidde-pro-210",
-      "price": 59.97,
+      "price": null,
       "currency": "USD",
       "source": "page",
       "checked": "2026-12-07",
@@ -1429,7 +1429,7 @@
     },
     {
       "id": "leatherman-signal",
-      "price": 149.95,
+      "price": null,
       "currency": "USD",
       "source": "page",
       "checked": "2026-12-07",
@@ -1437,7 +1437,7 @@
     },
     {
       "id": "leatherman-skeletool-cx",
-      "price": 99.95,
+      "price": null,
       "currency": "USD",
       "source": "page",
       "checked": "2026-12-07",
@@ -1461,7 +1461,7 @@
     },
     {
       "id": "leatherman-wave-plus",
-      "price": 129.95,
+      "price": null,
       "currency": "USD",
       "source": "page",
       "checked": "2026-12-07",
@@ -1477,7 +1477,7 @@
     },
     {
       "id": "lifestraw-personal",
-      "price": 17.95,
+      "price": null,
       "currency": "USD",
       "source": "page",
       "checked": "2026-12-07",
@@ -1597,7 +1597,7 @@
     },
     {
       "id": "midland-wr400",
-      "price": 109.99,
+      "price": null,
       "currency": "USD",
       "source": "page",
       "checked": "2026-12-07",
@@ -1630,7 +1630,7 @@
     },
     {
       "id": "mr-heater-portable-buddy",
-      "price": 159.79,
+      "price": null,
       "currency": "USD",
       "source": "page",
       "checked": "2026-12-07",
@@ -1998,7 +1998,7 @@
     },
     {
       "id": "therm-a-rest-z-lite-sol",
-      "price": 49.95,
+      "price": null,
       "currency": "USD",
       "source": "page",
       "checked": "2026-12-07",
@@ -2198,7 +2198,7 @@
     },
     {
       "id": "yaktrax-pro",
-      "price": 29.99,
+      "price": null,
       "currency": "USD",
       "source": "page",
       "checked": "2026-12-07",
@@ -2214,7 +2214,7 @@
     },
     {
       "id": "zippo-heatbank-9s",
-      "price": 59.95,
+      "price": null,
       "currency": "USD",
       "source": "page",
       "checked": "2026-12-07",
