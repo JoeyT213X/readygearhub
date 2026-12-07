@@ -12,14 +12,15 @@ const plans = [
     name: 'Standard listing',
     price: '$12',
     period: 'per month',
+    items: 'Up to 3 products',
     limit: 'Limited: 10 per category (180 total)',
     blurb: 'A clear listing card in a category that fits your gear.',
     featured: false,
     badge: '',
     perks: [
-      'One listing card in a fitting lane',
-      'Business name and a short description',
-      'A real product link to your official page',
+      'Listing cards for up to 3 products in a fitting lane',
+      'Business name and a short description for each product',
+      'A real product link to your official page for each item',
       'Reviewed for fit before it goes live',
     ],
     option: 'Standard listing — $12/month (founding partner)',
@@ -29,6 +30,7 @@ const plans = [
     name: 'Featured',
     price: '$19',
     period: 'per month',
+    items: 'Up to 6 products',
     limit: 'Limited: 3 per category (54 total)',
     blurb: 'A labeled Featured card with a stronger spot in its category.',
     featured: true,
@@ -46,6 +48,7 @@ const plans = [
     name: 'Spotlight',
     price: '$39',
     period: 'per month',
+    items: 'Up to 12 products',
     limit: 'Limited: 1 per category (18 total)',
     blurb: 'The top spot in one category, plus a mention in our newsletter and Shorts.',
     featured: false,
@@ -104,6 +107,7 @@ const plans = [
         <h2>Listing plans</h2>
         <p>Founding partner prices, monthly, for a new, focused directory. Featured and Spotlight placements are always labeled. Payment buys placement only.</p>
         <p class="founding-rate"><strong>Founding partner rate:</strong> sign up now and your price stays locked for as long as you keep your listing, even when prices go up for new partners.</p>
+        <p class="listing-help"><strong>Need help?</strong> We'll write the product descriptions and set up the photos for your listings at no extra cost.</p>
       </div>
     </div>
     <div class="plans">
@@ -112,7 +116,7 @@ const plans = [
           {plan.badge && <p class="plan-badge">{plan.badge}</p>}
           <h3>{plan.name}</h3>
           <p class="plan-price">{plan.price} <span>{plan.period}</span></p>
-          <p class="plan-limit">{plan.limit}</p>
+          <p class="plan-limit"><span>{plan.items}</span><span>{plan.limit}</span></p>
           <p class="plan-blurb">{plan.blurb}</p>
           <ul class="plan-perks">
             {plan.perks.map((perk) => <li>{perk}</li>)}
@@ -250,6 +254,8 @@ const plans = [
     .listing-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   }
 
+  .listing-help { margin-top: 8px; }
+  .plan-limit span { display: block; }
   .plan-limit { margin: 2px 0 6px; font-size: .85rem; font-weight: 700; color: #7a4a1e; }
   .founding-rate { margin-top: 8px; padding: 8px 12px; border-left: 3px solid #d98a4e; background: rgba(217,138,78,.08); border-radius: 6px; }
   .plans {
