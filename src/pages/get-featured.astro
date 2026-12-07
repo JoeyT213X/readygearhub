@@ -21,12 +21,12 @@ const plans = [
       'A real product link to your official page',
       'Reviewed for fit before it goes live',
     ],
-    option: 'Standard listing — $12/month',
+    option: 'Standard listing — $12/month (founding partner)',
   },
   {
     id: 'featured',
     name: 'Featured',
-    price: '$29',
+    price: '$19',
     period: 'per month',
     blurb: 'A labeled Featured card with a stronger spot in its category.',
     featured: true,
@@ -37,12 +37,12 @@ const plans = [
       'Higher placement in the relevant category',
       'Eligible for the homepage Featured strip when a spot is open',
     ],
-    option: 'Featured — $29/month',
+    option: 'Featured — $19/month (founding partner)',
   },
   {
     id: 'spotlight',
     name: 'Spotlight',
-    price: '$69',
+    price: '$39',
     period: 'per month',
     blurb: 'The top spot in one category, plus a mention in our newsletter and Shorts.',
     featured: false,
@@ -53,7 +53,7 @@ const plans = [
       'A mention in a seasonal newsletter when we cover that lane',
       'Inclusion in a related YouTube Short when we cover that category',
     ],
-    option: 'Spotlight — $69/month',
+    option: 'Spotlight — $39/month (founding partner)',
   },
 ];
 ---
@@ -62,7 +62,7 @@ const plans = [
     <div class="wrap">
       <p class="eyebrow">Paid listings</p>
       <h1>Get listed in a gear directory partnered with {tracker.partnersText} brands</h1>
-      <p class="lead">A labeled Standard, Featured, or Spotlight placement puts your shop alongside names like BLUETTI, Anker SOLIX, and NITECORE, in a directory of {tracker.roundedText} listings. Payment buys placement only — $12, $29, or $69 a month. Cancel anytime.</p>
+      <p class="lead">A labeled Standard, Featured, or Spotlight placement puts your shop alongside names like BLUETTI, Anker SOLIX, and NITECORE, in a directory of {tracker.roundedText} listings. Payment buys placement only — $12, $19, or $39 a month. Cancel anytime.</p>
       <ProductTracker variant="strip" />
       <p class="lead-ctas is-inline">
         <a class="btn" href="#plans">See listing plans</a>
@@ -99,7 +99,8 @@ const plans = [
     <div class="section-head">
       <div>
         <h2>Listing plans</h2>
-        <p>Monthly prices for a new, focused directory. Featured and Spotlight placements are always labeled. Payment buys placement only.</p>
+        <p>Founding partner prices, monthly, for a new, focused directory. Featured and Spotlight placements are always labeled. Payment buys placement only.</p>
+        <p class="founding-rate"><strong>Founding partner rate:</strong> sign up now and your price stays locked for as long as you keep your listing, even when prices go up for new partners.</p>
       </div>
     </div>
     <div class="plans">
@@ -116,7 +117,7 @@ const plans = [
         </article>
       ))}
     </div>
-    <p class="fine plan-note">Secure checkout by Payhip — card or PayPal, cancel anytime. Checkout links are sent after we approve a request; they are not on this page. Prices are per month and may change. Listings stay up for the period you pay for. Featured and Spotlight labels stay on the card for the whole run.</p>
+    <p class="fine plan-note">Secure checkout by Payhip — card or PayPal, cancel anytime. Checkout links are sent after we approve a request; they are not on this page. Prices are per month. Prices for new partners may change; founding partners keep their locked rate while their listing stays active. Listings stay up for the period you pay for. Featured and Spotlight labels stay on the card for the whole run.</p>
   </section>
 
   <section class="wrap section narrow" id="signup">
@@ -245,6 +246,7 @@ const plans = [
     .listing-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   }
 
+  .founding-rate { margin-top: 8px; padding: 8px 12px; border-left: 3px solid #d98a4e; background: rgba(217,138,78,.08); border-radius: 6px; }
   .plans {
     display: grid;
     gap: 18px;

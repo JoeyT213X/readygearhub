@@ -3,7 +3,7 @@
 ## Done
 
 - Advertise flow finished: apply, review in a couple of business days, Payhip checkout link by email, listing goes live after payment (Dec 4, 2026). Staff checkout links and approval-email templates live in PAID-LISTING-LINKS.md (not deployed, not committed).
-- Paid listing sign-up is live on ReadyGearHub /get-featured/ (Standard $12, Featured $29, Spotlight $69; prices lowered Dec 4, 2026; Spotlight $79→$69 Dec 6, 2026)
+- Paid listing sign-up is live on ReadyGearHub /get-featured/ (founding partner prices: Standard $12, Featured $19, Spotlight $39 a month, set by Joseph Dec 6, 2026 at 7:58 PM CT, replacing $12/$29/$79; founding partners keep their rate locked for as long as they keep the listing)
 - UCO paid partner listings are live at /advertise/ (Partner $19, Featured $49, Studio Spotlight $119; prices lowered Dec 4, 2026)
 - Address shows only Walnut Grove (done Dec 2, 2026)
 
