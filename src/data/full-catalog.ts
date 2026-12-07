@@ -412,10 +412,6 @@ const MORE_REHOME: Record<string, { category: string; alsoIn?: string[] }> = {
   'mr-heater-buddy-flex': { category: 'home', alsoIn: ['outdoor'] },
   'vornado-avh10': { category: 'home' },
   '3m-indoor-window-insulator-kit': { category: 'home' },
-  'alorair-helios-d35': { category: 'home' },
-  'alorair-helios-mp35': { category: 'home' },
-  'alorair-sentinel-hd55-blue': { category: 'home' },
-  'alorair-helios-mp55': { category: 'home' },
   'hothands-hand-warmers': { category: 'outdoor' },
   'zippo-heatbank-9s': { category: 'outdoor' },
   'darn-tough-hiker-boot-full-cushion': { category: 'outdoor' },
@@ -478,6 +474,24 @@ function rehome(item: CatalogItem): CatalogItem {
   if (ap) {
     const alsoIn = [...new Set([...(item.alsoIn ?? [])])].filter((c) => c !== 'outdoor-apparel' && c !== 'outdoor' && c !== 'more' && c !== item.category);
     item = { ...item, category: 'outdoor-apparel', alsoIn, section: item.section ?? ap };
+  }
+  const CRAWL_SPACE_SECTION: Record<string, string> = {
+    'alorair-helios-d35': 'dehumidifiers',
+    'alorair-helios-mp35': 'dehumidifiers',
+    'alorair-sentinel-hd55-blue': 'dehumidifiers',
+    'alorair-helios-mp55': 'dehumidifiers',
+    'alorair-mp55-ventirpro-s2-combo': 'combos-fans',
+    'alorair-ventirpro-260-fan': 'combos-fans',
+    'alorair-sentinel-remote-controller': 'filters-parts',
+    'alorair-helios-mp55-filter-3pack': 'filters-parts',
+    'alorair-sentinel-hd55-merv8-filter-4pack': 'filters-parts',
+    'alorair-dehumidifier-hanging-kit': 'filters-parts',
+    'alorair-10in-intake-duct': 'filters-parts',
+  };
+  const cs = CRAWL_SPACE_SECTION[item.id];
+  if (cs) {
+    const alsoIn = [...new Set([...(item.alsoIn ?? []), 'home'])].filter((c) => c !== 'crawl-space' && c !== 'more' && c !== 'outdoor');
+    item = { ...item, category: 'crawl-space', alsoIn, section: item.section ?? cs };
   }
   const FOOTWEAR_SECTION: Record<string, string> = {
     'darn-tough-hiker-boot-full-cushion': 'socks',

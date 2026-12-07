@@ -384,6 +384,13 @@ export const CARD_PHOTOS: Record<string, CardPhotoEntry> = {
   'alorair-helios-d35': { alt: "AlorAir Helios D35 white crawl space dehumidifier", widths: [480, 960] },
   'alorair-helios-mp35': { alt: "AlorAir Helios MP35 crawl space dehumidifier with drain hose", widths: [480, 960] },
   'alorair-sentinel-hd55-blue': { alt: "AlorAir Sentinel HD55 blue crawl space dehumidifier", widths: [480, 960] },
+  'alorair-mp55-ventirpro-s2-combo': { alt: "AlorAir Helios MP55 dehumidifier with a VentirPro-S2 vent fan", widths: [480,  960] },
+  'alorair-ventirpro-260-fan': { alt: "AlorAir VentirPro 260 crawl space vent fan", widths: [480,  960] },
+  'alorair-sentinel-remote-controller': { alt: "AlorAir wired remote controller with humidity display", widths: [480,  960] },
+  'alorair-helios-mp55-filter-3pack': { alt: "Three AlorAir MERV-1 replacement filters", widths: [480,  960] },
+  'alorair-sentinel-hd55-merv8-filter-4pack': { alt: "AlorAir MERV-8 replacement filters for Sentinel HD55", widths: [480,  960] },
+  'alorair-dehumidifier-hanging-kit': { alt: "AlorAir dehumidifier hanging kit with ratchet straps", widths: [480] },
+  'alorair-10in-intake-duct': { alt: "AlorAir 10-inch flexible foil intake duct", widths: [480] },
   'alorair-helios-mp55': { alt: "AlorAir Helios MP55 crawl space dehumidifier with drain hose", widths: [480, 960] },
 
   'kings-camo-112-hat': { alt: "Kings Camo 112 embroidered logo hat", widths: [480, 960] },

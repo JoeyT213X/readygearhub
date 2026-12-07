@@ -24,6 +24,7 @@ import { doomsdaySections, doomsdaySectionOf, doomsdayRank, doomsdayEliteIds, do
 import { backupPowerSections } from '../../data/backup-power';
 import { footwearSections, footwearRank } from '../../data/indestructible-shoes';
 import { apparelSections, apparelRank } from '../../data/kings-camo';
+import { crawlSections, crawlRank } from '../../data/crawl-space';
 
 export function getStaticPaths() {
   return sourceCategories.map((c) => ({ params: { category: c.slug } }));
@@ -44,6 +45,13 @@ const isDoomsday = category.id === 'doomsday-prepper';
 const isBackupPower = category.id === 'backup-power';
 const isFootwear = category.id === 'footwear';
 const isApparel = category.id === 'outdoor-apparel';
+const isCrawl = category.id === 'crawl-space';
+const crawlGroups = isCrawl
+  ? crawlSections.map((sec) => ({
+      sec,
+      items: primaryItems.filter((i) => i.section === sec.id).sort((a, b) => crawlRank(a.id) - crawlRank(b.id)),
+    })).filter((g) => g.items.length > 0)
+  : [];
 const apparelGroups = isApparel
   ? apparelSections.map((sec) => ({
       sec,
@@ -247,7 +255,24 @@ const schema = {
           <p class="fine dd-disclosure">Some links may earn us a commission at no cost to you. Prices are what the store listed when we checked, and may change. Weather and visibility claims are the maker’s own; check each product page.</p>
         </>
       )}
-      {!isDoomsday && !isBackupPower && !isFootwear && !isApparel && primaryItems.length > 0 ? (
+      {isCrawl && crawlGroups.length > 0 && (
+        <>
+          <nav class="dd-jump" aria-label="Crawl space sections">
+            {crawlGroups.map((g) => <a class="pill" href={`#cs-${g.sec.id}`}>{g.sec.name} <span class="dd-count">{g.items.length}</span></a>)}
+          </nav>
+          {crawlGroups.map((g) => (
+            <section class="dd-section" id={`cs-${g.sec.id}`}>
+              <h2 class="section-title">{g.sec.name}</h2>
+              <p class="fine">{g.sec.blurb}</p>
+              <div class="grid shop-grid source-grid">
+                {g.items.map((item) => <SourceCard item={item} />)}
+              </div>
+            </section>
+          ))}
+          <p class="fine dd-disclosure">Some links may earn us a commission at no cost to you. Prices are what the store listed when we checked, and may change. Capacity, coverage and efficiency figures are the maker’s own; check each product page. A dehumidifier does not fix leaks or standing water.</p>
+        </>
+      )}
+      {!isDoomsday && !isBackupPower && !isFootwear && !isApparel && !isCrawl && primaryItems.length > 0 ? (
         <div class="grid shop-grid source-grid">
           {primaryItems.map((item) => <SourceCard item={item} />)}
         </div>

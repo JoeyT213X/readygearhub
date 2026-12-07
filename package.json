@@ -14,7 +14,8 @@
     "images:manifest": "node scripts/image-manifest.mjs",
     "prices:update": "node scripts/price-feed.mjs",
     "prices:priority": "node scripts/price-priority.mjs",
-    "cj:refresh": "node scripts/cj-refresh.mjs"
+    "cj:refresh": "node scripts/cj-refresh.mjs",
+    "stats:export": "node scripts/directory-stats.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.5",

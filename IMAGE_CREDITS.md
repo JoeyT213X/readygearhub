@@ -978,3 +978,13 @@ Self-hosted in `public/images/about/`. These are screenshots of the ReadyGearHub
 |---|---|
 | `home-desktop-{800,1440}.webp` | Desktop crop of the ReadyGearHub home hero. |
 | `home-phone-{390,780}.webp` | Phone crop of the ReadyGearHub home hero. |
+
+
+## AlorAir product photos — December 6, 2026
+
+Self-hosted in `public/directory/photos/alorair-*-{480,960}.webp` (480 only where the official image was smaller than 960), flattened onto a white square from official AlorAir product images on aloraircrawlspace.com (`https://cdn.shopify.com/s/files/1/0673/1045/3041/...`), never upscaled. Downloaded December 6, 2026 (America/Chicago). Product names and logos belong to AlorAir.
+
+## Coloring Library art — December 6, 2026
+
+`public/coloring/` and `public/images/coloring/` are original ReadyGearHub art generated for the Coloring Library app (source: /workspace/product-studio/coloring-apps). No licensed characters.
+

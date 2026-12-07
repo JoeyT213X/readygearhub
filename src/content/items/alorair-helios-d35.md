@@ -9,7 +9,7 @@ uses:
   - "Keep a damp crawl space or basement drier after heavy rain or a wet season"
   - "Lower humidity in a smaller basement room or storage area"
   - "A gravity-drain option where a floor drain or sump sits nearby"
-officialUrl: "https://www.aloraircrawlspace.com/products/alorair-70-ppd-crawl-space-dehumidifier-with-drain-hose-helios-d35-size-for-1000-sq-ft"
+officialUrl: "https://aloraircrawlspace.com/products/alorair-70-ppd-crawl-space-dehumidifier-with-drain-hose-helios-d35-size-for-1000-sq-ft"
 affiliateUrl: ""
 rank: 0
 featured: false

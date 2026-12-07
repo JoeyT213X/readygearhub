@@ -9,7 +9,7 @@ uses:
   - "Dry out a crawl space where water has to be pumped up and out"
   - "Basement moisture control when there is no floor drain nearby"
   - "Help hold humidity down after a wet spring or a storm"
-officialUrl: "https://www.aloraircrawlspace.com/products/alorair-70-ppd-crawl-space-dehumidifier-with-pump-and-drain-hose-helios-mp35-size-for-1000-sq-ft"
+officialUrl: "https://aloraircrawlspace.com/products/alorair-70-ppd-crawl-space-dehumidifier-with-pump-and-drain-hose-helios-mp35-size-for-1000-sq-ft"
 affiliateUrl: ""
 rank: 0
 featured: false

@@ -9,7 +9,7 @@ uses:
   - "Moisture control for a crawl space or basement up to about 1,200 sq ft"
   - "A ductable outlet, per AlorAir, if the unit needs to sit away from the damp area"
   - "Garage or storage-room humidity control"
-officialUrl: "https://www.aloraircrawlspace.com/products/alorair-113-ppd-crawl-space-dehumidifiers-sentinel-hd55-blue"
+officialUrl: "https://aloraircrawlspace.com/products/alorair-113-ppd-crawl-space-dehumidifiers-sentinel-hd55-blue"
 affiliateUrl: ""
 rank: 0
 featured: false

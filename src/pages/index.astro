@@ -17,6 +17,7 @@ import { buildFullCatalog, homeShopPicks, homeHeadingProducts, countsByCatalogGr
 import { isHolidaySeason } from '../data/holiday';
 import XmasHomeBanner from '../components/XmasHomeBanner.astro';
 import ProductTracker from '../components/ProductTracker.astro';
+import { getTracker } from '../lib/product-tracker';
 
 const guides = await getGuides();
 const guideById = Object.fromEntries(guides.map((g) => [g.id, g]));
@@ -30,6 +31,8 @@ const headingProducts = homeHeadingProducts(catalog);
 const boardTiles = shopBoardTiles(catalog);
 const heroTiles = heroBentoTiles();
 const groupCounts = countsByCatalogGroup(catalog);
+const tracker = await getTracker();
+const heroSubline = `A full gear directory, partnered with ${tracker.partnersText} brands · ${tracker.roundedText} products listed`;
 
 const homeUrl = new URL('/', Astro.site).href;
 const webSite = {
@@ -63,13 +66,13 @@ import DesktopHeroVideo from '../components/DesktopHeroVideo.astro';
 ---
 <Base footerSignup={false} title="ReadyGearHub | Hand-picked gear for storms, outages, and off-grid life" description="ReadyGearHub is a hand-picked directory of gear for winter storms, power outages, the road, and off-grid life. Shop partner listings with dated prices, plus guides, free tools, and live official alerts." schema={[webSite, navList]}>
   <div class="home-top">
-    <DesktopHeroVideo>
+    <DesktopHeroVideo subline={heroSubline}>
       <ProductTracker slot="topline-end" variant="hero" class="is-dx" />
     </DesktopHeroVideo>
     <section class="home-shop-hero" aria-label="Shop the Directory">
       <div class="wrap">
         <ShopBoard hero tiles={boardTiles} catalogCount={catalog.length}>
-          <MobileHeroVideo slot="copy-bg" />
+          <MobileHeroVideo slot="copy-bg" subline={heroSubline} />
           <ProductTracker slot="topline-end" variant="hero" class="is-board" />
           {isHolidaySeason() && (
             <div class="xmas-home-strip-slot is-mobile" slot="after-copy">
@@ -125,6 +128,7 @@ import DesktopHeroVideo from '../components/DesktopHeroVideo.astro';
     <SectionHead kicker="Shop" title="Shop the Full Source Directory" intro={`The full catalog: partner stores, gear listings, and free tools. ${catalog.length} listings in all.`} href="/directory/" linkLabel="Open the directory" />
     <Disclosure />
     <div class="grid four group-grid">{sourceGroups.map((g) => <DirectoryGroupTile group={g} count={groupCounts[g.id]} />)}</div>
+    <p class="fine home-specialty-links"><strong>Specialty categories:</strong> <a href="/directory/crawl-space-basement/">Crawl Space &amp; Basement</a> · <a href="/directory/backup-power-propane/">Backup Power &amp; Propane</a> · <a href="/directory/footwear/">Footwear &amp; Work Gear</a> · <a href="/directory/outdoor-camo-apparel/">Outdoor &amp; Camo Apparel</a></p>
     <div class="grid shop-grid source-grid home-shop-grid" style="margin-top:28px">
       {shopPicks.map((item) => <SourceCard item={item} />)}
     </div>

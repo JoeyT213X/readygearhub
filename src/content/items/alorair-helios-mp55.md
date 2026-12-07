@@ -9,7 +9,7 @@ uses:
   - "Bigger crawl spaces or basements up to about 1,500 sq ft"
   - "Pumped drainage where the water has to go up and out"
   - "Seasonal moisture control in humid Southern climates"
-officialUrl: "https://www.aloraircrawlspace.com/products/alorair-120-ppd-crawl-space-dehumidifier-with-pump-and-drain-hose-helios-mp55-size-for-1500-sq-ft"
+officialUrl: "https://aloraircrawlspace.com/products/alorair-120-ppd-crawl-space-dehumidifier-with-pump-and-drain-hose-helios-mp55-size-for-1500-sq-ft"
 affiliateUrl: ""
 rank: 0
 featured: false

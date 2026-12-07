@@ -13,6 +13,8 @@ export type ExtremeHeroCta = { href: string; label: string; primary?: boolean };
 
 interface Props {
   tagline?: string;
+  /** Optional small line under the tagline (home: directory + partner count). */
+  subline?: string;
   videoSrc?: string;
   poster?: string;
   ctas?: ExtremeHeroCta[];
@@ -22,6 +24,7 @@ interface Props {
 }
 const {
   tagline = 'Storms. Outages. Off-grid.\nBe ready.',
+  subline = '',
   videoSrc = '/videos/desktop-extreme-hero.mp4',
   poster = '/videos/desktop-extreme-poster.jpg',
   ctas = [
@@ -59,6 +62,7 @@ const posterStyle = `--dx-hero-poster: url('${poster}')`;
       <slot name="topline-end" />
     </div>
     <p class="dx-hero-tag">{tagLines.map((line, i) => <>{i > 0 && <br />}{line}</>)}</p>
+    {subline && <p class="dx-hero-sub">{subline}</p>}
     <nav class="dx-hero-cta" aria-label={label}>
       {ctas.map((c) => (
         <a class:list={['dx-cta', { 'is-primary': !!c.primary }]} href={c.href}>{c.label}</a>
@@ -120,6 +124,8 @@ const posterStyle = `--dx-hero-poster: url('${poster}')`;
   })();
 </script>
 <style is:global>
+  .dx-hero-sub{display:none}
+  @media (min-width: 1024px){ .dx-hero-tag:has(+ .dx-hero-sub){margin-bottom:8px} .dx-hero-sub{display:block;margin:0 0 16px;font:600 1.05rem/1.35 var(--font-sans,system-ui);color:#f3e2b8;text-shadow:0 1px 10px rgba(0,0,0,.95)} }
   .dx-hero{display:none}
   @media (min-width: 1024px) {
     .dx-hero{

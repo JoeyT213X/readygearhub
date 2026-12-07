@@ -5,25 +5,37 @@
  * Count comes from src/lib/product-tracker.ts (build time, steps every 50).
  */
 import { getTracker } from '../lib/product-tracker';
-interface Props { variant?: 'footer' | 'hero'; class?: string }
+interface Props { variant?: 'footer' | 'hero' | 'strip'; class?: string }
 const { variant = 'footer', class: extra } = Astro.props;
 const t = await getTracker();
-const label = `${t.countText} listings live in the directory. Next milestone: ${t.nextText}.`;
+const label = `${t.roundedText} products listed in the directory, alongside ${t.partnersText} brand partners. Next milestone: ${t.nextText}.`;
 ---
 {variant === 'footer' ? (
-  <div class:list={['product-tracker', extra]}>
+  <div class:list={['product-tracker', extra]} data-rgh-stats data-products={t.count} data-products-rounded={t.milestone} data-partners={t.partners} data-partners-rounded={t.partnersText}>
     <a class="product-tracker-pill" href="/directory/" aria-label={label}>
       <span class="product-tracker-kicker">Directory tracker</span>
-      <span class="product-tracker-count">{t.countText}</span>
-      <span>listed</span>
+      <span class="product-tracker-count">{t.roundedText}</span>
+      <span>products listed</span>
+      <span class="product-tracker-sep" aria-hidden="true">·</span>
+      <span>{t.partnersText} brand partners</span>
       <span class="product-tracker-sep" aria-hidden="true">·</span>
       <span class="product-tracker-next">next milestone {t.nextText}</span>
       <span class="product-tracker-bar" aria-hidden="true"><span style={`width:${t.pct}%`}></span></span>
     </a>
   </div>
+) : variant === 'strip' ? (
+  <a class:list={['product-tracker-strip', extra]} href="/directory/" aria-label={label}>
+    <span><strong>{t.roundedText}</strong> products listed</span>
+    <span class="pts-sep" aria-hidden="true">·</span>
+    <span><strong>{t.partnersText}</strong> brand partners</span>
+    <span class="pts-sep" aria-hidden="true">·</span>
+    <span class="pts-next">next milestone {t.nextText}</span>
+    <span class="ptc-bar" aria-hidden="true"><span style={`width:${t.pct}%`}></span></span>
+  </a>
 ) : (
   <a class:list={['product-tracker-chip', extra]} href="/directory/" aria-label={label}>
-    <span class="ptc-num">{t.countText}</span>
+    <span class="ptc-partners"><span class="ptc-num">{t.partnersText}</span> brand partners <span aria-hidden="true">·</span></span>
+    <span class="ptc-num">{t.roundedText}</span>
     <span class="ptc-word">listed</span>
     <span class="ptc-next"><span aria-hidden="true">·</span> next {t.nextText}</span>
     <span class="ptc-bar" aria-hidden="true"><span style={`width:${t.pct}%`}></span></span>
@@ -54,9 +66,17 @@ const label = `${t.countText} listings live in the directory. Next milestone: ${
   @media (max-width: 768px) {
     .home-shop-hero .shop-board-copy.has-mx-hero .shop-board-topline{position:static}
     .product-tracker-chip.is-board{position:absolute;top:12px;right:14px;z-index:2;font-size:.68rem;padding:4px 9px 6px;gap:3px}
-    .product-tracker-chip.is-board .ptc-next{display:none}
+    .product-tracker-chip.is-board .ptc-next,.product-tracker-chip.is-board .ptc-partners{display:none}
   }
   @media (max-width: 359px) { .product-tracker-chip.is-board{display:none} }
   .product-tracker-chip.is-dx{font-size:.8rem;padding:5px 12px 7px;margin-left:auto}
   @media (min-width: 1024px) { .dx-hero-topline{align-self:stretch;width:100%} }
+</style>
+<style is:global>
+  .product-tracker-strip{position:relative;display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;margin:14px 0 0;padding:7px 14px 10px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid rgba(217,178,79,.45);color:inherit;font-size:.9rem;text-decoration:none;overflow:hidden}
+  .product-tracker-strip strong{font-variant-numeric:tabular-nums}
+  .product-tracker-strip .pts-sep{opacity:.55}
+  .product-tracker-strip .pts-next{opacity:.8;font-size:.82rem}
+  .product-tracker-strip .ptc-bar{position:absolute;left:14px;right:14px;bottom:3px;height:2px;border-radius:2px;background:rgba(127,127,127,.25)}
+  .product-tracker-strip .ptc-bar span{display:block;height:100%;border-radius:2px;background:#d98a4e}
 </style>
