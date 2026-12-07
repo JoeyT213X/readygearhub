@@ -16,7 +16,7 @@ import { mailerlite } from '../data/mailerlite';
 import { buildFullCatalog, homeShopPicks, homeHeadingProducts, countsByCatalogGroup, shopBoardTiles, heroBentoTiles } from '../data/full-catalog';
 import { isHolidaySeason } from '../data/holiday';
 import XmasHomeBanner from '../components/XmasHomeBanner.astro';
-import ProductTracker from '../components/ProductTracker.astro';
+import HomeStatsStrip from '../components/HomeStatsStrip.astro';
 import { getTracker } from '../lib/product-tracker';
 
 const guides = await getGuides();
@@ -66,14 +66,12 @@ import DesktopHeroVideo from '../components/DesktopHeroVideo.astro';
 ---
 <Base footerSignup={false} title="ReadyGearHub | Hand-picked gear for storms, outages, and off-grid life" description="ReadyGearHub is a hand-picked directory of gear for winter storms, power outages, the road, and off-grid life. Shop partner listings with dated prices, plus guides, free tools, and live official alerts." schema={[webSite, navList]}>
   <div class="home-top">
-    <DesktopHeroVideo subline={heroSubline}>
-      <ProductTracker slot="topline-end" variant="hero" class="is-dx" />
-    </DesktopHeroVideo>
+    <DesktopHeroVideo subline={heroSubline} />
+    <MobileHeroVideo standalone subline={heroSubline} />
+    <HomeStatsStrip />
     <section class="home-shop-hero" aria-label="Shop the Directory">
       <div class="wrap">
         <ShopBoard hero tiles={boardTiles} catalogCount={catalog.length}>
-          <MobileHeroVideo slot="copy-bg" subline={heroSubline} />
-          <ProductTracker slot="topline-end" variant="hero" class="is-board" />
           {isHolidaySeason() && (
             <div class="xmas-home-strip-slot is-mobile" slot="after-copy">
               <XmasHomeBanner />

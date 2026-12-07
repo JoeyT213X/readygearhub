@@ -32,8 +32,17 @@ export type TrackerInfo = {
  * (status approved/live with a tracking URL). Amazon Associates counts as one. Pending
  * programs never count. Shown rounded down to the nearest 5 so the claim stays conservative.
  */
+/** Same brand on two programs (AlorAir crawl-space shop and The Dry Air) counts once. */
+const PARTNER_BRAND: Record<string, string> = {
+  'alorair-the-dry-air': 'alorair',
+};
+
 export function livePartnerCount(): number {
-  return new Set(programs.filter((p) => p.kind === 'product' && isProgramLive(p.id)).map((p) => p.id)).size;
+  return new Set(
+    programs
+      .filter((p) => p.kind === 'product' && isProgramLive(p.id))
+      .map((p) => PARTNER_BRAND[p.id] || p.id),
+  ).size;
 }
 
 let cached: Promise<number> | undefined;

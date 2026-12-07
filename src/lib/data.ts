@@ -2,6 +2,7 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 import lanesRaw from '../data/lanes.json';
 import site from '../data/site';
 import { resolveItemOutbound, programIdForItem } from '../data/affiliates';
+import { isRetiredListing } from '../data/retired-listings';
 
 export type Lane = (typeof lanesRaw)[number];
 export type Item = CollectionEntry<'items'>;
@@ -20,7 +21,7 @@ export function sortItems(list: Item[]) {
 }
 
 export async function getItems() {
-  const all = await getCollection('items', (e) => !e.data.draft);
+  const all = await getCollection('items', (e) => !e.data.draft && !isRetiredListing(e.id));
   for (const e of all) {
     if (!laneBySlug(e.data.lane)) throw new Error(`Item ${e.id} has unknown lane "${e.data.lane}". Add it to src/data/lanes.json.`);
   }

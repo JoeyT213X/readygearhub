@@ -1,8 +1,9 @@
 ---
 /**
- * Directory tracker pill. `footer` sits beside the visitor ticker at the bottom of
- * every page; `hero` is the compact chip in a spare corner of the home hero.
- * Count comes from src/lib/product-tracker.ts (build time, steps every 50).
+ * Directory tracker pill. `strip` is used at the top of the home page (with the
+ * visitor ticker) and on /get-featured/. `footer` and `hero` remain available but
+ * the site-wide footer copies were removed Dec 6, 2026. Count comes from
+ * src/lib/product-tracker.ts (build time, steps every 50).
  */
 import { getTracker } from '../lib/product-tracker';
 interface Props { variant?: 'footer' | 'hero' | 'strip'; class?: string }

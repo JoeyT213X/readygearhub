@@ -39,6 +39,7 @@
 
 
 # Search engines often request /sitemap.xml; Astro emits sitemap-index.xml + sitemap-0.xml.
+
 [[redirects]]
   from = "/sitemap.xml"
   to = "/sitemap-index.xml"
@@ -312,3 +313,239 @@
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
     Referrer-Policy = "no-referrer"
+
+# Dec 6, 2026: non-paying filler /gear/ pages retired from the live catalog.
+# Restore a listing by removing its id from src/data/retired-listings.ts and deleting the matching redirects below.
+[[redirects]]
+  from = "/gear/amk-adventure-first-aid-2-0/"
+  to = "/directory/safety/"
+  status = 301
+[[redirects]]
+  from = "/gear/amk-adventure-first-aid-2-0"
+  to = "/directory/safety/"
+  status = 301
+[[redirects]]
+  from = "/gear/amk-blister-medic-kit/"
+  to = "/directory/safety/"
+  status = 301
+[[redirects]]
+  from = "/gear/amk-blister-medic-kit"
+  to = "/directory/safety/"
+  status = 301
+[[redirects]]
+  from = "/gear/amk-dental-medic-kit/"
+  to = "/directory/safety/"
+  status = 301
+[[redirects]]
+  from = "/gear/amk-dental-medic-kit"
+  to = "/directory/safety/"
+  status = 301
+[[redirects]]
+  from = "/gear/amk-sports-first-aid-kit/"
+  to = "/directory/safety/"
+  status = 301
+[[redirects]]
+  from = "/gear/amk-sports-first-aid-kit"
+  to = "/directory/safety/"
+  status = 301
+[[redirects]]
+  from = "/gear/amk-trauma-tourniquet/"
+  to = "/directory/safety/"
+  status = 301
+[[redirects]]
+  from = "/gear/amk-trauma-tourniquet"
+  to = "/directory/safety/"
+  status = 301
+[[redirects]]
+  from = "/gear/augason-farms-3-month-emergency-food/"
+  to = "/directory/food/"
+  status = 301
+[[redirects]]
+  from = "/gear/augason-farms-3-month-emergency-food"
+  to = "/directory/food/"
+  status = 301
+[[redirects]]
+  from = "/gear/augason-farms-lunch-dinner-variety-pail/"
+  to = "/directory/food/"
+  status = 301
+[[redirects]]
+  from = "/gear/augason-farms-lunch-dinner-variety-pail"
+  to = "/directory/food/"
+  status = 301
+[[redirects]]
+  from = "/gear/eton-blackout-buddy-h2o/"
+  to = "/directory/tech/"
+  status = 301
+[[redirects]]
+  from = "/gear/eton-blackout-buddy-h2o"
+  to = "/directory/tech/"
+  status = 301
+[[redirects]]
+  from = "/gear/eton-elite-field-radio/"
+  to = "/directory/tech/"
+  status = 301
+[[redirects]]
+  from = "/gear/eton-elite-field-radio"
+  to = "/directory/tech/"
+  status = 301
+[[redirects]]
+  from = "/gear/eton-elite-traveler-radio/"
+  to = "/directory/tech/"
+  status = 301
+[[redirects]]
+  from = "/gear/eton-elite-traveler-radio"
+  to = "/directory/tech/"
+  status = 301
+[[redirects]]
+  from = "/gear/eton-roadguard-jump-starter/"
+  to = "/directory/auto/"
+  status = 301
+[[redirects]]
+  from = "/gear/eton-roadguard-jump-starter"
+  to = "/directory/auto/"
+  status = 301
+[[redirects]]
+  from = "/gear/leatherman-bond/"
+  to = "/directory/tools/"
+  status = 301
+[[redirects]]
+  from = "/gear/leatherman-bond"
+  to = "/directory/tools/"
+  status = 301
+[[redirects]]
+  from = "/gear/leatherman-crunch/"
+  to = "/directory/tools/"
+  status = 301
+[[redirects]]
+  from = "/gear/leatherman-crunch"
+  to = "/directory/tools/"
+  status = 301
+[[redirects]]
+  from = "/gear/leatherman-free-p4/"
+  to = "/directory/tools/"
+  status = 301
+[[redirects]]
+  from = "/gear/leatherman-free-p4"
+  to = "/directory/tools/"
+  status = 301
+[[redirects]]
+  from = "/gear/leatherman-micra/"
+  to = "/directory/tools/"
+  status = 301
+[[redirects]]
+  from = "/gear/leatherman-micra"
+  to = "/directory/tools/"
+  status = 301
+[[redirects]]
+  from = "/gear/leatherman-super-tool-300/"
+  to = "/directory/tools/"
+  status = 301
+[[redirects]]
+  from = "/gear/leatherman-super-tool-300"
+  to = "/directory/tools/"
+  status = 301
+[[redirects]]
+  from = "/gear/lifestraw-straw-emergency-pack/"
+  to = "/directory/water/"
+  status = 301
+[[redirects]]
+  from = "/gear/lifestraw-straw-emergency-pack"
+  to = "/directory/water/"
+  status = 301
+[[redirects]]
+  from = "/gear/midland-cliptalk/"
+  to = "/directory/tech/"
+  status = 301
+[[redirects]]
+  from = "/gear/midland-cliptalk"
+  to = "/directory/tech/"
+  status = 301
+[[redirects]]
+  from = "/gear/midland-gxt1000x3vp4/"
+  to = "/directory/tech/"
+  status = 301
+[[redirects]]
+  from = "/gear/midland-gxt1000x3vp4"
+  to = "/directory/tech/"
+  status = 301
+[[redirects]]
+  from = "/gear/midland-mxt115p/"
+  to = "/directory/tech/"
+  status = 301
+[[redirects]]
+  from = "/gear/midland-mxt115p"
+  to = "/directory/tech/"
+  status = 301
+[[redirects]]
+  from = "/gear/mountain-house-beef-stew-pouch/"
+  to = "/directory/food/"
+  status = 301
+[[redirects]]
+  from = "/gear/mountain-house-beef-stew-pouch"
+  to = "/directory/food/"
+  status = 301
+[[redirects]]
+  from = "/gear/mountain-house-breakfast-skillet-pouch/"
+  to = "/directory/food/"
+  status = 301
+[[redirects]]
+  from = "/gear/mountain-house-breakfast-skillet-pouch"
+  to = "/directory/food/"
+  status = 301
+[[redirects]]
+  from = "/gear/mountain-house-macaroni-cheese-2-pack/"
+  to = "/directory/food/"
+  status = 301
+[[redirects]]
+  from = "/gear/mountain-house-macaroni-cheese-2-pack"
+  to = "/directory/food/"
+  status = 301
+[[redirects]]
+  from = "/gear/mymedic-cat-tourniquet-gen-7/"
+  to = "/directory/safety/"
+  status = 301
+[[redirects]]
+  from = "/gear/mymedic-cat-tourniquet-gen-7"
+  to = "/directory/safety/"
+  status = 301
+[[redirects]]
+  from = "/gear/mymedic-everyday-carry/"
+  to = "/directory/safety/"
+  status = 301
+[[redirects]]
+  from = "/gear/mymedic-everyday-carry"
+  to = "/directory/safety/"
+  status = 301
+[[redirects]]
+  from = "/gear/readywise-1-month-two-bucket-bundle/"
+  to = "/directory/food/"
+  status = 301
+[[redirects]]
+  from = "/gear/readywise-1-month-two-bucket-bundle"
+  to = "/directory/food/"
+  status = 301
+[[redirects]]
+  from = "/gear/readywise-powdered-eggs-144-servings/"
+  to = "/directory/food/"
+  status = 301
+[[redirects]]
+  from = "/gear/readywise-powdered-eggs-144-servings"
+  to = "/directory/food/"
+  status = 301
+[[redirects]]
+  from = "/gear/sam-chest-seals/"
+  to = "/directory/safety/"
+  status = 301
+[[redirects]]
+  from = "/gear/sam-chest-seals"
+  to = "/directory/safety/"
+  status = 301
+[[redirects]]
+  from = "/gear/uco-stormproof-match-kit/"
+  to = "/directory/outdoor/"
+  status = 301
+[[redirects]]
+  from = "/gear/uco-stormproof-match-kit"
+  to = "/directory/outdoor/"
+  status = 301
+

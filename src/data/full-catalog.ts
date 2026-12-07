@@ -21,6 +21,7 @@ import { footwearCatalogItems } from './indestructible-shoes';
 
 const DIRECTORY_PAGE_SLUGS = new Set(sourceCategories.map((c) => c.slug));
 import { isStoreFront } from './listing-actions';
+import { RETIRED_LISTINGS } from './retired-listings';
 import { productPhotoFor } from './product-photos';
 import {
   sourceGroups,
@@ -604,7 +605,7 @@ export function buildFullCatalog(gearItems: GearInput[]): CatalogItem[] {
     used.add(item.id);
   }
 
-  return sortFullCatalog(applyDoomsdayCrossList(items.filter((i) => !REMOVED_CARDS[i.id]).map(rehome)));
+  return sortFullCatalog(applyDoomsdayCrossList(items.filter((i) => !REMOVED_CARDS[i.id] && !RETIRED_LISTINGS[i.id]).map(rehome)));
 }
 
 /**
