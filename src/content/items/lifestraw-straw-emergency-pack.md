@@ -15,6 +15,8 @@ affiliateUrl: ""
 rank: 0
 featured: false
 season: ["hurricane", "all-season"]
+price: "$59.95"
+priceDate: "2026-12-07"
 verified: "2026-11-15"
 ---
 

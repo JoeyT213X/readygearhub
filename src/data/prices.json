@@ -4,12 +4,84 @@
   "about": "Product prices shown on ReadyGearHub, read from retailer product data feeds and product pages. Written by scripts/price-feed.mjs.",
   "items": [
     {
+      "id": "allpowers-r2500-v2",
+      "price": 649,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://iallpowers.com/products/allpowers-r2500-v2-portable-power-station-2500w-1920wh"
+    },
+    {
+      "id": "allpowers-s2000-pro",
+      "price": 664.05,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://iallpowers.com/products/allpowers-2400w-portable-power-station"
+    },
+    {
+      "id": "allpowers-volix-p300",
+      "price": 139,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://iallpowers.com/products/allpowers-volix-p300-portable-power-station"
+    },
+    {
       "id": "alpine-armoring",
       "price": 75000,
       "currency": "USD",
       "source": "page",
       "checked": "2026-11-27",
       "url": "https://www.alpineco.com/"
+    },
+    {
+      "id": "amk-dental-medic-kit",
+      "price": 22.99,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://adventuremedicalkits.com/products/dental-medic-emergency-first-aid-kit-for-teeth"
+    },
+    {
+      "id": "amk-mountain-series-explorer",
+      "price": 86.49,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://adventuremedicalkits.com/products/mountain-series-medical-kit-explorer"
+    },
+    {
+      "id": "amk-mountain-series-hiker",
+      "price": 34.49,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://adventuremedicalkits.com/products/mountain-series-medical-kit-hiker"
+    },
+    {
+      "id": "amk-trauma-tourniquet",
+      "price": 25.99,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://adventuremedicalkits.com/products/adventure-medical-trauma-tourniquet"
+    },
+    {
+      "id": "amk-ultralight-watertight-9",
+      "price": 63.49,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://adventuremedicalkits.com/products/ultralight-watertight-medical-kit-9"
+    },
+    {
+      "id": "anker-prime-power-bank-20k-220w",
+      "price": 179.99,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://www.anker.com/products/a110b-anker-prime-20k-220w-power-bank"
     },
     {
       "id": "anker-solix-bp2000-gen2",
@@ -37,6 +109,14 @@
       "status": "removed"
     },
     {
+      "id": "anker-solix-f3800-10c-backup-kit",
+      "price": 859.99,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://www.ankersolix.com/products/home-backup-kit-for-f3800-10c"
+    },
+    {
       "id": "anker-solix-f3800-plus",
       "price": null,
       "currency": "USD",
@@ -46,12 +126,124 @@
       "status": "removed"
     },
     {
+      "id": "aquasana-claryum-2stage-chrome",
+      "price": 119.99,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://www.aquasana.com/under-sink-water-filters/claryum-2-stage/chrome-100391685.html"
+    },
+    {
+      "id": "aquasana-claryum-2stage-matte-black",
+      "price": 129.99,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://www.aquasana.com/under-sink-water-filters/claryum-2-stage/matte-black-100391687.html"
+    },
+    {
+      "id": "aquasana-claryum-3stage-maxflow-chrome",
+      "price": 169.99,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://www.aquasana.com/under-sink-water-filters/claryum-3-stage-max-flow/chrome-100391705.html"
+    },
+    {
+      "id": "aquasana-claryum-direct-connect",
+      "price": 99.99,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://www.aquasana.com/under-sink-water-filters/claryum-direct-connect-100329886.html"
+    },
+    {
+      "id": "aquasana-clean-water-machine-black",
+      "price": 169.99,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://www.aquasana.com/countertop-water-filters/clean-water-machine/black-100348638.html"
+    },
+    {
+      "id": "aquasana-healthshield-ro-matte-black",
+      "price": 549.99,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://www.aquasana.com/reverse-osmosis-water-filters/healthshield-reverse-osmosis/matte-black-100404429.html"
+    },
+    {
+      "id": "aquasana-healthshield-whole-house",
+      "price": 1679.2,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://www.aquasana.com/whole-house-water-filters/healthshield-100393882.html"
+    },
+    {
+      "id": "aquasana-salt-free-conditioner",
+      "price": 703.2,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://www.aquasana.com/whole-house-water-filters/salt-free-water-conditioner-100365583.html"
+    },
+    {
+      "id": "aquasana-shower-chrome",
+      "price": 84.99,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://www.aquasana.com/shower-head-water-filters/chrome-shower-wand-100236241.html"
+    },
+    {
       "id": "aquatru-carafe",
       "price": 375,
       "currency": "USD",
       "source": "page",
       "checked": "2026-11-27",
       "url": "https://aquatruwater.com/products/carafe-countertop"
+    },
+    {
+      "id": "augason-farms-3-month-emergency-food",
+      "price": 548.97,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://augasonfarms.com/products/3-month-emergency-food-supply-1"
+    },
+    {
+      "id": "augason-farms-30-day-1-person",
+      "price": 182.99,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://augasonfarms.com/products/30-day-1-person-emergency-food-supply-kit-194-servings"
+    },
+    {
+      "id": "augason-farms-lunch-dinner-variety-pail",
+      "price": 126.99,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://augasonfarms.com/products/lunch-and-dinner-variety-pail-122-servings"
+    },
+    {
+      "id": "backpackers-pantry-14-day-emergency-kit-meat",
+      "price": 495.99,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://www.backpackerspantry.com/products/14-day-emergency-survival-kit-meat"
+    },
+    {
+      "id": "backpackers-pantry-3-day-meal-kit-meat",
+      "price": 96.91,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://www.backpackerspantry.com/products/3-day-meal-kit-meat"
     },
     {
       "id": "berkey-big-berkey",
@@ -68,6 +260,22 @@
       "source": "page",
       "checked": "2026-11-27",
       "url": "https://theberkey.com/products/travel-berkey-water-filter"
+    },
+    {
+      "id": "biolite-alpenglow-500",
+      "price": 79.95,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://www.bioliteenergy.com/products/alpenglow-500"
+    },
+    {
+      "id": "black-diamond-spot-400",
+      "price": 59.95,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://www.blackdiamondequipment.com/products/spot-400-headlamp"
     },
     {
       "id": "bluetti-200w-solar-panel",
@@ -152,6 +360,14 @@
       "source": "page",
       "checked": "2026-12-07",
       "url": "https://www.bluettipower.com/products/apex-300-home-battery-backup"
+    },
+    {
+      "id": "bluetti-apex-300-home-integration-kit",
+      "price": 699,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://www.bluettipower.com/products/apex-300-home-integration-kit"
     },
     {
       "id": "bluetti-b1210",
@@ -395,6 +611,38 @@
       "url": "https://www.bogsfootwear.com/shop/style/73377-409.html"
     },
     {
+      "id": "bougerv-2000w-12v-inverter",
+      "price": 189.99,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://www.bougerv.com/products/2000w-12v-pure-sine-wave-inverter-with-bluetooth"
+    },
+    {
+      "id": "bougerv-200w-portable-solar-panel",
+      "price": 239.99,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://www.bougerv.com/products/200w-portable-solar-panel"
+    },
+    {
+      "id": "bougerv-crd2-43qt-dual-zone",
+      "price": 329.99,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://www.bougerv.com/products/dual-zone-portable-fridge-freezer"
+    },
+    {
+      "id": "bougerv-sunflow-40a-mppt",
+      "price": 139.99,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://www.bougerv.com/products/sunflow-40a-mppt-solar-charge-controller"
+    },
+    {
       "id": "clearly-filtered-pitcher",
       "price": 110,
       "currency": "USD",
@@ -403,12 +651,60 @@
       "url": "https://clearlyfiltered.com/products/clean-water-pitcher"
     },
     {
+      "id": "cobra-25ltd",
+      "price": 139.95,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://www.cobra.com/products/25ltd"
+    },
+    {
+      "id": "cobra-29ltd",
+      "price": 149.95,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://www.cobra.com/products/29ltd"
+    },
+    {
+      "id": "cobra-29lx",
+      "price": 199.95,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://www.cobra.com/products/29lx"
+    },
+    {
+      "id": "cobra-75-allroad",
+      "price": 199.95,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://www.cobra.com/products/75-allroad"
+    },
+    {
+      "id": "darn-tough-hiker-boot-full-cushion",
+      "price": 30,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://www.darntough.com/products/mens-merino-wool-hiker-boot-full-cushion-midweight-hiking-socks"
+    },
+    {
       "id": "ecoflow-delta-2-max",
       "price": 1029,
       "currency": "USD",
       "source": "page",
       "checked": "2026-11-27",
       "url": "https://us.ecoflow.com/products/delta-2-max-portable-power-station"
+    },
+    {
+      "id": "ecoflow-delta-3-plus",
+      "price": 719,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://us.ecoflow.com/products/delta-3-plus-portable-power-station"
     },
     {
       "id": "epic-nano-xp-pitcher",
@@ -451,6 +747,22 @@
       "url": "https://www.epicwaterfilters.com/products/epic-smart-shield-max"
     },
     {
+      "id": "eton-blackout-buddy-co",
+      "price": 64.99,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://etoncorp.com/products/american-red-cross-blackout-buddy-carbon-monoxide-bbco"
+    },
+    {
+      "id": "eton-blackout-buddy-h2o",
+      "price": 14.99,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://etoncorp.com/products/american-red-cross-blackout-buddy-h20-water-activated-flashlight"
+    },
+    {
       "id": "eufy-solocam-s340",
       "price": 219.99,
       "currency": "USD",
@@ -459,12 +771,68 @@
       "url": "https://www.eufy.com/products/t81701w1"
     },
     {
+      "id": "fenix-hm65r-v2",
+      "price": 99.95,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://www.fenixlighting.com/products/fenix-hm65r-v2-rechargeable-headlamp"
+    },
+    {
+      "id": "first-aid-only-50-person-272",
+      "price": 81.53,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://firstaidonly.com/products/50-person-clear-front-plastic-first-aid-kit-272-pieces"
+    },
+    {
       "id": "garmin-dash-cam-mini-3",
       "price": 149.99,
       "currency": "USD",
       "source": "page",
       "checked": "2026-11-27",
       "url": "https://www.garmin.com/en-US/p/1223369/"
+    },
+    {
+      "id": "garmin-inreach-mini-2",
+      "price": 249.99,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://www.garmin.com/en-US/p/765374"
+    },
+    {
+      "id": "gerber-multi-plier-600-basic",
+      "price": 74.99,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://www.gerbergear.com/products/multi-plier-600-basic-g07550n"
+    },
+    {
+      "id": "goal-zero-lighthouse-600",
+      "price": 79.95,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://goalzero.com/products/lighthouse-600-lantern-usb-power-hub"
+    },
+    {
+      "id": "goal-zero-nomad-100-plus",
+      "price": 399.95,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://goalzero.com/products/nomad-100-plus-foldable-solar-panel"
+    },
+    {
+      "id": "goal-zero-yeti-1500",
+      "price": 1499.95,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://goalzero.com/products/yeti-1500-portable-power-station-lifepo4-battery"
     },
     {
       "id": "goal-zero-yeti-500",
@@ -481,6 +849,22 @@
       "source": "page",
       "checked": "2026-11-27",
       "url": "https://www.goalzero.com/products/yeti-700-portable-power-station-lfp-batteries"
+    },
+    {
+      "id": "grayl-geopress-24oz",
+      "price": 99.95,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://grayl.com/products/24oz-geopress-purifier"
+    },
+    {
+      "id": "grayl-ultrapress-16-9oz",
+      "price": 89.95,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://grayl.com/products/16-9oz-ultrapress-purifier"
     },
     {
       "id": "harvest-right-countertop-360",
@@ -980,6 +1364,134 @@
       "url": "https://www.jackery.com/products/explorer-2000-v2-portable-power-station"
     },
     {
+      "id": "jackery-explorer-300-v2",
+      "price": 419,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://www.jackery.com/products/jackery-explorer-300-v2-portable-power-station"
+    },
+    {
+      "id": "kidde-kn-cob-lp2",
+      "price": 23.97,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://www.kidde.com/products/carbon-monoxide-alarms/battery-carbon-monoxide-alarm-with-hush"
+    },
+    {
+      "id": "kidde-pro-210",
+      "price": 59.97,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://www.kidde.com/products/commercial-fire-extinguishers/pro-210-fire-extinguisher"
+    },
+    {
+      "id": "leatherman-arc",
+      "price": 249.95,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://www.leatherman.com/products/arc"
+    },
+    {
+      "id": "leatherman-bond",
+      "price": 49.95,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://www.leatherman.com/products/bond"
+    },
+    {
+      "id": "leatherman-micra",
+      "price": 49.95,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://www.leatherman.com/products/micra"
+    },
+    {
+      "id": "leatherman-raptor-rescue",
+      "price": 79.95,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://www.leatherman.com/products/raptor-rescue"
+    },
+    {
+      "id": "leatherman-rebar",
+      "price": 99.95,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://www.leatherman.com/products/rebar"
+    },
+    {
+      "id": "leatherman-signal",
+      "price": 149.95,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://www.leatherman.com/products/signal"
+    },
+    {
+      "id": "leatherman-skeletool-cx",
+      "price": 99.95,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://www.leatherman.com/products/skeletool-cx"
+    },
+    {
+      "id": "leatherman-super-tool-300",
+      "price": 119.95,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://www.leatherman.com/products/super-tool-300"
+    },
+    {
+      "id": "leatherman-surge",
+      "price": 159.95,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://www.leatherman.com/products/surge"
+    },
+    {
+      "id": "leatherman-wave-plus",
+      "price": 129.95,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://www.leatherman.com/products/wave"
+    },
+    {
+      "id": "leatherman-wingman",
+      "price": 49.95,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://www.leatherman.com/products/wingman"
+    },
+    {
+      "id": "lifestraw-personal",
+      "price": 17.95,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://lifestraw.com/products/lifestraw"
+    },
+    {
+      "id": "lifestraw-straw-emergency-pack",
+      "price": 59.95,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://lifestraw.com/products/lifestraw-straw-emergency-pack"
+    },
+    {
       "id": "litime-1000w-12v-inverter",
       "price": 149.99,
       "currency": "USD",
@@ -1060,6 +1572,38 @@
       "url": "https://www.litime.com/products/litime-diy-solar-generator-complete-power-kit-for-camping-rv-and-off-grid-living"
     },
     {
+      "id": "midland-gxt1000x3vp4",
+      "price": 124.99,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://midlandusa.com/products/gxt1000x3vp4-gmrs-walkie-talkie-3-pack"
+    },
+    {
+      "id": "midland-gxt67-pro",
+      "price": 219.99,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://midlandusa.com/products/gxt67-pro-gmrs-5-watt-walkie-talkie"
+    },
+    {
+      "id": "midland-mxt115p",
+      "price": 219.99,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://midlandusa.com/products/mxt115p-micromobile-gmrs-two-way-radio"
+    },
+    {
+      "id": "midland-wr400",
+      "price": 109.99,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://midlandusa.com/products/wr400-deluxe-noaa-weather-alert-radio"
+    },
+    {
       "id": "mountain-house-best-sellers-kit",
       "price": null,
       "currency": "USD",
@@ -1067,6 +1611,62 @@
       "checked": "2026-11-27",
       "url": "https://mountainhouse.com/products/best-sellers-kit",
       "status": "removed"
+    },
+    {
+      "id": "mountain-house-breakfast-skillet-pouch",
+      "price": 12.49,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://mountainhouse.com/products/breakfast-skillet-pouch"
+    },
+    {
+      "id": "mr-heater-buddy-flex",
+      "price": 289.05,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://www.mrheater.com/products/buddy-flex-heater"
+    },
+    {
+      "id": "mr-heater-portable-buddy",
+      "price": 159.79,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://mrheater.com/products/portable-buddy-heater"
+    },
+    {
+      "id": "mymedic-bleeding-control-kit",
+      "price": 29.7,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://www.mymedic.com/products/bleeding-control-kit"
+    },
+    {
+      "id": "mymedic-cat-tourniquet-gen-7",
+      "price": 34.95,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://www.mymedic.com/products/cat-tourniquet-gen-7"
+    },
+    {
+      "id": "mymedic-everyday-carry",
+      "price": 110.45,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://www.mymedic.com/products/everyday-carry"
+    },
+    {
+      "id": "mymedic-myfak",
+      "price": 144.45,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://mymedic.com/products/myfak-firstaidkit"
     },
     {
       "id": "noco-air20",
@@ -1125,6 +1725,30 @@
       "url": "https://www.peakrefuel.com/products/homestyle-chicken-rice"
     },
     {
+      "id": "petzl-actik-core",
+      "price": 87.95,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://www.petzl.com/us/en/sport/products/multisport-headlamps/actik-core/ACTIK-CORE_SPO_a2mTx000000o12YIAQ.html"
+    },
+    {
+      "id": "readywise-4-week-food-supply",
+      "price": 329.99,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://readywise.com/products/4-week-emergency-food-supply-1-800-calories-day"
+    },
+    {
+      "id": "readywise-powdered-eggs-144-servings",
+      "price": 189.99,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://readywise.com/products/emergency-freeze-dried-powdered-eggs-144-servings"
+    },
+    {
       "id": "redi-roadie-plus",
       "price": 179.1,
       "currency": "USD",
@@ -1155,6 +1779,22 @@
       "source": "page",
       "checked": "2026-11-27",
       "url": "https://getredi.com/products/trauma-kit"
+    },
+    {
+      "id": "renogy-100w-12v-solar-kit",
+      "price": 159.99,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://www.renogy.com/products/100w-12v-solar-panel-kit"
+    },
+    {
+      "id": "reolink-argus-4-pro",
+      "price": 214.99,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://reolink.com/product/argus-4-pro/"
     },
     {
       "id": "ri-fx-aegis-pro",
@@ -1261,6 +1901,22 @@
       "url": "https://www.robotsinternational.com/PUDU-D5-W-Wheeled-Quadruped-Robot.htm"
     },
     {
+      "id": "rivian-r1s",
+      "price": 83990,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://rivian.com/r1s"
+    },
+    {
+      "id": "rivian-r1t",
+      "price": 79990,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://rivian.com/r1t"
+    },
+    {
       "id": "rs-deep-robotics-lite3-basic-quadruped-robot",
       "price": 6600,
       "currency": "USD",
@@ -1293,12 +1949,60 @@
       "url": "https://www.robotshop.com/products/deep-robotics-lite3-venture-quadruped-robot"
     },
     {
+      "id": "sabre-smart-pepper-spray",
+      "price": 29.99,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://www.sabrered.com/pepper-spray/smart-pepper-spray"
+    },
+    {
+      "id": "sam-chest-seals",
+      "price": 22.5,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://www.sammedical.com/products/sam-chest-seals"
+    },
+    {
+      "id": "snow-joe-shovelution-18",
+      "price": 39.97,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://shopjoe.com/products/snow-joe-shovelution-18-in-strain-reducing-snow-shovel-w-spring-assisted-handle"
+    },
+    {
+      "id": "sol-emergency-bivvy",
+      "price": 24.49,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://www.surviveoutdoorslonger.com/products/emergency-bivvy-with-rescue-whistle"
+    },
+    {
       "id": "sony-wh-1000xm6",
       "price": 348,
       "currency": "USD",
       "source": "unconfirmed",
       "checked": "2026-11-23",
       "url": "https://electronics.sony.com/audio/headphones/headband/p/wh1000xm6-b"
+    },
+    {
+      "id": "teton-sports-celsius-regular-0",
+      "price": 89.99,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://tetongear.com/products/celsius-0-f-sleeping-bag-orange-grey"
+    },
+    {
+      "id": "therm-a-rest-z-lite-sol",
+      "price": 49.95,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://cascadedesigns.com/products/z-lite-sol-sleeping-pad"
     },
     {
       "id": "tidewe-aquawade-pro-waders",
@@ -1349,45 +2053,156 @@
       "url": "https://www.tidewe.com/products/tidewe-hunting-chest-waders-heated-with-800g-insulation-neoprene-duck-wader-for-men-realtree-max5-camo-waterproof-fishing-waders-size-7-14"
     },
     {
+      "id": "uco-stormproof-match-kit",
+      "price": 11.99,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://ucogear.com/products/stormproof-match-container-w-25-matches"
+    },
+    {
+      "id": "waterbob",
+      "price": 39.99,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://waterbob.com/product/waterbob/"
+    },
+    {
+      "id": "waterdrop-as13",
+      "price": 78.99,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://www.waterdropfilter.com/products/under-sink-stainless-steel-water-filter-as13"
+    },
+    {
+      "id": "waterdrop-elfin-pitcher",
+      "price": 24.99,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://www.waterdropfilter.com/products/elfin-water-filter-pitcher"
+    },
+    {
+      "id": "waterdrop-g3p800-black",
+      "price": 999,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://www.waterdropfilter.com/products/under-sink-reverse-osmosis-system-g3p800-black"
+    },
+    {
+      "id": "waterdrop-n1-replacement-filters",
+      "price": 128.97,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://www.waterdropfilter.com/products/ro-replacement-filters-set-n1-cfro"
+    },
+    {
+      "id": "waterdrop-tsb-alk",
+      "price": 149.99,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://www.waterdropfilter.com/products/3-stage-under-sink-water-filter-with-dedicated-faucet-waterdrop-tsb-alk"
+    },
+    {
+      "id": "waterdrop-undersink-direct-connect",
+      "price": 58.99,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://www.waterdropfilter.com/products/under-sink-water-filter-direct-connect-filtration-system"
+    },
+    {
+      "id": "waterdrop-whf21-pg",
+      "price": 165.99,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://www.waterdropfilter.com/products/waterdrop-whf21-pg-5-micron-2-stage-wholehouse-water-filtration-system"
+    },
+    {
+      "id": "wuben-a1",
+      "price": 809.99,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://www.wubenlight.com/products/wuben-a1-longest-throw-spotlight-flashlight"
+    },
+    {
+      "id": "wuben-a22",
+      "price": 129.99,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://www.wubenlight.com/products/a22-4500-lumen-high-power-rechargeable-flashlight"
+    },
+    {
       "id": "wuben-c2",
-      "price": null,
+      "price": 49.99,
       "currency": "USD",
       "source": "feed:awin",
-      "checked": "2026-11-27",
-      "url": "https://www.wubenlight.com/products/wuben-c2-2000-lumens-flashlight-for-outdoor-needs",
-      "status": "removed"
+      "checked": "2026-12-07",
+      "url": "https://www.wubenlight.com/products/wuben-c2-2000-lumens-flashlight-for-outdoor-needs"
     },
     {
       "id": "wuben-c3",
-      "price": 24.22,
+      "price": 25.49,
       "currency": "USD",
       "source": "feed:awin",
-      "checked": "2026-11-27",
+      "checked": "2026-12-07",
       "url": "https://www.wubenlight.com/products/wuben-c3-1200-lumens-flashlight-for-everyday-carry"
     },
     {
       "id": "wuben-e12r",
-      "price": 47.19,
+      "price": 59.99,
       "currency": "USD",
       "source": "feed:awin",
-      "checked": "2026-11-27",
+      "checked": "2026-12-07",
       "url": "https://www.wubenlight.com/products/wuben-e12r-power-bank-flashlight"
     },
     {
+      "id": "wuben-e7",
+      "price": 23.99,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://www.wubenlight.com/products/e7-best-rechargeable-hunting-led-headlamp-1800-lumens"
+    },
+    {
       "id": "wuben-f5",
-      "price": 28.11,
+      "price": 38.99,
       "currency": "USD",
       "source": "feed:awin",
-      "checked": "2026-11-27",
+      "checked": "2026-12-07",
       "url": "https://www.wubenlight.com/products/wuben-f5-power-bank-camping-light"
+    },
+    {
+      "id": "wuben-h1",
+      "price": 27.99,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://www.wubenlight.com/products/wuben-h1-super-bright-led-rechargeable-headlamp"
     },
     {
       "id": "wuben-h4",
       "price": 23.99,
       "currency": "USD",
       "source": "feed:awin",
-      "checked": "2026-11-27",
+      "checked": "2026-12-07",
       "url": "https://www.wubenlight.com/products/wuben-h4-rechargeable-hunting-led-headlamp"
+    },
+    {
+      "id": "yaktrax-pro",
+      "price": 29.99,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://yaktrax.com/products/pro-traction-device"
     },
     {
       "id": "yeti-rambler-16-travel",
@@ -1396,6 +2211,14 @@
       "source": "unconfirmed",
       "checked": "2026-11-23",
       "url": "https://www.yeti.com/drinkware/bottles/travel-bottle-16oz.html"
+    },
+    {
+      "id": "zippo-heatbank-9s",
+      "price": 59.95,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-07",
+      "url": "https://zippo.com/products/heatbank-9s-rechargeable-hand-warmer-box"
     }
   ]
 }

@@ -721,6 +721,7 @@ export const sourceItems: SourceItem[] = [
     trendingRank: 4,
     image: '/directory/covers/power-station.svg',
     offerLabel: 'Portable energy reserve',
+    price: '$664.05 as of Dec 7, 2026',
   },
   {
     id: 'allpowers-r2500-v2',
@@ -733,6 +734,7 @@ export const sourceItems: SourceItem[] = [
     destination: 'https://iallpowers.com/products/allpowers-r2500-v2-portable-power-station-2500w-1920wh',
     image: '/directory/covers/expandable-power.svg',
     offerLabel: 'Portable energy reserve',
+    price: 'From $649 as of Dec 7, 2026',
   },
   {
     id: 'allpowers-r600',
@@ -759,6 +761,7 @@ export const sourceItems: SourceItem[] = [
     destination: 'https://iallpowers.com/products/allpowers-volix-p300-portable-power-station',
     image: '/directory/covers/compact-power.svg',
     offerLabel: 'Portable energy reserve',
+    price: '$139 as of Dec 7, 2026',
   },
   {
     id: 'allpowers-best-sellers',
@@ -1459,6 +1462,7 @@ export const sourceItems: SourceItem[] = [
     image: '/images/photos/stock-solar-panel-960.webp',
     imageKind: 'photo',
     offerLabel: 'Solar panel',
+    price: '$239.99 as of Dec 7, 2026',
   },
   {
     id: 'bougerv-sunflow-40a-mppt',
@@ -1474,6 +1478,7 @@ export const sourceItems: SourceItem[] = [
     image: '/images/photos/stock-battery-bank-960.webp',
     imageKind: 'photo',
     offerLabel: 'Charge controller',
+    price: 'From $139.99 as of Dec 7, 2026',
   },
   {
     id: 'bougerv-2000w-12v-inverter',
@@ -1489,6 +1494,7 @@ export const sourceItems: SourceItem[] = [
     image: '/images/photos/stock-battery-bank-960.webp',
     imageKind: 'photo',
     offerLabel: 'Inverter',
+    price: 'From $189.99 as of Dec 7, 2026',
   },
   {
     id: 'bougerv-crd2-43qt-dual-zone',
@@ -1504,6 +1510,7 @@ export const sourceItems: SourceItem[] = [
     image: '/images/photos/hero-campsite-960.webp',
     imageKind: 'photo',
     offerLabel: 'Portable fridge',
+    price: 'From $329.99 as of Dec 7, 2026',
   },
 
   // ---- Outdoor lighting: Wuben (Awin 92053, approved Nov 23, 2026) ----
@@ -1521,6 +1528,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/wuben-a1-960.webp',
     imageKind: 'photo',
     offerLabel: 'Spotlight',
+    price: '$809.99 as of Dec 7, 2026',
   },
   {
     id: 'wuben-lightok-x1',
@@ -1551,6 +1559,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/wuben-a22-960.webp',
     imageKind: 'photo',
     offerLabel: 'Flashlight',
+    price: '$129.99 as of Dec 7, 2026',
   },
   {
     id: 'wuben-h1',
@@ -1566,6 +1575,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/wuben-h1-900.webp',
     imageKind: 'photo',
     offerLabel: 'Headlamp',
+    price: '$27.99 as of Dec 7, 2026',
   },
   {
     id: 'wuben-e7',
@@ -1581,6 +1591,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/wuben-e7-960.webp',
     imageKind: 'photo',
     offerLabel: 'Headlamp',
+    price: 'From $23.99 as of Dec 7, 2026',
   },
   {
     id: 'wuben-lightok-x2',
@@ -1611,6 +1622,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/wuben-c2-960.webp',
     imageKind: 'photo',
     offerLabel: 'Flashlight',
+    price: '$49.99 as of Dec 7, 2026',
   },
 
   {
@@ -1627,6 +1639,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/wuben-c3-960.webp',
     imageKind: 'photo',
     offerLabel: 'Flashlight',
+    price: '$25.49 as of Dec 7, 2026',
   },
   {
     id: 'wuben-e12r',
@@ -1642,6 +1655,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/wuben-e12r-900.webp',
     imageKind: 'photo',
     offerLabel: 'Flashlight',
+    price: '$59.99 as of Dec 7, 2026',
   },
   {
     id: 'wuben-f5',
@@ -1657,6 +1671,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/wuben-f5-960.webp',
     imageKind: 'photo',
     offerLabel: 'Camp light',
+    price: '$38.99 as of Dec 7, 2026',
   },
   {
     id: 'wuben-g5',
@@ -1717,6 +1732,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/wuben-h4-960.webp',
     imageKind: 'photo',
     offerLabel: 'Headlamp',
+    price: '$23.99 as of Dec 7, 2026',
   },
   {
     id: 'wuben-lightok-x0',
@@ -1964,6 +1980,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/aquasana-shower-chrome.webp',
     imageKind: 'photo',
     offerLabel: 'Shower filter',
+    price: '$84.99 as of Dec 7, 2026',
     cta: 'Shop at Aquasana',
   },
   {
@@ -1980,6 +1997,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/aquasana-healthshield-ro-matte-black.webp',
     imageKind: 'photo',
     offerLabel: 'Reverse osmosis',
+    price: '$549.99 as of Dec 7, 2026',
     cta: 'Shop at Aquasana',
   },
   {
@@ -1996,6 +2014,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/aquasana-clean-water-machine-black.webp',
     imageKind: 'photo',
     offerLabel: 'Countertop filter',
+    price: '$169.99 as of Dec 7, 2026',
     cta: 'Shop at Aquasana',
   },
   {
@@ -2012,6 +2031,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/aquasana-claryum-2stage-chrome.webp',
     imageKind: 'photo',
     offerLabel: 'Under-sink filter',
+    price: '$119.99 as of Dec 7, 2026',
     cta: 'Shop at Aquasana',
   },
   {
@@ -2028,6 +2048,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/aquasana-claryum-3stage-maxflow-chrome.webp',
     imageKind: 'photo',
     offerLabel: 'Under-sink filter',
+    price: '$169.99 as of Dec 7, 2026',
     cta: 'Shop at Aquasana',
   },
   {
@@ -2044,6 +2065,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/aquasana-claryum-direct-connect.webp',
     imageKind: 'photo',
     offerLabel: 'Under-sink filter',
+    price: '$99.99 as of Dec 7, 2026',
     cta: 'Shop at Aquasana',
   },
   {
@@ -2060,6 +2082,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/aquasana-salt-free-conditioner.webp',
     imageKind: 'photo',
     offerLabel: 'Water conditioner',
+    price: '$703.20 as of Dec 7, 2026',
     cta: 'Shop at Aquasana',
   },
   {
@@ -2092,6 +2115,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/aquasana-healthshield-whole-house.webp',
     imageKind: 'photo',
     offerLabel: 'Whole-house filter',
+    price: '$1,679.20 as of Dec 7, 2026',
     cta: 'Shop at Aquasana',
   },
   {
@@ -2108,6 +2132,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/aquasana-claryum-2stage-matte-black.webp',
     imageKind: 'photo',
     offerLabel: 'Under-sink filter',
+    price: '$129.99 as of Dec 7, 2026',
     cta: 'Shop at Aquasana',
   },
   {
@@ -2124,6 +2149,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/waterdrop-g3p800-black.webp',
     imageKind: 'photo',
     offerLabel: 'Reverse osmosis',
+    price: '$999 as of Dec 7, 2026',
     cta: 'Shop at Waterdrop Filter',
   },
   {
@@ -2140,6 +2166,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/waterdrop-elfin-pitcher.webp',
     imageKind: 'photo',
     offerLabel: 'Pitcher filter',
+    price: '$24.99 as of Dec 7, 2026',
     cta: 'Shop at Waterdrop Filter',
   },
   {
@@ -2156,6 +2183,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/waterdrop-undersink-direct-connect.webp',
     imageKind: 'photo',
     offerLabel: 'Under-sink filter',
+    price: 'From $58.99 as of Dec 7, 2026',
     cta: 'Shop at Waterdrop Filter',
   },
   {
@@ -2172,6 +2200,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/waterdrop-tsb-alk.webp',
     imageKind: 'photo',
     offerLabel: 'Under-sink filter',
+    price: '$149.99 as of Dec 7, 2026',
     cta: 'Shop at Waterdrop Filter',
   },
   {
@@ -2220,6 +2249,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/waterdrop-whf21-pg.webp',
     imageKind: 'photo',
     offerLabel: 'Whole-house filter',
+    price: '$165.99 as of Dec 7, 2026',
     cta: 'Shop at Waterdrop Filter',
   },
   {
@@ -2236,6 +2266,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/waterdrop-n1-replacement-filters.webp',
     imageKind: 'photo',
     offerLabel: 'Replacement filters',
+    price: 'From $128.97 as of Dec 7, 2026',
     cta: 'Shop at Waterdrop Filter',
   },
   {
@@ -2252,6 +2283,7 @@ export const sourceItems: SourceItem[] = [
     image: '/directory/photos/waterdrop-as13.webp',
     imageKind: 'photo',
     offerLabel: 'Under-sink filter',
+    price: '$78.99 as of Dec 7, 2026',
     cta: 'Shop at Waterdrop Filter',
   },
   {

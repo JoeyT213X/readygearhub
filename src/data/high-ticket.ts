@@ -673,6 +673,7 @@ export const highTicketItems: HighTicketItem[] = [
     fallbackUrl: 'https://www.sabrered.com/pepper-spray/smart-pepper-spray',
     offerLabel: 'Official product page',
     cta: 'Visit official page',
+    price: '$29.99 as of Dec 7, 2026',
   },
   {
     id: 'sabre-mighty-discreet',
@@ -725,6 +726,7 @@ export const highTicketItems: HighTicketItem[] = [
     fallbackUrl: 'https://reolink.com/product/argus-4-pro/',
     offerLabel: 'Official product page',
     cta: 'Visit official page',
+    price: '$214.99 as of Dec 7, 2026',
   },
   {
     id: 'reolink-video-doorbell-wifi',
@@ -1416,7 +1418,7 @@ export const highTicketItems: HighTicketItem[] = [
     imageKind: 'photo',
     offerLabel: 'Electric SUV',
     cta: 'Visit official site',
-    price: 'See price',
+    price: 'From $83,990 as of Dec 7, 2026',
   },
   {
     id: 'rivian-r1t',
@@ -1432,7 +1434,7 @@ export const highTicketItems: HighTicketItem[] = [
     imageKind: 'photo',
     offerLabel: 'Electric truck',
     cta: 'Visit official site',
-    price: 'See price',
+    price: 'From $79,990 as of Dec 7, 2026',
   },
   {
     id: 'ring-battery-doorbell-4k-pro',
