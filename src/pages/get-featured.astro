@@ -12,13 +12,13 @@ const plans = [
     name: 'Standard listing',
     price: '$12',
     period: 'per month',
-    items: 'Up to 3 products',
+    items: 'Up to 5 products',
     limit: 'Limited: 10 per category (180 total)',
     blurb: 'A clear listing card in a category that fits your gear.',
     featured: false,
     badge: '',
     perks: [
-      'Listing cards for up to 3 products in a fitting lane',
+      'Listing cards for up to 5 products in a fitting lane',
       'Business name and a short description for each product',
       'A real product link to your official page for each item',
       'Reviewed for fit before it goes live',
@@ -30,7 +30,7 @@ const plans = [
     name: 'Featured',
     price: '$19',
     period: 'per month',
-    items: 'Up to 6 products',
+    items: 'Up to 10 products',
     limit: 'Limited: 3 per category (54 total)',
     blurb: 'A labeled Featured card with a stronger spot in its category.',
     featured: true,
@@ -48,7 +48,7 @@ const plans = [
     name: 'Spotlight',
     price: '$39',
     period: 'per month',
-    items: 'Up to 12 products',
+    items: 'Up to 20 products',
     limit: 'Limited: 1 per category (18 total)',
     blurb: 'The top spot in one category, plus a mention in our newsletter and Shorts.',
     featured: false,
@@ -61,14 +61,32 @@ const plans = [
     ],
     option: 'Spotlight — $39/month (founding partner)',
   },
+  {
+    id: 'custom',
+    name: 'Custom',
+    price: 'Quote',
+    period: 'on request',
+    items: 'Your full product range',
+    limit: 'Priced per project',
+    blurb: 'For bigger designs: a dedicated brand page on ReadyGearHub with your own layout and products.',
+    featured: false,
+    badge: 'Brand page',
+    perks: [
+      'A dedicated brand page at its own ReadyGearHub address',
+      'Your own layout, photos and product lineup',
+      'Labeled as a paid placement, like every tier',
+      'We quote the price after reviewing what you need',
+    ],
+    option: 'Custom — brand page, price quoted on request',
+  },
 ];
 ---
-<Base title="Advertise on ReadyGearHub | Paid Directory Listings" description="Brands, outfitters, and stores can apply for a Standard, Featured, or Spotlight listing on ReadyGearHub. We review fit within a couple of business days, then send a secure monthly checkout link to start.">
+<Base title="Advertise on ReadyGearHub | Paid Directory Listings" description="Brands, outfitters, and stores can apply for a Standard, Featured, Spotlight, or Custom listing on ReadyGearHub. We review fit within a couple of business days, then send a secure monthly checkout link to start.">
   <section class="page-hero">
     <div class="wrap">
       <p class="eyebrow">Paid listings</p>
       <h1>Get listed in a gear directory partnered with {tracker.partnersText} brands</h1>
-      <p class="lead">A labeled Standard, Featured, or Spotlight placement puts your shop alongside names like BLUETTI, Anker SOLIX, and NITECORE, in a directory of {tracker.roundedText} listings. Payment buys placement only — $12, $19, or $39 a month. Cancel anytime.</p>
+      <p class="lead">A labeled Standard, Featured, or Spotlight placement puts your shop alongside names like BLUETTI, Anker SOLIX, and NITECORE, in a directory of {tracker.roundedText} listings. Payment buys placement only — $12, $19, or $39 a month, or ask for a quote on a custom brand page. Cancel anytime.</p>
       <ProductTracker variant="strip" />
       <p class="lead-ctas is-inline">
         <a class="btn" href="#plans">See listing plans</a>
@@ -106,7 +124,7 @@ const plans = [
       <div>
         <h2>Listing plans</h2>
         <p>Founding partner prices, monthly, for a new, focused directory. Featured and Spotlight placements are always labeled. Payment buys placement only.</p>
-        <p class="founding-rate"><strong>Founding partner rate:</strong> sign up now and your price stays locked for as long as you keep your listing, even when prices go up for new partners.</p>
+        <p class="founding-rate"><strong>Founding partner rate</strong> (Standard, Featured and Spotlight): Sign up now and your price stays locked for as long as you keep your listing, even when prices go up for new partners.</p>
         <p class="listing-help"><strong>Need help?</strong> We'll write the product descriptions and set up the photos for your listings at no extra cost.</p>
       </div>
     </div>
@@ -121,7 +139,7 @@ const plans = [
           <ul class="plan-perks">
             {plan.perks.map((perk) => <li>{perk}</li>)}
           </ul>
-          <p class="card-actions"><a class="btn" href={`#signup`} data-plan={plan.option}>Choose {plan.name}</a></p>
+          <p class="card-actions"><a class="btn" href={`#signup`} data-plan={plan.option}>{plan.id === 'custom' ? 'Request a quote' : `Choose ${plan.name.replace(' listing', '')}`}</a></p>
         </article>
       ))}
     </div>
@@ -265,7 +283,10 @@ const plans = [
     align-items: stretch;
   }
   @media (min-width: 860px) {
-    .plans { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .plans { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 1200px) {
+    .plans { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   }
   .plan {
     display: flex;
