@@ -1,6 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
+import PickRail from '../../components/PickRail.astro';
+import ProductPicks from '../../components/ProductPicks.astro';
 import Photo from '../../components/Photo.astro';
 import { kits } from '../../lib/kits';
 
@@ -25,7 +27,7 @@ const schema = {
     photo="winter-storm-street"
     crumbs={[{ label: 'Storm kits' }]}
     lead="Four starting lineups for a winter storm, assembled only from gear already listed in the directory. There are no prices here — use each product page to check the current price and the manufacturer's instructions."
-  />
+  ><PickRail set="kit" /></PageHero>
   <section class="wrap section">
     <div class="grid">
       {kits.map((k) => (
@@ -44,4 +46,5 @@ const schema = {
       ))}
     </div>
   </section>
+  <ProductPicks set="kit" />
 </Base>

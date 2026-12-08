@@ -1,0 +1,60 @@
+---
+/**
+ * Hero pick rail (conversion upgrade, Dec 2026). Sits inside a dark page hero so the first screen of a tool or
+ * landing page carries 3 tracked, paid-search-safe partner buttons plus a "shop the gear" path.
+ * Look is cloned from the home hero category tiles (HeroCategoryTiles: navy glass tile, gold edge, product thumbs).
+ * Every partner button has data-program + rel="sponsored", so Analytics.astro fires affiliate_click on it.
+ * Includes the page's one quiet disclosure line (Disclosure.astro), so a page using this rail needs no other.
+ */
+import Disclosure from './Disclosure.astro';
+import { picksFor } from '../lib/picks';
+import { shortProductName } from '../data/full-catalog';
+import { PICK_SETS, type PickSetId } from '../data/conversion-picks';
+interface Props { set: PickSetId; limit?: number; disclosure?: boolean }
+const { set, limit = 3, disclosure = true } = Astro.props;
+const conf = PICK_SETS[set];
+const picks = await picksFor(set, limit);
+---
+{picks.length > 0 && (
+  <div class="pick-rail" data-pick-set={set}>
+    <div class="pick-rail-head">
+      <p class="pick-rail-title">{conf.railTitle}</p>
+      <a class="pick-rail-shop" href={conf.shop.href}>{conf.shop.label} <span aria-hidden="true">→</span></a>
+    </div>
+    <ul class="pick-rail-list">
+      {picks.map((p) => (
+        <li class="pick-rail-tile">
+          <a class="pick-rail-thumb" href={`/gear/${p.item.id}/`} tabindex="-1" aria-hidden="true">
+            <img src={p.photo.src} srcset={p.photo.srcset} sizes="64px" alt="" width="64" height="64" loading="eager" decoding="async" />
+          </a>
+          <span class="pick-rail-body">
+            <a class="pick-rail-name" href={`/gear/${p.item.id}/`}>{shortProductName(p.item.data.name)}</a>
+            <span class="pick-rail-brand">{p.item.data.brand}</span>
+          </span>
+          <a class="pick-rail-btn" href={p.href} target="_blank" rel="sponsored nofollow noopener" data-program={p.program} data-cta="pick-rail" aria-label={`Check price: ${p.item.data.name}`}>Check price ↗</a>
+        </li>
+      ))}
+    </ul>
+    {disclosure && <Disclosure onDark />}
+  </div>
+)}
+<style is:global>
+  .pick-rail{margin:18px 0 0;max-width:980px;padding:12px;border-radius:14px;background:rgba(8,14,26,.78);border:1px solid rgba(224,182,79,.6);box-shadow:0 4px 14px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+  .pick-rail-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;margin:0 2px 10px}
+  .pick-rail-title{margin:0;font:800 .95rem/1.2 var(--font-sans,system-ui);color:#fff}
+  .pick-rail-shop{font:700 .85rem/1.2 var(--font-sans,system-ui);color:#f3e2b8;text-decoration:none}
+  .pick-rail-shop:hover{color:#fff;text-decoration:underline}
+  .pick-rail-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:8px}
+  .pick-rail-tile{display:grid;grid-template-columns:56px 1fr auto;align-items:center;gap:10px;padding:6px 8px 6px 6px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
+  .pick-rail-thumb{display:block;width:56px;height:56px;border-radius:9px;overflow:hidden;background:#f2efe8}
+  .pick-rail-thumb img{display:block;width:100%;height:100%;object-fit:contain;padding:3px;box-sizing:border-box}
+  .pick-rail-body{display:flex;flex-direction:column;min-width:0}
+  .pick-rail-name{font:700 .9rem/1.2 var(--font-sans,system-ui);color:#fff;text-decoration:none;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+  .pick-rail-name:hover{text-decoration:underline;color:#fff}
+  .pick-rail-brand{font:600 .74rem/1.2 var(--font-sans,system-ui);color:#cfd9e2}
+  .pick-rail-btn{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:7px 12px;border-radius:999px;background:var(--accent);color:#fff;font:700 .82rem/1.1 var(--font-sans,system-ui);text-decoration:none;white-space:nowrap}
+  .pick-rail-btn:hover{background:var(--accent-d);color:#fff}
+  .pick-rail .disclosure{margin:10px 2px 0;font-size:.74rem}
+  @media (min-width:760px){.pick-rail-list{grid-template-columns:repeat(3,minmax(0,1fr))}.pick-rail-tile{grid-template-columns:56px 1fr;grid-template-rows:auto auto}.pick-rail-btn{grid-column:1 / -1}}
+  @media print{.pick-rail{display:none}}
+</style>

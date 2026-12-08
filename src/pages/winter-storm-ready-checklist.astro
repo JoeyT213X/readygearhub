@@ -1,11 +1,16 @@
 ---
+import PickRail from '../components/PickRail.astro';
+import ProductPicks from '../components/ProductPicks.astro';
+import Photo from '../components/Photo.astro';
 import Base from '../layouts/Base.astro';
 import MailerLiteSignup from '../components/MailerLiteSignup.astro';
 import { mailerlite } from '../data/mailerlite';
 import WinterDealsCallout from '../components/WinterDealsCallout.astro';
 ---
 <Base footerSignup={false} title="Free Winter Storm Ready Checklist (Printable PDF) | ReadyGearHub" description="A free 6-page printable winter storm checklist: before the storm, kit checklist, during an outage, after the storm, and an emergency contacts page.">
-  <section class="page-hero"><div class="wrap"><h1>Free Winter Storm Ready Checklist</h1><p class="lead">Six printable pages to get your home, car, and family ready before the ice hits. Yours to keep, as a small thank-you for stopping by.</p></div></section>
+  <section class="page-hero has-photo">
+    <div class="page-hero-media" aria-hidden="true"><Photo name="hero-food-and-gear" sizes="100vw" eager decorative /></div><div class="wrap page-hero-inner"><h1>Free Winter Storm Ready Checklist</h1><p class="lead">Six printable pages to get your home, car, and family ready before the ice hits. Yours to keep, as a small thank-you for stopping by.</p><PickRail set="checklist" />
+    </div></section>
   {mailerlite.enabled ? (
     <section class="wrap section">
       <MailerLiteSignup
@@ -38,4 +43,5 @@ import WinterDealsCallout from '../components/WinterDealsCallout.astro';
     <div data-no-ppc><WinterDealsCallout compact /></div>
     <p>For kit ideas, start with the <a href="/kits/">storm kits</a> or the <a href="/tools/kit-builder/">kit builder</a>.</p>
   </section>
+  <ProductPicks set="checklist" />
 </Base>

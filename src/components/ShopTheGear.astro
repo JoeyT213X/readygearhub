@@ -1,0 +1,23 @@
+---
+/**
+ * "Shop the gear" button path (conversion upgrade, Dec 2026): one primary button plus category buttons, no images.
+ * Look is cloned from the home Explore board buttons (orange primary pill + ghost pills). Internal links only.
+ */
+import { SHOP_PATHS, type ShopLink } from '../data/conversion-picks';
+interface Props { primary: ShopLink; title?: string; links?: ShopLink[] }
+const { primary, title = 'Shop the gear', links = SHOP_PATHS } = Astro.props;
+const rest = links.filter((l) => l.href !== primary.href);
+---
+<nav class="shop-gear card no-print" aria-label={title}>
+  <p class="shop-gear-title">{title}</p>
+  <div class="shop-gear-row">
+    <a class="btn" href={primary.href}>{primary.label} <span aria-hidden="true">→</span></a>
+    {rest.map((l) => <a class="btn small ghost" href={l.href}>{l.label}</a>)}
+  </div>
+</nav>
+<style is:global>
+  .shop-gear{margin:22px 0 0;display:flex;flex-direction:column;gap:10px}
+  .shop-gear-title{margin:0;font:800 1.05rem/1.2 var(--font-sans,system-ui);color:var(--ink)}
+  .shop-gear-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  @media print{.shop-gear{display:none}}
+</style>

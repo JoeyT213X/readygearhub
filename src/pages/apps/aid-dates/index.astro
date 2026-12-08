@@ -1,4 +1,7 @@
 ---
+import PickRail from '../../../components/PickRail.astro';
+import ProductPicks from '../../../components/ProductPicks.astro';
+import Photo from '../../../components/Photo.astro';
 import RelatedLinks from '../../../components/RelatedLinks.astro';
 import Base from '../../../layouts/Base.astro';
 import '../../../styles/interactive.css';
@@ -7,11 +10,13 @@ import SupporterNote from '../../../components/SupporterNote.astro';
 <Base title="Aid Dates | ReadyGearHub" description="Track first-aid and supply expiry dates. Works offline on this device. Not medical advice, and no dosing guidance.">
   <link slot="head" rel="manifest" href="/apps/aid-dates/manifest.webmanifest" />
   <link slot="head" rel="apple-touch-icon" href="/apps/aid-dates/icon-192.png" />
-  <section class="page-hero">
-    <div class="wrap">
+  <section class="page-hero has-photo">
+    <div class="page-hero-media" aria-hidden="true"><Photo name="first-aid-kit-open" sizes="100vw" eager decorative /></div>
+    <div class="wrap page-hero-inner">
       <p class="crumbs"><a href="/">Home</a> / <a href="/apps/">Apps</a> / Aid Dates</p>
       <h1>Aid Dates</h1>
       <p class="lead">Track expiry dates on first-aid and other supplies you already own. Soonest dates rise to the top.</p>
+    <PickRail set="kit" />
     </div>
   </section>
   <section class="wrap section">
@@ -69,6 +74,7 @@ import SupporterNote from '../../../components/SupporterNote.astro';
     { href: "/tools/kit-builder/", icon: "📋", title: "Emergency kit builder", text: "A printable Ready.gov checklist for your household." },
     { href: "/apps/", icon: "📱", title: "Offline apps", text: "Small tools that keep working without a network." }
   ]} />
+  <ProductPicks set="kit" />
 </Base>
 <script>
   import { initAidDates } from '../../../scripts/aid-dates';

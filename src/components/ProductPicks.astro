@@ -1,0 +1,24 @@
+---
+/**
+ * Product-pick block (conversion upgrade, Dec 2026). Reuses the site's own gear card (ItemCard) so picks look exactly
+ * like the category pages, then ends with the ShopTheGear button path.
+ * Picks come from src/data/conversion-picks.ts and are filtered by src/lib/picks.ts: tracked partner link,
+ * paid-search-safe program, official product photo. Buttons carry data-program + rel="sponsored" (affiliate_click).
+ */
+import ItemCard from './ItemCard.astro';
+import SectionHead from './SectionHead.astro';
+import ShopTheGear from './ShopTheGear.astro';
+import { picksFor } from '../lib/picks';
+import { PICK_SETS, type PickSetId } from '../data/conversion-picks';
+interface Props { set: PickSetId; limit?: number; id?: string }
+const { set, limit = 6, id = 'picks' } = Astro.props;
+const conf = PICK_SETS[set];
+const picks = await picksFor(set, limit);
+---
+{picks.length > 0 && (
+  <section class="wrap section product-picks no-print" data-pick-set={set}>
+    <SectionHead id={id} kicker="Partnered with" title={conf.title} intro={conf.intro} href={conf.shop.href} linkLabel={conf.shop.label} />
+    <div class="grid product-picks-grid">{picks.map((p) => <ItemCard item={p.item} showGuide={false} />)}</div>
+    <ShopTheGear primary={conf.shop} />
+  </section>
+)}

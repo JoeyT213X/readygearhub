@@ -1,4 +1,7 @@
 ---
+import PickRail from '../../../components/PickRail.astro';
+import ProductPicks from '../../../components/ProductPicks.astro';
+import Photo from '../../../components/Photo.astro';
 import Base from '../../../layouts/Base.astro';
 import '../../../styles/interactive.css';
 import MailerLiteSignup from '../../../components/MailerLiteSignup.astro';
@@ -7,11 +10,13 @@ import SupporterNote from '../../../components/SupporterNote.astro';
 <Base footerSignup={false} title="All Accounted | ReadyGearHub" description="A household check-in board for storms and outages. Works offline on this device. Share a text snapshot. This is not an emergency service.">
   <link slot="head" rel="manifest" href="/apps/all-accounted/manifest.webmanifest" />
   <link slot="head" rel="apple-touch-icon" href="/apps/all-accounted/icon-192.png" />
-  <section class="page-hero">
-    <div class="wrap">
+  <section class="page-hero has-photo">
+    <div class="page-hero-media" aria-hidden="true"><Photo name="hero-campsite" sizes="100vw" eager decorative /></div>
+    <div class="wrap page-hero-inner">
       <p class="crumbs"><a href="/">Home</a> / <a href="/apps/">Apps</a> / All Accounted</p>
       <h1>All Accounted</h1>
       <p class="lead">A household check-in board for storms and outages. People at this device tap their name and set a status.</p>
+    <PickRail set="lights" />
     </div>
   </section>
   <section class="wrap section">
@@ -109,6 +114,7 @@ import SupporterNote from '../../../components/SupporterNote.astro';
       <p class="card-actions"><a class="btn small ghost" href="/downloads/emergency-contacts-shutoffs-sheet.pdf" download>Download the free contacts sheet</a></p>
     </aside>
   </section>
+  <ProductPicks set="lights" />
 </Base>
 <script>
   import { initAllAccounted } from '../../../scripts/all-accounted';
