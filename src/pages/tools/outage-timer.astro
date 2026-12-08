@@ -1,15 +1,13 @@
 ---
 import PickRail from '../../components/PickRail.astro';
 import ProductPicks from '../../components/ProductPicks.astro';
-import Photo from '../../components/Photo.astro';
 import Base from '../../layouts/Base.astro';
 import '../../styles/interactive.css';
 import MailerLiteSignup from '../../components/MailerLiteSignup.astro';
 ---
 <Base footerSignup={false} title="Fridge & Freezer Outage Timer | ReadyGearHub" description="A live countdown based on FoodSafety.gov guidance: about 4 hours for an unopened refrigerator, about 48 hours for a full freezer, and about 24 hours if the freezer is half full.">
-  <section class="page-hero has-photo">
-    <div class="page-hero-media" aria-hidden="true"><Photo name="hero-anker-solix" sizes="100vw" eager decorative /></div>
-    <div class="wrap page-hero-inner">
+  <section class="page-hero">
+    <div class="wrap">
       <p class="crumbs"><a href="/">Home</a> / <a href="/tools/">Tools</a> / Outage timer</p>
       <h1>Fridge &amp; freezer outage timer</h1>
       <p class="lead">A live countdown from when your power went out, using FoodSafety.gov guidance. This is not a replacement for a thermometer or official advice.</p>

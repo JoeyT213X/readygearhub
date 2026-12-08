@@ -1,7 +1,6 @@
 ---
 import PickRail from '../../components/PickRail.astro';
 import ProductPicks from '../../components/ProductPicks.astro';
-import Photo from '../../components/Photo.astro';
 import RelatedLinks from '../../components/RelatedLinks.astro';
 import Base from '../../layouts/Base.astro';
 import AlertDisclaimer from '../../components/AlertDisclaimer.astro';
@@ -11,9 +10,8 @@ import states from '../../data/us-states.json';
 import { DEFAULT_STATE } from '../../lib/app-config';
 ---
 <Base title="Live Weather Alerts | ReadyGearHub" description="Check official National Weather Service alerts for your state or county. Not a replacement for official alerts. In an emergency, call 911.">
-  <section class="page-hero has-photo">
-    <div class="page-hero-media" aria-hidden="true"><Photo name="hero-radios" sizes="100vw" eager decorative /></div>
-    <div class="wrap page-hero-inner">
+  <section class="page-hero">
+    <div class="wrap">
       <p class="crumbs"><a href="/">Home</a> / Alerts</p>
       <h1>Live weather alerts</h1>
       <p class="lead">Official National Weather Service alerts for a state or county, loaded in your browser. Default view is Mississippi. This page does not invent or demo sample alerts.</p>

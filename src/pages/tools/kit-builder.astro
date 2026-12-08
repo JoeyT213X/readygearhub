@@ -1,7 +1,6 @@
 ---
 import PickRail from '../../components/PickRail.astro';
 import ProductPicks from '../../components/ProductPicks.astro';
-import Photo from '../../components/Photo.astro';
 import Base from '../../layouts/Base.astro';
 import '../../styles/interactive.css';
 import MailerLiteSignup from '../../components/MailerLiteSignup.astro';
@@ -17,9 +16,8 @@ const catalog = {
 };
 ---
 <Base footerSignup={false} title="Emergency Kit Builder | ReadyGearHub" description="Build a printable emergency kit checklist from Ready.gov guidance, sized to your household, with links to existing ReadyGearHub listings and lanes.">
-  <section class="page-hero has-photo">
-    <div class="page-hero-media" aria-hidden="true"><Photo name="hero-food-and-gear" sizes="100vw" eager decorative /></div>
-    <div class="wrap page-hero-inner">
+  <section class="page-hero">
+    <div class="wrap">
       <p class="crumbs"><a href="/">Home</a> / <a href="/tools/">Tools</a> / Kit builder</p>
       <h1>Emergency kit builder</h1>
       <p class="lead">A custom, printable checklist based on <a href={KIT_SOURCES.kit.url}>Ready.gov’s Build A Kit</a> guidance. Water is calculated at 1 gallon per person per day, with a 3-day minimum.</p>

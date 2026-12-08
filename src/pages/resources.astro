@@ -1,7 +1,6 @@
 ---
 import PickRail from '../components/PickRail.astro';
 import ProductPicks from '../components/ProductPicks.astro';
-import Photo from '../components/Photo.astro';
 import Base from '../layouts/Base.astro';
 import RelatedLinks from '../components/RelatedLinks.astro';
 ---
@@ -9,8 +8,7 @@ import RelatedLinks from '../components/RelatedLinks.astro';
   title="Preparedness resources and partners | ReadyGearHub"
   description="Official preparedness and weather links we point people to: Ready.gov, FEMA, the Mississippi Emergency Management Agency, and the National Weather Service."
 >
-  <section class="page-hero has-photo">
-    <div class="page-hero-media" aria-hidden="true"><Photo name="power-banks" sizes="100vw" eager decorative /></div><div class="wrap page-hero-inner">
+  <section class="page-hero"><div class="wrap">
     <h1>Resources and partners</h1>
     <p class="lede">A short list of official sources for preparedness, weather, and emergency information. ReadyGearHub is not a government website and does not issue official alerts or orders.</p>
   <PickRail set="tools" />

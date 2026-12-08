@@ -1,7 +1,6 @@
 ---
 import PickRail from '../../components/PickRail.astro';
 import ProductPicks from '../../components/ProductPicks.astro';
-import Photo from '../../components/Photo.astro';
 import Base from '../../layouts/Base.astro';
 import LeadCta from '../../components/LeadCta.astro';
 import MailerLiteSignup from '../../components/MailerLiteSignup.astro';
@@ -9,9 +8,8 @@ import '../../styles/interactive.css';
 import appliances from '../../data/appliances.json';
 ---
 <Base footerSignup={false} title="Generator & Energy Reserve Sizer | ReadyGearHub" description="Estimate running and starting watts for typical household appliances, and how long an energy reserve might last. Typical wattages from Honda Power Equipment. Check your appliance label.">
-  <section class="page-hero has-photo">
-    <div class="page-hero-media" aria-hidden="true"><Photo name="hero-bluetti-official" sizes="100vw" eager decorative /></div>
-    <div class="wrap page-hero-inner">
+  <section class="page-hero">
+    <div class="wrap">
       <p class="crumbs"><a href="/">Home</a> / <a href="/tools/">Tools</a> / Power sizer</p>
       <h1>Generator &amp; energy-reserve sizer</h1>
       <p class="lead">Pick the loads you want to run at the same time. Wattages below are typical estimates from Honda Power Equipment — check your appliance label and edit the numbers if they differ.</p>

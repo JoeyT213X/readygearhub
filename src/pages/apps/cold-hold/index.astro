@@ -1,7 +1,6 @@
 ---
 import PickRail from '../../../components/PickRail.astro';
 import ProductPicks from '../../../components/ProductPicks.astro';
-import Photo from '../../../components/Photo.astro';
 import Base from '../../../layouts/Base.astro';
 import '../../../styles/interactive.css';
 import MailerLiteSignup from '../../../components/MailerLiteSignup.astro';
@@ -10,9 +9,8 @@ import SupporterNote from '../../../components/SupporterNote.astro';
 <Base footerSignup={false} title="Cold Hold | ReadyGearHub" description="Log fridge and freezer temperatures during a power outage, with official FDA guidance. Works offline on this device.">
   <link slot="head" rel="manifest" href="/apps/cold-hold/manifest.webmanifest" />
   <link slot="head" rel="apple-touch-icon" href="/apps/cold-hold/icon-192.png" />
-  <section class="page-hero has-photo">
-    <div class="page-hero-media" aria-hidden="true"><Photo name="hero-pantry-cans" sizes="100vw" eager decorative /></div>
-    <div class="wrap page-hero-inner">
+  <section class="page-hero">
+    <div class="wrap">
       <p class="crumbs"><a href="/">Home</a> / <a href="/apps/">Apps</a> / Cold Hold</p>
       <h1>Cold Hold</h1>
       <p class="lead">Log fridge and freezer temperatures during a power outage. Official FDA figures stay on the same screen.</p>

@@ -1,15 +1,13 @@
 ---
 import PickRail from '../../components/PickRail.astro';
 import ProductPicks from '../../components/ProductPicks.astro';
-import Photo from '../../components/Photo.astro';
 import Base from '../../layouts/Base.astro';
 import '../../styles/interactive.css';
 import { OFFLINE_APPS, PRICES, SUPPORTER_COPY } from '../../lib/app-config';
 ---
 <Base title="Apps | ReadyGearHub" description="Installable ReadyGearHub apps for official weather alerts, generator runtime, fridge and freezer temperatures, a household check-in board, pet profiles, and first-aid expiry tracking. They work offline on this device.">
-  <section class="page-hero has-photo">
-    <div class="page-hero-media" aria-hidden="true"><Photo name="power-banks" sizes="100vw" eager decorative /></div>
-    <div class="wrap page-hero-inner">
+  <section class="page-hero">
+    <div class="wrap">
       <p class="crumbs"><a href="/">Home</a> / Apps</p>
       <h1>Apps</h1>
       <p class="lead">Small, installable tools you can keep on a phone or tablet. Data stays on this device. They are not a replacement for official alerts or 911.</p>

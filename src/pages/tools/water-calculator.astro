@@ -1,7 +1,6 @@
 ---
 import PickRail from '../../components/PickRail.astro';
 import ProductPicks from '../../components/ProductPicks.astro';
-import Photo from '../../components/Photo.astro';
 import Base from '../../layouts/Base.astro';
 import MailerLiteSignup from '../../components/MailerLiteSignup.astro';
 import '../../styles/interactive.css';
@@ -18,9 +17,8 @@ const relatedLanes = (waterLine?.relatedLanes || [])
   .filter(Boolean);
 ---
 <Base footerSignup={false} title="Water Storage Calculator | ReadyGearHub" description="Calculate emergency water storage from Ready.gov guidance: one gallon per person per day for several days.">
-  <section class="page-hero has-photo">
-    <div class="page-hero-media" aria-hidden="true"><Photo name="hero-water-pour" sizes="100vw" eager decorative /></div>
-    <div class="wrap page-hero-inner">
+  <section class="page-hero">
+    <div class="wrap">
       <p class="crumbs"><a href="/">Home</a> / <a href="/tools/">Tools</a> / Water calculator</p>
       <h1>Water storage calculator</h1>
       <p class="lead">Ready.gov says to store at least one gallon of water per person per day for several days, for drinking and sanitation.</p>

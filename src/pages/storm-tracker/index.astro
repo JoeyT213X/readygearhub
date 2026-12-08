@@ -1,7 +1,6 @@
 ---
 import PickRail from '../../components/PickRail.astro';
 import ProductPicks from '../../components/ProductPicks.astro';
-import Photo from '../../components/Photo.astro';
 import Base from '../../layouts/Base.astro';
 import AlertDisclaimer from '../../components/AlertDisclaimer.astro';
 import AlertFilters from '../../components/AlertFilters.astro';
@@ -13,9 +12,8 @@ import SupporterNote from '../../components/SupporterNote.astro';
 <Base title="Storm Tracker | ReadyGearHub" description="Official National Weather Service alerts for a saved county, plus a fridge outage timer and a short Ready.gov checklist. Works offline with the last cached alerts.">
   <link slot="head" rel="manifest" href="/storm-tracker/manifest.webmanifest" />
   <link slot="head" rel="apple-touch-icon" href="/storm-tracker/icon-192.png" />
-  <section class="page-hero has-photo">
-    <div class="page-hero-media" aria-hidden="true"><Photo name="hero-radios" sizes="100vw" eager decorative /></div>
-    <div class="wrap page-hero-inner">
+  <section class="page-hero">
+    <div class="wrap">
       <p class="crumbs"><a href="/">Home</a> / <a href="/apps/">Apps</a> / Storm Tracker</p>
       <h1>Storm Tracker</h1>
       <p class="lead">Official National Weather Service alerts for a saved county, plus the outage timer and a short Ready.gov checklist. When you are offline, the app shows the last alerts it saved, with the time they were fetched.</p>
