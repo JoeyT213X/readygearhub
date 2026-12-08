@@ -1,0 +1,96 @@
+/*
+ * Branch backgrounds + dark page canvas (Dec 2026). Applies only to <body class="branch-bg"> (set in Base.astro from
+ * src/data/branch-backgrounds.ts). Home, Doomsday Prepper, Drones & Robotics, About and the Xmas pages never get it.
+ *
+ * Canvas: the home page's own dark "Shop the Directory" tone (#12261f with its grid and warm/green glows), reused as-is.
+ * Art: the branch's existing category photo, fixed behind the page, under a dark overlay so text stays readable.
+ * Cards stay white (light islands), like the white product cards on the home page's dark sections.
+ */
+body.branch-bg{
+  position:relative;
+  isolation:isolate;
+  background-color:#12261f;
+  background-image:
+    linear-gradient(rgba(255,247,232,.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,247,232,.04) 1px, transparent 1px),
+    radial-gradient(820px 420px at 8% -8%, rgba(198,140,80,.22), transparent 52%),
+    radial-gradient(720px 420px at 100% 110%, rgba(22,58,46,.55), transparent 58%);
+  background-size:28px 28px,28px 28px,auto,auto;
+  --ink:#ffffff;
+  --muted:var(--on-dark-muted);
+  --link:var(--link-on-dark);
+  --link-hover:#ffffff;
+  color:var(--on-dark);
+}
+.branch-bg-art{
+  position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:
+    linear-gradient(180deg,rgba(14,30,24,.66) 0%,rgba(18,38,31,.80) 45%,rgba(18,38,31,.86) 100%),
+    var(--branch-art,none);
+  background-size:cover,cover;
+  background-position:center,center;
+  background-repeat:no-repeat,no-repeat;
+}
+
+/* Light islands keep dark text. */
+body.branch-bg :is(.card,.live-card,.signup-split,.signup-card,.alert-callout,.alert-disclaimer,.coming-soon-panel,
+  .prose table,.source-card,.status-banner,.shop-gear,.deal-strip,.tool-card,.next-step,.pj-card,
+  .media-card,.guide-card,.winter-callout,.shop-break,.gear-official-photo){
+  --ink:var(--c-ink);
+  --muted:var(--c-muted);
+  --link:var(--c-link);
+  --link-hover:var(--c-link-hover);
+  color:var(--ink);
+}
+body.branch-bg .card{border-color:rgba(255,255,255,.08);box-shadow:var(--shadow-on-dark)}
+
+/* Elements inside light islands that the canvas rules would otherwise turn light. */
+body.branch-bg :is(.card,.deal-strip,.shop-gear,.gear-official-photo,.alert-disclaimer,.status-banner) :is(h1,h2,h3,h4){color:var(--c-ink)}
+body.branch-bg :is(.card,.deal-strip,.shop-gear,.gear-official-photo) :is(.fine,.disclosure,.uses,.brand,.section-head p){color:var(--c-muted)}
+body.branch-bg :is(.card,.deal-strip,.shop-gear) .kicker{color:var(--accent-d);background:var(--accent-soft);border-color:#f6c9a6}
+
+/* Pale stone bands become part of the dark canvas, so the branch art continues down the page. */
+body.branch-bg .band-stone::before{background:none;box-shadow:none}
+
+/* Text that sits straight on the canvas. */
+body.branch-bg :is(h1,h2,h3,h4){color:var(--ink)}
+body.branch-bg :is(.section-title,.section-head h2){color:#fff}
+body.branch-bg :is(.fine,.disclosure,.filter-label,[data-filter-status],.section-head p,.listing-notes,.listing-notes summary,.uses,.brand){color:var(--muted)}
+body.branch-bg :is(.disclosure a,.fine a,.listing-notes summary:hover){color:var(--link)}
+body.branch-bg .kicker{color:var(--amber-on-dark);background:rgba(245,158,11,.14);border-color:rgba(245,158,11,.35)}
+body.branch-bg .card .kicker{color:var(--accent-d);background:var(--accent-soft);border-color:#f6c9a6}
+body.branch-bg .section-link{color:var(--amber-on-dark)}
+body.branch-bg .section-link:hover{color:#fff}
+body.branch-bg :is(.chip-list,.dir-nav) .pill{background:rgba(255,255,255,.10);color:#fff;border:1px solid rgba(255,255,255,.22)}
+body.branch-bg :is(.chip-list,.dir-nav) .pill:hover{background:rgba(255,255,255,.2);color:#fff}
+body.branch-bg .card :is(.chip-list,.dir-nav) .pill{background:var(--ice);color:#0b4d75;border-color:var(--ice-2)}
+body.branch-bg .btn.ghost:not(.light){color:#fff;border-color:rgba(255,255,255,.55)}
+body.branch-bg .card .btn.ghost:not(.light){color:var(--c-ink);border-color:var(--line-2)}
+
+/* Form fields on the canvas: dark field, light text. */
+body.branch-bg .tool-toolbar label{color:var(--on-dark)}
+body.branch-bg :is(.card,form.card) .tool-toolbar label{color:var(--c-ink)}
+body.branch-bg .tool-toolbar :is(input,select,textarea){background:#0c1c16;color:#fff;border-color:rgba(255,255,255,.32)}
+body.branch-bg .card .tool-toolbar :is(input,select,textarea),
+body.branch-bg form.card :is(input,select,textarea){background:#fff;color:var(--c-ink);border-color:var(--line)}
+body.branch-bg .tool-toolbar :is(input,select,textarea)::placeholder{color:#b9cbd8}
+
+@media print{
+  .branch-bg-art{display:none}
+  body.branch-bg{background:#fff;color:#000;--ink:#000;--muted:#333;--link:#000}
+}
+
+/* ---- Contrast fixes found in the pixel/axe checks ---- */
+/* Section-head kickers on the dark canvas: amber like the home page's dark bands (the muted rule above matched p.kicker). */
+body.branch-bg .section-head p.kicker,
+body.branch-bg p.kicker{color:var(--amber-on-dark);background:rgba(7,21,32,.55);border-color:rgba(245,158,11,.45)}
+body.branch-bg :is(.card,.deal-strip,.shop-gear) .section-head p.kicker,
+body.branch-bg :is(.card,.deal-strip,.shop-gear) p.kicker{color:var(--accent-d);background:var(--accent-soft);border-color:#f6c9a6}
+/* Mid-page shop break sits straight on the canvas: light heading and intro. */
+body.branch-bg .shop-break-head strong{color:#fff}
+body.branch-bg .shop-break-text{color:var(--on-dark-muted)}
+/* Toolbars and toggles outside cards. */
+body.branch-bg .filter-toggle{color:var(--on-dark)}
+/* Kit builder's generated "Household plan" line (injected by JS into the output area). */
+body.branch-bg .qty-callout{color:var(--link-on-dark)}
+body.branch-bg :is(.card,form.card) .filter-toggle{color:var(--c-ink)}
