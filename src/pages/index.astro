@@ -17,7 +17,7 @@ import { buildFullCatalog, heroCategoryTiles, homeShopPicks, homeHeadingProducts
 import { isHolidaySeason } from '../data/holiday';
 import XmasHomeBanner from '../components/XmasHomeBanner.astro';
 import RailTicker from '../components/RailTicker.astro';
-import HeroCategoryTiles from '../components/HeroCategoryTiles.astro';
+import HomeMockupHero from '../components/HomeMockupHero.astro';
 import { getTracker } from '../lib/product-tracker';
 
 const guides = await getGuides();
@@ -31,11 +31,10 @@ const shopPicks = homeShopPicks(catalog, 16);
 const headingProducts = homeHeadingProducts(catalog);
 const boardTiles = shopBoardTiles(catalog);
 const heroTiles = heroBentoTiles();
-const categoryTiles = heroCategoryTiles(catalog);
+// Home hero shows the two lead categories only (real counts from the catalog; 6 thumbs each).
+const categoryTiles = heroCategoryTiles(catalog, 6).slice(0, 2);
 const groupCounts = countsByCatalogGroup(catalog);
 const tracker = await getTracker();
-const heroTagline = 'Be ready for storms, outages, and off-grid life.';
-const heroSubline = `A hand-picked gear directory, partnered with ${tracker.partnersText} brands · ${tracker.roundedText} products listed`;
 
 const homeUrl = new URL('/', Astro.site).href;
 const webSite = {
@@ -64,18 +63,15 @@ const navList = {
   ],
 };
 import ExtremeWindow from '../components/ExtremeWindow.astro';
-import MobileHeroVideo from '../components/MobileHeroVideo.astro';
-import DesktopHeroVideo from '../components/DesktopHeroVideo.astro';
 ---
 <Base footerSignup={false} title="ReadyGearHub | Hand-picked gear for storms, outages, and off-grid life" description="ReadyGearHub is a hand-picked directory of gear for winter storms, power outages, the road, and off-grid life. Shop partner listings with dated prices, plus guides, free tools, and live official alerts." schema={[webSite, navList]}>
+  <Fragment slot="head">
+    <link rel="preload" as="image" href="/videos/mobile-extreme-poster.jpg" media="(max-width: 768px)" fetchpriority="high" />
+    <link rel="preload" as="image" href="/videos/desktop-extreme-poster.jpg" media="(min-width: 769px)" fetchpriority="high" />
+  </Fragment>
   <RailTicker slot="rail-ticker" />
   <div class="home-top">
-    <DesktopHeroVideo panel tagline={heroTagline} subline={heroSubline}>
-      <HeroCategoryTiles slot="tiles" tiles={categoryTiles} variant="desktop" />
-    </DesktopHeroVideo>
-    <MobileHeroVideo standalone tagline={heroTagline} subline={heroSubline}>
-      <HeroCategoryTiles slot="tiles" tiles={categoryTiles} variant="phone" />
-    </MobileHeroVideo>
+    <HomeMockupHero tiles={categoryTiles} />
     <section class="home-shop-hero" aria-label="Shop the Directory">
       <div class="wrap">
         <ShopBoard hero tiles={boardTiles} catalogCount={catalog.length}>

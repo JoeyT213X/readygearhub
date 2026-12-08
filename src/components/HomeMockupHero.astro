@@ -1,0 +1,155 @@
+---
+/**
+ * Home hero (owner mockup, Dec 8 2026): a full-bleed looping background video of the armored vehicle in a storm
+ * (cut from our existing hero footage, re-encoded small: ~0.8 MB desktop, ~0.4 MB phone, no audio), two glass category
+ * cards at the top (real listing counts passed in from the catalog, lazy product thumbs), a lightweight "matrix" panel
+ * with the brand line, and two buttons. No headline here (the page h1 is in the Shop board below).
+ * - Video: muted, loop, autoplay, playsinline, preload="metadata". The file is only attached after load + idle, and only
+ *   for the matching screen size. The poster is the CSS background and the fallback for reduced motion, Save-Data/2G
+ *   and no-JS. Paused when scrolled out of view or the tab is hidden.
+ * - Matrix: one small canvas, ~12 fps, paused when off screen or the tab is hidden; one static frame under reduced motion.
+ */
+import HeroCategoryTiles from './HeroCategoryTiles.astro';
+import type { HeroCategoryTile } from '../data/full-catalog';
+interface Props { tiles: HeroCategoryTile[] }
+const { tiles } = Astro.props;
+---
+<section class="mh" aria-label="Start here" data-mh>
+  <div class="mh-bg" aria-hidden="true">
+    <video class="mh-video" muted loop autoplay playsinline webkit-playsinline preload="metadata" poster="/videos/desktop-extreme-poster.jpg" tabindex="-1" disablepictureinpicture
+      data-src-desktop="/videos/home-tank-desktop.mp4" data-src-phone="/videos/home-tank-phone.mp4" data-poster-phone="/videos/mobile-extreme-poster.jpg"></video>
+    <span class="mh-shade"></span>
+  </div>
+  <div class="mh-inner">
+    <div class="mh-cards"><HeroCategoryTiles tiles={tiles} variant="phone" /></div>
+    <div class="mh-bottom">
+      <div class="mh-matrix">
+        <canvas class="mh-canvas" aria-hidden="true" data-mh-matrix></canvas>
+        <p class="mh-brand">Exquisite Technologies</p>
+      </div>
+      <nav class="mh-cta" aria-label="Start here">
+        <a class="mh-btn is-primary" href="/directory/">Shop gear</a>
+        <a class="mh-btn" href="/doomsday-prepper/">Doomsday prep</a>
+      </nav>
+    </div>
+  </div>
+</section>
+<script is:inline>
+(function () {
+  var root = document.querySelector('[data-mh]');
+  if (!root || !window.matchMedia) return;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var conn = navigator.connection || {};
+  var lite = conn.saveData === true || /(^|-)2g$/.test(conn.effectiveType || '');
+  var visible = true;
+  var cbs = [];
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      visible = es[es.length - 1].isIntersecting;
+      cbs.forEach(function (f) { f(); });
+    }, { threshold: 0.02 }).observe(root);
+  }
+  document.addEventListener('visibilitychange', function () { cbs.forEach(function (f) { f(); }); });
+  function active() { return visible && !document.hidden; }
+
+  /* ---- background video ---- */
+  var v = root.querySelector('video');
+  if (v && !reduce && !lite) {
+    var phone = window.matchMedia('(max-width: 768px)').matches;
+    var start = function () {
+      v.muted = true; v.defaultMuted = true; v.playsInline = true; v.loop = true; v.autoplay = true;
+      if (phone) v.poster = v.getAttribute('data-poster-phone');
+      v.src = v.getAttribute(phone ? 'data-src-phone' : 'data-src-desktop');
+      v.addEventListener('playing', function () { root.classList.add('is-playing'); }, { once: true });
+      var go = function () { if (active()) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); };
+      v.addEventListener('canplay', go);
+      cbs.push(go);
+      go();
+    };
+    var later = function () { if ('requestIdleCallback' in window) requestIdleCallback(start, { timeout: 2500 }); else setTimeout(start, 800); };
+    if (document.readyState === 'complete') later(); else window.addEventListener('load', later, { once: true });
+  }
+
+  /* ---- matrix canvas ---- */
+  var cv = root.querySelector('[data-mh-matrix]');
+  if (!cv || !cv.getContext) return;
+  var ctx = cv.getContext('2d', { alpha: false });
+  var FS = 16, W = 0, H = 0, cols = 0, drops = [];
+  var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ0123456789<>/\\+=*#'.split('');
+  function size() {
+    var r = cv.parentNode.getBoundingClientRect();
+    W = Math.max(1, Math.round(r.width)); H = Math.max(1, Math.round(r.height));
+    cv.width = W; cv.height = H;
+    cols = Math.ceil(W / FS);
+    drops = [];
+    for (var i = 0; i < cols; i++) drops.push(Math.floor(Math.random() * -H / FS));
+    ctx.fillStyle = '#020c07'; ctx.fillRect(0, 0, W, H);
+  }
+  function step() {
+    ctx.fillStyle = 'rgba(2,12,7,0.14)'; ctx.fillRect(0, 0, W, H);
+    ctx.font = FS + 'px monospace';
+    for (var i = 0; i < cols; i++) {
+      var y = drops[i] * FS;
+      if (y > 0) {
+        ctx.fillStyle = '#d8ffe6'; ctx.fillText(chars[(Math.random() * chars.length) | 0], i * FS, y);
+        ctx.fillStyle = '#19d65c'; ctx.fillText(chars[(Math.random() * chars.length) | 0], i * FS, y - FS);
+      }
+      if (y > H && Math.random() > 0.965) drops[i] = 0; else drops[i]++;
+    }
+  }
+  size();
+  if ('ResizeObserver' in window) {
+    var t; new ResizeObserver(function () { clearTimeout(t); t = setTimeout(function () { size(); if (reduce) { for (var k = 0; k < 70; k++) step(); } }, 150); }).observe(cv.parentNode);
+  }
+  if (reduce) { for (var k = 0; k < 70; k++) step(); return; }
+  var last = 0, raf = 0;
+  function loop(ts) {
+    raf = 0;
+    if (!active()) return;
+    if (ts - last >= 83) { last = ts; step(); }
+    raf = requestAnimationFrame(loop);
+  }
+  cbs.push(function () { if (active() && !raf) raf = requestAnimationFrame(loop); });
+  raf = requestAnimationFrame(loop);
+})();
+</script>
+<style is:global>
+  .mh{position:relative;isolation:isolate;overflow:hidden;background:#0b1118;min-height:max(560px,calc(100svh - 7.5rem))}
+  .mh-bg{position:absolute;inset:0;z-index:0;background:#0b1118 url('/videos/mobile-extreme-poster.jpg') center/cover no-repeat}
+  @media (min-width:769px){
+    .mh{min-height:max(620px,calc(100svh - 103px))}
+    .mh-bg{background-image:url('/videos/desktop-extreme-poster.jpg')}
+  }
+  .mh-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:0;transition:opacity .5s ease}
+  .mh.is-playing .mh-video{opacity:1}
+  .mh-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,10,16,.62) 0%,rgba(6,10,16,.12) 30%,rgba(6,10,16,.16) 55%,rgba(6,10,16,.72) 82%,rgba(6,10,16,.9) 100%)}
+  .mh-inner{position:relative;z-index:1;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;gap:18px;min-height:inherit;max-width:1180px;margin:0 auto;padding:14px 14px 18px}
+  @media (min-width:769px){.mh-inner{padding:22px 28px 30px}}
+  /* two glass category cards */
+  .mh-cards .hct{max-width:960px;margin:0 auto;gap:10px}
+  .mh-cards{width:100%}
+  .mh-cards .hct-tile{background:linear-gradient(180deg,rgba(18,26,38,.74),rgba(7,12,20,.82));border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 6px 18px rgba(0,0,0,.45);-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:16px}
+  .mh-cards .hct-tile:hover,.mh-cards .hct-tile:focus-visible{border-color:rgba(255,255,255,.5);background:linear-gradient(180deg,rgba(24,34,48,.8),rgba(10,16,26,.88))}
+  @media (min-width:769px){
+    .mh-cards .hct-head{padding:0 16px}
+    .mh-cards .hct-tile{padding:14px 0;gap:10px}
+    .mh-cards .hct-name{font-size:1.15rem}
+    .mh-cards .hct-count{font-size:.85rem}
+    .mh-cards .hct-item{width:76px;height:76px}
+  }
+  /* matrix brand panel + buttons */
+  .mh-bottom{width:100%;max-width:960px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+  .mh-matrix{position:relative;overflow:hidden;border-radius:20px;background:#020c07;border:1px solid rgba(60,255,140,.3);box-shadow:0 8px 26px rgba(0,0,0,.5);min-height:150px;display:flex;align-items:center;justify-content:center;padding:26px 16px;text-align:center;isolation:isolate}
+  @media (min-width:769px){.mh-matrix{min-height:190px;padding:34px 24px}}
+  .mh-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:1}
+  .mh-matrix::after{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse at center,rgba(2,12,7,.62) 0%,rgba(2,12,7,.3) 55%,rgba(2,12,7,0) 100%);pointer-events:none}
+  .mh-brand{position:relative;z-index:2;margin:0;color:#fff;font:700 clamp(2.1rem,9.6vw,3rem)/1.06 Georgia,'Times New Roman',serif;letter-spacing:.005em;text-wrap:balance;text-shadow:0 2px 14px rgba(0,0,0,.95),0 0 3px rgba(0,0,0,.9)}
+  @media (min-width:769px){.mh-brand{font-size:clamp(2.8rem,5.4vw,4.4rem)}}
+  .mh-cta{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .mh-btn{display:flex;align-items:center;justify-content:center;min-height:54px;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.55);background:rgba(8,12,18,.88);color:#fff;font:700 1.05rem/1.1 var(--font-sans,system-ui);text-align:center;text-decoration:none}
+  .mh-btn.is-primary{background:#c8202f;border-color:#c8202f;color:#fff}
+  .mh-btn:hover{background:rgba(20,28,40,.95);color:#fff;border-color:#fff}
+  .mh-btn.is-primary:hover{background:#dd2a3a;border-color:#dd2a3a}
+  .mh-btn:focus-visible{outline:2px solid #f4d98a;outline-offset:2px}
+  @media (prefers-reduced-motion: reduce){.mh-video{display:none}}
+</style>
