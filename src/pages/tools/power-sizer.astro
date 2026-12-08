@@ -1,4 +1,6 @@
 ---
+import ShopBreak from '../../components/ShopBreak.astro';
+import RelatedPages from '../../components/RelatedPages.astro';
 import PickRail from '../../components/PickRail.astro';
 import ProductPicks from '../../components/ProductPicks.astro';
 import Base from '../../layouts/Base.astro';
@@ -29,6 +31,7 @@ import appliances from '../../data/appliances.json';
     </form>
     <div id="sizer-results" class="results-panel" style="margin-bottom:20px"></div>
     <div id="appliance-list"></div>
+    <ShopBreak set="power" title="Energy reserves to compare with your total" text="Check the running and starting watts above against each unit’s official specifications." />
     <p class="fine" style="margin-top:20px">For fuel-burning heaters, stoves, and generators, follow the manufacturer's ventilation instructions and use a working CO alarm. See also <a href="/home-heating-backup/">Home Heating Backup</a>.</p>
     <div class="no-print">
       <MailerLiteSignup
@@ -39,7 +42,8 @@ import appliances from '../../data/appliances.json';
     </div>
   </section>
   <LeadCta place="tool:power-sizer" />
-  <ProductPicks set="power" />
+  <RelatedPages ids={['solarSizer', 'runtime', 'backupPower']} />
+  <ProductPicks set="power" offset={6} />
 </Base>
 <script>
   import { initPowerSizer } from '../../scripts/power-sizer';

@@ -1,4 +1,6 @@
 ---
+import ShopBreak from '../../components/ShopBreak.astro';
+import RelatedPages from '../../components/RelatedPages.astro';
 import PickRail from '../../components/PickRail.astro';
 import ProductPicks from '../../components/ProductPicks.astro';
 import Base from '../../layouts/Base.astro';
@@ -40,6 +42,7 @@ import appliances from '../../data/appliances.json';
     </form>
     <div id="sizer-results" class="results-panel" style="margin-bottom:20px"></div>
     <div id="appliance-list"></div>
+    <ShopBreak set="solar" title="Panels and energy reserves to compare" text="Check your panel watts and battery watt-hours above against each unit’s official specifications." />
     <div class="no-print">
       <MailerLiteSignup
         variant="card"
@@ -49,7 +52,8 @@ import appliances from '../../data/appliances.json';
     </div>
   </section>
   <LeadCta place="tool:solar-sizer" />
-  <ProductPicks set="solar" />
+  <RelatedPages ids={['powerSizer', 'offGrid', 'runtime']} />
+  <ProductPicks set="solar" offset={6} />
 </Base>
 <script>
   import { initSolarSizer } from '../../scripts/solar-sizer';

@@ -1,4 +1,6 @@
 ---
+import ShopBreak from '../../components/ShopBreak.astro';
+import RelatedPages from '../../components/RelatedPages.astro';
 import PickRail from '../../components/PickRail.astro';
 import ProductPicks from '../../components/ProductPicks.astro';
 import Base from '../../layouts/Base.astro';
@@ -48,6 +50,7 @@ const relatedLanes = (waterLine?.relatedLanes || [])
         intro="Leave your email for a calm seasonal nudge to rotate stored water and review your household plan. Unsubscribe anytime."
       />
     </div>
+    <ShopBreak set="water" title="Water gear from our partners" text="Bottles and filters for the water line on your list. Stored water still follows the Ready.gov math above." />
     <div class="prose">
       <h2>What Ready.gov states</h2>
       <ul>
@@ -68,7 +71,8 @@ const relatedLanes = (waterLine?.relatedLanes || [])
       )}
     </div>
   </section>
-  <ProductPicks set="water" />
+  <RelatedPages ids={['kitBuilder', 'checklist', 'waterGear']} />
+  <ProductPicks set="water" offset={6} />
 </Base>
 <script>
   import { waterGallons, waterPlanText } from '../../data/kit-guidance';

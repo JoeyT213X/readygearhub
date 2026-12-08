@@ -1,0 +1,13 @@
+---
+/**
+ * Cross-links between tools, apps, checklists and category pages (connections pass, Dec 2026).
+ * Thin wrapper over the site's own "Keep exploring" block (RelatedLinks), fed from src/data/related-pages.ts so the
+ * same wording is used on every page. Internal links only.
+ */
+import RelatedLinks from './RelatedLinks.astro';
+import { RELATED, type RelatedId } from '../data/related-pages';
+interface Props { ids: RelatedId[]; title?: string }
+const { ids, title } = Astro.props;
+const links = ids.map((id) => { const r = RELATED[id]; return { href: r.href, icon: r.icon, title: r.title, text: r.text }; });
+---
+<RelatedLinks links={links} title={title} />

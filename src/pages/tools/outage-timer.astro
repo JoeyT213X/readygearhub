@@ -1,4 +1,6 @@
 ---
+import ShopBreak from '../../components/ShopBreak.astro';
+import RelatedPages from '../../components/RelatedPages.astro';
 import PickRail from '../../components/PickRail.astro';
 import ProductPicks from '../../components/ProductPicks.astro';
 import Base from '../../layouts/Base.astro';
@@ -60,6 +62,7 @@ import MailerLiteSignup from '../../components/MailerLiteSignup.astro';
       <p>This timer follows FoodSafety.gov countdown windows. To log the fridge and freezer temperatures you read on a thermometer, and keep that log offline on this device, use <a href="/apps/cold-hold/">Cold Hold</a>.</p>
       <p class="card-actions"><a class="btn small" href="/apps/cold-hold/">Open Cold Hold</a></p>
     </aside>
+    <ShopBreak set="outage" title="Keep the fridge cold through the next outage" text="An energy reserve sized for a refrigerator can keep it running instead of counting down." />
     <div class="prose" style="margin-top:24px">
       <h2>What FoodSafety.gov says</h2>
       <ul>
@@ -85,7 +88,8 @@ import MailerLiteSignup from '../../components/MailerLiteSignup.astro';
       <p class="fine">Sources: <a href="https://www.foodsafety.gov/food-safety-charts/food-safety-during-power-outage">FoodSafety.gov</a> and <a href="https://www.fda.gov/food/buy-store-serve-safe-food/food-and-water-safety-during-power-outages-and-floods">FDA</a>. General guidance, not a guarantee for your own appliances or food.</p>
     </div>
   </section>
-  <ProductPicks set="outage" />
+  <RelatedPages ids={['coldHold', 'checklist', 'backupPower']} />
+  <ProductPicks set="outage" offset={6} />
 </Base>
 <script>
   import { initOutageTimer } from '../../scripts/outage-timer';

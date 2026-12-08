@@ -10,15 +10,17 @@ import Disclosure from './Disclosure.astro';
 import { picksFor } from '../lib/picks';
 import { shortProductName } from '../data/full-catalog';
 import { PICK_SETS, type PickSetId } from '../data/conversion-picks';
-interface Props { set: PickSetId; limit?: number; disclosure?: boolean }
-const { set, limit = 3, disclosure = true } = Astro.props;
+interface Props { set: PickSetId; limit?: number; offset?: number; title?: string; disclosure?: boolean }
+const { set, limit = 3, offset = 0, title, disclosure = true } = Astro.props;
 const conf = PICK_SETS[set];
-const picks = await picksFor(set, limit);
+// offset lets a mid-page shop break show the next picks in the set instead of repeating the hero rail.
+const all = await picksFor(set, offset + limit);
+const picks = all.length > offset ? all.slice(offset) : all.slice(0, limit);
 ---
 {picks.length > 0 && (
   <div class="pick-rail" data-pick-set={set}>
     <div class="pick-rail-head">
-      <p class="pick-rail-title">{conf.railTitle}</p>
+      <p class="pick-rail-title">{title ?? conf.railTitle}</p>
       <a class="pick-rail-shop" href={conf.shop.href}>{conf.shop.label} <span aria-hidden="true">→</span></a>
     </div>
     <ul class="pick-rail-list">

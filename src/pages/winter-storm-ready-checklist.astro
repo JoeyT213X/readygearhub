@@ -1,4 +1,6 @@
 ---
+import ShopBreak from '../components/ShopBreak.astro';
+import RelatedPages from '../components/RelatedPages.astro';
 import PickRail from '../components/PickRail.astro';
 import ProductPicks from '../components/ProductPicks.astro';
 import Base from '../layouts/Base.astro';
@@ -27,6 +29,9 @@ import WinterDealsCallout from '../components/WinterDealsCallout.astro';
       <p><a class="btn" href="/downloads/winter-storm-ready-checklist.pdf" download>Download the free checklist (PDF)</a></p>
     </section>
   )}
+  <section class="wrap section tight">
+    <ShopBreak set="checklist" title="Gear for the kit page of the checklist" text="Light, power and water pieces that match the kit checklist inside." />
+  </section>
   <section class="wrap section prose">
     <h2>What's inside</h2>
     <ul>
@@ -41,5 +46,6 @@ import WinterDealsCallout from '../components/WinterDealsCallout.astro';
     <div data-no-ppc><WinterDealsCallout compact /></div>
     <p>For kit ideas, start with the <a href="/kits/">storm kits</a> or the <a href="/tools/kit-builder/">kit builder</a>.</p>
   </section>
-  <ProductPicks set="checklist" />
+  <RelatedPages ids={['kitBuilder', 'outageTimer', 'kits']} />
+  <ProductPicks set="checklist" offset={6} />
 </Base>

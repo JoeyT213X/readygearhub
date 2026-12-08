@@ -1,4 +1,5 @@
 ---
+import ShopBreak from '../../components/ShopBreak.astro';
 import PickRail from '../../components/PickRail.astro';
 import ProductPicks from '../../components/ProductPicks.astro';
 import RelatedLinks from '../../components/RelatedLinks.astro';
@@ -39,6 +40,7 @@ import { DEFAULT_STATE } from '../../lib/app-config';
     <p class="fine">Your last state and county are remembered in this browser only. Alerts refresh every 5 minutes while this page stays open. Location is requested only if you click the button, and is sent only to the National Weather Service.</p>
     <div id="alert-status" class="status-banner loading">Loading official alerts from the National Weather Service…</div>
     <div id="alert-results" class="alert-list" aria-live="polite"></div>
+    <ShopBreak set="lights" title="Lights and power for when an alert turns into an outage" text="Headlamps, lanterns and power banks from our partners." />
     <p class="fine" style="margin-top:22px">Gear links next to an alert go to existing ReadyGearHub lanes only. They are not official safety advice. For current conditions always use <a href="https://www.weather.gov/">weather.gov</a>.</p>
   </section>
   <RelatedLinks links={[
@@ -49,7 +51,7 @@ import { DEFAULT_STATE } from '../../lib/app-config';
     { href: "/updates/", icon: "✉️", title: "Community safety updates", text: "An occasional, quiet email list." },
     { href: "/tools/", icon: "🛠️", title: "Free tools", text: "Calculators for outages, power, solar, and water." }
   ]} />
-  <ProductPicks set="lights" />
+  <ProductPicks set="lights" offset={6} />
 </Base>
 <script>
   import { initAlertsPage } from '../../scripts/alerts-page';

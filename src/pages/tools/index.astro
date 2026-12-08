@@ -1,4 +1,5 @@
 ---
+import ShopBreak from '../../components/ShopBreak.astro';
 import Base from '../../layouts/Base.astro';
 import '../../styles/interactive.css';
 import { CALCULATORS, OFFLINE_APPS } from '../../lib/app-config';
@@ -51,11 +52,14 @@ const guides = (await getGuides()).filter((g) => guideIds.includes(g.id));
       ))}
     </div>
   </section>
+  <section class="wrap section tight">
+    <ShopBreak set="tools" title="Gear that pairs with these tools" text="Energy reserves, lights and water gear to compare once you have your numbers." />
+  </section>
   <section class="band">
     <div class="wrap section">
       <SectionHead kicker="Pair with a guide" title="Guides that use these tools" href="/guides/" linkLabel="All guides" />
       <div class="grid">{guides.map((g) => <GuideCard guide={g} />)}</div>
     </div>
   </section>
-  <ProductPicks set="tools" />
+  <ProductPicks set="tools" offset={6} />
 </Base>

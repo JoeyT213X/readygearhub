@@ -1,4 +1,6 @@
 ---
+import ShopBreak from '../../components/ShopBreak.astro';
+import RelatedPages from '../../components/RelatedPages.astro';
 import PickRail from '../../components/PickRail.astro';
 import ProductPicks from '../../components/ProductPicks.astro';
 import Base from '../../layouts/Base.astro';
@@ -61,8 +63,10 @@ const catalog = {
       </div>
     </form>
     <div id="kit-output" class="prose" style="max-width:none;margin-top:22px"></div>
+    <ShopBreak set="kit" title="Fill the gaps on your list" text="Short on a light, a power bank or a water bottle? These partner picks cover those lines on most lists." />
   </section>
-  <ProductPicks set="kit" />
+  <RelatedPages ids={['checklist', 'water', 'outageKits']} />
+  <ProductPicks set="kit" offset={6} />
 </Base>
 <script define:vars={{ catalog }}>
   window.__rghKitCatalog = catalog;

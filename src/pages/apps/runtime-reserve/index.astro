@@ -1,4 +1,5 @@
 ---
+import ShopBreak from '../../../components/ShopBreak.astro';
 import PickRail from '../../../components/PickRail.astro';
 import ProductPicks from '../../../components/ProductPicks.astro';
 import RelatedLinks from '../../../components/RelatedLinks.astro';
@@ -127,6 +128,7 @@ import SupporterNote from '../../../components/SupporterNote.astro';
         <SupporterNote app="/apps/runtime-reserve/" />
       </article>
     </section>
+    <ShopBreak set="power" title="Battery backup to compare" text="Energy reserves that run on stored charge instead of fuel. Check each unit’s official specifications against your loads." />
   </section>
   <RelatedLinks links={[
     { href: "/guides/generator-vs-energy-reserve/", icon: "⚡", title: "Generator vs. energy reserve", text: "Which backup power fits your home." },
@@ -134,7 +136,7 @@ import SupporterNote from '../../../components/SupporterNote.astro';
     { href: "/tools/power-sizer/", icon: "🔌", title: "Energy-reserve sizer", text: "Estimate watts and battery hours." },
     { href: "/apps/", icon: "📱", title: "Offline apps", text: "Small tools that keep working without a network." }
   ]} />
-  <ProductPicks set="power" />
+  <ProductPicks set="power" offset={6} />
 </Base>
 <script>
   import { initRuntimeReserve } from '../../../scripts/runtime-reserve';

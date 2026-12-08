@@ -1,4 +1,6 @@
 ---
+import ShopBreak from '../../../components/ShopBreak.astro';
+import RelatedPages from '../../../components/RelatedPages.astro';
 import PickRail from '../../../components/PickRail.astro';
 import ProductPicks from '../../../components/ProductPicks.astro';
 import Base from '../../../layouts/Base.astro';
@@ -112,6 +114,7 @@ import SupporterNote from '../../../components/SupporterNote.astro';
         <SupporterNote app="/apps/cold-hold/" />
       </article>
     </section>
+    <ShopBreak set="outage" title="Keep the fridge cold through the next outage" text="An energy reserve sized for a refrigerator can keep it running while you log temperatures." />
     <div class="prose no-print" style="margin-top:32px">
       <h2>Fridge and freezer questions</h2>
       <div class="faq-list">
@@ -124,7 +127,8 @@ import SupporterNote from '../../../components/SupporterNote.astro';
       <p class="fine">Sources: <a href="https://www.foodsafety.gov/food-safety-charts/food-safety-during-power-outage">FoodSafety.gov</a> and <a href="https://www.fda.gov/food/buy-store-serve-safe-food/food-and-water-safety-during-power-outages-and-floods">FDA</a>. General guidance, not a guarantee for your own appliances or food.</p>
     </div>
   </section>
-  <ProductPicks set="outage" />
+  <RelatedPages ids={['outageTimer', 'powerSizer', 'backupPower']} />
+  <ProductPicks set="outage" offset={6} />
 </Base>
 <script>
   import { initColdHold } from '../../../scripts/cold-hold';

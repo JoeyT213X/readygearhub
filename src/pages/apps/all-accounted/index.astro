@@ -1,4 +1,6 @@
 ---
+import ShopBreak from '../../../components/ShopBreak.astro';
+import RelatedPages from '../../../components/RelatedPages.astro';
 import PickRail from '../../../components/PickRail.astro';
 import ProductPicks from '../../../components/ProductPicks.astro';
 import Base from '../../../layouts/Base.astro';
@@ -106,13 +108,15 @@ import SupporterNote from '../../../components/SupporterNote.astro';
         <SupporterNote app="/apps/all-accounted/" server />
       </article>
     </section>
+    <ShopBreak set="lights" title="Lights and power for check-in night" text="Headlamps, lanterns and power banks so everyone on the board can see and stay charged." />
     <aside class="card no-print" style="margin-top:24px">
       <h2>A paper backup: the emergency contacts sheet</h2>
       <p>For a printable sheet of household contacts and shut-offs to keep alongside this offline check-in board, download the free <a href="/downloads/emergency-contacts-shutoffs-sheet.pdf" download>Emergency Contacts &amp; Shut-Offs Quick Sheet</a>.</p>
       <p class="card-actions"><a class="btn small ghost" href="/downloads/emergency-contacts-shutoffs-sheet.pdf" download>Download the free contacts sheet</a></p>
     </aside>
   </section>
-  <ProductPicks set="lights" />
+  <RelatedPages ids={['checklist', 'stormTracker', 'outageKits']} />
+  <ProductPicks set="lights" offset={6} />
 </Base>
 <script>
   import { initAllAccounted } from '../../../scripts/all-accounted';

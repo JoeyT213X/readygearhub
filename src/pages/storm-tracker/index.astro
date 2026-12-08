@@ -1,4 +1,6 @@
 ---
+import ShopBreak from '../../components/ShopBreak.astro';
+import RelatedPages from '../../components/RelatedPages.astro';
 import PickRail from '../../components/PickRail.astro';
 import ProductPicks from '../../components/ProductPicks.astro';
 import Base from '../../layouts/Base.astro';
@@ -91,12 +93,14 @@ import SupporterNote from '../../components/SupporterNote.astro';
       <p>A short offline checklist from <a href="https://www.ready.gov/kit">Ready.gov, Build A Kit</a>. For a custom printable list, use the <a href="/tools/kit-builder/">kit builder</a> when you have a connection.</p>
       <ul class="checklist" id="checklist"></ul>
     </section>
+    <ShopBreak set="lights" title="Lights and power for when an alert turns into an outage" text="Headlamps, lanterns and power banks from our partners." />
     <article class="card no-print" id="pro-note" style="margin-top:24px">
       <h2>Support ReadyGearHub</h2>
       <SupporterNote app="/storm-tracker/" server>Official National Weather Service alerts and 911 always come first.</SupporterNote>
     </article>
   </section>
-  <ProductPicks set="lights" />
+  <RelatedPages ids={['alerts', 'outageTimer', 'outageKits']} />
+  <ProductPicks set="lights" offset={6} />
 </Base>
 <script>
   import { initStormTracker } from '../../scripts/storm-tracker';

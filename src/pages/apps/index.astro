@@ -1,4 +1,6 @@
 ---
+import ShopBreak from '../../components/ShopBreak.astro';
+import RelatedPages from '../../components/RelatedPages.astro';
 import PickRail from '../../components/PickRail.astro';
 import ProductPicks from '../../components/ProductPicks.astro';
 import Base from '../../layouts/Base.astro';
@@ -33,6 +35,7 @@ import { OFFLINE_APPS, PRICES, SUPPORTER_COPY } from '../../lib/app-config';
       <p class="fine">Free sample · full app $5 one-time</p>
       <p class="card-actions"><span class="btn small">Try the sample</span></p>
     </a>
+    <ShopBreak set="tools" title="Gear that pairs with these apps" text="Lights, power banks and energy reserves for the outage the apps help you plan for." />
     <div class="prose" style="margin-top:32px">
       <h2>A simple way to support ReadyGearHub</h2>
       <p>Every app is free, fast, and works offline on your device with no account. An optional {PRICES.supporter} supporter unlock {SUPPORTER_COPY.live ? 'is available' : 'is coming soon'}. {SUPPORTER_COPY.live && !SUPPORTER_COPY.extrasOn ? 'It is a simple way to support ReadyGearHub and keep these tools free. Lightweight extras that stay on this device, such as additional units, pets, kits, or saved counties, plus CSV or print exports, are planned but not switched on yet.' : 'It is a simple way to support ReadyGearHub and turn on a few lightweight extras that stay on this device, such as additional units, pets, kits, or saved counties, plus CSV or print exports where they apply.'} {SUPPORTER_COPY.live ? '' : 'No payments are taken yet, and no unlock features are turned on now.'} Live multi-device sync or push alerts are not included — those would need a server.</p>
@@ -47,5 +50,6 @@ import { OFFLINE_APPS, PRICES, SUPPORTER_COPY } from '../../lib/app-config';
       <p>Related: <a href="/alerts/">Live weather alerts</a>, <a href="/tools/">the calculators</a>, and <a href="/widgets/">embeddable widgets</a>.</p>
     </div>
   </section>
-  <ProductPicks set="tools" />
+  <RelatedPages ids={['tools', 'checklist', 'outageKits']} />
+  <ProductPicks set="tools" offset={6} />
 </Base>

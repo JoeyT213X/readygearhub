@@ -1,0 +1,36 @@
+---
+/**
+ * Mid-page shop break (connections pass, Dec 2026). No new background: it reuses the site's own gear cards
+ * (ItemCard, the same card as the category pages) for the next partner picks in the page's set, then a button row
+ * to the matching category page. Partner buttons keep data-program + rel="sponsored" (affiliate_click).
+ * Picks are filtered by src/lib/picks.ts: tracked link, approved/live program that allows paid search, official photo.
+ */
+import ItemCard from './ItemCard.astro';
+import { picksFor } from '../lib/picks';
+import { PICK_SETS, SHOP_PATHS, type PickSetId } from '../data/conversion-picks';
+interface Props { set: PickSetId; offset?: number; limit?: number; title?: string; text?: string }
+const { set, offset = 3, limit = 3, title, text } = Astro.props;
+const conf = PICK_SETS[set];
+const all = await picksFor(set, offset + limit);
+const picks = all.length > offset ? all.slice(offset) : all.slice(0, limit);
+const extra = SHOP_PATHS.filter((l) => l.href !== conf.shop.href).slice(0, 3);
+---
+{picks.length > 0 && (
+  <aside class="shop-break no-print" aria-label={title ?? conf.title} data-pick-set={set}>
+    <p class="shop-break-head"><span class="kicker">Partnered with</span> <strong>{title ?? conf.title}</strong></p>
+    {text && <p class="shop-break-text">{text}</p>}
+    <div class="grid product-picks-grid">{picks.map((p) => <ItemCard item={p.item} showGuide={false} />)}</div>
+    <div class="shop-break-row">
+      <a class="btn" href={conf.shop.href}>{conf.shop.label} <span aria-hidden="true">→</span></a>
+      {extra.map((l) => <a class="btn small ghost" href={l.href}>{l.label}</a>)}
+    </div>
+  </aside>
+)}
+<style is:global>
+  .shop-break{margin:28px 0}
+  .shop-break-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 6px;font-size:1.1rem}
+  .shop-break-head .kicker{margin:0}
+  .shop-break-text{margin:0 0 14px;color:var(--muted)}
+  .shop-break-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px}
+  @media print{.shop-break{display:none}}
+</style>

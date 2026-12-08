@@ -3,22 +3,27 @@
  * Product-pick block (conversion upgrade, Dec 2026). Reuses the site's own gear card (ItemCard) so picks look exactly
  * like the category pages, then ends with the ShopTheGear button path.
  * Picks come from src/data/conversion-picks.ts and are filtered by src/lib/picks.ts: tracked partner link,
+ * Design pass: sits on the site's stone band (CSS only) like the home guides band, and ends with the deals strip.
  * paid-search-safe program, official product photo. Buttons carry data-program + rel="sponsored" (affiliate_click).
  */
 import ItemCard from './ItemCard.astro';
 import SectionHead from './SectionHead.astro';
 import ShopTheGear from './ShopTheGear.astro';
+import DealStrip from './DealStrip.astro';
 import { picksFor } from '../lib/picks';
 import { PICK_SETS, type PickSetId } from '../data/conversion-picks';
-interface Props { set: PickSetId; limit?: number; id?: string }
-const { set, limit = 6, id = 'picks' } = Astro.props;
+interface Props { set: PickSetId; limit?: number; offset?: number; id?: string; tone?: 'stone' | 'plain'; deals?: boolean }
+// offset: on pages with a mid-page ShopBreak (picks 1-6 already shown), the closing grid shows only the remaining picks,
+// and falls back to the button paths alone when none are left, so no product repeats a third time.
+const { set, limit = 6, offset = 0, id = 'picks', tone = 'plain', deals = true } = Astro.props;
 const conf = PICK_SETS[set];
-const picks = await picksFor(set, limit);
+const picks = (await picksFor(set, offset + limit)).slice(offset);
 ---
-{picks.length > 0 && (
-  <section class="wrap section product-picks no-print" data-pick-set={set}>
-    <SectionHead id={id} kicker="Partnered with" title={conf.title} intro={conf.intro} href={conf.shop.href} linkLabel={conf.shop.label} />
-    <div class="grid product-picks-grid">{picks.map((p) => <ItemCard item={p.item} showGuide={false} />)}</div>
+{(picks.length > 0 || offset > 0) && (
+  <section class:list={['wrap', 'section', 'product-picks', 'no-print', { 'band-stone': tone === 'stone', tight: picks.length === 0 }]} data-pick-set={set}>
+    {picks.length > 0 && <SectionHead id={id} kicker="Partnered with" title={conf.title} intro={conf.intro} href={conf.shop.href} linkLabel={conf.shop.label} />}
+    {picks.length > 0 && <div class="grid product-picks-grid">{picks.map((p) => <ItemCard item={p.item} showGuide={false} />)}</div>}
     <ShopTheGear primary={conf.shop} />
+    {deals && <DealStrip />}
   </section>
 )}

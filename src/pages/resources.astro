@@ -1,4 +1,5 @@
 ---
+import ShopBreak from '../components/ShopBreak.astro';
 import PickRail from '../components/PickRail.astro';
 import ProductPicks from '../components/ProductPicks.astro';
 import Base from '../layouts/Base.astro';
@@ -30,6 +31,9 @@ import RelatedLinks from '../components/RelatedLinks.astro';
     <p>For a live view of official NWS alerts, use our <a href="/alerts/">alerts</a> and <a href="/storm-tracker/">storm tracker</a> pages. For occasional notes when there is a weather advisory, an official recall, or a community outage we can tie to a public source, you can join the <a href="/updates/">local and community safety updates</a> list. For county emergency-management and utility pages, start with <a href="/local/">local resources</a>.</p>
     <p class="fine">Government and official-source links on this page do not pay us a commission. Product links elsewhere on ReadyGearHub may; see our <a href="/affiliate-disclosure/">affiliate disclosure</a>.</p>
   </section>
+  <section class="wrap section tight">
+    <ShopBreak set="tools" title="Gear for the plan you are building" text="Lights, power and water pieces from our partners." />
+  </section>
   <RelatedLinks links={[
     { href: "/alerts/", icon: "⚠️", title: "Live weather alerts", text: "Official NWS watches and warnings by state or county." },
     { href: "/updates/", icon: "✉️", title: "Community safety updates", text: "An occasional, quiet email list." },
@@ -37,5 +41,5 @@ import RelatedLinks from '../components/RelatedLinks.astro';
     { href: "/accessibility/", icon: "♿", title: "Accessibility", text: "What we checked and fixed toward WCAG 2.1 AA." },
     { href: "/about/", icon: "ℹ️", title: "About ReadyGearHub", text: "Who operates this site and how we choose listings." },
   ]} />
-  <ProductPicks set="tools" />
+  <ProductPicks set="tools" offset={6} />
 </Base>

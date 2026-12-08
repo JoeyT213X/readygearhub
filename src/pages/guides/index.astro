@@ -1,4 +1,6 @@
 ---
+import ShopBreak from '../../components/ShopBreak.astro';
+import RelatedPages from '../../components/RelatedPages.astro';
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import PickRail from '../../components/PickRail.astro';
@@ -24,6 +26,9 @@ const latest = guides.slice(0, 3);
     <SectionHead kicker="Newest" title="Latest guides" />
     <div class="grid">{latest.map((g, i) => <GuideCard guide={g} laneName={g.data.lane ? laneBySlug(g.data.lane)?.name : undefined} />)}</div>
   </section>
+  <section class="wrap section tight">
+    <ShopBreak set="tools" title="Gear the guides talk about" text="Energy reserves, lights and water gear from our partners." />
+  </section>
   {groups.map((x, i) => (
     <section class:list={[{ band: i % 2 === 0 }]} id={x.lane.slug}>
       <div class="wrap section">
@@ -35,5 +40,6 @@ const latest = guides.slice(0, 3);
   {unlaned.length > 0 && (
     <section class="wrap section"><SectionHead title="More guides" /><div class="grid">{unlaned.map((g) => <GuideCard guide={g} />)}</div></section>
   )}
-  <ProductPicks set="tools" />
+  <RelatedPages ids={['tools', 'checklist', 'backupPower']} />
+  <ProductPicks set="tools" offset={6} />
 </Base>

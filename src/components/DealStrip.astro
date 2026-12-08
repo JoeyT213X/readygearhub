@@ -1,0 +1,29 @@
+---
+/**
+ * Deals and picks button strip (design-consistency pass). Buttons only. Holiday buttons appear only inside the
+ * site's holiday window (isHolidaySeason), so nothing points at a page that has switched off.
+ */
+import { isHolidaySeason } from '../data/holiday';
+interface Props { title?: string }
+const { title = 'Deals and picks across the site' } = Astro.props;
+const holiday = isHolidaySeason();
+const links = [
+  ...(holiday ? [{ label: 'Xmas Deals', href: '/xmas-deals/', cls: 'xmas-btn xmas-btn-deals' }, { label: 'Xmas Treats', href: '/xmas-treats/', cls: 'xmas-btn xmas-btn-treats' }] : []),
+  { label: 'Winter deals', href: '/winter-deals/', cls: 'btn small ghost' },
+  { label: "Prepper's Picks", href: '/prepper-picks/', cls: 'btn small ghost' },
+  { label: 'Gear by category', href: '/gear/', cls: 'btn small ghost' },
+  { label: 'Full directory', href: '/directory/', cls: 'btn small ghost' },
+];
+---
+<nav class="deal-strip no-print" aria-label={title}>
+  <p class="deal-strip-title"><span class="kicker">Shop</span> {title}</p>
+  <div class="deal-strip-row">{links.map((l) => <a class={l.cls} href={l.href}>{l.label}</a>)}</div>
+</nav>
+<style is:global>
+  .deal-strip{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;margin:22px 0;padding:14px 18px;border-radius:var(--radius);background:var(--card);border:1px solid var(--line);border-top:4px solid var(--accent);box-shadow:var(--shadow)}
+  .deal-strip-title{margin:0;font-weight:800;color:var(--c-ink);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .deal-strip-title .kicker{margin:0}
+  .deal-strip-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .deal-strip .btn.ghost{color:var(--c-ink);border-color:var(--line-2)}
+  .deal-strip .xmas-btn{min-height:38px}
+</style>
