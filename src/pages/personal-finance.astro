@@ -24,11 +24,9 @@ const cards = [
   },
 ];
 
-// ---- Internet & connectivity: paste the Starlink referral link between the quotes below (one-line change). ----
-// While it is empty, the whole "Internet & connectivity" section stays hidden. Starlink's Referral Program Terms
-// (DOC-1882-84808-83, 6.4(b)) bar using the Starlink name without SpaceX's prior written consent; confirm before enabling.
-// Never use this page or the link in ads or on any Google Ads landing page.
-const STARLINK_REFERRAL_URL = '';
+// ---- Internet & connectivity: the Starlink referral link (one-line change). Owner chose to include it Dec 9, 2026. ----
+// Leave empty to hide the section. Never use this page or the link in ads or on any Google Ads landing page.
+const STARLINK_REFERRAL_URL = 'https://starlink.com/?referral=RC-DF-10977420-44510-90&app_source=share';
 ---
 <Base
   title="Personal Finance & Cards | ReadyGearHub"
@@ -51,10 +49,11 @@ const STARLINK_REFERRAL_URL = '';
     {STARLINK_REFERRAL_URL && (
       <div class="internet-slot" style="margin-top:26px">
         <h2 style="font-size:1.15rem">Internet &amp; connectivity</h2>
-        <p><a class="btn ghost small" href={STARLINK_REFERRAL_URL} rel="sponsored noopener" target="_blank">See the internet option</a></p>
+        <p>Starlink offers home and on-the-go internet. Starlink's referral offer may give new customers a credit when they sign up through a referral link; terms apply.</p>
+        <p><a class="btn ghost small" href={STARLINK_REFERRAL_URL} rel="sponsored noopener" target="_blank">See Starlink</a></p>
       </div>
     )}
-    <p class="fine" style="margin-top:22px">Disclosure: some links on this page are referral links, and ReadyGearHub may earn a referral reward, at no extra cost to you. Card terms, rates and offers are set by Capital One and can change. This is not financial advice.</p>
+    <p class="fine" style="margin-top:22px">Disclosure: some links on this page are referral links, and ReadyGearHub may earn a referral reward, at no extra cost to you. Card terms, rates and offers are set by Capital One; Starlink terms are set by Starlink. Both can change. This is not financial advice.</p>
   </section>
   <RelatedLinks links={[
     { href: "/resources/", icon: "🔗", title: "Resources and partners", text: "Official preparedness and weather sources." },
