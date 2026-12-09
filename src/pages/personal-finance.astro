@@ -1,0 +1,64 @@
+---
+import RelatedLinks from '../components/RelatedLinks.astro';
+import Base from '../layouts/Base.astro';
+
+// Personal referral links (Joseph's own Capital One referrals). Plain outbound links, no tracked-network program.
+const cards = [
+  {
+    name: 'Union Plus Credit Card from Capital One',
+    text: "Made for union members, retired members and their families. Capital One's Union Plus page lists no foreign transaction fee, a choice of payment due date, automatic credit line reviews, and exclusive discounts and rebates. Membership in a participating union (or a family member's) is required, and credit approval is required.",
+    href: 'https://theunioncard.com/referral/?referralCode=V9U6TQDP&programCode=8001&pId=749015&oC=COFR58RSsw',
+    cta: 'See the Union Plus card',
+  },
+  {
+    name: 'Capital One VentureOne',
+    text: "A miles rewards card that Capital One lists with no annual fee and no foreign transaction fees. Per Capital One, it earns unlimited 1.25 miles per dollar on every purchase, and rewards don't expire for the life of the account. Check the card page for current rates, fees and offers before applying.",
+    href: 'https://i.capitalone.com/JFvDfJrnc',
+    cta: 'See the VentureOne card',
+  },
+  {
+    name: 'Capital One pre-approval check',
+    text: "Capital One's pre-approval tool shows which of their cards you may qualify for with no impact to your credit score.",
+    href: 'https://i.capitalone.com/JjGnk44Nx',
+    cta: 'Check card options',
+  },
+];
+
+// ---- Internet & connectivity: paste the Starlink referral link between the quotes below (one-line change). ----
+// While it is empty, the whole "Internet & connectivity" section stays hidden. Starlink's Referral Program Terms
+// (DOC-1882-84808-83, 6.4(b)) bar using the Starlink name without SpaceX's prior written consent; confirm before enabling.
+// Never use this page or the link in ads or on any Google Ads landing page.
+const STARLINK_REFERRAL_URL = '';
+---
+<Base
+  title="Personal Finance & Cards | ReadyGearHub"
+  description="A quiet list of card options and referral offers, with a short disclosure."
+>
+  <section class="page-hero"><div class="wrap">
+    <h1>Personal Finance &amp; Cards</h1>
+    <p class="lede">A few card options and tools that may be useful for household budgets and everyday spending.</p>
+  </div></section>
+  <section class="wrap section">
+    <div class="grid">
+      {cards.map((c) => (
+        <div class="card">
+          <h2 style="margin-top:0;font-size:1.15rem">{c.name}</h2>
+          <p>{c.text}</p>
+          <p style="margin-bottom:0"><a class="btn small" href={c.href} rel="sponsored noopener" target="_blank">{c.cta}</a></p>
+        </div>
+      ))}
+    </div>
+    {STARLINK_REFERRAL_URL && (
+      <div class="internet-slot" style="margin-top:26px">
+        <h2 style="font-size:1.15rem">Internet &amp; connectivity</h2>
+        <p><a class="btn ghost small" href={STARLINK_REFERRAL_URL} rel="sponsored noopener" target="_blank">See the internet option</a></p>
+      </div>
+    )}
+    <p class="fine" style="margin-top:22px">Disclosure: some links on this page are referral links, and ReadyGearHub may earn a referral reward, at no extra cost to you. Card terms, rates and offers are set by Capital One and can change. This is not financial advice.</p>
+  </section>
+  <RelatedLinks links={[
+    { href: "/resources/", icon: "🔗", title: "Resources and partners", text: "Official preparedness and weather sources." },
+    { href: "/affiliate-disclosure/", icon: "📄", title: "Affiliate disclosure", text: "How ReadyGearHub earns money, in plain words." },
+    { href: "/about/", icon: "ℹ️", title: "About ReadyGearHub", text: "Who operates this site and how we choose listings." },
+  ]} />
+</Base>
