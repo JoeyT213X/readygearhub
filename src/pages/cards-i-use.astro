@@ -1,0 +1,62 @@
+---
+import RelatedLinks from '../components/RelatedLinks.astro';
+import Base from '../layouts/Base.astro';
+
+// Joseph's personal Capital One referral links. These are plain outbound links (no tracked-network program),
+// so they carry no data-program attribute. Capital One's public pages describe referral links as something a
+// cardholder shares; the full Refer a Friend terms sit behind sign-in, so keep this page small and personal.
+const cards = [
+  {
+    name: 'Union Plus Credit Card from Capital One',
+    text: "A card made for union members, retired members and their families. Capital One's page lists no foreign transaction fee, a choice of payment due date, and automatic credit line reviews. Membership in a participating union (or a family member's) is required, and credit approval is required.",
+    href: 'https://theunioncard.com/referral/?referralCode=V9U6TQDP&programCode=8001&pId=749015&oC=COFR58RSsw',
+    cta: 'See the Union Plus card',
+  },
+  {
+    name: 'Capital One VentureOne',
+    text: "A miles rewards card that Capital One lists with no annual fee. A simple fit if you want rewards without much upkeep. Check the card page for the current rates, fees and offer before you apply.",
+    href: 'https://i.capitalone.com/JFvDfJrnc',
+    cta: 'See the VentureOne card',
+  },
+  {
+    name: 'Check what you would be approved for',
+    text: "Capital One's pre-approval tool shows which of their cards you may qualify for without affecting your credit score. If you are not sure which card fits, this is a calm place to start.",
+    href: 'https://i.capitalone.com/JjGnk44Nx',
+    cta: 'Check my options',
+  },
+];
+---
+<Base
+  title="Cards I use | ReadyGearHub"
+  description="The Capital One cards I use, with personal referral links. A short, plain page with a clear disclosure."
+>
+  <section class="page-hero"><div class="wrap">
+    <h1>Cards I use</h1>
+    <p class="lede">I am a Capital One cardholder, and I like how easy their app makes it to keep an eye on things. If you are curious, these are the cards and tools I would point a friend to.</p>
+  </div></section>
+  <section class="wrap section">
+    <p class="fine" id="referral-disclosure"><strong>Disclosure:</strong> these are my personal Capital One referral links. If you apply through one and are approved, I may receive a reward, at no cost to you. This is not financial advice, and card terms, rates and offers are set by Capital One and can change. Please read them on Capital One's site before you apply.</p>
+    <div class="grid" style="margin-top:18px">
+      {cards.map((c) => (
+        <div class="card">
+          <h2 style="margin-top:0;font-size:1.15rem">{c.name}</h2>
+          <p>{c.text}</p>
+          <p style="margin-bottom:0"><a class="btn small" href={c.href} rel="sponsored noopener" target="_blank">{c.cta}</a></p>
+        </div>
+      ))}
+      {/* SLOT: internet-service referral (Starlink). Intentionally hidden until Joseph's link arrives and the
+          program terms are cleared. Starlink's Referral Program Terms (DOC-1882-84808-83, 6.4(b)) bar using the
+          Starlink name "in any manner" without SpaceX's prior written consent, so confirm consent first.
+          When ready, add one more card object above with rel="sponsored noopener" target="_blank", and do not
+          run paid ads to it (6.4(j)).
+        <div class="card"> ...Starlink card goes here... </div>
+      */}
+    </div>
+    <p class="fine" style="margin-top:18px">Product links elsewhere on ReadyGearHub may also earn a commission; see our <a href="/affiliate-disclosure/">affiliate disclosure</a>.</p>
+  </section>
+  <RelatedLinks links={[
+    { href: "/resources/", icon: "🔗", title: "Resources and partners", text: "Official preparedness and weather sources." },
+    { href: "/affiliate-disclosure/", icon: "📄", title: "Affiliate disclosure", text: "How ReadyGearHub earns money, in plain words." },
+    { href: "/about/", icon: "ℹ️", title: "About ReadyGearHub", text: "Who operates this site and how we choose listings." },
+  ]} />
+</Base>
