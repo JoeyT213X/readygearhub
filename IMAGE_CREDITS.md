@@ -1006,3 +1006,10 @@ Self-hosted in `public/directory/photos/{key}-{width}.webp` from official Traxxa
 | `traxxas-slash-4x4-brushless` | Slash 4X4 Brushless (68454-4) | https://traxxasdirect.com/media/catalog/product/6/8/68454-4-Slash-4x4-VX3-3qtr-Front-BLK_60923003.jpg | Official catalog photo (black). Source 1,500×1,050. Largest self-hosted size 960 px. Copyright Traxxas LLC in the file metadata. |
 | `traxxas-stampede-2wd-brushless` | Stampede 2WD Brushless (136454-4) | Official Traxxas catalog packshot `136454-4-Stampede-2WD-VX3-3Qtr-Front-RED_64783244.jpg` (same 3/4-front official photo as the Traxxas product page). The Traxxas Direct catalog path only returned a 600×420 copy; the full 1,500×1,050 official packshot with that catalog filename was used. | Official catalog photo (red). Source 1,500×1,050. Largest self-hosted size 960 px. |
 
+
+## Dec 10, 2026: New Year reset and food calculator pass
+
+| Key / file | Subject | Source | Notes |
+| --- | --- | --- | --- |
+| `-brookwood-med-kn95-masks` | Brookwood Medical KN95 face masks (first product image of the "KN95 Face Masks, CE Certified, 5PLY" listing) | brookwoodmed.com product image on the Shopify CDN (cdn.shopify.com/s/files/1/0399/5267/9071/files/kn95-face-masks-ce-certified-5ply-protective-mask-k95-brookwood-medical-black-10-masks.webp), from the public products feed of the advertiser we are partnered with on Awin (124250). Not the tracking link. | Source 2,048x1,536; self-hosted at 480, 960 and 1,600 px. |
+| `/images/products/winter-road-trip-planner-480.webp and -960.webp` | Cover of our own Winter Road Trip & Vehicle Emergency Planner | Made by ReadyGearHub (digital-products/readygearhub/winter-road-trip-vehicle-emergency-planner) | Own product cover, resized from the 1,200 px original. |

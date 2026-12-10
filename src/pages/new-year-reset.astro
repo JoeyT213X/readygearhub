@@ -13,6 +13,12 @@ import CatalogPicks from '../components/CatalogPicks.astro';
 import Disclosure from '../components/Disclosure.astro';
 import Photo from '../components/Photo.astro';
 import MailerLiteSignup from '../components/MailerLiteSignup.astro';
+import LandingProductTile from '../components/LandingProductTile.astro';
+import LandingNextSteps from '../components/LandingNextSteps.astro';
+import CategoryShort from '../components/CategoryShort.astro';
+import { productPhotoFor } from '../data/product-photos';
+import { buildFullCatalog } from '../data/full-catalog';
+import { getItems } from '../lib/data';
 import { kits } from '../lib/kits';
 
 const kitPhotos: Record<string, string> = {
@@ -31,12 +37,24 @@ const steps = [
 ];
 const power = ['oupes-mega-1', 'anker-solix-c1000x-gen2', 'bluetti-ac180'];
 const water = ['epic-pure-xp-pitcher', 'ispring-rcc7', 'epic-og-ultimate-travel-bottle'];
-const food = ['my-patriot-supply-2-week-food', 'ready-hour', 'my-patriot-supply-4-week-food'];
+// Real product photos only (no concept images): Mountain House, ReadyWise and Augason Farms buckets.
+const food = ['amz-b0843j11jw', 'amz-b0b8jzdc13', 'amz-b004jtasak'];
+const aid = ['amk-adventure-first-aid-family', 'brookwood-med-kn95-masks', 'amk-mountain-series-hiker'];
+// Scrolling tile in the intro: real paying listings with real photos, mixed across power, water, food and first aid.
+const catalog = buildFullCatalog(await getItems());
+const tileIds = ['oupes-mega-1', 'epic-pure-xp-pitcher', 'amz-b0843j11jw', 'amk-adventure-first-aid-family', 'anker-solix-c1000x-gen2', 'ispring-rcc7', 'amz-b0b8jzdc13', 'brookwood-med-kn95-masks', 'bluetti-ac180', 'epic-og-ultimate-travel-bottle', 'amz-b004jtasak', 'amk-mountain-series-hiker'];
+const tileProducts = tileIds
+  .map((id) => catalog.find((c) => c.id === id))
+  .filter((c): c is NonNullable<typeof c> => !!c && !!productPhotoFor(c) && !productPhotoFor(c)!.concept);
+const planners = [
+  { price: '$5', tier: 'Single theme.', text: 'The fillable PDF and the editable Word file in one color theme (Sunrise).', href: 'https://payhip.com/b/MKLds', cta: 'payhip-road-trip-5' },
+  { price: '$10', tier: 'All three color themes.', text: 'The fillable PDF and the editable Word files in all three themes: Sunrise, Harbor and Pine.', href: 'https://payhip.com/b/xLRGb', cta: 'payhip-road-trip-10' },
+];
 const title = 'New Year Preparedness Reset | ReadyGearHub';
 const description = 'A calm New Year reset for your household plan: the kit builder, four storm kits, the winter checklist, the outage timer, expiry-date tracking and a winter road trip planner, all in one place.';
 const schema = { '@context': 'https://schema.org', '@type': 'WebPage', name: 'New Year preparedness reset', description, url: new URL('/new-year-reset/', Astro.site).href };
 ---
-<Base title={title} description={description} schema={schema}>
+<Base footerSignup={false} title={title} description={description} schema={schema}>
   <PageHero
     title="A calm New Year preparedness reset"
     photo="art-home"
@@ -45,7 +63,12 @@ const schema = { '@context': 'https://schema.org', '@type': 'WebPage', name: 'Ne
     eyebrow="Start the year ready"
     lead="Once a year, go through the household plan at a relaxed pace: update the list, check dates, and fill one gap at a time. Everything below is free to use unless it says otherwise."
     actions={[{ href: '/tools/kit-builder/', label: 'Start with the kit builder', primary: true }, { href: '#steps', label: 'See the six steps' }, { href: '#kits', label: 'Pick a kit' }]}
-  />
+  >
+    <div class="hero-side">
+      <LandingProductTile products={tileProducts} label="New Year picks" href="#refund" />
+      <CategoryShort path="/new-year-reset/" />
+    </div>
+  </PageHero>
 
   <section class="wrap section" id="steps">
     <SectionHead kicker="Six small steps" title="A reset you can finish in an afternoon" intro="Do them in any order, or just the one that matters most to your household this month." />
@@ -85,19 +108,22 @@ const schema = { '@context': 'https://schema.org', '@type': 'WebPage', name: 'Ne
   </section>
 
   <section class="wrap section" id="road-trip">
-    <SectionHead kicker="Winter driving" title="Planning a winter road trip?" intro="The Winter Road Trip planner is a digital download from ReadyGearHub, sold through Payhip. Pick the option that suits you." />
-    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));max-width:760px">
-      <div class="card">
-        <h3 style="margin-top:0">Winter Road Trip planner, first option</h3>
-        <p>$5 as of Dec 10, 2026. A digital planner for winter driving trips. Opens on Payhip, where you check out; its page lists what is included.</p>
-        <p><a class="btn" href="https://payhip.com/b/MKLds" target="_blank" rel="noopener" data-cta="payhip-road-trip-5" aria-label="View the Winter Road Trip planner, $5 option, on Payhip">View on Payhip ↗</a></p>
-      </div>
-      <div class="card">
-        <h3 style="margin-top:0">Winter Road Trip planner, second option</h3>
-        <p>$10 as of Dec 10, 2026. Also a digital download on Payhip, where you check out; its page lists what is included.</p>
-        <p><a class="btn" href="https://payhip.com/b/xLRGb" target="_blank" rel="noopener" data-cta="payhip-road-trip-10" aria-label="View the Winter Road Trip planner, $10 option, on Payhip">View on Payhip ↗</a></p>
-      </div>
+    <SectionHead kicker="Winter driving" title="Planning a winter road trip?" intro="The Winter Road Trip & Vehicle Emergency Planner is our own digital download, sold through Payhip. Both options are the same planner; the larger one adds the other two color themes." />
+    <div class="grid planner-grid">
+      {planners.map((p) => (
+        <div class="card planner-card">
+          <a class="planner-cover" href={p.href} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/images/products/winter-road-trip-planner-480.webp" srcset="/images/products/winter-road-trip-planner-480.webp 480w, /images/products/winter-road-trip-planner-960.webp 960w" sizes="(min-width: 700px) 260px, 80vw" width="480" height="480" alt="" loading="lazy" decoding="async" /></a>
+          <div class="planner-body">
+            <p class="product-meta">ReadyGearHub · Digital download</p>
+            <h3>Winter Road Trip &amp; Vehicle Emergency Planner</h3>
+            <p class="product-price">{p.price} as of Dec 10, 2026</p>
+            <p><strong>{p.tier}</strong> {p.text}</p>
+            <p><a class="btn" href={p.href} target="_blank" rel="noopener" data-cta={p.cta} aria-label={'View the Winter Road Trip planner, ' + p.price + ' option, on Payhip'}>View on Payhip ↗</a></p>
+          </div>
+        </div>
+      ))}
     </div>
+    <p class="fine" style="margin-top:10px">A 10-page printable with a trip plan, weather check, pre-trip vehicle check, winter car kit list and a calm "if you get stuck" page. All sales are final, with a full refund if a file is broken (<a href="/refund-policy/">refund policy</a>).</p>
     <p class="fine" style="margin-top:12px">For the car itself, see the <a href="/kits/car-winter-kit/">winter car kit</a> and <a href="/vehicle-emergency-kits/">Vehicle Emergency Kits</a>.</p>
   </section>
 
@@ -113,6 +139,9 @@ const schema = { '@context': 'https://schema.org', '@type': 'WebPage', name: 'Ne
       <h3 style="margin-top:28px">Food</h3>
       <CatalogPicks ids={food} limit={3} />
       <div class="shop-break-row" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px"><a class="btn small" href="/directory/food/">More food listings →</a><a class="btn small ghost" href="/tools/food-storage-calculator/">Food calculator</a></div>
+      <h3 style="margin-top:28px">First aid and supplies</h3>
+      <CatalogPicks ids={aid} limit={3} />
+      <div class="shop-break-row" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px"><a class="btn small" href="/directory/safety/">More safety listings →</a><a class="btn small ghost" href="/apps/aid-dates/">Track expiry dates</a></div>
       <Disclosure />
     </div>
   </section>
@@ -125,4 +154,13 @@ const schema = { '@context': 'https://schema.org', '@type': 'WebPage', name: 'Ne
     />
   </section>
   <RelatedPages ids={['kitBuilder', 'checklist', 'tools']} />
+  <LandingNextSteps pageKey="new-year-reset" picksHref="#refund" />
 </Base>
+<style is:global>
+  .planner-grid{grid-template-columns:repeat(auto-fit,minmax(300px,1fr));max-width:900px}
+  .planner-card{display:flex;flex-direction:column;gap:0;padding:0;overflow:hidden}
+  .planner-cover{display:block;background:#0f2a3d}
+  .planner-cover img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
+  .planner-body{padding:14px 16px 16px}
+  .planner-body h3{margin:.2rem 0 .5rem}
+</style>

@@ -6,6 +6,12 @@ import MailerLiteSignup from '../../components/MailerLiteSignup.astro';
 import CatalogPicks from '../../components/CatalogPicks.astro';
 import Disclosure from '../../components/Disclosure.astro';
 import SectionHead from '../../components/SectionHead.astro';
+import LandingProductTile from '../../components/LandingProductTile.astro';
+import LandingNextSteps from '../../components/LandingNextSteps.astro';
+import CategoryShort from '../../components/CategoryShort.astro';
+import { productPhotoFor } from '../../data/product-photos';
+import { buildFullCatalog } from '../../data/full-catalog';
+import { getItems } from '../../lib/data';
 import '../../styles/interactive.css';
 import { FOOD_SOURCES, FOOD_DEFAULT_CALORIES, FOOD_MIN_CALORIES, FOOD_MAX_CALORIES, FOOD_MIN_DAYS, FOOD_MAX_DAYS, FOOD_MAX_PEOPLE, FOOD_KIT_REFERENCE } from '../../data/food-guidance';
 
@@ -19,7 +25,15 @@ const schema = {
   operatingSystem: 'Any',
   url: new URL('/tools/food-storage-calculator/', Astro.site).href,
 };
-const kitIds = ['my-patriot-supply-2-week-food', 'my-patriot-supply-4-week-food', 'ready-hour', 'my-patriot-supply-3-month-food', 'my-patriot-supply-gluten-free-kit'];
+// Real product photos only (no concept images): Mountain House, ReadyWise and Augason Farms buckets, then basics for storing food well.
+const kitIds = ['amz-b0843j11jw', 'amz-b0b8jzdc13', 'amz-b004jtasak', 'amz-b08kskc8nm', 'amz-b0755h39hb', 'amz-b084bs1r8k'];
+const storeIds = ['amz-b0c6nmyvhw', 'amz-b010bvoadk', 'amz-b0hqwy1rr3', 'amz-b00di342b4', 'amz-b0fjnnxvl4', 'amz-b0090wocn0'];
+const catalog = buildFullCatalog(await getItems());
+// The scrolling tile only takes listings with a self-hosted card photo: the freeze dryer plus water, power and first-aid picks that go with a food plan.
+const tileIds = ['harvest-right-countertop-360', 'berkey-big-berkey', 'epic-pure-xp-pitcher', 'oupes-mega-1', 'ispring-rcc7', 'amk-adventure-first-aid-family', 'anker-solix-c1000x-gen2', 'epic-og-ultimate-travel-bottle'];
+const tileProducts = tileIds
+  .map((id) => catalog.find((c) => c.id === id))
+  .filter((c): c is NonNullable<typeof c> => !!c && !!productPhotoFor(c) && !productPhotoFor(c)!.concept);
 ---
 <Base footerSignup={false} title={title} description={description} schema={schema}>
   <PageHero
@@ -29,7 +43,12 @@ const kitIds = ['my-patriot-supply-2-week-food', 'my-patriot-supply-4-week-food'
     crumbs={[{ href: '/tools/', label: 'Tools' }, { label: 'Food storage calculator' }]}
     lead="Ready.gov says to store at least a several-day supply of non-perishable food, with foods your household will eat. Enter your household to see the calories that adds up to."
     actions={[{ href: '#food-form', label: 'Run the numbers', primary: true }, { href: '/tools/water-calculator/', label: 'Water calculator' }, { href: '/tools/kit-builder/', label: 'Kit builder' }]}
-  />
+  >
+    <div class="hero-side">
+      <LandingProductTile products={tileProducts} label="Pantry, water & power picks" href="#food-picks" />
+      <CategoryShort path="/tools/food-storage-calculator/" />
+    </div>
+  </PageHero>
   <section class="wrap section">
     <form class="card form" id="food-form" onsubmit="return false;">
       <div class="tool-toolbar cols-3" style="margin:0">
@@ -53,7 +72,7 @@ const kitIds = ['my-patriot-supply-2-week-food', 'my-patriot-supply-4-week-food'
     </div>
     <div class="card" id="food-kits" hidden>
       <h2 style="margin-top:0;font-size:1.15rem">Against ready-made kits</h2>
-      <p class="fine" id="food-kits-note">Partner kits list 2,000+ calories a day for one person. This is a rough way to size a plan against them, rounded up. Check each product page for what is inside.</p>
+      <p class="fine" id="food-kits-note">Some partner kits, such as My Patriot Supply's 2-week, 4-week and 3-month kits, list 2,000+ calories a day for one person. This is a rough way to size a plan against them, rounded up. Check each product page for what is inside.</p>
       <ul id="food-kit-list" style="margin:8px 0 0;padding-left:1.1em"></ul>
     </div>
     <div class="no-print">
@@ -63,9 +82,12 @@ const kitIds = ['my-patriot-supply-2-week-food', 'my-patriot-supply-4-week-food'
         intro="Leave your email for a calm seasonal nudge to check dates on stored food and review your household plan. Unsubscribe anytime."
       />
     </div>
-    <div class="no-print" style="margin-top:28px">
-      <SectionHead kicker="Partnered with" title="Ready-made food kits" intro="Long-shelf-life meals from My Patriot Supply and Ready Hour, listed with the maker's own serving and calorie figures. Meals still need water and a way to heat it." />
-      <CatalogPicks ids={kitIds} limit={3} />
+    <div class="no-print" style="margin-top:28px" id="food-picks">
+      <SectionHead kicker="Partnered with" title="Ready-made food buckets" intro="Long-shelf-life meals from Mountain House, ReadyWise and Augason Farms, listed with the maker's own serving figures. Meals still need water and a way to heat it." />
+      <CatalogPicks ids={kitIds} limit={6} />
+      <div style="margin-top:28px"></div>
+      <SectionHead kicker="Partnered with" title="Storing food well" intro="Buckets, oxygen absorbers, sealers and canners for the dry goods and home-preserved food you pack yourself. Cool, dry and sealed is the plan; the Ready.gov notes below cover dates and rotation." />
+      <CatalogPicks ids={storeIds} limit={6} />
       <div class="shop-break-row" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px">
         <a class="btn" href="/directory/food/">More food and pantry listings <span aria-hidden="true">→</span></a>
         <a class="btn small ghost" href="/emergency-water/">Water &amp; food storage</a>
@@ -85,6 +107,7 @@ const kitIds = ['my-patriot-supply-2-week-food', 'my-patriot-supply-4-week-food'
     </div>
   </section>
   <RelatedPages ids={['kitBuilder', 'water', 'outageTimer']} />
+  <LandingNextSteps pageKey="food-storage-calculator" picksHref="#food-picks" />
 </Base>
 <script>
   import { foodPlan, kitsNeeded, FOOD_KIT_REFERENCE } from '../../data/food-guidance';

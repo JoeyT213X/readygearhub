@@ -1,7 +1,7 @@
 ---
 /**
  * A short row of existing, tracked, photographed directory cards picked by id (same SourceCard as the directory).
- * Ids that are not tracked partner links, or have no photo (a labeled concept image counts, as in the directory), are skipped, so only listings that
+ * Ids that are not tracked partner links, or have no real product or scene photo (a 'Concept image' does not count here), are skipped, so only listings that
  * already pay show here. Nothing new is created: every card, link and price comes from the existing catalog.
  */
 import SourceCard from './SourceCard.astro';
@@ -15,7 +15,16 @@ const byId = new Map(all.map((c) => [c.id, c]));
 const picks = ids
   .map((id) => byId.get(id))
   .filter((c): c is NonNullable<typeof c> => !!c && c.affiliate && !c.href.startsWith('/'))
-  .filter((c) => !!productPhotoFor(c))
+  .filter((c) => {
+    // A real product or scene photo: a self-hosted card photo (never a concept image) or the listing's own photographed image.
+    const ph = productPhotoFor(c);
+    if (ph) return !ph.concept;
+    return !!c.image && !c.image.endsWith('.svg') && !c.image.startsWith('/images/photos/') && c.imageKind === 'photo';
+  })
   .slice(0, limit);
 ---
-{picks.length > 0 && <div class="grid product-picks-grid">{picks.map((c) => <SourceCard item={c} />)}</div>}
+{picks.length > 0 && <div class="grid product-picks-grid catalog-picks">{picks.map((c) => <SourceCard item={c} />)}</div>}
+<style is:global>
+  /* Phones show two cards per row site-wide; an odd last card spans the full row so no slot is left empty. */
+  @media (max-width: 639px){ .grid.catalog-picks > .source-card:last-child:nth-child(odd){grid-column:1 / -1} }
+</style>

@@ -18,6 +18,7 @@ export type ProductPhoto = {
 };
 
 const ENTRIES: Record<string, { alt: string; widths: number[] }> = {
+  'brookwood-med-kn95-masks': { alt: 'Brookwood Medical KN95 face masks in eight colors', widths: [480, 960, 1600] },
   'nitecore-edc25': { alt: 'NITECORE EDC25 flat rechargeable EDC flashlight, listed as 3,000 lumens', widths: [480, 960, 1600] },
   'nitecore-nu33': { alt: 'NITECORE NU33 rechargeable headlamp with white and red light, listed as 700 lumens', widths: [480, 960, 1600] },
   'nitecore-lr70': { alt: 'NITECORE LR70 rechargeable lantern, flashlight and power bank', widths: [480, 960, 1600] },
@@ -189,6 +190,7 @@ const ENTRIES: Record<string, { alt: string; widths: number[] }> = {
 
 
 const BY_ID: Record<string, string> = {
+  'brookwood-med-kn95-masks': 'brookwood-med-kn95-masks',
   'colabox-l2-plus': 'colabox-l2-plus',
   'colastick-v1-plus': 'colastick-v1-plus',
   'traxxas-trx4-ford-bronco': 'traxxas-trx4-ford-bronco',
