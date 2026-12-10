@@ -1,0 +1,232 @@
+---
+/**
+ * Cool Finds (/cool-finds/), Dec 2026: a curated grab-bag of gadgets, gifts and memberships.
+ * Pattern (not content) modeled on curated-finds sites and creator storefronts: one spotlight, tap-to-filter
+ * "who's it for" chips, image-first cards with one reason line, price with its date, one button.
+ * Research: /workspace/research/misc-page-style-2026-12-09.md. Every card lives in src/data/cool-finds.ts;
+ * a card shows only when it resolves to a real tracked link.
+ */
+import Base from '../layouts/Base.astro';
+import FrameHero from '../components/frame/FrameHero.astro';
+import Disclosure from '../components/Disclosure.astro';
+import { finds, groups, chips, UPDATED, type Find } from '../data/cool-finds';
+import { getItems, outUrl, isAffiliate, programIdForItem } from '../lib/data';
+import { resolveOutbound, amazonLink, isNoPpcProgram, programs } from '../data/affiliates';
+import { productPhotoFor } from '../data/product-photos';
+import { shareTitle as clean } from '../lib/og-key.mjs';
+
+type Shown = Find & { href: string; program: string; title: string; brandName: string; img: { src: string; srcset: string; alt: string; product: boolean }; price?: string; priceDate?: string; tagsAll: string[] };
+
+const items = await getItems();
+const byId = new Map(items.map((i) => [i.id, i]));
+const scene = (key: string, alt: string) => ({ src: '/images/photos/' + key + '-960.webp', srcset: [480, 960].map((w) => '/images/photos/' + key + '-' + w + '.webp ' + w + 'w').join(', '), alt, product: false });
+const money = (p?: string) => { const m = (p || '').replace(/,/g, '').match(/\$\s*(\d+(?:\.\d+)?)/); return m ? Number(m[1]) : NaN; };
+const fmtDate = (d?: string) => { if (!d) return ''; const t = new Date(d + 'T12:00:00Z'); return isNaN(+t) ? '' : t.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }); };
+
+const shown: Shown[] = [];
+for (const f of finds) {
+  let href = '', program = '', title = f.name || '', brandName = f.brand || '', price: string | undefined, priceDate: string | undefined;
+  let img: Shown['img'] | null = f.scene ? scene(f.scene, f.sceneAlt || '') : null;
+  if (f.itemId) {
+    const item = byId.get(f.itemId);
+    if (!item || !isAffiliate(item)) continue;
+    const ph = productPhotoFor({ id: item.id });
+    if (!ph || ph.concept) continue;
+    href = outUrl(item); program = programIdForItem(item.id) || (href.includes('amazon.com') ? 'amazon' : '');
+    title = f.name || item.data.name; brandName = f.brand || item.data.brand || '';
+    price = item.data.price || undefined; priceDate = item.data.priceDate || undefined;
+    img = { src: ph.src, srcset: ph.srcset, alt: ph.alt, product: true };
+  } else if (f.amazon) {
+    href = amazonLink(f.amazon); program = 'amazon';
+  } else if (f.tracked) {
+    const out = resolveOutbound(f.tracked.program, f.tracked.dest);
+    if (!out.affiliate) continue;
+    href = out.href; program = f.tracked.program;
+  } else if (f.url) {
+    href = f.url;
+  }
+  if (!href || !img) continue;
+  const n = money(price);
+  const tagsAll: string[] = [...f.tags];
+  if (!isNaN(n) && n < 100) tagsAll.push('under-100');
+  if (!isNaN(n) && n >= 500) tagsAll.push('splurge');
+  if (f.group === 'trials') tagsAll.push('under-100');
+  shown.push({ ...f, href, program, title, brandName, img, price, priceDate, tagsAll });
+}
+const spot = shown.find((s) => s.spotlight) ?? null;
+const rest = shown.filter((s) => s !== spot);
+const liveGroups = groups.filter((g) => rest.some((s) => s.group === g.id));
+const liveChips = chips.filter((c) => c.id === 'all' || shown.some((s) => s.tagsAll.includes(c.id)));
+const partnerName = (id: string) => id === 'amazon' ? 'Amazon' : (programs.find((p) => p.id === id)?.name ?? '').replace(/\s*\(.*\)$/, '');
+const partnered = [...new Set(shown.map((s) => partnerName(s.program)).filter(Boolean))];
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const title = 'Cool Finds: Gadgets, Gifts & Good Stuff | ReadyGearHub';
+const noPpc = (p: string) => (p && isNoPpcProgram(p) ? '' : undefined);
+const more = [
+  { href: '/xmas-deals/', icon: '🎁', label: 'Xmas deals' },
+  { href: '/doomsday-prepper/', icon: '🛡️', label: 'Doomsday Prepper' },
+  { href: '/directory/drones-robotics/', icon: '🤖', label: 'Drones & robotics' },
+  { href: '/gear/', icon: '🎒', label: 'All gear' },
+  { href: '/directory/', icon: '📚', label: 'Source Directory' },
+  { href: '/prepper-picks/', icon: '⭐', label: "Prepper's Picks" },
+  { href: '/opportunities/', icon: '💳', label: 'Finance & other offers' },
+  { href: '/tools/', icon: '🧰', label: 'Free tools' },
+  { href: '/apps/', icon: '📱', label: 'Offline apps' },
+];
+---
+<Base title={title} description="A hand-picked grab-bag of useful gadgets, RC and hobby gear, home tech, outdoor finds and easy-to-try memberships, each linked to the brand's own store.">
+  <FrameHero art="multitools" kicker="Cool Finds" title="Gadgets, gifts & good stuff" lead="A short, hand-picked list of things that are useful or just plain fun. Tap who it's for to narrow it down." fine={`Updated ${UPDATED}`} url={url} shareTitle={clean(title)} />
+
+  <section class="wrap cf-main" aria-label="Cool finds">
+    <Disclosure onDark />
+    <div class="cf-chips" role="group" aria-label="Who's it for?">
+      <span class="cf-chips-label">Who's it for?</span>
+      {liveChips.map((c, i) => <button type="button" class:list={['cf-chip', { 'is-on': i === 0 }]} data-filter={c.id} aria-pressed={i === 0 ? 'true' : 'false'}>{c.label}</button>)}
+    </div>
+
+    {spot && (
+      <article class="cf-spot" data-tags={spot.tagsAll.join(' ')}>
+        <div class:list={['cf-spot-img', { 'is-product': spot.img.product }]}><img src={spot.img.src} srcset={spot.img.srcset} sizes="(min-width: 900px) 460px, 100vw" alt={spot.img.alt} loading="eager" decoding="async" width="960" height="720" /></div>
+        <div class="cf-spot-body">
+          <p class="cf-spot-kicker">Our favorite find</p>
+          <h2 class="cf-spot-name">{spot.title}</h2>
+          <p class="cf-spot-line">{spot.line}</p>
+          {spot.price && <p class="cf-price">{spot.price}{spot.priceDate && <span> · checked {fmtDate(spot.priceDate)}</span>}</p>}
+          <a class="btn cf-spot-btn" href={spot.href} target="_blank" rel="sponsored nofollow noopener" data-program={spot.program || undefined} data-no-ppc={noPpc(spot.program)} data-cta="cool-finds-spotlight">{spot.cta ?? `See it at ${spot.brandName}`} ↗</a>
+        </div>
+      </article>
+    )}
+
+    {liveGroups.map((g) => (
+      <section class="cf-group" data-group={g.id} aria-labelledby={`cf-${g.id}`}>
+        <header class="cf-group-head"><p class="cf-group-kicker">{g.kicker}</p><h2 id={`cf-${g.id}`}>{g.title}</h2></header>
+        <ul class="cf-grid">
+          {rest.filter((s) => s.group === g.id).map((s) => (
+            <li class="cf-card" data-tags={s.tagsAll.join(' ')}>
+              <div class:list={['cf-card-img', { 'is-product': s.img.product }]}><img src={s.img.src} srcset={s.img.srcset} sizes="(min-width: 1100px) 260px, (min-width: 760px) 30vw, 50vw" alt={s.img.alt} loading="lazy" decoding="async" width="480" height="360" /></div>
+              <div class="cf-card-body">
+                <p class="cf-card-brand">{s.brandName}</p>
+                <h3 class="cf-card-name">{s.title}</h3>
+                <p class="cf-card-line">{s.line}</p>
+                {s.price && <p class="cf-price">{s.price}{s.priceDate && <span> · checked {fmtDate(s.priceDate)}</span>}</p>}
+                <a class="btn small cf-card-btn" href={s.href} target="_blank" rel="sponsored nofollow noopener" data-program={s.program || undefined} data-no-ppc={noPpc(s.program)} data-cta="cool-finds" aria-label={`${s.cta ?? 'See it'}: ${s.title}`}>{s.cta ?? 'See it'} ↗</a>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+    <p class="cf-empty" hidden>Nothing in that group yet. Tap All to see everything.</p>
+
+    <div class="cf-how">
+      <p class="cf-how-h">How this list works</p>
+      <ul>
+        <li>Every button goes to the brand's own store or to Amazon.</li>
+        <li>Prices are what the brand listed on the date shown, and they can change.</li>
+        <li>Picked because they're useful or fun. We add and swap finds as seasons change.</li>
+      </ul>
+      {partnered.length > 0 && <p class="cf-partners">Partnered with {partnered.join(', ')}.</p>}
+    </div>
+  </section>
+
+  <section class="wrap cf-more" aria-labelledby="cf-more-h">
+    <h2 id="cf-more-h">More to explore</h2>
+    <ul class="cf-more-grid">
+      {more.map((m) => <li><a class="cf-more-btn" href={m.href}><span aria-hidden="true">{m.icon}</span>{m.label}</a></li>)}
+    </ul>
+  </section>
+
+  <script is:inline>
+    (function () {
+      var chips = document.querySelectorAll('.cf-chip');
+      var cards = document.querySelectorAll('.cf-card, .cf-spot');
+      var groups = document.querySelectorAll('.cf-group');
+      var empty = document.querySelector('.cf-empty');
+      chips.forEach(function (c) {
+        c.addEventListener('click', function () {
+          var f = c.getAttribute('data-filter');
+          chips.forEach(function (x) { var on = x === c; x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+          var any = false;
+          cards.forEach(function (t) { var ok = f === 'all' || (' ' + t.getAttribute('data-tags') + ' ').indexOf(' ' + f + ' ') > -1; t.hidden = !ok; if (ok) any = true; });
+          groups.forEach(function (g) { g.hidden = !g.querySelector('.cf-card:not([hidden])'); });
+          if (empty) empty.hidden = any;
+        });
+      });
+    })();
+  </script>
+</Base>
+
+<style>
+  .cf-main{padding-top:14px;padding-bottom:8px}
+  .cf-main :global(.disclosure){margin:0 0 10px;font-size:.78rem}
+  .cf-chips{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 16px}
+  .cf-chips-label{font-weight:800;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--amber-on-dark,#f6c56b);margin-right:4px}
+  .cf-chip{appearance:none;cursor:pointer;min-height:34px;padding:4px 13px;border-radius:999px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.26);color:#fff;font:inherit;font-weight:700;font-size:.82rem}
+  .cf-chip:hover{background:rgba(255,255,255,.2)}
+  .cf-chip.is-on{background:#f59e0b;border-color:#f59e0b;color:#1b1206}
+
+  .cf-spot{display:grid;grid-template-columns:1fr;overflow:hidden;border-radius:var(--radius,14px);background:linear-gradient(135deg,#0f2a1f,#132c3a);border:1px solid rgba(224,182,79,.55);box-shadow:0 6px 18px rgba(0,0,0,.35);margin:0 0 22px;color:#fff}
+  .cf-spot[hidden]{display:none}
+  @media(min-width:760px){.cf-spot{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}}
+  .cf-spot-img{background:#0d2230;aspect-ratio:4/3}
+  .cf-spot-img.is-product{background:#f2efe8}
+  .cf-spot-img img{width:100%;height:100%;object-fit:cover;display:block}
+  .cf-spot-img.is-product img{object-fit:contain;padding:14px;box-sizing:border-box}
+  .cf-spot-body{padding:18px 20px 20px;display:flex;flex-direction:column;justify-content:center}
+  .cf-spot-kicker{display:inline-block;align-self:flex-start;margin:0 0 8px;padding:3px 10px;border-radius:999px;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#f6c56b;background:rgba(7,21,32,.55);border:1px solid rgba(245,158,11,.45)}
+  .cf-spot-name{margin:0 0 6px;font-size:clamp(1.3rem,3vw,1.9rem);line-height:1.15;color:#fff}
+  .cf-spot-line{margin:0 0 10px;color:#dfe8e3;font-size:1rem;line-height:1.45;max-width:52ch}
+  .cf-spot .cf-price{color:#f3e2b8}
+  .cf-spot-btn{align-self:flex-start;margin-top:4px}
+
+  .cf-group{margin:0 0 22px}
+  .cf-group[hidden]{display:none}
+  .cf-group-head{margin:0 0 10px}
+  .cf-group-kicker{margin:0;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#f6b98c}
+  .cf-group-head h2{margin:2px 0 0;font-size:1.25rem;color:#fff}
+  .cf-grid{list-style:none;margin:0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  @media(min-width:760px){.cf-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media(min-width:1100px){.cf-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+  .cf-card{display:flex;flex-direction:column;overflow:hidden;border-radius:12px;background:#fff;color:var(--c-ink,#12212c);border:1px solid rgba(224,182,79,.35);box-shadow:0 3px 10px rgba(0,0,0,.22)}
+  .cf-card[hidden]{display:none}
+  .cf-card-img{aspect-ratio:4/3;background:#0d2230;overflow:hidden}
+  .cf-card-img.is-product{background:#f2efe8}
+  .cf-card-img img{width:100%;height:100%;object-fit:cover;display:block}
+  .cf-card-img.is-product img{object-fit:contain;padding:8px;box-sizing:border-box}
+  .cf-card-body{display:flex;flex-direction:column;flex:1;padding:10px 12px 12px}
+  .cf-card-brand{margin:0 0 2px;font-size:.66rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#9a3b0c}
+  .cf-card-name{color:#12212c;margin:0 0 4px;font-size:.95rem;line-height:1.22;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .cf-card-line{margin:0 0 8px;font-size:.82rem;line-height:1.38;color:#4b5d6b}
+  .cf-price{margin:0 0 8px;font-weight:800;font-size:.9rem;color:#12212c}
+  .cf-price span{font-weight:600;font-size:.75rem;opacity:.75}
+  .cf-card-btn{margin-top:auto;width:100%;min-height:36px}
+  .cf-empty{color:#dfe8e3}
+
+  .cf-how{margin:6px 0 0;padding:14px 16px;border-radius:12px;background:rgba(8,14,26,.55);border:1px solid rgba(255,255,255,.14);color:#dfe8e3;font-size:.88rem}
+  .cf-how-h{margin:0 0 6px;font-weight:800;color:#fff}
+  .cf-how ul{margin:0;padding-left:18px;display:grid;gap:3px}
+  .cf-partners{margin:8px 0 0;font-size:.78rem;opacity:.85}
+
+  .cf-more{padding-top:18px;padding-bottom:26px}
+  .cf-more h2{margin:0 0 10px;font-size:1.2rem;color:#fff}
+  .cf-more-grid{list-style:none;margin:0;padding:0;display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  @media(min-width:760px){.cf-more-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media(min-width:1100px){.cf-more-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+  .cf-more-btn{display:flex;align-items:center;gap:8px;min-height:48px;padding:8px 12px;border-radius:12px;background:rgba(255,255,255,.08);border:1px solid rgba(224,182,79,.55);color:#fff;font-weight:700;font-size:.9rem;text-decoration:none}
+  .cf-more-btn:hover{background:rgba(245,158,11,.2);color:#fff}
+  .cf-more-btn span{font-size:1.15rem}
+
+  @media(max-width:759px){
+    .cf-main{padding-top:8px}
+    .cf-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-bottom:12px}
+    .cf-chips-label{flex:none}
+    .cf-chip{flex:none;white-space:nowrap;min-height:30px;padding:2px 11px;font-size:.75rem}
+    .cf-spot-body{padding:14px 14px 16px}
+    .cf-spot-line{font-size:.92rem}
+    .cf-grid{gap:8px}
+    .cf-card-body{padding:8px 9px 10px}
+    .cf-card-name{font-size:.85rem}
+    .cf-card-line{font-size:.75rem;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+    .cf-card-btn{min-height:32px;font-size:.78rem}
+  }
+</style>
