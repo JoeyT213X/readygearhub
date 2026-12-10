@@ -13,6 +13,7 @@ import DirectoryGroupTile from '../../components/DirectoryGroupTile.astro';
 import DesktopHeroVideo from '../../components/DesktopHeroVideo.astro';
 import MobileHeroVideo from '../../components/MobileHeroVideo.astro';
 import ExtremeWindow from '../../components/ExtremeWindow.astro';
+import LandingProductTile from '../../components/LandingProductTile.astro';
 import {
   doomsdaySections, doomsdayRank, doomsdayEliteIds, doomsdayEliteSection, doomsdayGridSort,
   inDoomsdaySection,
@@ -172,6 +173,7 @@ const total = primary.length;
           eagerPlay
         />
         <HomeHeroWindows slot="aside" products={headingProducts} />
+        <LandingProductTile slot="after-copy" phoneOnly products={headingProducts} label="Doomsday Prepper" href={DIR} count={total} />
         <ExtremeWindow
           slot="between"
           embedded

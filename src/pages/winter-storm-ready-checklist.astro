@@ -6,7 +6,6 @@ import ProductPicks from '../components/ProductPicks.astro';
 import Base from '../layouts/Base.astro';
 import MailerLiteSignup from '../components/MailerLiteSignup.astro';
 import { mailerlite } from '../data/mailerlite';
-import WinterDealsCallout from '../components/WinterDealsCallout.astro';
 ---
 <Base footerSignup={false} title="Free Winter Storm Ready Checklist (Printable PDF) | ReadyGearHub" description="A free 6-page printable winter storm checklist: before the storm, kit checklist, during an outage, after the storm, and an emergency contacts page.">
   <section class="page-hero"><div class="wrap"><h1>Free Winter Storm Ready Checklist</h1><p class="lead">Six printable pages to get your home, car, and family ready before the ice hits. Yours to keep, as a small thank-you for stopping by.</p><PickRail set="checklist" />
@@ -43,7 +42,6 @@ import WinterDealsCallout from '../components/WinterDealsCallout.astro';
     </ul>
     <p data-no-ppc>Want the reasoning behind each step? Read the <a href="/guides/winter-storm-power-outage-prep-guide-south/">full winter storm and power outage guide for the South</a>, the <a href="/guides/ice-storm-prep-checklist-south/">48-hour ice storm checklist</a>, or the <a href="/guides/power-outage-ice-storm-mississippi/">first-hour steps when the power goes out</a>.</p>
     <p>Every item follows published guidance from Ready.gov, the CDC, and FoodSafety.gov. For a household-sized list, try the free <a href="/tools/kit-builder/">kit builder</a>; to time the fridge and freezer during an outage, use the <a href="/tools/outage-timer/">outage timer</a>.</p>
-    <div data-no-ppc><WinterDealsCallout compact /></div>
     <p>For kit ideas, start with the <a href="/kits/">storm kits</a> or the <a href="/tools/kit-builder/">kit builder</a>.</p>
   </section>
   <RelatedPages ids={['kitBuilder', 'outageTimer', 'kits']} />

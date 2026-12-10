@@ -4,14 +4,15 @@ import ItemCard from '../components/ItemCard.astro';
 import Disclosure from '../components/Disclosure.astro';
 import PageHero from '../components/PageHero.astro';
 import CategoryShort from '../components/CategoryShort.astro';
+import LandingProductTile from '../components/LandingProductTile.astro';
+import { buildFullCatalog } from '../data/full-catalog';
+import { pickTileProducts } from '../lib/landing-tile';
 import GuideCard from '../components/GuideCard.astro';
 import LaneCard from '../components/LaneCard.astro';
 import SectionHead from '../components/SectionHead.astro';
 import { lanes, getItems, getItemsForLane, getGuides } from '../lib/data';
 import { photoForLane } from '../data/images';
 import { CALCULATORS } from '../lib/app-config';
-import WinterDealsCallout from '../components/WinterDealsCallout.astro';
-import { isWinterDealLane } from '../data/winter-deals';
 import MailerLiteSignup from '../components/MailerLiteSignup.astro';
 // Ad landing lane: show the email signup right under the hero and keep the picks button count-free
 // (paid sessions hide partner cards, so a fixed count would be wrong).
@@ -23,6 +24,7 @@ const { lane } = Astro.props;
 const items = await getItemsForLane(lane.slug);
 const allItems = await getItems();
 const allGuides = await getGuides();
+const tileProducts = pickTileProducts(buildFullCatalog(allItems).filter((c) => items.some((i) => i.id === c.id)));
 const ids = new Set(items.map((i) => i.id));
 // Guides in this lane first, then guides that mention any item in this lane.
 const guides = [
@@ -61,7 +63,10 @@ const schema = [
       <a class="btn" href="#picks">{adLane ? 'See the picks' : `See ${items.length} picks`}</a>
       {guides[0] && <a class="btn ghost light" href={`/guides/${guides[0].id}/`}>Read: {guides[0].data.title.replace(/\s*[:(].*$/, '')}</a>}
     </div>
-    <CategoryShort path={`/${lane.slug}/`} />
+    <div class="hero-side">
+      <CategoryShort path={'/' + lane.slug + '/'} />
+      <LandingProductTile products={tileProducts} label={lane.name} href="#picks" count={items.length} />
+    </div>
   </PageHero>
   {adLane && (
     <section class="wrap section tight">
@@ -71,11 +76,6 @@ const schema = [
         intro="Enter your email and the printable checklist opens on the next page, including what to do during an outage."
         perks={['The 6-page printable checklist, right away', 'An occasional seasonal reminder, never daily', 'One-click unsubscribe']}
       />
-    </section>
-  )}
-  {isWinterDealLane(lane.slug) && (
-    <section class="wrap section tight">
-      <WinterDealsCallout />
     </section>
   )}
   {guides.length > 0 && (
