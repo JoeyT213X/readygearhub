@@ -25,6 +25,13 @@ const latest = guides.slice(0, 3);
     <div class="grid">{latest.map((g, i) => <GuideCard guide={g} laneName={g.data.lane ? laneBySlug(g.data.lane)?.name : undefined} />)}</div>
   </section>
   <section class="wrap section tight">
+    <aside class="card next-step" style="flex-wrap:wrap">
+      <span class="ns-icon" aria-hidden="true">🎆</span>
+      <span style="flex:1;min-width:220px"><strong>New Year preparedness reset</strong><span>A calm once-a-year walk through your kit, checklist, outage timer and expiry dates, with a winter road trip planner.</span></span>
+      <a class="btn small" href="/new-year-reset/">Open the reset →</a>
+    </aside>
+  </section>
+  <section class="wrap section tight">
     <ShopBreak set="tools" title="Gear the guides talk about" text="Energy reserves, lights and water gear from our partners." />
   </section>
   {groups.map((x, i) => (

@@ -171,6 +171,13 @@ export const CALCULATORS = [
     blurb: 'Ready.gov’s one gallon per person per day, sized to your household and the number of days you plan for.',
     cta: 'Open water calculator →',
   },
+  {
+    href: '/tools/food-storage-calculator/',
+    name: 'Food storage calculator',
+    icon: '🥫',
+    blurb: 'Ready.gov’s several-day food guidance turned into total calories for your household, with ready-made kits to compare.',
+    cta: 'Open food calculator →',
+  },
 ] as const;
 
 /** The per-app "what the supporter unlock could add" sentence, from OFFLINE_APPS. */

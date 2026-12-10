@@ -1,0 +1,128 @@
+---
+/**
+ * New Year preparedness reset (/new-year-reset/), Dec 2026.
+ * A calm, once-a-year pass over the household plan that pulls together tools, kits and checklists already on the
+ * site, plus the Winter Road Trip planner on Payhip. The "refund" block only lists existing tracked listings from
+ * the catalog; it gives no tax or money advice and names no filing dates. Art is the existing original Home art.
+ */
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHead from '../components/SectionHead.astro';
+import RelatedPages from '../components/RelatedPages.astro';
+import CatalogPicks from '../components/CatalogPicks.astro';
+import Disclosure from '../components/Disclosure.astro';
+import Photo from '../components/Photo.astro';
+import MailerLiteSignup from '../components/MailerLiteSignup.astro';
+import { kits } from '../lib/kits';
+
+const kitPhotos: Record<string, string> = {
+  'car-winter-kit': 'car-in-snow',
+  'apartment-outage-kit': 'outage-candle',
+  'elderly-parent-kit': 'hero-snowy-home',
+  'homestead-ice-storm-kit': 'storm-barn',
+};
+const steps = [
+  { icon: '📋', title: 'Write the list', text: 'The kit builder turns Ready.gov guidance into a printable list sized to your household.', href: '/tools/kit-builder/', cta: 'Open the kit builder →' },
+  { icon: '🧰', title: 'Pick a kit to start from', text: 'Four starting lineups, from a car kit to a homestead ice-storm kit, built from gear already listed here.', href: '#kits', cta: 'See the four kits →' },
+  { icon: '✅', title: 'Walk the winter checklist', text: 'A free printable checklist with an emergency contacts page for the fridge.', href: '/winter-storm-ready-checklist/', cta: 'Open the checklist →' },
+  { icon: '❄️', title: 'Check the fridge and freezer plan', text: 'The outage timer counts down using FoodSafety.gov guidance for an unopened fridge or freezer.', href: '/tools/outage-timer/', cta: 'Open the timer →' },
+  { icon: '🩹', title: 'Check dates on first aid and supplies', text: 'Aid Dates keeps first-aid and supply expiry dates in one place, soonest first. It works offline.', href: '/apps/aid-dates/', cta: 'Open Aid Dates →' },
+  { icon: '🥫', title: 'Count your water and food', text: 'Two small calculators that turn Ready.gov guidance into gallons and calories for your household.', href: '/tools/food-storage-calculator/', cta: 'Food calculator →', href2: '/tools/water-calculator/', cta2: 'Water calculator →' },
+];
+const power = ['oupes-mega-1', 'anker-solix-c1000x-gen2', 'bluetti-ac180'];
+const water = ['epic-pure-xp-pitcher', 'ispring-rcc7', 'epic-og-ultimate-travel-bottle'];
+const food = ['my-patriot-supply-2-week-food', 'ready-hour', 'my-patriot-supply-4-week-food'];
+const title = 'New Year Preparedness Reset | ReadyGearHub';
+const description = 'A calm New Year reset for your household plan: the kit builder, four storm kits, the winter checklist, the outage timer, expiry-date tracking and a winter road trip planner, all in one place.';
+const schema = { '@context': 'https://schema.org', '@type': 'WebPage', name: 'New Year preparedness reset', description, url: new URL('/new-year-reset/', Astro.site).href };
+---
+<Base title={title} description={description} schema={schema}>
+  <PageHero
+    title="A calm New Year preparedness reset"
+    photo="art-home"
+    rich
+    crumbs={[{ label: 'New Year reset' }]}
+    eyebrow="Start the year ready"
+    lead="Once a year, go through the household plan at a relaxed pace: update the list, check dates, and fill one gap at a time. Everything below is free to use unless it says otherwise."
+    actions={[{ href: '/tools/kit-builder/', label: 'Start with the kit builder', primary: true }, { href: '#steps', label: 'See the six steps' }, { href: '#kits', label: 'Pick a kit' }]}
+  />
+
+  <section class="wrap section" id="steps">
+    <SectionHead kicker="Six small steps" title="A reset you can finish in an afternoon" intro="Do them in any order, or just the one that matters most to your household this month." />
+    <div class="next-steps">
+      {steps.map((s) => (
+        <div class="card next-step" style="flex-direction:column;gap:6px">
+          <div style="display:flex;gap:12px;align-items:flex-start"><span class="ns-icon" aria-hidden="true">{s.icon}</span><span><strong>{s.title}</strong><span>{s.text}</span></span></div>
+          <div class="hero-actions" style="margin-top:6px;flex-wrap:wrap">
+            <a class="btn small" href={s.href}>{s.cta}</a>
+            {s.href2 && <a class="btn small ghost" href={s.href2}>{s.cta2}</a>}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="band" id="kits">
+    <div class="wrap section">
+      <SectionHead kicker="Storm kits" title="Four kits to start from" intro="Each kit is a short lineup from gear already listed on the site. Use it as a starting point and swap pieces to suit your household." href="/kits/" linkLabel="All storm kits" />
+      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr))">
+        {kits.map((k) => (
+          <a class="card kit-card" href={`/kits/${k.slug}/`}>
+            {kitPhotos[k.slug] && (
+              <span class="kit-card-img">
+                <Photo name={kitPhotos[k.slug]} decorative sizes="(min-width: 980px) 33vw, (min-width: 640px) 50vw, 100vw" />
+              </span>
+            )}
+            <span class="kit-card-body">
+              <h3>{k.name}</h3>
+              <p>{k.description}</p>
+              <span class="count">{k.items.length} items →</span>
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" id="road-trip">
+    <SectionHead kicker="Winter driving" title="Planning a winter road trip?" intro="The Winter Road Trip planner is a digital download from ReadyGearHub, sold through Payhip. Pick the option that suits you." />
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));max-width:760px">
+      <div class="card">
+        <h3 style="margin-top:0">Winter Road Trip planner, first option</h3>
+        <p>$5 as of Dec 10, 2026. A digital planner for winter driving trips. Opens on Payhip, where you check out; its page lists what is included.</p>
+        <p><a class="btn" href="https://payhip.com/b/MKLds" target="_blank" rel="noopener" data-cta="payhip-road-trip-5" aria-label="View the Winter Road Trip planner, $5 option, on Payhip">View on Payhip ↗</a></p>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">Winter Road Trip planner, second option</h3>
+        <p>$10 as of Dec 10, 2026. Also a digital download on Payhip, where you check out; its page lists what is included.</p>
+        <p><a class="btn" href="https://payhip.com/b/xLRGb" target="_blank" rel="noopener" data-cta="payhip-road-trip-10" aria-label="View the Winter Road Trip planner, $10 option, on Payhip">View on Payhip ↗</a></p>
+      </div>
+    </div>
+    <p class="fine" style="margin-top:12px">For the car itself, see the <a href="/kits/car-winter-kit/">winter car kit</a> and <a href="/vehicle-emergency-kits/">Vehicle Emergency Kits</a>.</p>
+  </section>
+
+  <section class="band-stone">
+    <div class="wrap section" id="refund">
+      <SectionHead kicker="Partnered with" title="Planning what to do with a refund?" intro="If part of one might go toward readiness, here are a few listings from partners, grouped by what many households cover first. This page does not give tax or money advice, and prices change, so check each store page. Buying anything here is entirely up to you." />
+      <h3>Backup power</h3>
+      <CatalogPicks ids={power} limit={3} />
+      <div class="shop-break-row" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px"><a class="btn small" href="/home-backup-power-solar/">More backup power →</a><a class="btn small ghost" href="/tools/power-sizer/">Size it first</a></div>
+      <h3 style="margin-top:28px">Water</h3>
+      <CatalogPicks ids={water} limit={3} />
+      <div class="shop-break-row" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px"><a class="btn small" href="/emergency-water/">More water gear →</a><a class="btn small ghost" href="/tools/water-calculator/">Water calculator</a></div>
+      <h3 style="margin-top:28px">Food</h3>
+      <CatalogPicks ids={food} limit={3} />
+      <div class="shop-break-row" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px"><a class="btn small" href="/directory/food/">More food listings →</a><a class="btn small ghost" href="/tools/food-storage-calculator/">Food calculator</a></div>
+      <Disclosure />
+    </div>
+  </section>
+
+  <section class="wrap section tight no-print">
+    <MailerLiteSignup
+      variant="card"
+      heading="Want a calm reminder to redo this each year?"
+      intro="Leave your email for an occasional seasonal nudge to review your household plan. Unsubscribe anytime."
+    />
+  </section>
+  <RelatedPages ids={['kitBuilder', 'checklist', 'tools']} />
+</Base>

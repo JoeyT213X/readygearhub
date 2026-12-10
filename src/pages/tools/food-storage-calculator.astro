@@ -1,0 +1,140 @@
+---
+import Base from '../../layouts/Base.astro';
+import RelatedPages from '../../components/RelatedPages.astro';
+import PageHero from '../../components/PageHero.astro';
+import MailerLiteSignup from '../../components/MailerLiteSignup.astro';
+import CatalogPicks from '../../components/CatalogPicks.astro';
+import Disclosure from '../../components/Disclosure.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import '../../styles/interactive.css';
+import { FOOD_SOURCES, FOOD_DEFAULT_CALORIES, FOOD_MIN_CALORIES, FOOD_MAX_CALORIES, FOOD_MIN_DAYS, FOOD_MAX_DAYS, FOOD_MAX_PEOPLE, FOOD_KIT_REFERENCE } from '../../data/food-guidance';
+
+const title = 'Emergency Food Storage Calculator | ReadyGearHub';
+const description = 'Work out how many calories to store for your household with Ready.gov guidance: people, days and calories per person, plus ready-made food kits from partners.';
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'Emergency food storage calculator',
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Any',
+  url: new URL('/tools/food-storage-calculator/', Astro.site).href,
+};
+const kitIds = ['my-patriot-supply-2-week-food', 'my-patriot-supply-4-week-food', 'ready-hour', 'my-patriot-supply-3-month-food', 'my-patriot-supply-gluten-free-kit'];
+---
+<Base footerSignup={false} title={title} description={description} schema={schema}>
+  <PageHero
+    title="Food storage calculator"
+    photo="art-food"
+    rich
+    crumbs={[{ href: '/tools/', label: 'Tools' }, { label: 'Food storage calculator' }]}
+    lead="Ready.gov says to store at least a several-day supply of non-perishable food, with foods your household will eat. Enter your household to see the calories that adds up to."
+    actions={[{ href: '#food-form', label: 'Run the numbers', primary: true }, { href: '/tools/water-calculator/', label: 'Water calculator' }, { href: '/tools/kit-builder/', label: 'Kit builder' }]}
+  />
+  <section class="wrap section">
+    <form class="card form" id="food-form" onsubmit="return false;">
+      <div class="tool-toolbar cols-3" style="margin:0">
+        <label>People in the household
+          <input type="number" id="food-people" min="1" max={FOOD_MAX_PEOPLE} step="1" value="2" inputmode="numeric" />
+        </label>
+        <label>Days to plan for
+          <input type="number" id="food-days" min={FOOD_MIN_DAYS} max={FOOD_MAX_DAYS} step="1" value="7" inputmode="numeric" />
+        </label>
+        <label>Calories per person per day (optional)
+          <input type="number" id="food-cal" min={FOOD_MIN_CALORIES} max={FOOD_MAX_CALORIES} step="50" value={FOOD_DEFAULT_CALORIES} inputmode="numeric" />
+        </label>
+      </div>
+      <p class="fine" style="margin:10px 0 0">The {FOOD_DEFAULT_CALORIES.toLocaleString()} starting figure is the FDA's general guide for nutrition advice. Your household's needs can be higher or lower with age, size and activity, so change it to fit.</p>
+    </form>
+    <div class="results-panel" style="margin:20px 0" aria-live="polite">
+      <p class="fine">Calories to store</p>
+      <p class="stat" id="food-total">—</p>
+      <p class="fine" id="food-detail"></p>
+      <ul class="fine" id="food-breakdown" style="margin:10px 0 0;padding-left:1.1em"></ul>
+    </div>
+    <div class="card" id="food-kits" hidden>
+      <h2 style="margin-top:0;font-size:1.15rem">Against ready-made kits</h2>
+      <p class="fine" id="food-kits-note">Partner kits list 2,000+ calories a day for one person. This is a rough way to size a plan against them, rounded up. Check each product page for what is inside.</p>
+      <ul id="food-kit-list" style="margin:8px 0 0;padding-left:1.1em"></ul>
+    </div>
+    <div class="no-print">
+      <MailerLiteSignup
+        variant="card"
+        heading="Want an occasional reminder to rotate your pantry?"
+        intro="Leave your email for a calm seasonal nudge to check dates on stored food and review your household plan. Unsubscribe anytime."
+      />
+    </div>
+    <div class="no-print" style="margin-top:28px">
+      <SectionHead kicker="Partnered with" title="Ready-made food kits" intro="Long-shelf-life meals from My Patriot Supply and Ready Hour, listed with the maker's own serving and calorie figures. Meals still need water and a way to heat it." />
+      <CatalogPicks ids={kitIds} limit={3} />
+      <div class="shop-break-row" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px">
+        <a class="btn" href="/directory/food/">More food and pantry listings <span aria-hidden="true">→</span></a>
+        <a class="btn small ghost" href="/emergency-water/">Water &amp; food storage</a>
+        <a class="btn small ghost" href="/doomsday-prepper/">Long-term food</a>
+      </div>
+      <Disclosure />
+    </div>
+    <div class="prose">
+      <h2>What the official sources say</h2>
+      <ul>
+        <li>From <a href={FOOD_SOURCES.food.url}>{FOOD_SOURCES.food.name}</a>: “Store at least a several-day supply of non-perishable food. Choose foods your family will eat. Remember any special dietary needs.” It also suggests canned meats, fruits and vegetables, protein or fruit bars, dry cereal, peanut butter, dried fruit, and food for infants, and to keep a manual can opener and eating utensils.</li>
+        <li>From <a href={FOOD_SOURCES.areYouReady.url}>{FOOD_SOURCES.areYouReady.name}</a>: “Keep as much non-perishable food, like cans and dry goods, as your family will need to survive a major disaster.” It also says to keep canned foods in a dry, cool place, throw out canned goods that are expired or swollen, dented or corroded, and use older food first.</li>
+        <li><a href={FOOD_SOURCES.kit.url}>{FOOD_SOURCES.kit.name}</a> lists food and water among the basics for a kit that lasts several days.</li>
+        <li>Ready.gov does not publish a calorie target. The {FOOD_DEFAULT_CALORIES.toLocaleString()} starting figure comes from the FDA's note that it is “used as a general guide for nutrition advice,” and that needs vary with age, sex, height, weight and activity level (<a href={FOOD_SOURCES.calories.url}>FDA</a>). This calculator only does the multiplication; it is not medical or dietary advice.</li>
+      </ul>
+      <p>Use it with the <a href="/tools/water-calculator/">water storage calculator</a> and the printable <a href="/tools/kit-builder/">emergency kit builder</a>. Check the <a href="/tools/outage-timer/">fridge and freezer outage timer</a> for what is already in your kitchen.</p>
+    </div>
+  </section>
+  <RelatedPages ids={['kitBuilder', 'water', 'outageTimer']} />
+</Base>
+<script>
+  import { foodPlan, kitsNeeded, FOOD_KIT_REFERENCE } from '../../data/food-guidance';
+
+  const $ = <T extends HTMLElement>(s: string) => document.querySelector<T>(s);
+  const peopleEl = $<HTMLInputElement>('#food-people');
+  const daysEl = $<HTMLInputElement>('#food-days');
+  const calEl = $<HTMLInputElement>('#food-cal');
+  const totalEl = $('#food-total');
+  const detailEl = $('#food-detail');
+  const listEl = $('#food-breakdown');
+  const kitsBox = $('#food-kits');
+  const kitList = $('#food-kit-list');
+  const nf = (n: number) => n.toLocaleString('en-US');
+  const KIT_NAMES: Record<string, string> = { '2-week kit': '2-week kit', '4-week kit': '4-week kit', '3-month kit': '3-month kit' };
+
+  function paint(fixInputs: boolean) {
+    if (!peopleEl || !daysEl || !calEl || !totalEl || !detailEl || !listEl) return;
+    const plan = foodPlan(peopleEl.value, daysEl.value, calEl.value);
+    if (fixInputs) {
+      peopleEl.value = String(plan.people);
+      daysEl.value = String(plan.days);
+      calEl.value = String(plan.caloriesPerPerson);
+    }
+    totalEl.textContent = nf(plan.total) + ' calories';
+    const nounP = plan.people === 1 ? 'person' : 'people';
+    const nounD = plan.days === 1 ? 'day' : 'days';
+    detailEl.textContent = 'For ' + plan.people + ' ' + nounP + ' over ' + plan.days + ' ' + nounD + ' at ' + nf(plan.caloriesPerPerson) + ' calories per person per day.';
+    listEl.textContent = '';
+    const rows = [
+      nf(plan.caloriesPerPerson) + ' calories per person per day',
+      nf(plan.perDay) + ' calories per day for the household',
+      nf(plan.personDays) + ' person-days of food (' + plan.people + ' people × ' + plan.days + ' days)',
+    ];
+    for (const r of rows) { const li = document.createElement('li'); li.textContent = r; listEl.appendChild(li); }
+    if (kitsBox && kitList) {
+      kitList.textContent = '';
+      for (const k of FOOD_KIT_REFERENCE) {
+        const n = kitsNeeded(plan.total, k.days, k.caloriesPerDay);
+        const li = document.createElement('li');
+        li.textContent = 'About ' + n + ' of the ' + (KIT_NAMES[k.label] || k.label) + (n === 1 ? '' : 's') + ' (' + k.days + ' days for one person, ' + nf(k.days * k.caloriesPerDay) + '+ calories as listed)';
+        kitList.appendChild(li);
+      }
+      kitsBox.hidden = false;
+    }
+  }
+
+  for (const el of [peopleEl, daysEl, calEl]) {
+    el?.addEventListener('input', () => paint(false));
+    el?.addEventListener('change', () => paint(true));
+  }
+  paint(true);
+</script>

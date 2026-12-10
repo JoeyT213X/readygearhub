@@ -12,6 +12,8 @@ export const RELATED = {
   powerSizer: { icon: '🔋', title: 'Generator & energy-reserve sizer', text: 'Add typical appliance watts, see running and starting totals, and estimate battery hours.', href: '/tools/power-sizer/' },
   solarSizer: { icon: '☀️', title: 'Solar & energy-reserve sizer', text: 'Estimate panel watts and battery watt-hours from your daily load and sun hours.', href: '/tools/solar-sizer/' },
   water: { icon: '💧', title: 'Water storage calculator', text: 'Ready.gov’s one gallon per person per day, sized to your household.', href: '/tools/water-calculator/' },
+  food: { icon: '🥫', title: 'Food storage calculator', text: 'Ready.gov’s several-day food guidance turned into calories for your household.', href: '/tools/food-storage-calculator/' },
+  newYear: { icon: '🎆', title: 'New Year preparedness reset', text: 'A calm once-a-year pass over your kit, checklist and dates.', href: '/new-year-reset/' },
   runtime: { icon: '⛽', title: 'Runtime Reserve', text: 'Log generator fuel and runtime, and see estimated hours remaining. Works offline.', href: '/apps/runtime-reserve/' },
   allAccounted: { icon: '✅', title: 'All Accounted', text: 'A household check-in board for storms and outages. Not an emergency service.', href: '/apps/all-accounted/' },
   aidDates: { icon: '🩹', title: 'Aid Dates', text: 'Track first-aid and supply expiry dates, soonest first.', href: '/apps/aid-dates/' },

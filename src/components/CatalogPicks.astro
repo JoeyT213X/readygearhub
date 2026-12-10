@@ -1,0 +1,21 @@
+---
+/**
+ * A short row of existing, tracked, photographed directory cards picked by id (same SourceCard as the directory).
+ * Ids that are not tracked partner links, or have no photo (a labeled concept image counts, as in the directory), are skipped, so only listings that
+ * already pay show here. Nothing new is created: every card, link and price comes from the existing catalog.
+ */
+import SourceCard from './SourceCard.astro';
+import { buildFullCatalog } from '../data/full-catalog';
+import { getItems } from '../lib/data';
+import { productPhotoFor } from '../data/product-photos';
+interface Props { ids: string[]; limit?: number }
+const { ids, limit = 3 } = Astro.props;
+const all = buildFullCatalog(await getItems());
+const byId = new Map(all.map((c) => [c.id, c]));
+const picks = ids
+  .map((id) => byId.get(id))
+  .filter((c): c is NonNullable<typeof c> => !!c && c.affiliate && !c.href.startsWith('/'))
+  .filter((c) => !!productPhotoFor(c))
+  .slice(0, limit);
+---
+{picks.length > 0 && <div class="grid product-picks-grid">{picks.map((c) => <SourceCard item={c} />)}</div>}

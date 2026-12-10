@@ -2840,6 +2840,20 @@ export const sourceItems: SourceItem[] = [
     cta: 'See home warranty plans and prices',
   },
 
+  {
+    id: 'brookwood-med-kn95-masks',
+    title: 'Brookwood Med KN95 face masks',
+    blurb: 'KN95 face masks in packs from Brookwood Med, which also sells kids and sports masks and replacement filters. Check each product page for the mask rating and certification details before you buy.',
+    category: 'safety',
+    programId: 'brookwood-med',
+    sourceName: 'Brookwood Med',
+    linkLevel: 'product',
+    destination: 'https://brookwoodmed.com/collections/kn95-masks',
+    useItemLink: true,
+    offerLabel: 'Protective masks',
+    cta: 'See masks at Brookwood Med',
+  },
+
   // ---- listings-1123: 2025–2026 bestsellers (earnable partner products) ----
   {
     id: 'redi-the-roadie',

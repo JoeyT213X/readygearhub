@@ -48,6 +48,7 @@ const SECTION: Record<string, [string, string]> = {
   'winter-deals': ['Winter deals', '/winter-deals/'],
   'winter-storm-ready-checklist': ['Checklists', '/winter-storm-ready-checklist/'],
   updates: ['Community updates', '/updates/'],
+  'new-year-reset': ['New Year reset', '/new-year-reset/'],
   resources: ['Resources', '/resources/'],
   directory: ['Source Directory', '/directory/'],
   opportunities: ['Opportunities', '/opportunities/'],
