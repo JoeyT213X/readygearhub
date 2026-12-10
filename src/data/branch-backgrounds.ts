@@ -66,7 +66,7 @@ const SECTION_BRANCH: Record<string, BranchBg> = {
 };
 
 /** Site-info pages (contact, legal, disclosure, signup thanks) share the general gear flat-lay. */
-const SITE_INFO = new Set(['contact', 'privacy', 'terms', 'refund-policy', 'affiliate-disclosure', 'accessibility', 'image-credits', 'how-we-price', 'get-featured', 'updates', 'thank-you', 'thanks', 'nourish-interest', 'card-styles-preview', 'shorts-preview', 'personal-finance']);
+const SITE_INFO = new Set(['contact', 'privacy', 'terms', 'refund-policy', 'affiliate-disclosure', 'accessibility', 'image-credits', 'how-we-price', 'get-featured', 'updates', 'thank-you', 'thanks', 'nourish-interest', 'card-styles-preview', 'shorts-preview', 'opportunities']);
 
 let gearLane: Map<string, string> | null = null;
 let guideLane: Map<string, string | undefined> | null = null;

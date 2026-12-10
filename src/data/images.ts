@@ -54,6 +54,13 @@ Object.assign(photos, {
   "stock-solar-camp": { key: "stock-solar-camp", alt: "Solar panels set up beside a camper at sunset", author: "Eslam Mohammed Abdelmaksoud", authorUrl: "https://www.pexels.com/photo/28705865/", sourceUrl: "https://www.pexels.com/photo/28705865/" },
   "stock-power-station": { key: "stock-power-station", alt: "Person carrying a portable energy reserve outdoors", author: "Amar Preciado", authorUrl: "https://www.pexels.com/photo/37489595/", sourceUrl: "https://www.pexels.com/photo/37489595/" },
   "stock-rv": { key: "stock-rv", alt: "A camper trailer parked in a field with chairs outside", author: "Kampus Production", authorUrl: "https://www.pexels.com/photo/7967392/", sourceUrl: "https://www.pexels.com/photo/7967392/" },
+  "stock-road-trip": { key: "stock-road-trip", alt: "A car driving down an open highway toward green mountains and a valley", author: "Ahmet Çiftçi", authorUrl: "https://www.pexels.com/photo/28378494/", sourceUrl: "https://www.pexels.com/photo/28378494/" },
+  "stock-grocery-phone": { key: "stock-grocery-phone", alt: "A woman in a grocery store checking her phone while pushing a cart of groceries", author: "Gustavo Fring", authorUrl: "https://www.pexels.com/photo/4971954/", sourceUrl: "https://www.pexels.com/photo/4971954/" },
+  "stock-phone-street": { key: "stock-phone-street", alt: "A man in a casual jacket checking his phone on a city street", author: "Mary Taylor", authorUrl: "https://www.pexels.com/photo/6009077/", sourceUrl: "https://www.pexels.com/photo/6009077/" },
+  "stock-budget-table": { key: "stock-budget-table", alt: "A couple reviewing household finances at a table with a calculator and documents", author: "Mikhail Nilov", authorUrl: "https://www.pexels.com/photo/6963909/", sourceUrl: "https://www.pexels.com/photo/6963909/" },
+  "stock-laptop-home": { key: "stock-laptop-home", alt: "A young woman wearing headphones working on a laptop at a home desk", author: "Vitaly Gariev", authorUrl: "https://www.pexels.com/photo/36764548/", sourceUrl: "https://www.pexels.com/photo/36764548/" },
+  "stock-entrepreneur": { key: "stock-entrepreneur", alt: "A woman working on a laptop at her desk in a bright office", author: "Andrea Piacquadio", authorUrl: "https://www.pexels.com/photo/3756681/", sourceUrl: "https://www.pexels.com/photo/3756681/" },
+  "stock-workshop-laptop": { key: "stock-workshop-laptop", alt: "A craftsman using a laptop in a woodworking workshop", author: "Ono Kosuki", authorUrl: "https://www.pexels.com/photo/5973925/", sourceUrl: "https://www.pexels.com/photo/5973925/" },
 });
 
 

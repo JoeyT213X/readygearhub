@@ -1,0 +1,166 @@
+---
+import RelatedLinks from '../components/RelatedLinks.astro';
+import Photo from '../components/Photo.astro';
+import Base from '../layouts/Base.astro';
+import { offers, sections } from '../data/opportunities';
+import { resolveOutbound, isNoPpcProgram } from '../data/affiliates';
+
+// All offers, links and hidden slots live in src/data/opportunities.ts (url: '' keeps an offer hidden).
+const order = new Map(sections.map((s, i) => [s.id, i]));
+const shown = offers
+  .map((o) => {
+    if (o.tracked) {
+      const out = resolveOutbound(o.tracked.program, o.tracked.dest, o.tracked.entryId);
+      return out.affiliate ? { ...o, href: out.href, program: o.tracked.program } : null;
+    }
+    return o.url ? { ...o, href: o.url, program: '' } : null;
+  })
+  .filter((o): o is NonNullable<typeof o> => !!o)
+  .sort((a, b) => (order.get(a.section) ?? 99) - (order.get(b.section) ?? 99));
+const liveSections = sections.filter((s) => shown.some((o) => o.section === s.id));
+const label = (id: string) => sections.find((s) => s.id === id)?.title ?? '';
+---
+<Base
+  title="Finance & Other Opportunities | ReadyGearHub"
+  description="A compact hub of card, internet, cash back, backup power and other offers, with the perks each company lists on its own site."
+>
+  <section class="page-hero pf-hero"><div class="wrap">
+    <h1>Finance &amp; Other Opportunities</h1>
+    <p class="lede">Cards, connectivity, cash back, backup power and more. Details and terms are further down the page.</p>
+  </div></section>
+
+  <section class="wrap pf-main" aria-label="Offers">
+    <div class="pf-chips" role="group" aria-label="Filter offers">
+      <button type="button" class="pf-chip is-on" data-filter="all" aria-pressed="true">All</button>
+      {liveSections.map((s) => <button type="button" class="pf-chip" data-filter={s.id} aria-pressed="false">{s.title}</button>)}
+    </div>
+    <ul class="pf-tiles">
+      {shown.map((o, i) => (
+        <li class="card pf-tile" data-section={o.section}>
+          <div class="pf-tile-img">
+            {o.photo
+              ? <Photo name={o.photo} sizes="(min-width: 1100px) 220px, (min-width: 760px) 25vw, 50vw" eager />
+              : <img src={o.image?.src} alt={o.image?.alt} width={o.image?.width} height={o.image?.height} loading="eager" decoding="async" />}
+          </div>
+          <div class="pf-tile-body">
+            <p class="pf-tile-label">{label(o.section)}</p>
+            <h2 class="pf-tile-name">{o.name}</h2>
+            <p class="pf-tile-short">{o.short}</p>
+            <p class="pf-tile-cta"><a
+              class="btn small"
+              href={o.href}
+              rel="sponsored noopener"
+              target="_blank"
+              aria-label={`${o.cta}: ${o.name}`}
+              data-program={o.program || undefined}
+              data-no-ppc={o.program && isNoPpcProgram(o.program) ? '' : undefined}
+            >View offer</a></p>
+          </div>
+        </li>
+      ))}
+    </ul>
+    <p class="pf-more"><a href="#details">Details &amp; terms ↓</a></p>
+  </section>
+
+  <section class="wrap section pf-details" id="details">
+    <header class="section-head">
+      <div>
+        <p class="kicker">Details &amp; terms</p>
+        <h2>What each offer lists</h2>
+        <p>Perks come from each company's own site. Please read their terms before you apply or sign up.</p>
+      </div>
+    </header>
+    <div class="pf-detail-grid">
+      {liveSections.map((s) => (
+        <div class="pf-detail-group">
+          <h3 class="pf-detail-h">{s.title}</h3>
+          {shown.filter((o) => o.section === s.id).map((o) => (
+            <article class="card pf-detail" id={`d-${o.id}`}>
+              <h4>{o.name}</h4>
+              <ul class="pf-bullets">
+                {o.bullets.map((b) => <li>{b}</li>)}
+              </ul>
+              {o.note && <p class="fine pf-note">{o.note}</p>}
+            </article>
+          ))}
+        </div>
+      ))}
+    </div>
+    <p class="fine pf-disc" id="referral-disclosure">Disclosure: some links on this page are referral or partner links, and ReadyGearHub may earn a referral reward or commission, at no extra cost to you. Card terms, rates and offers are set by Capital One and Chase; Starlink's and every other company's terms are set by that company. All of them can change. This is not financial advice.</p>
+  </section>
+
+  <RelatedLinks links={[
+    { href: "/resources/", icon: "🔗", title: "Resources and partners", text: "Official preparedness and weather sources." },
+    { href: "/affiliate-disclosure/", icon: "📄", title: "Affiliate disclosure", text: "How ReadyGearHub earns money, in plain words." },
+    { href: "/about/", icon: "ℹ️", title: "About ReadyGearHub", text: "Who operates this site and how we choose listings." },
+  ]} />
+
+  <script is:inline>
+    (function () {
+      var chips = document.querySelectorAll('.pf-chip');
+      var tiles = document.querySelectorAll('.pf-tile');
+      chips.forEach(function (c) {
+        c.addEventListener('click', function () {
+          var f = c.getAttribute('data-filter');
+          chips.forEach(function (x) { var on = x === c; x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+          tiles.forEach(function (t) { t.hidden = !(f === 'all' || t.getAttribute('data-section') === f); });
+        });
+      });
+    })();
+  </script>
+</Base>
+
+<style>
+  .pf-hero .wrap{padding-top:18px;padding-bottom:18px}
+  .pf-hero h1{margin:0 0 4px;font-size:clamp(1.45rem,3.4vw,2rem);max-width:none}
+  .pf-hero .lede{margin:0;max-width:70ch;font-size:.98rem}
+  .pf-main{padding-top:14px;padding-bottom:6px}
+
+  .pf-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+  .pf-chip{appearance:none;cursor:pointer;min-height:32px;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.26);color:#fff;font:inherit;font-weight:700;font-size:.8rem}
+  .pf-chip:hover{background:rgba(255,255,255,.2)}
+  .pf-chip.is-on{background:#f59e0b;border-color:#f59e0b;color:#1b1206}
+
+  .pf-tiles{list-style:none;margin:0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  @media(min-width:760px){.pf-tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+  @media(min-width:1100px){.pf-tiles{grid-template-columns:repeat(5,minmax(0,1fr))}}
+  .pf-tile[hidden]{display:none}
+
+  .pf-tile{padding:0;overflow:hidden;display:flex;flex-direction:column}
+  .pf-tile-img{aspect-ratio:16/9;overflow:hidden;background:#0d2230}
+  .pf-tile-img :global(img){width:100%;height:100%;object-fit:cover;display:block}
+  .pf-tile-body{display:flex;flex-direction:column;flex:1;padding:9px 11px 11px}
+  .pf-tile-label{margin:0 0 2px;font-size:.62rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#9a3b0c}
+  .pf-tile-name{margin:0;font-size:.92rem;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.4em}
+  .pf-tile-short{margin:3px 0 8px;font-size:.78rem;line-height:1.3;color:var(--muted,#4b5d6b);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.6em}
+  .pf-tile-cta{margin:auto 0 0}
+  .pf-tile-cta .btn{width:100%;min-height:34px;padding:6px 10px;font-size:.82rem}
+
+  .pf-more{margin:10px 0 0;text-align:center;font-size:.85rem}
+
+  .pf-details{padding-top:26px;scroll-margin-top:calc(var(--header-h, 70px) + 12px)}
+  .pf-detail-grid{display:grid;gap:22px 28px;grid-template-columns:1fr}
+  @media(min-width:900px){.pf-detail-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .pf-detail-h{margin:0 0 8px;font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#f6b98c}
+  .pf-detail{padding:14px 16px;margin-bottom:10px}
+  .pf-detail h4{margin:0 0 8px;font-size:1rem;color:var(--c-ink,#12212c)}
+  .pf-bullets{list-style:none;margin:0 0 6px;padding:0;display:grid;gap:6px}
+  .pf-bullets li{position:relative;padding-left:24px;line-height:1.4;font-size:.92rem}
+  .pf-bullets li::before{content:"";position:absolute;left:0;top:.2em;width:16px;height:16px;border-radius:50%;background:#e8f3ec url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-6.5' fill='none' stroke='%231f7a4d' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/11px no-repeat}
+  .pf-note{margin:4px 0 0}
+  .pf-disc{margin-top:18px;max-width:80ch}
+  @media(max-width:759px){
+    .pf-hero .wrap{padding-top:12px;padding-bottom:12px}
+    .pf-hero .lede{display:none}
+    .pf-main{padding-top:10px}
+    .pf-chips{flex-wrap:nowrap;overflow-x:auto;margin-bottom:10px;padding-bottom:2px;scrollbar-width:none}
+    .pf-chip{flex:none;white-space:nowrap}
+    .pf-tiles{gap:9px}
+    .pf-tile-img{aspect-ratio:2/1}
+    .pf-tile-label{display:none}
+    .pf-tile-body{padding:7px 9px 9px}
+    .pf-tile-name{font-size:.85rem}
+    .pf-tile-short{font-size:.74rem;margin-bottom:6px}
+    .pf-tile-cta .btn{min-height:32px;font-size:.78rem}
+  }
+</style>

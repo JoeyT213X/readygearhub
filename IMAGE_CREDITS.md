@@ -181,6 +181,13 @@ Listings that do not have a licensed official product photo show a generic categ
 | `stock-power-station` | [Pexels photo 37489595](https://www.pexels.com/photo/37489595/) | Amar Preciado / Pexels | Representative photo on directory cards without a licensed product photo |
 | `stock-battery-bank` | [Pexels photo 37929911](https://www.pexels.com/photo/37929911/) | Magda Ehlers / Pexels | Representative photo on directory cards without a licensed product photo |
 | `stock-rv` | [Pexels photo 7967392](https://www.pexels.com/photo/7967392/) | Kampus Production / Pexels | Representative photo on directory cards without a licensed product photo; brand spotlight hero |
+| `stock-road-trip` | [Pexels photo 28378494](https://www.pexels.com/photo/28378494/) | Ahmet Çiftçi / Pexels | Finance & Other Opportunities page (/opportunities/) offer cards |
+| `stock-grocery-phone` | [Pexels photo 4971954](https://www.pexels.com/photo/4971954/) | Gustavo Fring / Pexels | Finance & Other Opportunities page (/opportunities/) offer cards |
+| `stock-phone-street` | [Pexels photo 6009077](https://www.pexels.com/photo/6009077/) | Mary Taylor / Pexels | Finance & Other Opportunities page (/opportunities/) offer cards |
+| `stock-budget-table` | [Pexels photo 6963909](https://www.pexels.com/photo/6963909/) | Mikhail Nilov / Pexels | Finance & Other Opportunities page (/opportunities/) offer cards |
+| `stock-laptop-home` | [Pexels photo 36764548](https://www.pexels.com/photo/36764548/) | Vitaly Gariev / Pexels | Finance & Other Opportunities page (/opportunities/) offer cards |
+| `stock-entrepreneur` | [Pexels photo 3756681](https://www.pexels.com/photo/3756681/) | Andrea Piacquadio / Pexels | Finance & Other Opportunities page (/opportunities/) offer cards |
+| `stock-workshop-laptop` | [Pexels photo 5973925](https://www.pexels.com/photo/5973925/) | Ono Kosuki / Pexels | Finance & Other Opportunities page (/opportunities/) offer cards |
 | `stock-boat` | [Pexels photo 1682688](https://www.pexels.com/photo/1682688/) | Ricky Esquivel / Pexels | Representative photo on directory cards without a licensed product photo |
 | `stock-flashlight` | [Pexels photo 18678168](https://www.pexels.com/photo/18678168/) | Lucius PK / Pexels | Representative photo on directory cards without a licensed product photo |
 | `stock-lantern` | [Pexels photo 6271727](https://www.pexels.com/photo/6271727/) | Uriel Mont / Pexels | Representative photo on directory cards without a licensed product photo |
