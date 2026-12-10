@@ -129,7 +129,7 @@ import ExtremeWindow from '../components/ExtremeWindow.astro';
     <SectionHead kicker="Shop" title="Shop the Full Source Directory" intro={`The full catalog: partner stores, gear listings, and free tools. ${tracker.countText} listings in all.`} href="/directory/" linkLabel="Open the directory" />
     <Disclosure />
     <div class="grid four group-grid">{sourceGroups.map((g) => <DirectoryGroupTile group={g} count={groupCounts[g.id]} />)}</div>
-    <p class="fine home-specialty-links"><strong>Specialty categories:</strong> <a href="/directory/crawl-space-basement/">Crawl Space &amp; Basement</a> · <a href="/directory/backup-power-propane/">Backup Power &amp; Propane</a> · <a href="/directory/footwear/">Footwear &amp; Work Gear</a> · <a href="/directory/outdoor-camo-apparel/">Outdoor &amp; Camo Apparel</a></p>
+    <p class="fine home-specialty-links"><strong>Specialty categories:</strong> <a href="/directory/crawl-space-basement/">Crawl Space &amp; Basement</a> · <a href="/directory/backup-power-propane/">Backup Power &amp; Propane</a> · <a href="/directory/footwear/">Footwear &amp; Work Gear</a> · <a href="/directory/outdoor-camo-apparel/">Outdoor &amp; Camo Apparel</a> · <a href="/cool-finds/">Cool Finds</a></p>
     <div class="grid shop-grid source-grid home-shop-grid" style="margin-top:28px">
       {shopPicks.map((item) => <SourceCard item={item} />)}
     </div>

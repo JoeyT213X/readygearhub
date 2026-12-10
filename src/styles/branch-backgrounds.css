@@ -94,3 +94,8 @@ body.branch-bg .filter-toggle{color:var(--on-dark)}
 /* Kit builder's generated "Household plan" line (injected by JS into the output area). */
 body.branch-bg .qty-callout{color:var(--link-on-dark)}
 body.branch-bg :is(.card,form.card) .filter-toggle{color:var(--c-ink)}
+
+/* Dec 9, 2026: directory filter pills on the dark branch background (were white text on white on phones). */
+body.branch-bg .filter-pills .pill{background:rgba(255,255,255,.10);color:#fff;border:1px solid rgba(255,255,255,.30)}
+body.branch-bg .filter-pills .pill:hover{background:rgba(255,255,255,.2);color:#fff}
+body.branch-bg .filter-pills .pill[aria-pressed="true"]{background:#fff;color:#0b2233;border-color:#fff}

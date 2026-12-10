@@ -39,3 +39,16 @@ backup-power-propane=portable-generator, food=hero-pantry-cans. Designed (untouc
 - outdoor-camo-apparel: generic gear-flatlay.
 - crawl-space-basement: borrows home's fireplace-living-room.
 - Site-info pages (privacy, terms, contact...) and the guides/resources hubs share gear-flatlay.
+
+## Dec 9, 2026: original art for the plain pages
+The stock backdrops on the plain landing pages (pliers on Tools, power banks on Tech, flat-lays on Footwear and Camo,
+and so on) were replaced with original photoreal art, public/images/photos/art-*.webp (480/960/1600, no text or logos).
+Directory: tech=art-tech, power=art-energy, home=art-home, water=art-water, outdoor=art-outdoor, audio/fun=art-entertainment,
+tools=art-tools, auto=art-auto, safety=art-safety, backup-power-propane=art-backup, footwear and outdoor-camo-apparel=art-footwear,
+crawl-space-basement=art-home, food=art-food. Lanes: winter-storm-prep=art-winter, power-outage-kits and home-heating-backup=art-home,
+vehicle-emergency-kits=art-auto, cold-weather-gear=art-footwear, off-grid-power=art-energy, storm-hurricane-prep=art-storm,
+homestead-multi-purpose=art-tools, home-backup-power-solar=art-backup, emergency-water=art-water, first-aid-medical-prep=art-safety.
+Hubs: /gear/=art-safety, /tools/=art-tech, /guides/=art-home, /kits/=art-winter, /cool-finds/=art-coolfinds.
+Unchanged: home, Doomsday, Drones & Robotics, Xmas, vehicles (hero-overland-truck) and security (hero-bunker-hatch).
+These pages use PageHero "rich" (big headline, button row, tile and video window over full-bleed art).
+

@@ -319,3 +319,17 @@ export function resolveEntry(e: DirEntry): ResolvedEntry {
   const out = resolveOutbound(e.program, e.url, e.id);
   return { ...e, href: out.href, affiliate: out.affiliate, programId: out.programId };
 }
+
+/**
+ * Dec 9, 2026 fill: paying listings from approved programs (Amazon tag, Awin 3160581, Rokland/GoAffPro, REDI,
+ * Nord, Surfshark, Choice Home Warranty) cross-listed into the /gear/ sections that went thin after the unpaid cut.
+ * Ids are Full Source Directory catalog ids; the card and its tracked link come from the catalog itself.
+ */
+export const gearHubExtras: Partial<Record<CategoryId, string[]>> = {
+  kits: ['redi-the-roadie', 'redi-roadie-plus', 'redi-roadie-pro', 'redi-trauma-pack', 'amz-b0ghcdvc7q', 'amz-b07xkgwnp8', 'amz-b01hgslb6k', 'amz-b0013axy54'],
+  lighting: ['nitecore-edc29', 'nitecore-hc65-uhe', 'nitecore-lr70', 'wuben-x1-pro', 'wuben-h1', 'wuben-f5', 'amz-b079ddc5c6', 'amz-b01iqxdtgy'],
+  comms: ['amz-b001eug3ii', 'amz-b00176t9oy', 'amz-b001wmfyh4', 'amz-b019riozvk', 'amz-b0f1dr6wln', 'amz-b08f998mfh', 'rokland-meshtac-gooseneck', 'amz-b000i3f91o'],
+  'home-protection': ['choice-home-warranty', 'amz-b0dy21v8mg', 'amz-b0ffvpfmfr', 'amz-b0fp3mm8w4', 'amz-b0c3b91tjb', 'amz-b005p12c5a', 'amz-b01gwf2r70', 'amz-b09x6bt44d'],
+  'digital-safety': ['nordvpn', 'nordpass', 'surfshark', 'amz-b073sdlwxd'],
+  'offline-entertainment': ['amz-b0cfpjyx7p', 'amz-b0d6wd2qsq', 'amz-b0ctp56c5r', 'amz-b01mtb55wh', 'amz-b07p6mzpk3', 'amz-b0f8pkn4b7', 'amz-b00a2hd40e', 'amz-b08dj7bm11'],
+};

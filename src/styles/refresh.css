@@ -932,3 +932,34 @@ body.dir-drones-robotics .dir-meta .disclosure{color:var(--muted)}
     margin-top:4px;
   }
 }
+
+/* ---------- Rich landing hero (Dec 9, 2026) ----------
+   Category, lane and hub landing pages: full-bleed original art, big bold headline and intro, button row,
+   product tile and video window. Already-designed heroes (home, Doomsday, Xmas, Drones) do not use it. */
+.page-hero.rich{min-height:clamp(560px,80vh,780px);display:flex;flex-direction:column;justify-content:flex-end}
+.page-hero.rich .page-hero-inner{width:100%;box-sizing:border-box}
+.page-hero.rich.has-photo .page-hero-media::after{background:
+  linear-gradient(0deg,rgba(7,21,32,.94) 0%,rgba(7,21,32,.55) 34%,rgba(7,21,32,.08) 66%),
+  linear-gradient(90deg,rgba(7,21,32,.80) 0%,rgba(7,21,32,.38) 46%,rgba(7,21,32,0) 78%)}
+.page-hero.rich.has-photo .page-hero-inner{padding-top:150px;padding-bottom:64px}
+.page-hero.rich h1{font-size:clamp(2.4rem,5.8vw,4.3rem);line-height:1.02;font-weight:900;letter-spacing:-.035em;max-width:15ch;text-shadow:0 3px 26px rgba(0,0,0,.55);margin:.15em 0 .28em}
+.page-hero.rich .lead{font-size:clamp(1.08rem,1.55vw,1.32rem);line-height:1.5;color:#fff;max-width:46ch;text-shadow:0 2px 14px rgba(0,0,0,.55)}
+.page-hero.rich .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 4px}
+.page-hero.rich .hero-actions .btn{min-height:46px;padding:12px 20px;font-size:1rem}
+@media(max-width:699px){
+  .page-hero.rich{min-height:0}
+  .page-hero.rich.has-photo .page-hero-media::after{background:linear-gradient(180deg,rgba(7,21,32,.25) 0%,rgba(7,21,32,.55) 30%,rgba(7,21,32,.93) 62%)}
+  .page-hero.rich.has-photo .page-hero-inner{padding-top:120px;padding-bottom:40px}
+  .page-hero.rich h1{font-size:clamp(2.1rem,9.4vw,2.7rem);max-width:none}
+  .page-hero.rich .lead{font-size:1.06rem}
+  .page-hero.rich .hero-actions .btn{flex:1 1 auto;justify-content:center;text-align:center}
+}
+
+/* Phone: the art shows as a clear band at the top, fading into the page colour under the headline. */
+@media(max-width:699px){
+  .page-hero.rich{background:#0a1a26}
+  .page-hero.rich .page-hero-media{bottom:auto;height:440px}
+  .page-hero.rich.has-photo .page-hero-media::after{background:linear-gradient(180deg,rgba(10,26,38,.05) 0%,rgba(10,26,38,.18) 38%,rgba(10,26,38,.78) 72%,#0a1a26 100%)}
+  .page-hero.rich.has-photo .page-hero-inner{padding-top:230px}
+}
+.page-hero.rich .eyebrow{justify-self:start}

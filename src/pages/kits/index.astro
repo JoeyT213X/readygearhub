@@ -26,11 +26,13 @@ const schema = {
 <Base title="Storm Kits: Car, Apartment, Elderly Parent & Homestead | ReadyGearHub" description="Four curated storm kits built only from ReadyGearHub listings: a winter car kit, an apartment outage kit, a kit for elderly parents, and a homestead ice-storm kit." schema={schema}>
   <PageHero
     title="Storm kits"
-    photo="winter-storm-street"
+    photo="art-winter"
+    rich
+    actions={[{ href: '#kit-list', label: 'See the 4 kits', primary: true }, { href: '/gear/#kits', label: 'Ready-made kits' }, { href: '/directory/safety/', label: 'Safety & Prep' }]}
     crumbs={[{ label: 'Storm kits' }]}
     lead="Four starting lineups for a winter storm, assembled only from gear already listed in the directory. There are no prices here — use each product page to check the current price and the manufacturer's instructions."
   ><PickRail set="kit" /></PageHero>
-  <section class="wrap section">
+  <section class="wrap section" id="kit-list">
     <div class="grid">
       {kits.map((k) => (
         <a class="card kit-card" href={`/kits/${k.slug}/`}>

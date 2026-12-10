@@ -14,22 +14,33 @@ import { categories, entries, categoryForItem, resolveEntry } from '../../data/d
 import { isNoPpcProgram } from '../../data/affiliates';
 import { gearSectionGuides } from '../../data/guide-links';
 import { isUnpaidCut } from '../../data/retired-listings';
+import SourceCard from '../../components/SourceCard.astro';
+import { buildFullCatalog } from '../../data/full-catalog';
+import { gearHubExtras } from '../../data/directory';
 const items = await getItems();
 const allGuides = await getGuides();
 const guides = allGuides.slice(0, 3);
 const laneCounts = Object.fromEntries(lanes.map((l) => [l.slug, items.filter((i) => i.data.lane === l.slug || i.data.alsoIn.includes(l.slug)).length]));
 const resolved = entries.filter((e) => !isUnpaidCut(e.id)).map(resolveEntry);
 const total = items.length + resolved.length;
-const groups = categories.map((c) => ({
-  ...c,
-  items: items.filter((i) => categoryForItem(i.id) === c.id),
-  entries: resolved.filter((e) => e.category === c.id),
-}));
+const fullCatalog = buildFullCatalog(items);
+// Same product already shown in the section (same id, or same first three words of the name) is not repeated.
+const nameKey = (t: string) => t.toLowerCase().replace(/&amp;/g, '&').replace(/[^a-z0-9 ]+/g, ' ').trim().split(/\s+/).slice(0, 3).join(' ');
+const groups = categories.map((c) => {
+  const gi = items.filter((i) => categoryForItem(i.id) === c.id);
+  const ge = resolved.filter((e) => e.category === c.id);
+  const seenIds = new Set([...gi.map((i) => i.id), ...ge.map((e) => e.id)]);
+  const seenNames = new Set([...gi.map((i) => nameKey(i.data.name)), ...ge.map((e) => nameKey(e.name))]);
+  const extras = (gearHubExtras[c.id] ?? [])
+    .map((id) => fullCatalog.find((x) => x.id === id))
+    .filter((x): x is NonNullable<typeof x> => !!x && !x.filler && !seenIds.has(x.id) && !seenNames.has(nameKey(x.title)));
+  return { ...c, items: gi, entries: ge, extras };
+});
 const schema = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'ReadyGearHub preparedness directory', numberOfItems: items.length,
   itemListElement: items.map((t, i) => ({ '@type': 'ListItem', position: i + 1, url: new URL(`/gear/${t.id}/`, Astro.site).href, name: t.data.name })) };
 ---
 <Base title="Preparedness Directory: Gear, Brands, Services & Free Resources | ReadyGearHub" description={`Browse ${total} preparedness listings by category: power, water, food, first aid, lighting, radios, offline entertainment, home protection, insurance and digital safety, plus free government resources.`} schema={schema}>
-  <PageHero title="Preparedness gear directory" lead="Gear listings, brands, services and free official resources, sorted by category. Free resources from NWS, FEMA, Ready.gov and MEMA are marked as such." photo="gear-flatlay" crumbs={[{ label: 'Gear directory' }]}>
+  <PageHero title="Preparedness gear directory" lead="Gear listings, brands, services and free official resources, sorted by category. Free resources from NWS, FEMA, Ready.gov and MEMA are marked as such." photo="art-safety" rich crumbs={[{ label: 'Gear directory' }]}>
     <ul class="hero-quick"><li><a href="#lanes">🧭 Shop by lane</a></li><li><a href="#categories">📚 Browse categories</a></li><li><a href="/gear/tech/">🔋 Newest prep tech</a></li><li><a href="/kits/">🧰 Storm kits</a></li></ul>
   </PageHero>
   <section class="band" id="lanes">
@@ -46,7 +57,7 @@ const schema = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'R
     <SectionHead kicker="Directory" title="Browse by category" />
     <Disclosure />
     <nav class="dir-nav" aria-label="Directory categories">
-      {groups.map((g) => <a class="pill" href={`#${g.id}`}>{g.icon} {g.name} ({g.items.length + g.entries.length})</a>)}
+      {groups.map((g) => <a class="pill" href={`#${g.id}`}>{g.icon} {g.name} ({g.items.length + g.entries.length + g.extras.length})</a>)}
     </nav>
     <p class="alert-callout" style="margin:0 0 18px"><span><strong>Looking for a shopping catalog?</strong> The <a href="/directory/">Full Source Directory</a> lists trending items and partner stores we already work with — tech, power, home, water, and our own downloads — plus partners still on the way.</span></p>
     <p class="fine">{total} listings: {items.length} gear listings with detail pages and {resolved.length} brands, services and resources. For current portable power, home backup batteries, satellite messengers, weather radios, water filters, and smart sensors, see <a href="/gear/tech/">newest prep tech</a>. For downloaded music and audiobooks, battery-powered speakers, and card games or comics that need no power, see <a href="#offline-entertainment">offline entertainment</a>.</p>
@@ -62,6 +73,10 @@ const schema = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'R
         {g.items.length > 0 && (<>
           <h3>Gear listings</h3>
           <div class="grid">{g.items.map((item) => <ItemCard item={item} showRank />)}</div>
+        </>)}
+        {g.extras.length > 0 && (<>
+          <h3>More picks from partner shops</h3>
+          <div class="grid shop-grid source-grid">{g.extras.map((item) => <SourceCard item={item} />)}</div>
         </>)}
         {g.entries.length > 0 && (<>
           <h3>Brands, services &amp; resources</h3>

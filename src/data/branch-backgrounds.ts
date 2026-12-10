@@ -3,6 +3,7 @@
  * like a tree from its parent category. Only existing photo files in public/images/photos are used (no new art).
  *
  * Pages that already carry their own designed look are left exactly as they are (UNCHANGED_PAGES):
+ * Dec 9, 2026: plain stock backdrops on category, lane and hub pages were replaced with original photoreal art (art-*).
  * the home page, the Doomsday Prepper pages, the Drones & Robotics directory page, About, and the Xmas pages.
  * Embeddable widgets are left alone too.
  */
@@ -30,7 +31,7 @@ export const UNCHANGED_PAGES = new Set([
 
 /** Branch for sections that are not a gear lane, using existing art only. */
 const SECTION_BRANCH: Record<string, BranchBg> = {
-  tools: { branch: 'Tools (Home Backup Power & Solar art)', art: 'portable-generator' },
+  tools: { branch: 'Tools (original tech art)', art: 'art-tech' },
   'tools/kit-builder': { branch: 'Tools → kit builder (Winter Storm Prep art)', art: lanePhoto['winter-storm-prep'] },
   'tools/outage-timer': { branch: 'Tools → outage timer (Power Outage Kits art)', art: lanePhoto['power-outage-kits'] },
   'tools/power-sizer': { branch: 'Tools → power sizer (Home Backup Power & Solar art)', art: lanePhoto['home-backup-power-solar'] },
@@ -47,21 +48,22 @@ const SECTION_BRANCH: Record<string, BranchBg> = {
   'kits/apartment-outage-kit': { branch: 'Kits → apartment outage kit (Power Outage Kits art)', art: lanePhoto['power-outage-kits'] },
   'kits/elderly-parent-kit': { branch: 'Kits → elderly parent kit (Winter Storm Prep art)', art: lanePhoto['winter-storm-prep'] },
   'kits/homestead-ice-storm-kit': { branch: 'Kits → homestead ice storm kit (Homestead & Multi-Purpose art)', art: lanePhoto['homestead-multi-purpose'] },
-  guides: { branch: 'Guides hub (gear flat-lay)', art: 'gear-flatlay' },
-  gear: { branch: 'Gear hub (Home Backup Power & Solar art)', art: lanePhoto['home-backup-power-solar'] },
-  'gear/tech': { branch: 'Gear → tech (directory Tech & Gadgets art)', art: 'power-banks' },
+  guides: { branch: 'Guides hub (original home art)', art: 'art-home' },
+  gear: { branch: 'Gear hub (original readiness art)', art: 'art-safety' },
+  'gear/tech': { branch: 'Gear → tech (directory Tech & Gadgets art)', art: 'art-tech' },
   'winter-storm-ready-checklist': { branch: 'Winter Storm Ready Checklist (Winter Storm Prep art)', art: lanePhoto['winter-storm-prep'] },
   'storm-tracker': { branch: 'Storm Tracker (Storm & Hurricane Prep art)', art: lanePhoto['storm-hurricane-prep'] },
   alerts: { branch: 'Live alerts (Storm & Hurricane Prep art)', art: lanePhoto['storm-hurricane-prep'] },
   local: { branch: 'Local resources (Storm & Hurricane Prep art)', art: lanePhoto['storm-hurricane-prep'] },
   resources: { branch: 'Resources (gear flat-lay)', art: 'gear-flatlay' },
   directory: { branch: 'Directory hub (Home Backup Power & Solar art)', art: lanePhoto['home-backup-power-solar'] },
-  'directory/audio': { branch: 'Directory → audio (existing radios art)', art: 'hero-radios' },
-  'directory/fun': { branch: 'Directory → fun & gifts (gear flat-lay)', art: 'gear-flatlay' },
+  'directory/audio': { branch: 'Directory → audio (original entertainment art)', art: 'art-entertainment' },
+  'directory/fun': { branch: 'Directory → fun & gifts (original entertainment art)', art: 'art-entertainment' },
   brands: { branch: 'Brand pages (Home Backup Power & Solar art)', art: lanePhoto['home-backup-power-solar'] },
   'prepper-picks': { branch: "Prepper's Picks (existing prepper collage)", art: 'hero-prepper-collage' },
   'winter-deals': { branch: 'Winter deals (Winter Storm Prep art)', art: lanePhoto['winter-storm-prep'] },
   updates: { branch: 'Community updates (existing lineworker art)', art: 'lineworker-repair' },
+  'cool-finds': { branch: 'Cool Finds (original gadget art)', art: 'art-coolfinds' },
   coloring: { branch: 'Coloring (Homestead & Multi-Purpose art)', art: lanePhoto['homestead-multi-purpose'] },
 };
 

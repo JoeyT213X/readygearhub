@@ -59,7 +59,7 @@ const schema = [
 ];
 ---
 <Base footerSignup={!adLane} title={`${lane.title} | ReadyGearHub`} description={`${lane.summary} ${items.length} hand-picked items from trusted brands.`} schema={schema}>
-  <PageHero title={`${lane.icon} ${lane.name}`} lead={lane.intro} photo={photoForLane(lane.slug)} crumbs={[{ href: '/gear/', label: 'Gear' }, { label: lane.name }]}>
+  <PageHero title={`${lane.icon} ${lane.name}`} lead={lane.intro} photo={photoForLane(lane.slug)} rich crumbs={[{ href: '/gear/', label: 'Gear' }, { label: lane.name }]}>
     <div class="hero-actions">
       <a class="btn" href="#picks">{adLane ? 'See the picks' : `See ${items.length} picks`}</a>
       {guides[0] && <a class="btn ghost light" href={`/guides/${guides[0].id}/`}>Read: {guides[0].data.title.replace(/\s*[:(].*$/, '')}</a>}

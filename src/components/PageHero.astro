@@ -3,13 +3,14 @@ import Photo from './Photo.astro';
 import ShareBar from './ShareBar.astro';
 import { shareTitle } from '../lib/og-key.mjs';
 interface Crumb { href?: string; label: string }
-interface Props { title: string; lead?: string; eyebrow?: string; photo?: string; crumbs?: Crumb[]; compact?: boolean }
-const { title, lead, eyebrow, photo, crumbs = [], compact = false } = Astro.props;
+interface Action { href: string; label: string; primary?: boolean }
+interface Props { title: string; lead?: string; eyebrow?: string; photo?: string; crumbs?: Crumb[]; compact?: boolean; rich?: boolean; actions?: Action[] }
+const { title, lead, eyebrow, photo, crumbs = [], compact = false, rich = false, actions = [] } = Astro.props;
 const shareUrl = new URL(Astro.url.pathname, Astro.site).href;
 const shareName = shareTitle(title.replace(/^\p{Extended_Pictographic}\uFE0F?\s*/u, ''));
 ---
-<section class:list={['page-hero', { 'has-photo': !!photo, compact }]}>
-  {photo && <div class="page-hero-media" aria-hidden="true"><Photo name={photo} sizes="(max-width: 699px) 250px, 100vw" eager decorative /></div>}
+<section class:list={['page-hero', { 'has-photo': !!photo, compact, rich }]}>
+  {photo && <div class="page-hero-media" aria-hidden="true"><Photo name={photo} sizes={rich ? '100vw' : '(max-width: 699px) 250px, 100vw'} eager decorative /></div>}
   <div class="wrap page-hero-inner">
     {crumbs.length > 0 && (
       <nav class="crumbs" aria-label="Breadcrumb">
@@ -22,6 +23,7 @@ const shareName = shareTitle(title.replace(/^\p{Extended_Pictographic}\uFE0F?\s*
     {eyebrow && <p class="eyebrow">{eyebrow}</p>}
     <h1>{title}</h1>
     {lead && <p class="lead">{lead}</p>}
+    {actions.length > 0 && <div class="hero-actions rich-actions">{actions.map((a) => <a class:list={['btn', { ghost: !a.primary, light: !a.primary }]} href={a.href}>{a.label}</a>)}</div>}
     <slot />
     <ShareBar variant="compact" url={shareUrl} title={shareName} />
   </div>

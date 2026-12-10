@@ -1,6 +1,21 @@
 // Self-hosted Unsplash photos (Unsplash License). Credits: /IMAGE_CREDITS.md
 export interface Photo { key: string; alt: string; author: string; authorUrl: string; sourceUrl: string }
 export const photos: Record<string, Photo> = {
+  "art-coolfinds": { key: "art-coolfinds", alt: "A workbench at night with an RC truck, a flashlight, a power bank, a multitool, headphones and a lantern", author: "ReadyGearHub (original art)", authorUrl: "https://readygearhub.com/", sourceUrl: "https://readygearhub.com/image-credits/" },
+  "art-tools": { key: "art-tools", alt: "A storm-lit workshop bench with cordless tools, a multitool, a headlamp and work gloves", author: "ReadyGearHub (original art)", authorUrl: "https://readygearhub.com/", sourceUrl: "https://readygearhub.com/image-credits/" },
+  "art-tech": { key: "art-tech", alt: "A desk glowing with power banks, a power station, a tablet and an emergency radio during an outage", author: "ReadyGearHub (original art)", authorUrl: "https://readygearhub.com/", sourceUrl: "https://readygearhub.com/image-credits/" },
+  "art-energy": { key: "art-energy", alt: "An off-grid cabin at dusk with a solar array and a glowing portable power station on the porch", author: "ReadyGearHub (original art)", authorUrl: "https://readygearhub.com/", sourceUrl: "https://readygearhub.com/image-credits/" },
+  "art-home": { key: "art-home", alt: "A living room during a winter outage lit by lanterns and a fireplace, with a power station running a lamp", author: "ReadyGearHub (original art)", authorUrl: "https://readygearhub.com/", sourceUrl: "https://readygearhub.com/image-credits/" },
+  "art-water": { key: "art-water", alt: "A kitchen counter at dusk with a gravity water filter, water jugs and a clear glass of water", author: "ReadyGearHub (original art)", authorUrl: "https://readygearhub.com/", sourceUrl: "https://readygearhub.com/image-credits/" },
+  "art-outdoor": { key: "art-outdoor", alt: "A glowing tent, lanterns and a small solar panel on a mountain ridge at blue hour", author: "ReadyGearHub (original art)", authorUrl: "https://readygearhub.com/", sourceUrl: "https://readygearhub.com/image-credits/" },
+  "art-auto": { key: "art-auto", alt: "An SUV on a snowy road at night with the hatch open showing a roadside emergency kit and a glowing flare", author: "ReadyGearHub (original art)", authorUrl: "https://readygearhub.com/", sourceUrl: "https://readygearhub.com/image-credits/" },
+  "art-safety": { key: "art-safety", alt: "A readiness table with an open trauma kit, a go-bag, a fire extinguisher, alarms and a radio", author: "ReadyGearHub (original art)", authorUrl: "https://readygearhub.com/", sourceUrl: "https://readygearhub.com/image-credits/" },
+  "art-entertainment": { key: "art-entertainment", alt: "A lantern-lit table with board games, cards and a puzzle during a rainy power outage", author: "ReadyGearHub (original art)", authorUrl: "https://readygearhub.com/", sourceUrl: "https://readygearhub.com/image-credits/" },
+  "art-footwear": { key: "art-footwear", alt: "Leather work boots, a weatherproof jacket and gloves on a frosty farm fence at dawn", author: "ReadyGearHub (original art)", authorUrl: "https://readygearhub.com/", sourceUrl: "https://readygearhub.com/image-credits/" },
+  "art-backup": { key: "art-backup", alt: "A portable generator on a pad outside a farmhouse at dusk, with a propane tank and lit windows", author: "ReadyGearHub (original art)", authorUrl: "https://readygearhub.com/", sourceUrl: "https://readygearhub.com/image-credits/" },
+  "art-storm": { key: "art-storm", alt: "A Gulf Coast home with storm shutters, sandbags and water jugs under dark hurricane clouds", author: "ReadyGearHub (original art)", authorUrl: "https://readygearhub.com/", sourceUrl: "https://readygearhub.com/image-credits/" },
+  "art-food": { key: "art-food", alt: "A basement pantry with shelves of long-term food buckets, cans, jars and water containers", author: "ReadyGearHub (original art)", authorUrl: "https://readygearhub.com/", sourceUrl: "https://readygearhub.com/image-credits/" },
+  "art-winter": { key: "art-winter", alt: "A snowy street at night during a winter storm outage, with lantern-lit windows", author: "ReadyGearHub (original art)", authorUrl: "https://readygearhub.com/", sourceUrl: "https://readygearhub.com/image-credits/" },
   "hero-snowy-home": { key: "hero-snowy-home", alt: "A snow-covered two-story house with blue siding beside heavy, snow-laden evergreen trees", author: "Matthieu Joannon", authorUrl: "https://unsplash.com/@matt_j", sourceUrl: "https://unsplash.com/photos/brown-house-covered-with-snow-near-trees-during-daytime-wMT5I7SRve0" },
   "winter-storm-street": { key: "winter-storm-street", alt: "A truck with headlights on driving down a city street during a heavy snowstorm", author: "Colin Lloyd", authorUrl: "https://unsplash.com/@onthesearchforpineapples", sourceUrl: "https://unsplash.com/photos/black-car-on-snow-covered-road-during-daytime-auKUoQcwQfs" },
   "outage-candle": { key: "outage-candle", alt: "A single candle lighting a dark room during a power outage", author: "Alice Kotlyarenko", authorUrl: "https://unsplash.com/@onegrandtrip", sourceUrl: "https://unsplash.com/photos/a-candle-that-is-sitting-on-a-table-n4sjEVninD4" },
@@ -79,17 +94,17 @@ export const photoSrcset = (key: string) => [480, 960, 1600].map((w) => `/images
 
 // Lane slug -> photo key
 export const lanePhoto: Record<string, string> = {
-  'winter-storm-prep': 'winter-storm-street',
-  'power-outage-kits': 'lantern-dusk',
-  'vehicle-emergency-kits': 'car-in-snow',
-  'home-heating-backup': 'fireplace-living-room',
-  'cold-weather-gear': 'wool-socks-snow',
-  'off-grid-power': 'solar-rooftops',
-  'storm-hurricane-prep': 'storm-surf-coast',
-  'homestead-multi-purpose': 'multitools',
-  'home-backup-power-solar': 'portable-generator',
-  'emergency-water': 'water-bottles',
-  'first-aid-medical-prep': 'first-aid-kit-open',
+  'winter-storm-prep': 'art-winter',
+  'power-outage-kits': 'art-home',
+  'vehicle-emergency-kits': 'art-auto',
+  'home-heating-backup': 'art-home',
+  'cold-weather-gear': 'art-footwear',
+  'off-grid-power': 'art-energy',
+  'storm-hurricane-prep': 'art-storm',
+  'homestead-multi-purpose': 'art-tools',
+  'home-backup-power-solar': 'art-backup',
+  'emergency-water': 'art-water',
+  'first-aid-medical-prep': 'art-safety',
 };
 
 // Guide id -> photo key (falls back to the guide's lane photo)

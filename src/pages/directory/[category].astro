@@ -119,6 +119,12 @@ const schema = {
     eyebrow="Full Source Directory"
     lead={category.blurb}
     photo={category.photo}
+    rich={!isDoomsday && category.id !== 'drones-robotics'}
+    actions={(!isDoomsday && category.id !== 'drones-robotics') ? [
+      { href: '#listings', label: items.length > 0 ? 'Shop ' + items.length + ' ' + (items.length === 1 ? 'listing' : 'listings') : 'See what is coming', primary: true },
+      { href: '/prepper-picks/', label: 'Prepper’s Picks' },
+      { href: '/cool-finds/', label: 'Cool Finds' },
+    ] : []}
     crumbs={[{ href: '/directory/', label: 'Full Source Directory' }, { label: category.name }]}
   >
     <div class="hero-side">
