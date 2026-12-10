@@ -5,7 +5,7 @@ lane: home-heating-backup
 season: ["winter"]
 published: 2026-11-16
 updated: 2026-11-27
-relatedItems: ["eton-blackout-buddy-co", "mr-heater-portable-buddy", "mr-heater-buddy-flex", "sol-emergency-bivvy", "sol-emergency-blanket", "darn-tough-hiker-boot-full-cushion", "zippo-heatbank-9s", "anker-solix-c1000x"]
+relatedItems: ["mr-heater-portable-buddy", "sol-emergency-blanket", "darn-tough-hiker-boot-full-cushion", "zippo-heatbank-9s", "anker-solix-c1000x"]
 draft: false
 ---
 
@@ -43,7 +43,7 @@ Heating one small space is much easier than heating a whole house.
 - **Layers beat one heavy coat.** Start with a base layer, add a warm middle layer like fleece or wool, and put a windproof layer on top if there's a draft.
 - **Wool or synthetics over cotton.** Cotton holds moisture and stops insulating once it's damp.
 - **Hat, socks, and gloves, indoors.** Keep your feet dry. Change into dry socks if they get damp. Thick wool socks like [Darn Tough's full-cushion boot socks](/gear/darn-tough-hiker-boot-full-cushion/) are made for this.
-- **Sleep warm.** Use sleeping bags if you have them, and pile blankets *under* you as well as on top, since the floor and mattress pull heat away. A heat-reflective [SOL Emergency Bivvy](/gear/sol-emergency-bivvy/) or [emergency blanket](/gear/sol-emergency-blanket/) adds a layer.
+- **Sleep warm.** Use sleeping bags if you have them, and pile blankets *under* you as well as on top, since the floor and mattress pull heat away. A heat-reflective SOL Emergency Bivvy or [emergency blanket](/gear/sol-emergency-blanket/) adds a layer.
 
 ## Step 3: Warm the body, not the air
 
@@ -58,9 +58,9 @@ If you have a fuel-burning heater (propane, kerosene, or similar), ReadyGearHub'
 
 - Keep the heater well clear of bedding, curtains, and anything else that can burn.
 - Read the manual's guidance on fuel storage, refueling, and whether the heater can be left unattended or used while you sleep, and follow it.
-- Our [Home Heating Backup](/home-heating-backup/) lane lists indoor-rated options like the [Mr. Heater Portable Buddy](/gear/mr-heater-portable-buddy/) and [Buddy FLEX](/gear/mr-heater-buddy-flex/). Check Mr. Heater's official page for each model's ratings and instructions before you buy.
+- Our [Home Heating Backup](/home-heating-backup/) lane lists indoor-rated options like the [Mr. Heater Portable Buddy](/gear/mr-heater-portable-buddy/) and Buddy FLEX. Check Mr. Heater's official page for each model's ratings and instructions before you buy.
 
-**CO alarm:** The CDC recommends battery-operated or battery-backup CO detectors near every sleeping area, with replacement on the manufacturer's schedule or every 5 years. A plug-in alarm without a battery won't help during an outage. See the [Eton Blackout Buddy CO detector](/gear/eton-blackout-buddy-co/).
+**CO alarm:** The CDC recommends battery-operated or battery-backup CO detectors near every sleeping area, with replacement on the manufacturer's schedule or every 5 years. A plug-in alarm without a battery won't help during an outage. See the Eton Blackout Buddy CO detector.
 
 **Know the symptoms.** The CDC lists headache, dizziness, weakness, upset stomach, vomiting, chest pain, and confusion. People who are asleep can die from CO before they notice anything. If the alarm sounds or anyone feels sick, get everyone into fresh air and call 911.
 

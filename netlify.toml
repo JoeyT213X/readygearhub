@@ -549,3 +549,534 @@
   to = "/directory/outdoor/"
   status = 301
 
+# Dec 9, 2026 unpaid cut: product pages for retired non-paying listings now send visitors to their directory category.
+[[redirects]]
+  from = "/gear/biolite-alpenglow-500"
+  to = "/directory/tech/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/biolite-alpenglow-500/"
+  to = "/directory/tech/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/goal-zero-nomad-100-plus"
+  to = "/directory/power/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/goal-zero-nomad-100-plus/"
+  to = "/directory/power/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/jackery-explorer-300-v2"
+  to = "/directory/power/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/jackery-explorer-300-v2/"
+  to = "/directory/power/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/leatherman-raptor-rescue"
+  to = "/directory/safety/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/leatherman-raptor-rescue/"
+  to = "/directory/safety/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/leatherman-wingman"
+  to = "/directory/tools/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/leatherman-wingman/"
+  to = "/directory/tools/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/cobra-25ltd"
+  to = "/directory/tech/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/cobra-25ltd/"
+  to = "/directory/tech/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/cobra-29ltd"
+  to = "/directory/tech/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/cobra-29ltd/"
+  to = "/directory/tech/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/cobra-29lx"
+  to = "/directory/tech/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/cobra-29lx/"
+  to = "/directory/tech/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/cobra-75-allroad"
+  to = "/directory/tech/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/cobra-75-allroad/"
+  to = "/directory/tech/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/leatherman-arc"
+  to = "/directory/tools/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/leatherman-arc/"
+  to = "/directory/tools/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/leatherman-rebar"
+  to = "/directory/tools/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/leatherman-rebar/"
+  to = "/directory/tools/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/amk-ultralight-watertight-9"
+  to = "/directory/safety/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/amk-ultralight-watertight-9/"
+  to = "/directory/safety/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/anker-prime-power-bank-20k-220w"
+  to = "/directory/power/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/anker-prime-power-bank-20k-220w/"
+  to = "/directory/power/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/augason-farms-grab-and-go-backpack"
+  to = "/directory/safety/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/augason-farms-grab-and-go-backpack/"
+  to = "/directory/safety/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/eton-blackout-buddy-co"
+  to = "/directory/safety/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/eton-blackout-buddy-co/"
+  to = "/directory/safety/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/gerber-multi-plier-600-basic"
+  to = "/directory/tools/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/gerber-multi-plier-600-basic/"
+  to = "/directory/tools/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/grayl-geopress-24oz"
+  to = "/directory/water/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/grayl-geopress-24oz/"
+  to = "/directory/water/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/midland-gxt67-pro"
+  to = "/directory/tech/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/midland-gxt67-pro/"
+  to = "/directory/tech/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/mr-heater-buddy-flex"
+  to = "/directory/home/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/mr-heater-buddy-flex/"
+  to = "/directory/home/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/petzl-actik-core"
+  to = "/directory/tech/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/petzl-actik-core/"
+  to = "/directory/tech/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/readywise-4-week-food-supply"
+  to = "/directory/food/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/readywise-4-week-food-supply/"
+  to = "/directory/food/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/readywise-5-day-survival-backpack"
+  to = "/directory/safety/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/readywise-5-day-survival-backpack/"
+  to = "/directory/safety/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/renogy-100w-12v-solar-kit"
+  to = "/directory/power/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/renogy-100w-12v-solar-kit/"
+  to = "/directory/power/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/snow-joe-shovelution-18"
+  to = "/directory/tools/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/snow-joe-shovelution-18/"
+  to = "/directory/tools/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/sol-emergency-bivvy"
+  to = "/directory/outdoor/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/sol-emergency-bivvy/"
+  to = "/directory/outdoor/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/teton-sports-celsius-regular-0"
+  to = "/directory/outdoor/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/teton-sports-celsius-regular-0/"
+  to = "/directory/outdoor/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/waterbob"
+  to = "/directory/water/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/waterbob/"
+  to = "/directory/water/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/legacy-120-serving-entree-bucket"
+  to = "/directory/food/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/legacy-120-serving-entree-bucket/"
+  to = "/directory/food/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/augason-farms-30-day-1-person"
+  to = "/directory/food/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/augason-farms-30-day-1-person/"
+  to = "/directory/food/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/backpackers-pantry-14-day-emergency-kit-meat"
+  to = "/directory/safety/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/backpackers-pantry-14-day-emergency-kit-meat/"
+  to = "/directory/safety/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/backpackers-pantry-3-day-meal-kit-meat"
+  to = "/directory/safety/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/backpackers-pantry-3-day-meal-kit-meat/"
+  to = "/directory/safety/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/coleman-classic-propane-stove-2-burner"
+  to = "/directory/home/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/coleman-classic-propane-stove-2-burner/"
+  to = "/directory/home/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/ecoflow-400w-portable-solar-panel"
+  to = "/directory/power/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/ecoflow-400w-portable-solar-panel/"
+  to = "/directory/power/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/ecoflow-glacier-classic"
+  to = "/directory/power/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/ecoflow-glacier-classic/"
+  to = "/directory/power/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/goal-zero-nomad-50"
+  to = "/directory/power/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/goal-zero-nomad-50/"
+  to = "/directory/power/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/jackery-solarsaga-100-prime"
+  to = "/directory/power/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/jackery-solarsaga-100-prime/"
+  to = "/directory/power/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/jackery-solarsaga-200"
+  to = "/directory/power/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/jackery-solarsaga-200/"
+  to = "/directory/power/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/mymedic-bleeding-control-kit"
+  to = "/directory/safety/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/mymedic-bleeding-control-kit/"
+  to = "/directory/safety/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/legacy-60-serving-entree-bucket"
+  to = "/directory/food/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/legacy-60-serving-entree-bucket/"
+  to = "/directory/food/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/legacy-premium-240-serving-package"
+  to = "/directory/food/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/legacy-premium-240-serving-package/"
+  to = "/directory/food/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/eton-red-cross-frx2"
+  to = "/directory/tech/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/eton-red-cross-frx2/"
+  to = "/directory/tech/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/eton-red-cross-journey-radio"
+  to = "/directory/tech/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/eton-red-cross-journey-radio/"
+  to = "/directory/tech/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/eton-elite-executive-radio"
+  to = "/directory/tech/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/eton-elite-executive-radio/"
+  to = "/directory/tech/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/lifestraw-family"
+  to = "/directory/water/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/lifestraw-family/"
+  to = "/directory/water/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/midland-er310pro"
+  to = "/directory/tech/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/midland-er310pro/"
+  to = "/directory/tech/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/midland-t71vp3-xtalker"
+  to = "/directory/tech/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/midland-t71vp3-xtalker/"
+  to = "/directory/tech/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/reliance-aqua-tainer"
+  to = "/directory/water/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/reliance-aqua-tainer/"
+  to = "/directory/water/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/reliance-jumbo-tainer-2"
+  to = "/directory/water/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/reliance-jumbo-tainer-2/"
+  to = "/directory/water/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/sawyer-mini-water-filter"
+  to = "/directory/water/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/sawyer-mini-water-filter/"
+  to = "/directory/water/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/snow-joe-telescoping-snow-broom"
+  to = "/directory/auto/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/snow-joe-telescoping-snow-broom/"
+  to = "/directory/auto/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/mr-heater-buddy-flex-cooker"
+  to = "/directory/home/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/mr-heater-buddy-flex-cooker/"
+  to = "/directory/home/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/ecoflow-river-3-plus"
+  to = "/directory/power/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/ecoflow-river-3-plus/"
+  to = "/directory/power/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/katadyn-befree-0-6l"
+  to = "/directory/water/"
+  status = 301
+
+[[redirects]]
+  from = "/gear/katadyn-befree-0-6l/"
+  to = "/directory/water/"
+  status = 301
+

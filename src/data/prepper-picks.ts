@@ -36,6 +36,7 @@
  */
 import { isNoPpcProgram, resolveOutbound } from './affiliates';
 import type { CatalogItem, CatalogKind } from './full-catalog';
+import { RETIRED_LISTINGS, isRetiredListing } from './retired-listings';
 import type { SourceGroupId } from './source-directory';
 
 export type PrepperLaneId =
@@ -1668,7 +1669,10 @@ export function resolvePrepperPick(pick: PrepperPick): ResolvedPrepperPick {
     rel: internal ? '' : (affiliate ? 'sponsored nofollow noopener' : 'noopener'),
     priceLabel,
     ctaLabel,
-    detailHref: pick.catalogId && pick.catalogId.startsWith('payhip-')
+    // A retired listing has no /gear/ page any more: never point a card at one.
+    detailHref: pick.catalogId && isRetiredListing(pick.catalogId)
+      ? undefined
+      : pick.catalogId && pick.catalogId.startsWith('payhip-')
       ? pick.fallbackUrl
       : pick.catalogId && !pick.catalogId.includes('bluetti-') && !pick.programId
         ? `/gear/${pick.catalogId}/`
@@ -1717,7 +1721,10 @@ const LANE_CATEGORY: Record<PrepperLaneId, string> = {
 };
 
 export function resolvedPrepperPicks(): ResolvedPrepperPick[] {
-  return prepperPicks.map(resolvePrepperPick);
+  // Dec 9, 2026 unpaid cut: a pick whose catalog listing was cut as non-paying leaves the page with it.
+  return prepperPicks
+    .filter((p) => !(p.catalogId && RETIRED_LISTINGS[p.catalogId] === 'unpaid-cut'))
+    .map(resolvePrepperPick);
 }
 
 export function featuredPrepperPicks(): ResolvedPrepperPick[] {

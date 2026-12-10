@@ -5,7 +5,7 @@ lane: storm-hurricane-prep
 season: ["spring", "fall", "all-season"]
 published: 2026-11-21
 updated: 2026-11-27
-relatedItems: ["midland-er310-crank-radio", "midland-wr400", "eton-red-cross-frx2"]
+relatedItems: ["midland-er310-crank-radio", "midland-wr400"]
 draft: false
 ---
 
@@ -64,7 +64,7 @@ If you live in a mobile home, decide *before* the watch where you will go — a 
 Because November tornadoes in Mississippi often occur at night, do not rely on seeing the storm. Ready.gov lists several official channels ([Ready.gov: Emergency Alerts](https://www.ready.gov/alerts); [Ready.gov: Tornadoes](https://www.ready.gov/tornadoes)):
 
 - **Wireless Emergency Alerts (WEA).** Short emergency alerts that authorized officials, including the National Weather Service, can send to WEA-enabled phones in a targeted area. They look like text messages but use a unique sound and vibration, are not affected by network congestion, and do not require a subscription. Ready.gov notes that children also receive alerts on WEA-enabled devices, and that parents should talk with them about what the alert means.
-- **NOAA Weather Radio.** A nationwide network that broadcasts continuous weather information, including official watches and warnings, from the nearest National Weather Service office, 24 hours a day. A battery or hand-crank radio still works if the power is out. See the NWS [NOAA Weather Radio](https://www.weather.gov/nwr/) page, and options such as the [Midland ER310](/gear/midland-er310-crank-radio/), the [Midland WR400](/gear/midland-wr400/), or the [Eton American Red Cross FRX2](/gear/eton-red-cross-frx2/).
+- **NOAA Weather Radio.** A nationwide network that broadcasts continuous weather information, including official watches and warnings, from the nearest National Weather Service office, 24 hours a day. A battery or hand-crank radio still works if the power is out. See the NWS [NOAA Weather Radio](https://www.weather.gov/nwr/) page, and options such as the [Midland ER310](/gear/midland-er310-crank-radio/), the [Midland WR400](/gear/midland-wr400/), or the Eton American Red Cross FRX2.
 - **Emergency Alert System (EAS).** Official alerts carried on broadcast television and radio.
 - **Community warning systems and outdoor sirens**, where your county or city offers them. Sign up if your community has a list, and learn what the siren tone means. County contacts are on our [Mississippi local resources](/local/mississippi/) pages.
 

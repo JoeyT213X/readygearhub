@@ -5,7 +5,7 @@ lane: power-outage-kits
 season: ["winter"]
 published: 2026-11-16
 updated: 2026-11-27
-relatedItems: ["midland-er310-crank-radio", "eton-blackout-buddy-co", "black-diamond-spot-400", "goal-zero-lighthouse-600", "anker-solix-c1000x", "mr-heater-portable-buddy", "sol-emergency-bivvy", "yaktrax-pro"]
+relatedItems: ["midland-er310-crank-radio", "black-diamond-spot-400", "goal-zero-lighthouse-600", "anker-solix-c1000x", "mr-heater-portable-buddy", "yaktrax-pro"]
 draft: false
 ---
 
@@ -39,7 +39,7 @@ Losing power in winter usually means losing heat, and that's when people take da
 1. **Pick one room to keep warm.** Choose a small interior room with few windows. Close the doors to other rooms, hang blankets over doorways, and roll towels along door gaps.
 2. **Layer up.** Wear a hat, wool socks, and several loose layers. Cover up with sleeping bags or blankets, and use a heat-reflective emergency blanket or bivvy as an extra layer.
 3. **If you use a fuel-burning heater**, only use one that the manufacturer rates for indoor use. Follow the manufacturer's ventilation instructions exactly, keep it clear of anything that can burn, and **run a working CO alarm** in the same space. Our [Home Heating Backup](/home-heating-backup/) lane lists indoor-rated options like the [Mr. Heater Portable Buddy](/gear/mr-heater-portable-buddy/), along with the warnings that go with them.
-4. **Have a battery-powered or battery-backup CO alarm.** The CDC recommends one near every sleeping area. A plug-in alarm without a battery backup won't work in an outage. See the [Eton Blackout Buddy CO detector](/gear/eton-blackout-buddy-co/) listing.
+4. **Have a battery-powered or battery-backup CO alarm.** The CDC recommends one near every sleeping area. A plug-in alarm without a battery backup won't work in an outage. See the Eton Blackout Buddy CO detector listing.
 
 The CDC lists the most common CO poisoning symptoms as **headache, dizziness, weakness, upset stomach, vomiting, chest pain, and confusion**, often described as "flu-like." If anyone in the house has these symptoms, or the CO alarm sounds, get everyone outside into fresh air right away and call 911.
 
@@ -100,8 +100,8 @@ You don't need everything, but these cover the basics. Check each manufacturer's
 | Hands-free light | [Black Diamond Spot 400 headlamp](/gear/black-diamond-spot-400/) |
 | Room light and USB charging | [Goal Zero Lighthouse 600 lantern](/gear/goal-zero-lighthouse-600/) |
 | Phones, router, lights, medical devices | [Anker SOLIX C1000 energy reserve](/gear/anker-solix-c1000x/) or see our [energy reserve guide](/guides/how-to-pick-an-energy-reserve/) |
-| CO protection | [Eton Blackout Buddy CO detector](/gear/eton-blackout-buddy-co/) |
-| Extra warmth | [SOL Emergency Bivvy](/gear/sol-emergency-bivvy/) |
+| CO protection | Eton Blackout Buddy CO detector |
+| Extra warmth | SOL Emergency Bivvy |
 
 Browse the full [Power Outage Kits](/power-outage-kits/) and [Winter Storm Prep](/winter-storm-prep/) lanes for more.
 

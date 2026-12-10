@@ -5,7 +5,7 @@ lane: storm-hurricane-prep
 season: ["hurricane", "summer", "fall"]
 published: 2026-11-19
 updated: 2026-11-27
-relatedItems: ["kidde-kn-cob-lp2", "eton-blackout-buddy-co", "midland-er310-crank-radio", "black-diamond-spot-400", "goal-zero-lighthouse-600", "bluetti-ac180", "bluetti-200w-solar-panel", "waterbob", "reliance-jumbo-tainer-2", "readywise-5-day-survival-backpack", "amk-adventure-first-aid-family"]
+relatedItems: ["kidde-kn-cob-lp2", "midland-er310-crank-radio", "black-diamond-spot-400", "goal-zero-lighthouse-600", "bluetti-ac180", "bluetti-200w-solar-panel", "amk-adventure-first-aid-family"]
 draft: false
 ---
 
@@ -99,7 +99,7 @@ Do this in the spring, or any quiet week, so you are not shopping in a crowded s
 - [ ] **Check insurance, including flood coverage.** [FEMA](https://www.fema.gov/faq/homeowners-insurance-and-flooding) says flood damage is not typically covered by a homeowners insurance policy. [Flood insurance](https://www.fema.gov/flood-insurance) is a separate policy, available through the National Flood Insurance Program in participating communities, and it can cover a building, the contents, or both. Ask your agent what you have, and what you don't.
 - [ ] **Copy important documents** and store them the way Ready.gov describes. Details are in [Protect your accounts and documents](#protect-your-accounts-and-documents).
 - [ ] **Install and test carbon monoxide alarms** that have battery backup, and keep extra batteries. See [Power, generators, and carbon monoxide](#power-generators-and-carbon-monoxide).
-- [ ] **Build a home kit and a go-bag.** Use the free [Emergency Kit Builder](/tools/kit-builder/), which follows Ready.gov's kit list, and read [Family First Aid Kit for Storms](/guides/storm-first-aid-kit/). A small grab-and-go option lives on the [ReadyWise 5-Day Survival Backpack](/gear/readywise-5-day-survival-backpack/) listing; whatever bag you use, pack what your household actually needs.
+- [ ] **Build a home kit and a go-bag.** Use the free [Emergency Kit Builder](/tools/kit-builder/), which follows Ready.gov's kit list, and read [Family First Aid Kit for Storms](/guides/storm-first-aid-kit/). A small grab-and-go option lives on the ReadyWise 5-Day Survival Backpack listing; whatever bag you use, pack what your household actually needs.
 - [ ] **Walk the house.** Ready.gov's hurricane guidance is to declutter drains and gutters, bring in outside furniture, and consider hurricane shutters. Fix easy water-entry problems now, not in a 36-hour warning.
 - [ ] **Know how you will get alerts** if the power and the cell network are both struggling: a weather radio, a battery or energy reserve, and a planned check of [Live Weather Alerts](/alerts/).
 
@@ -108,7 +108,7 @@ Do this in the spring, or any quiet week, so you are not shopping in a crowded s
 A hurricane watch means hurricane-force winds are possible, and it is issued 48 hours before anticipated tropical-storm-force winds. Use that window. Do not wait for the warning if you already know you will leave.
 
 - [ ] **Decide stay or go**, based on your official zone and the latest local instructions, not on the storm's category alone. If you will evacuate, leaving during the watch is often easier than leaving during the warning. See [evacuation](#know-your-evacuation-zone-and-leave-plan).
-- [ ] **Fill your water storage** and, if you are staying, consider filling a bathtub bladder such as the [waterBOB](/gear/waterbob/). Use the [Water Storage Calculator](/tools/water-calculator/) and the [water](#water-and-food-safety) section below.
+- [ ] **Fill your water storage** and, if you are staying, consider filling a bathtub bladder such as the waterBOB. Use the [Water Storage Calculator](/tools/water-calculator/) and the [water](#water-and-food-safety) section below.
 - [ ] **Get cash, fuel, and prescriptions.** Ready.gov's evacuation page says to keep a full tank of gas if an evacuation seems likely, and to keep at least a half tank at all times, because stations may be closed or unable to pump during an outage. Plan on one car per family to reduce congestion.
 - [ ] **Charge phones, power banks, and an energy reserve.** Ready.gov says to keep your cell phone charged when a hurricane is in the forecast and to have backup charging devices.
 - [ ] **Bring in or tie down anything that can fly:** furniture, grills, trash cans, decorations, and loose tools. The NHC warns that items left outside can become missiles.
@@ -156,7 +156,7 @@ You cannot storm-proof a house in an afternoon, and this is not a contractor's m
 **Inside**
 
 - Move the kit, water, flashlights, radio, medications, and important papers to an interior room on the lowest floor that is still safe from flooding. For high winds, Ready.gov says to take refuge in a designated storm shelter or an interior room. For flooding, go to the highest level of the building if you are trapped — and do not climb into a closed attic, where you may be trapped by rising water.
-- Fill safe water containers and, if you are staying, the tub. The [waterBOB](/gear/waterbob/) is for filling when a storm is actually coming, not for year-round storage. Rigid jugs such as the [Reliance Jumbo-Tainer 2.0](/gear/reliance-jumbo-tainer-2/) work better for the water you store ahead of time. More on this is in [How Much Water to Store for a Hurricane](/guides/emergency-water-storage/).
+- Fill safe water containers and, if you are staying, the tub. The waterBOB is for filling when a storm is actually coming, not for year-round storage. Rigid jugs such as the Reliance Jumbo-Tainer 2.0 work better for the water you store ahead of time. More on this is in [How Much Water to Store for a Hurricane](/guides/emergency-water-storage/).
 - Get flashlights and lanterns ready. The CDC's [after-a-hurricane guidance](https://www.cdc.gov/hurricanes/safety/how-to-safely-stay-safe-after-a-hurricane-or-other-tropical-storm.html) says to use flashlights instead of candles if the power is out. If you must use a candle, keep it away from anything that can catch fire and stay near it.
 - Set out a first aid kit such as the [Adventure Medical Kits Adventure First Aid, Family](/gear/amk-adventure-first-aid-family/) and any daily medications. See [Family First Aid Kit for Storms](/guides/storm-first-aid-kit/).
 - If you live in an apartment or a small space, the [Apartment Outage Kit](/kits/apartment-outage-kit/) is scaled for that. Battery power is usually a better fit than a gasoline generator when you have no private yard. See [power](#power-generators-and-carbon-monoxide).
@@ -185,7 +185,7 @@ Before an outage:
 - Freeze leftovers, milk, and meat you will not need immediately, group food in the freezer so it stays cold longer, and freeze jugs of water. The melting ice is also drinking water.
 - Have coolers ready if the power may be out more than 4 hours, and know where you could get dry ice or block ice. FoodSafety.gov notes that 50 pounds of dry ice should keep an 18-cubic-foot, fully stocked freezer cold for two days.
 
-Shelf-stable kits such as the [ReadyWise 5-Day Survival Backpack](/gear/readywise-5-day-survival-backpack/) are one option for a go-bag; a larger home supply can live in regular canned and dry food you already eat, rotated before it expires.
+Shelf-stable kits such as the ReadyWise 5-Day Survival Backpack are one option for a go-bag; a larger home supply can live in regular canned and dry food you already eat, rotated before it expires.
 
 ### Food: during and after an outage or a flood
 
@@ -223,7 +223,7 @@ Follow the manufacturer's ventilation instructions, and run a battery-powered or
 
 After a hurricane, this matters even more than usual: people run generators and gas pressure washers during wet cleanup, sometimes on a porch or in an open garage. The CDC's [flooded-home guidance](https://www.cdc.gov/floods/safety/reentering-your-flooded-home-safety.html) says not to operate a gasoline engine in a home, basement, garage, carport, porch, or other enclosed or partially enclosed structure, or less than 20 feet from a door, window, or vent, even if windows and doors are open.
 
-A working CO alarm such as the [Kidde KN-COB-LP2](/gear/kidde-kn-cob-lp2/), or a unit that also works as a nightlight such as the [Eton Blackout Buddy CO](/gear/eton-blackout-buddy-co/), belongs inside the house before you ever start a generator. Test it, and keep batteries on hand.
+A working CO alarm such as the [Kidde KN-COB-LP2](/gear/kidde-kn-cob-lp2/), or a unit that also works as a nightlight such as the Eton Blackout Buddy CO, belongs inside the house before you ever start a generator. Test it, and keep batteries on hand.
 
 ### Battery energy reserves
 

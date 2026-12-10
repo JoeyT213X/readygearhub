@@ -13,11 +13,12 @@ import { getItems } from '../../lib/data';
 import { categories, entries, categoryForItem, resolveEntry } from '../../data/directory';
 import { isNoPpcProgram } from '../../data/affiliates';
 import { gearSectionGuides } from '../../data/guide-links';
+import { isUnpaidCut } from '../../data/retired-listings';
 const items = await getItems();
 const allGuides = await getGuides();
 const guides = allGuides.slice(0, 3);
 const laneCounts = Object.fromEntries(lanes.map((l) => [l.slug, items.filter((i) => i.data.lane === l.slug || i.data.alsoIn.includes(l.slug)).length]));
-const resolved = entries.map(resolveEntry);
+const resolved = entries.filter((e) => !isUnpaidCut(e.id)).map(resolveEntry);
 const total = items.length + resolved.length;
 const groups = categories.map((c) => ({
   ...c,

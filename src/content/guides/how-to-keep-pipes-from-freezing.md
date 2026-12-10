@@ -5,7 +5,7 @@ lane: winter-storm-prep
 season: ["winter"]
 published: 2026-11-16
 updated: 2026-11-21
-relatedItems: ["black-diamond-spot-400", "fenix-hm65r-v2", "leatherman-wave-plus", "eton-blackout-buddy-co", "darn-tough-hiker-boot-full-cushion"]
+relatedItems: ["black-diamond-spot-400", "fenix-hm65r-v2", "leatherman-wave-plus", "darn-tough-hiker-boot-full-cushion"]
 draft: false
 ---
 
@@ -53,7 +53,7 @@ No power usually means no heat, and the pipes are at greater risk. A few things 
 
 - Keep dripping faucets on exposed lines if you have water pressure.
 - Keep cabinet doors open and the house closed up to hold in whatever warmth is left.
-- **Don't use a grill, camp stove, gas oven, or generator indoors to warm the house or pipes.** The CDC and Ready.gov both warn about carbon monoxide. If you use an indoor-rated fuel heater, follow the manufacturer's ventilation instructions and run a battery-powered CO alarm, like the [Eton Blackout Buddy CO detector](/gear/eton-blackout-buddy-co/). See [how to stay warm when the power goes out](/guides/how-to-stay-warm-without-power/) for the full rundown.
+- **Don't use a grill, camp stove, gas oven, or generator indoors to warm the house or pipes.** The CDC and Ready.gov both warn about carbon monoxide. If you use an indoor-rated fuel heater, follow the manufacturer's ventilation instructions and run a battery-powered CO alarm, like the Eton Blackout Buddy CO detector. See [how to stay warm when the power goes out](/guides/how-to-stay-warm-without-power/) for the full rundown.
 - If you'll be away from a home that won't have heat for a long stretch, ask a licensed plumber or your water utility whether you should shut off the main and drain the lines.
 
 ## How to tell if a pipe is frozen
@@ -85,7 +85,7 @@ Pipe prep is mostly free: draining hoses, opening cabinets, and dripping faucets
 - A **headlamp** for crawl spaces and under-sink work, like the [Black Diamond Spot 400](/gear/black-diamond-spot-400/) or the rechargeable [Fenix HM65R V2.0](/gear/fenix-hm65r-v2/).
 - A **multi-tool** for hose fittings and valve handles: [Leatherman Wave Plus](/gear/leatherman-wave-plus/).
 - **Warm wool socks** for crawl-space trips: [Darn Tough full-cushion boot socks](/gear/darn-tough-hiker-boot-full-cushion/).
-- A **battery-backup CO alarm** if you'll use any fuel-burning heater: [Eton Blackout Buddy CO](/gear/eton-blackout-buddy-co/).
+- A **battery-backup CO alarm** if you'll use any fuel-burning heater: Eton Blackout Buddy CO.
 
 
 
