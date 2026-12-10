@@ -13,7 +13,6 @@ import { getGuides, getItems, laneBySlug, site, isAffiliate } from '../../lib/da
 import { categoryBySlug } from '../../data/source-directory';
 import { photoForGuide, photos } from '../../data/images';
 import { CALCULATORS } from '../../lib/app-config';
-import WinterDealsCallout from '../../components/WinterDealsCallout.astro';
 import MailerLiteSignup from '../../components/MailerLiteSignup.astro';
 import { guideNav, winterOptIn } from '../../data/guide-links';
 import { sourceCategories } from '../../data/source-directory';
@@ -144,7 +143,6 @@ const fmt = (x: Date) => x.toLocaleDateString('en-US', { year: 'numeric', month:
         </nav>
       )}
       <h3 style="margin-top:28px">Next steps</h3>
-      {d.season.includes('winter') && <WinterDealsCallout compact />}
       <div class="next-steps">
         <a class="card next-step" href="/alerts/"><span class="ns-icon" aria-hidden="true">⚠️</span><span><strong>Check live alerts</strong><span>Official NWS watches and warnings for your area.</span></span></a>
         <a class="card next-step" href="/tools/kit-builder/"><span class="ns-icon" aria-hidden="true">📋</span><span><strong>Build your kit list</strong><span>A printable Ready.gov checklist sized to your household.</span></span></a>

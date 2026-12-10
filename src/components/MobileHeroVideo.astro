@@ -98,6 +98,7 @@ const posterStyle = `--mx-hero-poster: url('${poster}')`;
         <a class:list={['mx-cta', { 'is-primary': !!c.primary }]} href={c.href}>{c.label}</a>
       ))}
     </nav>
+    <slot name="extra" />
   </>
 )}
 <script is:inline>

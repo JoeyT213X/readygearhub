@@ -10,12 +10,12 @@ import ComingSoonPartners from '../../components/ComingSoonPartners.astro';
 import Disclosure from '../../components/Disclosure.astro';
 import {
   sourceCategories,
-  sourceStores,
   comingSoonFor,
   categoryBySlug,
 } from '../../data/source-directory';
-import WinterDealsCallout from '../../components/WinterDealsCallout.astro';
-import { isWinterDealDirectoryCategory } from '../../data/winter-deals';
+import LandingProductTile from '../../components/LandingProductTile.astro';
+import LandingNextSteps from '../../components/LandingNextSteps.astro';
+import { pickTileProducts } from '../../lib/landing-tile';
 import { getItems, getGuides } from '../../lib/data';
 import { guideNav } from '../../data/guide-links';
 import { buildFullCatalog } from '../../data/full-catalog';
@@ -86,7 +86,7 @@ const doomsdayGroups = isDoomsday
   : [];
 const guideList = await getGuides();
 const guidesHere = guideList.filter((g) => (guideNav[g.id]?.directory ?? []).includes(category.slug)).sort((a, b) => +(b.data.updated ?? b.data.published) - +(a.data.updated ?? a.data.published));
-const storesInCat = sourceStores().filter((s) => items.some((i) => i.programId === s.id));
+const tileProducts = pickTileProducts(isDoomsday ? [...doomsdayEliteItems, ...primaryItems.filter((i) => !doomsdayEliteIds.has(i.id)).sort(doomsdayGridSort)] : primaryItems);
 
 const schema = {
   '@context': 'https://schema.org',
@@ -121,33 +121,20 @@ const schema = {
     photo={category.photo}
     crumbs={[{ href: '/directory/', label: 'Full Source Directory' }, { label: category.name }]}
   >
-    <CategoryShort path={`/directory/${category.slug}/`} />
+    <div class="hero-side">
+      <LandingProductTile products={tileProducts} label={category.short ?? category.name} href="#listings" count={items.length} />
+      <CategoryShort path={'/directory/' + category.slug + '/'} />
+    </div>
   </PageHero>
 
-  <section class="wrap section dir-listings">
+  <section class="wrap section dir-listings" id="listings">
     <PriceNote />
-    {isWinterDealDirectoryCategory(category.id) && (
-      <WinterDealsCallout />
-    )}
 
     {spotlights.length > 0 && (
       <p class="fine brand-spotlight-strip"><strong>Brand spotlights:</strong> {spotlights.map((b, i) => (<>{i > 0 && ' · '}<a href={`/brands/${b.slug}/`}>{b.name}</a></>))} · <a href="/brands/">All spotlights</a></p>
     )}
 
-    <div data-source-filters data-current-cat={category.id}>
-      {storesInCat.length > 1 && !isDoomsday && (
-        <div class="dir-filters">
-          <div class="filter-row">
-            <p class="filter-label" id="filter-src-label">Store</p>
-            <div class="filter-pills" role="toolbar" aria-labelledby="filter-src-label">
-              <button type="button" class="pill" data-filter-src="all" aria-pressed="true">All stores</button>
-              {storesInCat.map((s) => (
-                <button type="button" class="pill" data-filter-src={s.id} aria-pressed="false" data-program={s.programId !== 'payhip' ? s.programId : undefined} data-no-ppc={s.hideOnPaid ? '' : undefined}>{s.name}</button>
-              ))}
-            </div>
-          </div>
-        </div>
-      )}
+    <div>
       <div class="dir-meta">
         {items.length > 0 && (
           <p class="dir-meta-count" data-filter-status>{items.length} {items.length === 1 ? 'listing' : 'listings'}</p>
@@ -327,12 +314,7 @@ const schema = {
     </ul>
   </nav>
 
-  {storesInCat.length > 1 && !isDoomsday && (
-    <script>
-      import { initSourceDirectoryFilters } from '../../scripts/source-directory';
-      initSourceDirectoryFilters();
-    </script>
-  )}
+  <LandingNextSteps pageKey={category.slug} picksHref="#listings" />
 </Base>
 <style is:global>
   .dd-jump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}

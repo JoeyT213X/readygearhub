@@ -13,6 +13,8 @@ import DirectoryGroupTile from '../../components/DirectoryGroupTile.astro';
 import DesktopHeroVideo from '../../components/DesktopHeroVideo.astro';
 import MobileHeroVideo from '../../components/MobileHeroVideo.astro';
 import ExtremeWindow from '../../components/ExtremeWindow.astro';
+import LandingProductTile from '../../components/LandingProductTile.astro';
+import LandingNextSteps from '../../components/LandingNextSteps.astro';
 import {
   doomsdaySections, doomsdayRank, doomsdayEliteIds, doomsdayEliteSection, doomsdayGridSort,
   inDoomsdaySection,
@@ -147,7 +149,9 @@ const total = primary.length;
     ctas={heroCtas}
     label="Doomsday Prepper"
     eagerPlay
-  />
+  >
+    <LandingProductTile slot="extra" products={headingProducts} label="Doomsday Prepper" href={DIR} count={total} />
+  </DesktopHeroVideo>
   <section class="home-shop-hero" aria-label="Shop Doomsday Prepper">
     <div class="wrap">
       <ShopBoard
@@ -170,7 +174,9 @@ const total = primary.length;
           ctas={heroCtas}
           label="Doomsday Prepper"
           eagerPlay
-        />
+        >
+          <LandingProductTile slot="extra" products={headingProducts} label="Doomsday Prepper" href={DIR} count={total} />
+        </MobileHeroVideo>
         <HomeHeroWindows slot="aside" products={headingProducts} />
         <ExtremeWindow
           slot="between"
@@ -251,4 +257,5 @@ const total = primary.length;
     </div>
     <p class="fine trend-more"><a href={`${DIR}#listings`}>See all {total} listings in the directory</a></p>
   </section>
+  <LandingNextSteps pageKey="doomsday" picksHref="#directory" />
 </Base>

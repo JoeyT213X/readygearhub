@@ -8,7 +8,6 @@ import ProductPicks from '../../components/ProductPicks.astro';
 import GuideCard from '../../components/GuideCard.astro';
 import SectionHead from '../../components/SectionHead.astro';
 import { getGuides, lanes, laneBySlug } from '../../lib/data';
-import WinterDealsCallout from '../../components/WinterDealsCallout.astro';
 const guides = await getGuides();
 const schema = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'ReadyGearHub guides',
   itemListElement: guides.map((g, i) => ({ '@type': 'ListItem', position: i + 1, url: new URL(`/guides/${g.id}/`, Astro.site).href, name: g.data.title })) };
@@ -20,7 +19,6 @@ const latest = guides.slice(0, 3);
   <PageHero title="Guides & checklists" lead="Checklists and buying help written to be useful, not to upsell. Each guide links to the official sources behind it and the gear it mentions." photo="gear-flatlay" crumbs={[{ label: 'Guides' }]}><PickRail set="tools" /></PageHero>
   <section class="wrap section tight">
     <nav aria-label="Guide topics"><ul class="guide-topics">{groups.map((g) => <li><a href={`#${g.lane.slug}`}>{g.lane.icon} {g.lane.name} ({g.guides.length})</a></li>)}</ul></nav>
-    <WinterDealsCallout />
   </section>
   <section class="wrap section">
     <SectionHead kicker="Newest" title="Latest guides" />
