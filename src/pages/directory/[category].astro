@@ -14,6 +14,7 @@ import {
   categoryBySlug,
 } from '../../data/source-directory';
 import LandingProductTile from '../../components/LandingProductTile.astro';
+import LandingNextSteps from '../../components/LandingNextSteps.astro';
 import { pickTileProducts } from '../../lib/landing-tile';
 import { getItems, getGuides } from '../../lib/data';
 import { guideNav } from '../../data/guide-links';
@@ -121,8 +122,8 @@ const schema = {
     crumbs={[{ href: '/directory/', label: 'Full Source Directory' }, { label: category.name }]}
   >
     <div class="hero-side">
-      <CategoryShort path={'/directory/' + category.slug + '/'} />
       <LandingProductTile products={tileProducts} label={category.short ?? category.name} href="#listings" count={items.length} />
+      <CategoryShort path={'/directory/' + category.slug + '/'} />
     </div>
   </PageHero>
 
@@ -313,6 +314,7 @@ const schema = {
     </ul>
   </nav>
 
+  <LandingNextSteps pageKey={category.slug} picksHref="#listings" />
 </Base>
 <style is:global>
   .dd-jump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}

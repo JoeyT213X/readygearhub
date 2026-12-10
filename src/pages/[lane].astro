@@ -5,6 +5,7 @@ import Disclosure from '../components/Disclosure.astro';
 import PageHero from '../components/PageHero.astro';
 import CategoryShort from '../components/CategoryShort.astro';
 import LandingProductTile from '../components/LandingProductTile.astro';
+import LandingNextSteps from '../components/LandingNextSteps.astro';
 import { buildFullCatalog } from '../data/full-catalog';
 import { pickTileProducts } from '../lib/landing-tile';
 import GuideCard from '../components/GuideCard.astro';
@@ -64,8 +65,8 @@ const schema = [
       {guides[0] && <a class="btn ghost light" href={`/guides/${guides[0].id}/`}>Read: {guides[0].data.title.replace(/\s*[:(].*$/, '')}</a>}
     </div>
     <div class="hero-side">
-      <CategoryShort path={'/' + lane.slug + '/'} />
       <LandingProductTile products={tileProducts} label={lane.name} href="#picks" count={items.length} />
+      <CategoryShort path={'/' + lane.slug + '/'} />
     </div>
   </PageHero>
   {adLane && (
@@ -109,4 +110,5 @@ const schema = [
       <ul class="chip-list">{others.map((l) => <li><a class="pill" href={`/${l.slug}/`}>{l.icon} {l.name}</a></li>)}</ul>
     </div>
   </section>
+  <LandingNextSteps pageKey={lane.slug} picksHref="#picks" />
 </Base>

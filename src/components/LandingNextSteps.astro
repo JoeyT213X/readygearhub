@@ -1,0 +1,122 @@
+---
+/**
+ * "More to explore" button block near the bottom of landing pages (directory categories, lanes, Doomsday storefront).
+ * Internal pill links in the existing pill style: top picks on this page, 3-4 related categories, the full directory,
+ * Xmas Deals / Xmas Treats, brand spotlights and free checklists or guides. Every href is checked against the build.
+ */
+import { sourceCategories } from '../data/source-directory';
+import { brandPages } from '../data/brands';
+
+interface Props { pageKey: string; picksHref?: string }
+const { pageKey, picksHref } = Astro.props;
+
+type Link = { href: string; label: string };
+const D = (slug: string): Link => {
+  const c = sourceCategories.find((x) => x.slug === slug);
+  return { href: '/directory/' + slug + '/', label: c ? c.name : slug };
+};
+const L = (href: string, label: string): Link => ({ href, label });
+
+const related: Record<string, Link[]> = {
+  power: [D('backup-power-propane'), D('outdoor'), D('home'), D('doomsday-prepper')],
+  'backup-power-propane': [D('power'), D('outdoor'), D('home'), D('tools')],
+  water: [D('food'), D('home'), D('safety'), D('outdoor')],
+  food: [D('water'), D('home'), D('safety'), D('outdoor')],
+  home: [D('water'), D('food'), D('power'), D('tools')],
+  outdoor: [D('vehicles'), D('power'), D('outdoor-camo-apparel'), D('footwear')],
+  audio: [D('tech'), D('power'), D('fun')],
+  tools: [D('home'), D('power'), D('vehicles')],
+  auto: [D('vehicles'), D('safety'), D('power')],
+  fun: [D('audio'), D('food'), D('outdoor')],
+  safety: [D('food'), D('water'), D('power'), D('security')],
+  'drones-robotics': [D('tech'), D('security'), D('outdoor')],
+  vehicles: [D('outdoor'), D('auto'), D('doomsday-prepper')],
+  security: [D('doomsday-prepper'), D('safety'), D('home')],
+  'doomsday-prepper': [D('security'), D('power'), D('food'), D('water')],
+  footwear: [D('outdoor-camo-apparel'), D('outdoor'), D('safety')],
+  'crawl-space-basement': [D('home'), D('water'), D('tools')],
+  'outdoor-camo-apparel': [D('outdoor'), D('footwear'), D('vehicles')],
+  // lanes
+  'winter-storm-prep': [D('power'), D('water'), D('food'), L('/cold-weather-gear/', 'Cold-Weather Gear')],
+  'power-outage-kits': [D('power'), D('backup-power-propane'), L('/winter-storm-prep/', 'Winter Storm Prep')],
+  'vehicle-emergency-kits': [D('auto'), D('vehicles'), L('/winter-storm-prep/', 'Winter Storm Prep')],
+  'home-heating-backup': [D('power'), D('backup-power-propane'), L('/off-grid-power/', 'Off-Grid Power')],
+  'cold-weather-gear': [D('outdoor-camo-apparel'), D('footwear'), L('/winter-storm-prep/', 'Winter Storm Prep')],
+  'off-grid-power': [D('power'), D('backup-power-propane'), L('/home-backup-power-solar/', 'Home Backup Power & Solar')],
+  'storm-hurricane-prep': [D('water'), D('food'), D('power'), L('/winter-storm-prep/', 'Winter Storm Prep')],
+  'homestead-multi-purpose': [D('food'), D('water'), D('tools'), D('outdoor')],
+  'home-backup-power-solar': [D('power'), D('backup-power-propane'), L('/off-grid-power/', 'Off-Grid Power')],
+  'emergency-water': [D('water'), D('food'), L('/storm-hurricane-prep/', 'Storm & Hurricane Prep')],
+  'first-aid-medical-prep': [D('safety'), D('food'), D('water')],
+  doomsday: [D('doomsday-prepper'), D('security'), D('power'), D('vehicles')],
+};
+
+const guides: Record<string, Link[]> = {
+  power: [L('/guides/how-to-pick-an-energy-reserve/', 'How to pick an energy reserve'), L('/guides/generator-vs-energy-reserve/', 'Generator vs energy reserve'), L('/winter-storm-ready-checklist/', 'Free winter storm checklist')],
+  'backup-power-propane': [L('/guides/generator-to-house-on-propane/', 'Generator to house on propane'), L('/guides/lifepo4-batteries-diy-solar-backup/', 'LiFePO4 batteries for solar backup'), L('/winter-storm-ready-checklist/', 'Free winter storm checklist')],
+  water: [L('/guides/emergency-water-storage/', 'Emergency water storage'), L('/guides/home-water-filters-buyer-guide/', 'Home water filters buyer guide')],
+  food: [L('/guides/emergency-food-storage/', 'Emergency food storage'), L('/kits/', 'Ready-made kits')],
+  home: [L('/guides/home-water-filters-buyer-guide/', 'Home water filters buyer guide'), L('/guides/how-to-keep-pipes-from-freezing/', 'Keep pipes from freezing')],
+  outdoor: [L('/guides/winter-car-emergency-kit/', 'Winter car emergency kit'), L('/winter-storm-ready-checklist/', 'Free winter storm checklist')],
+  safety: [L('/guides/storm-first-aid-kit/', 'Storm first aid kit'), L('/guides/carbon-monoxide-safety-during-an-outage/', 'Carbon monoxide safety in an outage')],
+  auto: [L('/guides/winter-car-emergency-kit/', 'Winter car emergency kit'), L('/kits/car-winter-kit/', 'Car winter kit')],
+  vehicles: [L('/guides/winter-car-emergency-kit/', 'Winter car emergency kit')],
+  footwear: [L('/guides/winter-boots-heated-wear-south/', 'Winter boots and heated wear')],
+  'doomsday-prepper': [L('/doomsday-prepper/projects/', 'Projects, permits and cost ranges'), L('/winter-storm-ready-checklist/', 'Free winter storm checklist')],
+  doomsday: [L('/doomsday-prepper/projects/', 'Projects, permits and cost ranges'), L('/directory/doomsday-prepper/', 'All Doomsday listings'), L('/winter-storm-ready-checklist/', 'Free winter storm checklist')],
+  'winter-storm-prep': [L('/winter-storm-ready-checklist/', 'Free winter storm checklist'), L('/guides/winter-storm-power-outage-prep-guide-south/', 'Winter storm and power outage guide'), L('/guides/ice-storm-prep-checklist-south/', 'Ice storm prep checklist')],
+  'power-outage-kits': [L('/guides/winter-power-outage-checklist/', 'Winter power outage checklist'), L('/tools/outage-timer/', 'Outage timer tool')],
+  'vehicle-emergency-kits': [L('/kits/car-winter-kit/', 'Car winter kit'), L('/guides/winter-car-emergency-kit/', 'Winter car emergency kit')],
+  'home-heating-backup': [L('/guides/heat-one-room-safely-in-an-outage/', 'Heat one room safely in an outage'), L('/guides/how-to-stay-warm-without-power/', 'Stay warm without power')],
+  'cold-weather-gear': [L('/guides/how-to-stay-warm-without-power/', 'Stay warm without power'), L('/guides/winter-boots-heated-wear-south/', 'Winter boots and heated wear')],
+  'off-grid-power': [L('/tools/solar-sizer/', 'Solar sizer tool'), L('/guides/lifepo4-batteries-diy-solar-backup/', 'LiFePO4 batteries for solar backup')],
+  'storm-hurricane-prep': [L('/guides/hurricane-prep-guide-gulf-south/', 'Hurricane prep guide'), L('/winter-storm-ready-checklist/', 'Free winter storm checklist')],
+  'homestead-multi-purpose': [L('/kits/homestead-ice-storm-kit/', 'Homestead ice storm kit')],
+  'home-backup-power-solar': [L('/tools/power-sizer/', 'Power sizer tool'), L('/tools/solar-sizer/', 'Solar sizer tool')],
+  'emergency-water': [L('/guides/emergency-water-storage/', 'Emergency water storage'), L('/tools/water-calculator/', 'Water calculator')],
+  'first-aid-medical-prep': [L('/guides/storm-first-aid-kit/', 'Storm first aid kit')],
+};
+
+// Brand spotlights whose own pages link to this directory category.
+const dirSlug = pageKey === 'doomsday' ? 'doomsday-prepper' : pageKey;
+const brands: Link[] = brandPages
+  .filter((b) => JSON.stringify(b).includes('/directory/' + dirSlug + '/'))
+  .map((b) => ({ href: '/brands/' + b.slug + '/', label: b.name + ' spotlight' }));
+
+const rel = (related[pageKey] ?? []).filter((l) => l.href !== '/directory/' + dirSlug + '/');
+const more = guides[pageKey] ?? [L('/winter-storm-ready-checklist/', 'Free winter storm checklist')];
+const picks = picksHref ? [{ href: picksHref, label: 'Top picks on this page' }] : [];
+---
+<section class="wrap section tight lns" aria-labelledby="lns-h">
+  <h2 id="lns-h" class="lns-title">More to explore</h2>
+  {picks.length > 0 && (
+    <div class="lns-row"><p class="lns-label">On this page</p><ul class="lns-pills">{picks.map((l) => <li><a class="pill lns-pill is-primary" href={l.href}>{l.label}</a></li>)}</ul></div>
+  )}
+  {rel.length > 0 && (
+    <div class="lns-row"><p class="lns-label">Related categories</p><ul class="lns-pills">{rel.map((l) => <li><a class="pill lns-pill" href={l.href}>{l.label}</a></li>)}</ul></div>
+  )}
+  <div class="lns-row"><p class="lns-label">Shop and seasonal</p><ul class="lns-pills">
+    <li><a class="pill lns-pill" href="/directory/">Full Source Directory</a></li>
+    <li><a class="pill lns-pill" href="/xmas-deals/">Xmas Deals</a></li>
+    <li><a class="pill lns-pill" href="/xmas-treats/">Xmas Treats</a></li>
+    <li><a class="pill lns-pill" href="/prepper-picks/">Prepper's Picks</a></li>
+  </ul></div>
+  {brands.length > 0 && (
+    <div class="lns-row"><p class="lns-label">Brand spotlights</p><ul class="lns-pills">{brands.map((l) => <li><a class="pill lns-pill" href={l.href}>{l.label}</a></li>)}<li><a class="pill lns-pill" href="/brands/">All spotlights</a></li></ul></div>
+  )}
+  <div class="lns-row"><p class="lns-label">Free guides and checklists</p><ul class="lns-pills">{more.map((l) => <li><a class="pill lns-pill" href={l.href}>{l.label}</a></li>)}<li><a class="pill lns-pill" href="/guides/">All guides</a></li></ul></div>
+</section>
+<style is:global>
+  .lns{margin-top:8px}
+  .lns-title{font-size:clamp(1.3rem,2.6vw,1.7rem);margin:0 0 12px}
+  .lns-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 10px}
+  .lns-label{margin:0;min-width:150px;font:800 .74rem/1.2 var(--font-sans,system-ui);letter-spacing:.12em;text-transform:uppercase;color:#7a5a12}
+  body.branch-bg .lns-label{color:var(--amber-on-dark,#f4d98a)}
+  .lns-pills{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+  .lns .lns-pill{display:inline-flex;align-items:center;min-height:42px;padding:8px 16px;font-size:.92rem;font-weight:700;border-radius:999px;text-decoration:none;background:rgba(14,22,38,.06);color:#0e1626;border:1px solid rgba(176,141,60,.75)}
+  body.branch-bg .lns .lns-pill{background:rgba(255,255,255,.10);color:#fff;border-color:rgba(224,182,79,.55)}
+  .lns .lns-pill:hover,.lns .lns-pill:focus-visible{border-color:#b08d3c}
+  body.branch-bg .lns .lns-pill:hover,body.branch-bg .lns .lns-pill:focus-visible{background:rgba(255,255,255,.2);border-color:#f4d98a;color:#fff}
+  .lns .lns-pill.is-primary{background:#b22234;border-color:#e0b64f}
+  @media (max-width: 600px){ .lns-label{min-width:100%;} }
+</style>

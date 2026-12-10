@@ -58,13 +58,47 @@ const dur = Math.max(36, cards.length * 4);
     .lpt-strip{overflow-x:auto;-webkit-mask-image:none;mask-image:none;scrollbar-width:none}
     .lpt-strip::-webkit-scrollbar{display:none}
   }
-  /* Right-hand stack in the page hero: video box on top, product tile under it (desktop). Phones: both flow under the lead. */
-  .hero-side{display:flex;flex-direction:column;gap:12px}
-  .hero-side .lpt{margin:0}
+/* v2 (Dec 9): the product tile moves up beside the intro text; the video box is shown smaller to make room.
+     Only display size and placement change; the video files and art are untouched. */
+  .hero-side{display:contents}
+  .page-hero-inner:has(.hero-side){display:grid;grid-template-columns:minmax(0,1fr);align-items:start}
+  .page-hero-inner:has(.hero-side) > *{grid-column:1;min-width:0}
+  .page-hero-inner:has(.hero-side) .lpt{margin:14px 0 0}
+  .page-hero-inner:has(.hero-side) .cat-short{margin:12px 0 0;max-width:330px;padding:8px;gap:10px}
+  .page-hero-inner:has(.hero-side) .cat-short .cat-short-frame{width:72px}
+  .page-hero-inner:has(.hero-side) .cat-short .cat-short-title{margin-bottom:6px;font-size:.95rem}
+  .page-hero-inner:has(.hero-side) .cat-short .cat-short-sound{min-height:36px;padding:6px 12px;font-size:.86rem}
+  .page-hero-inner:has(.hero-side) .share-jump,.page-hero-inner:has(.hero-side) :global(.share-bar){margin-top:12px}
   @media (min-width: 960px){
-    .page-hero:has(.hero-side > *) .page-hero-inner.page-hero-inner{position:relative;padding-right:380px;min-height:390px;box-sizing:border-box}
-    .page-hero .hero-side{position:absolute;top:50%;right:20px;transform:translateY(-50%);width:340px}
-    .page-hero .hero-side .cat-short{position:static;transform:none;width:auto;margin:0}
+    .page-hero:has(.hero-side > *) .page-hero-inner.page-hero-inner{position:relative;padding-right:20px;min-height:0}
+    /* Tablet/desktop: right column stacks the tile (top) and the smaller video box (under it). */
+    .page-hero-inner:has(.hero-side){grid-template-columns:minmax(0,1fr) 380px;column-gap:22px}
+    .page-hero-inner:has(.hero-side) :not(.lpt):not(.cat-short){grid-column:1}
+    .page-hero-inner:has(.hero-side) .lpt{grid-column:2;grid-row:1 / span 4;align-self:end;margin:0}
+    .page-hero-inner:has(.hero-side) .cat-short{grid-column:2;grid-row:5 / span 4;align-self:start;position:static;transform:none;width:auto;max-width:none;margin:12px 0 0}
+    .page-hero-inner:has(.hero-side) .cat-short .cat-short-frame{width:76px}
+    .page-hero-inner:has(.hero-side):not(:has(.cat-short)) .lpt{grid-row:1 / span 8;align-self:center}
   }
-  @media (min-width: 1024px){ .lpt-phone-only{display:none} }
+  @media (min-width: 1200px){
+    /* Wide desktop: text left, tile and smaller video side by side on the right. */
+    .page-hero-inner:has(.hero-side):has(.cat-short){grid-template-columns:minmax(0,1fr) 330px 350px;column-gap:18px}
+    .page-hero-inner:has(.hero-side):has(.cat-short) .lpt{grid-column:2;grid-row:1 / span 8;align-self:center}
+    .page-hero-inner:has(.hero-side):has(.cat-short) .cat-short{grid-column:3;grid-row:1 / span 8;align-self:center;margin:0}
+    .page-hero-inner:has(.hero-side):not(:has(.cat-short)){grid-template-columns:minmax(0,1fr) 440px}
+  }
+  /* Doomsday storefront: tile sits inside the hero video frame, right under the tagline and buttons. */
+  .mx-hero-cta + .lpt,.dx-hero-panel + .lpt{display:none}
+  @media (max-width: 768px){
+    .home-shop-hero .shop-board-copy.has-mx-hero .lpt{display:block;order:4;position:relative;z-index:2;width:100%;margin:12px 0 0;box-sizing:border-box}
+  }
+  @media (min-width: 1024px){
+    .dx-hero .dx-hero-inner > .lpt{display:block;position:absolute;right:28px;bottom:32px;width:420px;margin:0;box-sizing:border-box;z-index:2}
+  }
+  @media (max-width: 768px){
+    .home-shop-hero .shop-board-copy.has-mx-hero{height:max(440px,calc(100svh - 95px - 44px));min-height:440px;padding-bottom:12px}
+    .home-shop-hero .shop-board-copy.has-mx-hero .lpt{padding:8px 0 8px}
+    .home-shop-hero .shop-board-copy.has-mx-hero .lpt-img,.home-shop-hero .shop-board-copy.has-mx-hero .lpt-item{width:74px}
+    .home-shop-hero .shop-board-copy.has-mx-hero .lpt-img{height:74px}
+    .home-shop-hero .shop-board-copy.has-mx-hero .lpt-name{-webkit-line-clamp:1;min-height:1.2em}
+  }
 </style>
