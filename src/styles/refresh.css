@@ -869,9 +869,10 @@ body.dir-drones-robotics .dir-meta .disclosure{color:var(--muted)}
     gap:12px;
   }
   .home-shop-hero .shop-board-copy{order:0}
-  .home-shop-hero .shop-board-grid{order:1}
+  /* Phone/tablet (owner, Dec 9 2026): the Extreme Doomsday Prepper window sits above the category tile grid. */
   .home-shop-hero .extreme-wrap,
-  .home-shop-hero .extreme-window{order:2;margin:0;width:100%}
+  .home-shop-hero .extreme-window{order:1;margin:0;width:100%}
+  .home-shop-hero .shop-board-grid{order:2}
 }
 
 /* Phones: the 15-tile category grid fills the first screen under the header

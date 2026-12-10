@@ -491,9 +491,10 @@ body.season-xmas.xmas-page .site-footer {
 .xmas-home-strip-slot.is-desktop { display: none; }
 @media (max-width: 1023px) {
   .home-shop-hero .xmas-home-strip-slot.is-mobile { order: 1; }
-  .home-shop-hero .shop-board-grid { order: 2; }
+  /* Owner, Dec 9 2026: Doomsday window above the category tile grid on phones/tablets. */
   .home-shop-hero .extreme-wrap,
-  .home-shop-hero .extreme-window { order: 3; }
+  .home-shop-hero .extreme-window { order: 2; }
+  .home-shop-hero .shop-board-grid { order: 3; }
 }
 @media (min-width: 1024px) {
   .xmas-home-strip-slot.is-mobile { display: none; }

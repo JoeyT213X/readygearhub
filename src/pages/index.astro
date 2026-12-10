@@ -126,13 +126,13 @@ import ExtremeWindow from '../components/ExtremeWindow.astro';
   <LiveStatus compact />
 
   <section class="wrap section band-storm" id="directory">
-    <SectionHead kicker="Shop" title="Shop the Full Source Directory" intro={`The full catalog: partner stores, gear listings, and free tools. ${catalog.length} listings in all.`} href="/directory/" linkLabel="Open the directory" />
+    <SectionHead kicker="Shop" title="Shop the Full Source Directory" intro={`The full catalog: partner stores, gear listings, and free tools. ${tracker.countText} listings in all.`} href="/directory/" linkLabel="Open the directory" />
     <Disclosure />
     <div class="grid four group-grid">{sourceGroups.map((g) => <DirectoryGroupTile group={g} count={groupCounts[g.id]} />)}</div>
     <p class="fine home-specialty-links"><strong>Specialty categories:</strong> <a href="/directory/crawl-space-basement/">Crawl Space &amp; Basement</a> · <a href="/directory/backup-power-propane/">Backup Power &amp; Propane</a> · <a href="/directory/footwear/">Footwear &amp; Work Gear</a> · <a href="/directory/outdoor-camo-apparel/">Outdoor &amp; Camo Apparel</a></p>
     <div class="grid shop-grid source-grid home-shop-grid" style="margin-top:28px">
       {shopPicks.map((item) => <SourceCard item={item} />)}
     </div>
-    <p class="fine trend-more"><a href="/directory/#listings">See all {catalog.length} listings in the directory</a></p>
+    <p class="fine trend-more"><a href="/directory/#listings">See all {tracker.countText} listings in the directory</a></p>
   </section>
 </Base>
