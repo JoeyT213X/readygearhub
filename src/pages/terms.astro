@@ -1,11 +1,10 @@
 ---
 import RelatedLinks from '../components/RelatedLinks.astro';
-import Base from '../layouts/Base.astro';
+import Framed from '../layouts/Framed.astro';
 import site from '../data/site';
 ---
-<Base title="Terms of Use | ReadyGearHub" description="Terms of use for ReadyGearHub, operated by OMEGA UCO SOLUTIONS, LLC, including how affiliate links work on this site.">
-  <section class="page-hero"><div class="wrap"><h1>Terms of Use</h1><p class="fine light">Last updated November 23, 2026</p></div></section>
-  <section class="wrap section prose">
+<Framed title="Terms of Use | ReadyGearHub" description="Terms of use for ReadyGearHub, operated by OMEGA UCO SOLUTIONS, LLC, including how affiliate links work on this site." h1="Terms of Use" kicker="Site info" fine="Last updated November 23, 2026">
+
     <p>ReadyGearHub is operated by {site.legalName}, {site.addressLocality}, {site.addressRegion}. These terms apply to this website. If you have questions, email <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a> or use our <a href="/contact/">contact page</a>.</p>
     <h2>Using this site</h2>
     <p>By using ReadyGearHub, you agree to these terms and to our <a href="/privacy/">Privacy Policy</a>. If you do not agree, please do not use the site.</p>
@@ -28,12 +27,11 @@ import site from '../data/site';
     <p>These terms are governed by the laws of the State of Mississippi, United States, without regard to conflict-of-law rules.</p>
     <h2>Changes</h2>
     <p>We may update these terms. The date at the top shows when they last changed.</p>
-  </section>
-  <RelatedLinks links={[
+  <RelatedLinks slot="after" links={[
     { href: "/affiliate-disclosure/", icon: "🏷️", title: "Affiliate disclosure", text: "How affiliate links work on this site." },
     { href: "/privacy/", icon: "🔒", title: "Privacy policy", text: "What we collect and your choices." },
     { href: "/refund-policy/", icon: "↩️", title: "Refund policy", text: "Final sale for digital downloads, with a refund if a file is broken." },
     { href: "/contact/", icon: "💬", title: "Contact us", text: "Questions, corrections, or product suggestions." },
     { href: "/about/", icon: "ℹ️", title: "About ReadyGearHub", text: "How we choose listings and stay independent." },
   ]} />
-</Base>
+</Framed>

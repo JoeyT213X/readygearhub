@@ -1,0 +1,74 @@
+/*
+ * Page frame + sharing (Dec 2026). Same design language as the home page and Doomsday: dark #12261f canvas,
+ * framed photo windows with a dark shade, the warm amber/orange bar, amber kickers, white "light island" cards,
+ * pill buttons. Uses tokens.css only. No web fonts, no third-party scripts.
+ */
+
+/* ---- Framed photo window (hero + ending band) ---- */
+.frame-window{position:relative;isolation:isolate;overflow:hidden;border-radius:var(--radius);border:1px solid rgba(255,255,255,.12);box-shadow:var(--shadow-on-dark);background:#0e1e18;min-height:320px;display:flex;align-items:flex-end;color:#fff}
+.frame-window::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--bar-warm);z-index:2}
+.frame-window>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.frame-shade{position:absolute;inset:0;z-index:-1;background:
+  linear-gradient(90deg,rgba(10,22,18,.94) 0%,rgba(10,22,18,.78) 48%,rgba(10,22,18,.30) 100%),
+  linear-gradient(0deg,rgba(10,22,18,.55) 0%,transparent 60%)}
+.frame-body{position:relative;padding:clamp(22px,4vw,44px);max-width:680px}
+.frame-kicker{display:inline-block;margin:0 0 10px;padding:4px 10px;border-radius:999px;font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--amber-on-dark);background:rgba(7,21,32,.55);border:1px solid rgba(245,158,11,.45)}
+.frame-body h1,.frame-body h2{color:#fff;margin:.1em 0 .35em;line-height:1.12;letter-spacing:-.01em}
+.frame-body h1{font-size:clamp(1.9rem,5vw,3rem);max-width:20ch}
+.frame-body h2{font-size:clamp(1.45rem,3.4vw,2.1rem)}
+.frame-line{color:var(--on-dark);margin:0 0 16px;max-width:56ch}
+.frame-fine{color:var(--on-dark-muted);font-size:var(--fs-sm);margin:-6px 0 14px}
+.frame-more{margin:14px 0 0;font-weight:700}
+.frame-more a{color:var(--amber-on-dark);text-decoration:none}
+.frame-more a:hover{color:#fff;text-decoration:underline}
+.frame-body .crumbs a{color:#bfe6fb}
+
+.frame-hero{margin-top:22px}
+.frame-window.is-hero{min-height:300px}
+.frame-end{margin-top:var(--s7);margin-bottom:var(--s6)}
+.frame-end .frame-window{min-height:360px}
+@media (max-width:699px){
+  .frame-window{min-height:0;border-radius:14px}
+  .frame-shade{background:linear-gradient(180deg,rgba(10,22,18,.55) 0%,rgba(10,22,18,.86) 45%,rgba(10,22,18,.95) 100%)}
+  .frame-end .frame-window{min-height:0;padding-top:120px}
+  .frame-window.is-hero{padding-top:90px}
+}
+
+/* ---- White reading card for plain pages ---- */
+.frame-paper{background:var(--card);color:var(--c-ink);border-radius:var(--radius);box-shadow:var(--shadow-on-dark);padding:clamp(22px,4vw,48px);max-width:860px;margin:0 auto;
+  --ink:var(--c-ink);--muted:var(--c-muted);--link:var(--c-link);--link-hover:var(--c-link-hover)}
+.frame-paper.narrow{max-width:720px}
+body.branch-bg .frame-paper :is(h1,h2,h3,h4){color:var(--c-ink)}
+body.branch-bg .frame-paper :is(.fine,.disclosure){color:var(--c-muted)}
+body.branch-bg .frame-paper a{color:var(--c-link)}
+.frame-paper>:first-child{margin-top:0}
+.frame-paper-wrap{padding-top:var(--s5)}
+
+/* ---- Share bar ---- */
+.share-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 0}
+.share-btn{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:8px 14px;border-radius:999px;font:inherit;font-size:.92rem;font-weight:700;line-height:1;text-decoration:none;cursor:pointer;
+  color:#fff;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.28)}
+.share-btn:hover{background:rgba(255,255,255,.2);color:#fff}
+.share-btn:focus-visible,.share-jump:focus-visible{outline:3px solid var(--amber-on-dark);outline-offset:2px}
+.share-btn.share-native{background:var(--accent);border-color:var(--accent)}
+.share-btn.share-native:hover{background:var(--accent-d)}
+.share-btn[hidden]{display:none}
+.share-bar.on-light .share-btn:not(.share-native){color:var(--c-ink);background:#fff;border-color:var(--line-2)}
+.share-bar.on-light .share-btn:not(.share-native):hover{background:var(--paper)}
+.share-jump{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:6px 14px;border-radius:999px;font-size:.9rem;font-weight:700;text-decoration:none;color:#fff!important;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35)}
+.share-jump:hover{background:rgba(255,255,255,.22)}
+.page-hero .share-jump{margin-top:14px}
+@media (max-width:699px){
+  .share-bar{gap:6px}
+  .share-btn{padding:8px 12px;font-size:.88rem}
+  .share-btn.share-native{flex:1 1 100%;justify-content:center;min-height:46px;font-size:1rem}
+}
+
+/* ---- Quiet share panel on already-designed pages ---- */
+.share-quiet{margin-top:var(--s6);margin-bottom:var(--s6);padding:18px 20px;border-radius:var(--radius);background:var(--grad-storm);box-shadow:var(--shadow-on-dark);color:#fff;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;max-width:1140px}
+.share-quiet-h{margin:0;font-weight:800;color:var(--amber-on-dark);letter-spacing:.04em;text-transform:uppercase;font-size:.85rem}
+
+@media print{.frame-end,.share-quiet,.share-jump,.share-bar{display:none!important}}
+
+.frame-paper .form.card{box-shadow:none;border:0;padding:0;background:transparent}
+@media (max-width:699px){.share-quiet{margin-left:12px;margin-right:12px}}

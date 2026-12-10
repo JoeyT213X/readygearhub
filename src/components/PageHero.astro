@@ -1,8 +1,12 @@
 ---
 import Photo from './Photo.astro';
+import ShareBar from './ShareBar.astro';
+import { shareTitle } from '../lib/og-key.mjs';
 interface Crumb { href?: string; label: string }
 interface Props { title: string; lead?: string; eyebrow?: string; photo?: string; crumbs?: Crumb[]; compact?: boolean }
 const { title, lead, eyebrow, photo, crumbs = [], compact = false } = Astro.props;
+const shareUrl = new URL(Astro.url.pathname, Astro.site).href;
+const shareName = shareTitle(title.replace(/^\p{Extended_Pictographic}\uFE0F?\s*/u, ''));
 ---
 <section class:list={['page-hero', { 'has-photo': !!photo, compact }]}>
   {photo && <div class="page-hero-media" aria-hidden="true"><Photo name={photo} sizes="(max-width: 699px) 250px, 100vw" eager decorative /></div>}
@@ -19,5 +23,6 @@ const { title, lead, eyebrow, photo, crumbs = [], compact = false } = Astro.prop
     <h1>{title}</h1>
     {lead && <p class="lead">{lead}</p>}
     <slot />
+    <ShareBar variant="compact" url={shareUrl} title={shareName} />
   </div>
 </section>

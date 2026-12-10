@@ -15,10 +15,14 @@ import XmasButtons from '../components/XmasButtons.astro';
 import XmasSnowman from '../components/XmasSnowman.astro';
 import { branchBackgroundFor, artFiles } from '../data/branch-backgrounds';
 import '../styles/branch-backgrounds.css';
+import '../styles/frame.css';
+import { frameFor } from '../data/page-frame';
+import { ogPathFor, shareTitle as cleanTitle } from '../lib/og-key.mjs';
+import FrameEnd from '../components/frame/FrameEnd.astro';
+import ShareQuiet from '../components/frame/ShareQuiet.astro';
 interface Props { title: string; description: string; image?: string; type?: string; schema?: object | object[]; noindex?: boolean; pageClass?: string; /** false on pages that already show their own sign-up box, so a page never has two. */ footerSignup?: boolean }
 const { title, description, image = '/og-default.png', type = 'website', schema, noindex = false, pageClass, footerSignup = true } = Astro.props;
 const canonical = Astro.url.pathname === '/' ? new URL('/', Astro.site).href : new URL(Astro.url.pathname, Astro.site).href;
-const ogImage = new URL(image, Astro.site).href;
 const navLanes = [...lanesRaw].filter((l) => l.active !== false).sort((a, b) => a.order - b.order);
 const schemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
 const orgId = new URL('/#organization', Astro.site).href;
@@ -100,6 +104,14 @@ const menuGroups = [
 const menuJs = `(function(){var d=document,btn=d.querySelector('[data-menu-open]'),dr=d.getElementById('site-drawer'),bd=d.querySelector('.drawer-backdrop');if(!btn||!dr)return;var last=null,y=0;function focusables(){return [].slice.call(dr.querySelectorAll('a[href],button:not([disabled])'));}function open(){last=d.activeElement;y=window.scrollY;dr.hidden=false;bd.hidden=false;d.documentElement.classList.add('menu-open');d.body.style.top=(-y)+'px';void dr.offsetWidth;dr.classList.add('is-open');bd.classList.add('is-open');btn.setAttribute('aria-expanded','true');var c=dr.querySelector('.drawer-close');c&&c.focus({preventScroll:true});}function close(restore){if(dr.hidden)return;dr.classList.remove('is-open');bd.classList.remove('is-open');d.documentElement.classList.remove('menu-open');d.body.style.top='';window.scrollTo(0,y);btn.setAttribute('aria-expanded','false');setTimeout(function(){if(!dr.classList.contains('is-open')){dr.hidden=true;bd.hidden=true;}},200);if(restore!==false&&last&&last.focus)last.focus({preventScroll:true});}btn.addEventListener('click',function(){dr.hidden?open():close();});[].slice.call(d.querySelectorAll('[data-menu-close]')).forEach(function(el){el.addEventListener('click',function(){close();});});dr.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(a){close(false);}});d.addEventListener('keydown',function(e){if(dr.hidden)return;if(e.key==='Escape'){e.preventDefault();close();}else if(e.key==='Tab'){var f=focusables();if(!f.length)return;var first=f[0],lst=f[f.length-1];if(e.shiftKey&&d.activeElement===first){e.preventDefault();lst.focus();}else if(!e.shiftKey&&d.activeElement===lst){e.preventDefault();first.focus();}}});window.addEventListener('pageshow',function(e){if(e.persisted&&!dr.hidden)close(false);});})();`;
 const branch = await branchBackgroundFor(Astro.url.pathname);
 const branchArt = branch ? artFiles(branch.art) : null;
+// Page frame (Dec 2026): designed ending band + share bar, and a per-page social image built at build time
+// (scripts/og-images.mjs) from the page's existing branch art + its title. Pages that pass their own image keep it.
+const frame = await frameFor(Astro.url.pathname, branch);
+const pageShareTitle = cleanTitle(title);
+const isWidget = Astro.url.pathname.startsWith('/widgets/') && Astro.url.pathname !== '/widgets/';
+const ogFile = image === '/og-default.png' && frame.ogArt && !noindex ? ogPathFor(Astro.url.pathname, pageShareTitle, frame.ogArt, frame.label) : null;
+const ogImage = new URL(ogFile ?? image, Astro.site).href;
+const ogSpec = ogFile ? JSON.stringify({ f: ogFile, a: frame.ogArt, t: pageShareTitle, k: frame.label }) : null;
 ---
 <!doctype html>
 <html lang="en">
@@ -121,6 +133,10 @@ const branchArt = branch ? artFiles(branch.art) : null;
   <meta property="og:description" content={description} />
   <meta property="og:url" content={canonical} />
   <meta property="og:image" content={ogImage} />
+  {ogFile && <meta property="og:image:width" content="1200" />}
+  {ogFile && <meta property="og:image:height" content="630" />}
+  {ogFile && <meta property="og:image:alt" content={pageShareTitle + ' | ReadyGearHub'} />}
+  {ogSpec && <meta name="rgh-og" content={ogSpec} />}
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content={title} />
   <meta name="twitter:description" content={description} />
@@ -196,6 +212,9 @@ const branchArt = branch ? artFiles(branch.art) : null;
     </nav>
   </aside>
   <main id="main"><slot /></main>
+  {!isWidget && (branch
+    ? <FrameEnd art={branch.art} label={frame.label} href={frame.href} url={canonical} title={pageShareTitle} />
+    : <ShareQuiet url={canonical} title={pageShareTitle} />)}
   <footer class="site-footer">
     <div class="wrap footer-grid">
       <div class="footer-brand">

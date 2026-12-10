@@ -1,0 +1,23 @@
+---
+/**
+ * Designed page ending (Dec 2026): the page's branch art in a framed window further down the page, with a calm
+ * "pass it along" line, the full share bar and a link back to the branch hub. Existing art only (lazy-loaded).
+ */
+import ShareBar from '../ShareBar.astro';
+interface Props { art: string; label: string; href: string | null; url: string; title: string }
+const { art, label, href, url, title } = Astro.props;
+const base = '/images/photos/' + art;
+---
+<section class="wrap frame-end" id="share-this-page" aria-labelledby="frame-end-h">
+  <div class="frame-window">
+    <img src={base + '-960.webp'} srcset={base + '-480.webp 480w, ' + base + '-960.webp 960w, ' + base + '-1600.webp 1600w'} sizes="(min-width: 1200px) 1140px, 100vw" width="1600" height="900" alt="" loading="lazy" decoding="async" />
+    <span class="frame-shade" aria-hidden="true"></span>
+    <div class="frame-body">
+      <p class="frame-kicker">{label}</p>
+      <h2 id="frame-end-h">Pass this page along</h2>
+      <p class="frame-line">Know someone getting ready for the season? Send them this page. The picks, guides and checklists open the same way for them.</p>
+      <ShareBar url={url} title={title} />
+      {href && <p class="frame-more"><a href={href}>More in {label.replace(/ guide$/, '')} <span aria-hidden="true">→</span></a></p>}
+    </div>
+  </div>
+</section>
