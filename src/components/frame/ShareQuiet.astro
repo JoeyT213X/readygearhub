@@ -1,0 +1,10 @@
+---
+/** Small share panel for the already-designed pages (home, Doomsday, Xmas...): adds buttons only, no art changes. */
+import ShareBar from '../ShareBar.astro';
+interface Props { url: string; title: string }
+const { url, title } = Astro.props;
+---
+<section class="wrap share-quiet" id="share-this-page" aria-label="Share this page">
+  <p class="share-quiet-h">Share this page</p>
+  <ShareBar url={url} title={title} />
+</section>

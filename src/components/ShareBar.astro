@@ -1,0 +1,47 @@
+---
+/**
+ * Share this page (Dec 2026). No third-party scripts: plain share links plus one tiny bundled script for
+ * native Web Share (phones) and copy-link. Shares the page's canonical URL with utm tags so shared visits
+ * show up in Analytics; on-page affiliate links and their tracking are never touched.
+ *
+ * variant="full": native Share (when supported) + Copy link, Facebook, X, Email, Text.
+ * variant="compact": one small "Share" pill (native sheet on phones; elsewhere it jumps to the full bar).
+ */
+interface Props { url: string; title: string; text?: string; variant?: 'full' | 'compact'; onLight?: boolean }
+const { url, title, text = '', variant = 'full', onLight = false } = Astro.props;
+const tag = (src: string) => url + (url.includes('?') ? '&' : '?') + 'utm_source=' + src + '&utm_medium=share';
+const enc = encodeURIComponent;
+const line = text || title;
+const links = [
+  { id: 'facebook', label: 'Facebook', href: 'https://www.facebook.com/sharer/sharer.php?u=' + enc(tag('facebook')), icon: 'M14 8h3V4h-3c-2.8 0-4 1.7-4 4.3V10H8v4h2v8h4v-8h3l.5-4H14V8.6c0-.4.2-.6.6-.6Z' },
+  { id: 'x', label: 'Post', aria: 'Post on X', href: 'https://x.com/intent/tweet?url=' + enc(tag('x')) + '&text=' + enc(line), icon: 'M4 4h4.6l4 5.4L17.3 4H20l-6.1 7 6.6 9h-4.6l-4.3-5.8L6.6 20H4l6.4-7.4Z' },
+  { id: 'email', label: 'Email', href: 'mailto:?subject=' + enc(title) + '&body=' + enc(line + '\n\n' + tag('email')), icon: 'M3 6h18v12H3Zm1.5 1.5v.3L12 13l7.5-5.2v-.3Zm0 2.1v6.9h15V9.6L12 14.8Z' },
+  { id: 'sms', label: 'Text', href: 'sms:?&body=' + enc(line + ' ' + tag('sms')), icon: 'M4 4h16v12H8l-4 4Zm4 5v2h2V9Zm3 0v2h2V9Zm3 0v2h2V9Z' },
+];
+---
+{variant === 'compact' ? (
+  <a class="share-jump" href="#share-this-page" data-share-native data-url={tag('native')} data-title={title} data-text={line}>
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M18 16a3 3 0 0 0-2.2 1l-7-3.6a3 3 0 0 0 0-2.8l7-3.6A3 3 0 1 0 15 5l-7 3.6a3 3 0 1 0 0 6.8l7 3.6A3 3 0 1 0 18 16Z"/></svg>
+    Share
+  </a>
+) : (
+  <div class:list={['share-bar', { 'on-light': onLight }]} data-share data-url={tag('copy')} data-title={title} data-text={line}>
+    <button type="button" class="share-btn share-native" data-share-native data-url={tag('native')} data-title={title} data-text={line} hidden>
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M18 16a3 3 0 0 0-2.2 1l-7-3.6a3 3 0 0 0 0-2.8l7-3.6A3 3 0 1 0 15 5l-7 3.6a3 3 0 1 0 0 6.8l7 3.6A3 3 0 1 0 18 16Z"/></svg>
+      Share
+    </button>
+    <button type="button" class="share-btn" data-share-copy>
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M10.6 13.4a1 1 0 0 1 0-1.4l3.5-3.5a3 3 0 1 1 4.2 4.2l-2 2-1.4-1.4 2-2a1 1 0 1 0-1.4-1.4L12 13.4a1 1 0 0 1-1.4 0ZM13.4 10.6a1 1 0 0 1 0 1.4l-3.5 3.5a3 3 0 1 1-4.2-4.2l2-2 1.4 1.4-2 2a1 1 0 1 0 1.4 1.4L12 10.6a1 1 0 0 1 1.4 0Z"/></svg>
+      <span data-share-copy-label>Copy link</span>
+    </button>
+    {links.map((l) => (
+      <a class="share-btn" href={l.href} data-share-method={l.id} target={l.id === 'facebook' || l.id === 'x' ? '_blank' : undefined} rel={l.id === 'facebook' || l.id === 'x' ? 'noopener' : undefined} aria-label={(l as { aria?: string }).aria ?? 'Share on ' + l.label}>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d={l.icon} /></svg>
+        {l.label}
+      </a>
+    ))}
+  </div>
+)}
+<script>
+  import '../scripts/share';
+</script>

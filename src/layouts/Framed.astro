@@ -1,0 +1,29 @@
+---
+/**
+ * Framed layout for plain inner pages (Dec 2026). Base + designed hero on the page's branch art + a white
+ * reading card. The share band and per-page social image come from Base automatically.
+ *
+ * <Framed title="Privacy Policy | ReadyGearHub" description="..." h1="Privacy Policy" kicker="Site info" fine="Last updated ...">
+ *   ...prose...
+ * </Framed>
+ */
+import Base from './Base.astro';
+import FrameHero from '../components/frame/FrameHero.astro';
+import { branchBackgroundFor } from '../data/branch-backgrounds';
+import { shareTitle as clean } from '../lib/og-key.mjs';
+interface Crumb { href?: string; label: string }
+interface Props { title: string; description: string; h1: string; kicker?: string; lead?: string; fine?: string; crumbs?: Crumb[]; noindex?: boolean; narrow?: boolean; prose?: boolean }
+const { title, description, h1, kicker, lead, fine, crumbs, noindex = false, narrow = false, prose = true } = Astro.props;
+const branch = await branchBackgroundFor(Astro.url.pathname);
+const art = branch?.art ?? 'gear-flatlay';
+const url = new URL(Astro.url.pathname, Astro.site).href;
+---
+<Base title={title} description={description} noindex={noindex}>
+  <FrameHero art={art} title={h1} kicker={kicker} lead={lead} fine={fine} crumbs={crumbs} url={url} shareTitle={clean(title)} />
+  <section class="wrap section frame-paper-wrap">
+    <article class:list={['frame-paper', { prose, narrow }]}>
+      <slot />
+    </article>
+  </section>
+  <slot name="after" />
+</Base>

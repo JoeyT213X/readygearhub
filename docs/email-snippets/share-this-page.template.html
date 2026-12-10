@@ -1,0 +1,39 @@
+<!--
+  ReadyGearHub "share this page / forward to a friend" block for MailerLite emails (Dec 2026).
+  Paste into a MailerLite "Custom HTML" block. Table layout + inline styles only (works in Gmail/Outlook/Apple Mail).
+  No scripts, no tracking pixels; links go straight to Facebook / X / email / text with the page URL.
+
+  This is the template ({{...}} placeholders). share-this-page.home.html is the ready-to-paste home page copy.
+  To make one for any other page, run:
+    node scripts/email-share-snippet.mjs /winter-storm-prep/ "Winter Storm Prep Gear"
+  It prints this same block with that page's links (utm_source=mailerlite&utm_medium=email_share so shared
+  visits show up in Analytics). Affiliate links elsewhere in the email are untouched.
+-->
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
+  <tr>
+    <td align="center" style="padding:24px 12px;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;border-collapse:separate;background:#12261f;border-radius:16px;border-top:4px solid #f59e0b;">
+        <tr>
+          <td style="padding:22px 24px 8px 24px;font-family:Arial,Helvetica,sans-serif;">
+            <p style="margin:0 0 6px 0;font-size:12px;line-height:16px;font-weight:bold;letter-spacing:1.5px;text-transform:uppercase;color:#fbbf5a;">Pass it along</p>
+            <p style="margin:0 0 8px 0;font-size:20px;line-height:26px;font-weight:bold;color:#ffffff;">Know someone getting ready for the season?</p>
+            <p style="margin:0 0 14px 0;font-size:15px;line-height:22px;color:#e6eff5;">Forward this email, or send them the page: {{TITLE}}.</p>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding:0 18px 22px 18px;font-family:Arial,Helvetica,sans-serif;">
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;">
+              <tr>
+                <td style="padding:4px;"><a href="mailto:?subject={{TITLE_ENC}}&amp;body={{BODY_EMAIL_ENC}}" style="display:inline-block;padding:10px 16px;border-radius:999px;background:#c2410c;color:#ffffff;font-size:14px;font-weight:bold;text-decoration:none;">Forward by email</a></td>
+                <td style="padding:4px;"><a href="sms:?&amp;body={{BODY_SMS_ENC}}" style="display:inline-block;padding:10px 16px;border-radius:999px;background:#1f455f;color:#ffffff;font-size:14px;font-weight:bold;text-decoration:none;">Text</a></td>
+                <td style="padding:4px;"><a href="https://www.facebook.com/sharer/sharer.php?u={{URL_FB_ENC}}" style="display:inline-block;padding:10px 16px;border-radius:999px;background:#1f455f;color:#ffffff;font-size:14px;font-weight:bold;text-decoration:none;">Facebook</a></td>
+                <td style="padding:4px;"><a href="https://x.com/intent/tweet?url={{URL_X_ENC}}&amp;text={{TITLE_ENC}}" style="display:inline-block;padding:10px 16px;border-radius:999px;background:#1f455f;color:#ffffff;font-size:14px;font-weight:bold;text-decoration:none;">Post on X</a></td>
+              </tr>
+            </table>
+            <p style="margin:10px 4px 0 4px;font-size:12px;line-height:18px;color:#b9cbd8;">Or copy this link: <a href="{{URL_COPY}}" style="color:#a6dcf8;">{{URL_PLAIN}}</a></p>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>

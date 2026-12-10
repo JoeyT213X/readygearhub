@@ -1,11 +1,10 @@
 ---
 import RelatedLinks from '../components/RelatedLinks.astro';
-import Base from '../layouts/Base.astro';
+import Framed from '../layouts/Framed.astro';
 import site from '../data/site';
 ---
-<Base title="Contact ReadyGearHub" description="Contact ReadyGearHub with questions, corrections, product suggestions, or partnership requests.">
-  <section class="page-hero"><div class="wrap"><h1>Contact us</h1><p class="lead">Questions, corrections, or a product we should look at? We read everything.</p></div></section>
-  <section class="wrap section narrow">
+<Framed title="Contact ReadyGearHub" description="Contact ReadyGearHub with questions, corrections, product suggestions, or partnership requests." h1="Contact us" kicker="Get in touch" lead="Questions, corrections, or a product we should look at? We read everything." narrow prose={false}>
+
     <p>Email: <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a></p>
     <p>{site.legalName}<br />{site.addressLocality}, {site.addressRegion}</p>
     <form name="contact" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="bot-field" class="form card">
@@ -19,9 +18,7 @@ import site from '../data/site';
       <label>Message<textarea name="message" rows="5" required></textarea></label>
       <button class="btn" type="submit">Send message</button>
     </form>
-  </section>
-  <script is:inline>(function(){var t=new URLSearchParams(location.search).get('topic');if(t==='installer-leads'){var s=document.querySelector('select[name=topic]');if(s)s.selectedIndex=s.options.length-1;}})();</script>
-  <RelatedLinks links={[
+  <RelatedLinks slot="after" links={[
     { href: "/about/", icon: "ℹ️", title: "About ReadyGearHub", text: "How we choose listings and stay independent." },
     { href: "/get-featured/", icon: "⭐", title: "Advertise", text: "Paid directory listings for brands, outfitters, and stores." },
     { href: "/guides/", icon: "📘", title: "Guides & checklists", text: "Plain-English prep guides for storms, outages, and water." },
@@ -30,4 +27,4 @@ import site from '../data/site';
     { href: "/refund-policy/", icon: "↩️", title: "Refund policy", text: "Final sale for digital downloads, with a refund if a file is broken." },
     { href: "/privacy/", icon: "🔒", title: "Privacy policy", text: "What we collect and your choices." }
   ]} />
-</Base>
+</Framed>

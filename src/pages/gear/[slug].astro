@@ -12,6 +12,7 @@ import { honestPrice } from '../../lib/price';
 import { couponCodeFor, couponTermsFor } from '../../data/listing-actions';
 import Photo from '../../components/Photo.astro';
 import { photoForLane } from '../../data/images';
+import ShareBar from '../../components/ShareBar.astro';
 export async function getStaticPaths() {
   const items = await getItems();
   return items.map((item) => ({ params: { slug: item.id }, props: { item } }));
@@ -56,6 +57,7 @@ const desc = `${d.description} See uses, lanes, and where to check the current p
         {guides[0] && <a class="btn ghost light" href={`/guides/${guides[0].id}/`}>Read the guide first</a>}
         <a class="btn" href={outUrl(item)} target="_blank" rel={isAffiliate(item) ? 'sponsored nofollow noopener' : 'noopener'} data-program={isAffiliate(item) && program ? program : undefined}>Check current price at {isAffiliate(item) ? 'retailer' : d.brand} ↗</a>
       </div>
+      <ShareBar variant="compact" url={url} title={d.name} />
     </div>
   </section>
   <section class="wrap section detail">
