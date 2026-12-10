@@ -4,6 +4,9 @@
  * video display. Same look as the home hero category tiles (dark card, amber edge, slow marquee of
  * self-hosted product photos) but every photo links to its own product page. CSS-only motion, no JS,
  * no third-party scripts. The second copy of the track is aria-hidden and not focusable.
+ * Images load eagerly (no loading="lazy"): the track moves by CSS transform inside an overflow-hidden
+ * strip, and Chrome does not start lazy loads for images that slide in that way, so later tiles (e.g.
+ * iSpring RCC7 on /directory/water/) showed as blank cream squares. srcset/sizes keep the small 480px file.
  * prefers-reduced-motion: no animation; the strip becomes a plain swipeable row of the first copy.
  */
 import { productPhotoFor } from '../data/product-photos';
@@ -25,7 +28,7 @@ const dur = Math.max(36, cards.length * 4);
           <div class:list={['lpt-set', { 'is-copy': copy === 1 }]} aria-hidden={copy === 1 ? 'true' : undefined}>
             {cards.map(({ item, photo, to }) => (
               <a class="lpt-item" href={to} title={item.title} tabindex={copy === 1 ? -1 : undefined}>
-                <span class="lpt-img"><img src={photo!.src} srcset={photo!.srcset} sizes="92px" alt={copy === 1 ? '' : photo!.alt} width="92" height="92" loading="lazy" decoding="async" /></span>
+                <span class="lpt-img"><img src={photo!.src} srcset={photo!.srcset} sizes="92px" alt={copy === 1 ? '' : photo!.alt} width="92" height="92" decoding="async" /></span>
                 <span class="lpt-name">{shortProductName(item.title)}</span>
               </a>
             ))}

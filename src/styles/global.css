@@ -74,6 +74,16 @@ img{max-width:100%;height:auto}
 @media(min-width:1440px){
   .primary-nav .nav-extra{display:list-item}
 }
+/* Dec 10: at 1440px the full nav (Cool Finds, Checklists, Local) plus the Menu button ran past the
+   right edge of the 1400px header row, so "Local" was cut to "Lo" and Menu was off-screen. From 1440px up
+   the header row may use up to 1460px, with slightly tighter side padding, gaps and link padding.
+   Font size, links and look are unchanged; 1280/1366 keep their previous spacing. */
+@media(min-width:1440px){
+  .site-header .wrap{max-width:1460px;padding:0 10px}
+  .header-inner{gap:10px}
+  .primary-nav a{padding:8px 5px}
+  .menu-toggle{margin-left:0}
+}
 
 /* Drawer (side menu) */
 .drawer-backdrop{position:fixed;inset:0;background:rgba(8,20,30,.5);z-index:60;opacity:0;transition:opacity .2s}
