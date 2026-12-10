@@ -5,7 +5,7 @@ lane: winter-storm-prep
 season: ["winter"]
 published: 2026-11-19
 updated: 2026-11-27
-relatedItems: ["kidde-kn-cob-lp2", "eton-blackout-buddy-co", "midland-er310-crank-radio", "black-diamond-spot-400", "goal-zero-lighthouse-600", "anker-solix-c1000x", "waterbob", "reliance-aqua-tainer", "3m-indoor-window-insulator-kit", "yaktrax-pro", "noco-boost-gb40", "mountain-house-classic-bucket", "readywise-4-week-food-supply", "midland-wr400", "kidde-pro-210", "wuben-h1", "wuben-c2"]
+relatedItems: ["kidde-kn-cob-lp2", "midland-er310-crank-radio", "black-diamond-spot-400", "goal-zero-lighthouse-600", "anker-solix-c1000x", "3m-indoor-window-insulator-kit", "yaktrax-pro", "noco-boost-gb40", "mountain-house-classic-bucket", "midland-wr400", "kidde-pro-210", "wuben-h1", "wuben-c2"]
 draft: false
 ---
 
@@ -105,7 +105,7 @@ You don't need to do everything on this page the day before. Spread it out.
 - [ ] Drip faucets and open sink cabinets if a hard freeze is forecast.
 - [ ] Bring pets inside and move outdoor animals to shelter with unfrozen water.
 - [ ] Pick your **warm room** and set it up (see [During the outage](#during-the-outage-the-first-hours-and-days)).
-- [ ] Fill a bathtub or a [waterBOB](/gear/waterbob/) for flushing and washing if you're on a well or a small water system that may lose pressure.
+- [ ] Fill a bathtub or a waterBOB for flushing and washing if you're on a well or a small water system that may lose pressure.
 - [ ] Park cars where falling limbs are less likely to hit them, and away from power lines.
 - [ ] Set your plan for checking in with family. The free [All Accounted](/apps/all-accounted/) app is a household check-in board that works offline and shares a text snapshot.
 - [ ] Get off the roads before the ice starts.
@@ -166,7 +166,7 @@ This is the most important section on the page. When the power goes out in winte
 - [ ] Ready.gov says to install CO detectors **with battery backup in central locations on every level** of your home ([Ready.gov: Power Outages](https://www.ready.gov/power-outages)).
 - [ ] The CDC says to put battery-operated or battery-backup CO detectors **near every sleeping area**.
 - [ ] Replace detectors following the manufacturer's instructions **or every 5 years**, per the CDC, and check the batteries twice a year when the clocks change.
-- [ ] Plug-in-only alarms stop working when the power goes out. Make sure you have at least one battery-powered alarm, like the [Kidde KN-COB-LP2](/gear/kidde-kn-cob-lp2/) or the [Eton Blackout Buddy CO detector](/gear/eton-blackout-buddy-co/), which also works as a flashlight.
+- [ ] Plug-in-only alarms stop working when the power goes out. Make sure you have at least one battery-powered alarm, like the [Kidde KN-COB-LP2](/gear/kidde-kn-cob-lp2/) or the Eton Blackout Buddy CO detector, which also works as a flashlight.
 
 **Know the symptoms.** The CDC lists headache, dizziness, weakness, upset stomach, vomiting, chest pain, and confusion, often described as "flu-like." If the alarm sounds or anyone feels these symptoms, get everyone, pets included, outside into fresh air right away and call 911.
 
@@ -228,7 +228,7 @@ A space heater draws a lot of power, so it will drain a portable energy reserve 
 - [ ] Store at least **1 gallon per person per day, and per pet, for at least 3 days**. FoodSafety.gov suggests storing more for hot climates, pregnant women, and people who are sick ([FoodSafety.gov](https://www.foodsafety.gov/keep-food-safe/food-safety-in-disaster-or-emergency)).
 - [ ] Replace stored water (other than store-bought) **every 6 months**, and watch expiration dates on bottled water, per FoodSafety.gov.
 - [ ] Keep a bottle of **unscented** household bleach for disinfecting water and cleaning. FoodSafety.gov suggests replacing it each year because it loses strength.
-- [ ] Sturdy containers like the [Reliance Aqua-Tainer](/gear/reliance-aqua-tainer/) are easier to store and pour than a pile of small bottles.
+- [ ] Sturdy containers like the Reliance Aqua-Tainer are easier to store and pour than a pile of small bottles.
 - [ ] If your water utility issues a **boil-water notice**, follow it. The CDC says bringing water to a rolling boil for one minute kills most germs.
 
 How much is enough for your house? Run the [Water Storage Calculator](/tools/water-calculator/), and read our [emergency water storage guide](/guides/emergency-water-storage/) for containers and filters. More options are in [Water & Food Storage](/emergency-water/).
@@ -369,7 +369,7 @@ If you have an energy reserve or a generator running safely outdoors, prioritize
 4. The refrigerator, in short stretches, if your setup can handle it
 5. Internet router, so you can get updates
 
-The [Runtime Reserve](/apps/runtime-reserve/) app logs generator fuel and runtime and estimates how many hours you have left, offline. The [Solar & Energy Reserve Sizer](/tools/solar-sizer/) helps if you're planning to recharge with solar panels after the storm. Portable panels such as the [Jackery SolarSaga 200W](/gear/jackery-solarsaga-200/) are one option; confirm connector and input compatibility with your energy reserve, and remember that solar only helps when there is usable sun.
+The [Runtime Reserve](/apps/runtime-reserve/) app logs generator fuel and runtime and estimates how many hours you have left, offline. The [Solar & Energy Reserve Sizer](/tools/solar-sizer/) helps if you're planning to recharge with solar panels after the storm. Portable panels such as the Jackery SolarSaga 200W are one option; confirm connector and input compatibility with your energy reserve, and remember that solar only helps when there is usable sun.
 
 ### Watch for cold-related illness
 

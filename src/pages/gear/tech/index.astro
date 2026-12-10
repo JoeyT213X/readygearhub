@@ -7,8 +7,9 @@ import Disclosure from '../../../components/Disclosure.astro';
 import { getItems } from '../../../lib/data';
 import { techGroups, entries, resolveEntry, techGroupForItem } from '../../../data/directory';
 import { isNoPpcProgram } from '../../../data/affiliates';
+import { isUnpaidCut } from '../../../data/retired-listings';
 const items = (await getItems()).filter((i) => techGroupForItem(i.id));
-const resolved = entries.filter((e) => e.tech).map(resolveEntry);
+const resolved = entries.filter((e) => e.tech && !isUnpaidCut(e.id)).map(resolveEntry);
 const total = items.length + resolved.length;
 const groups = techGroups.map((c) => ({
   ...c,

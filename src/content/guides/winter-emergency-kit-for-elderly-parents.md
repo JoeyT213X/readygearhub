@@ -5,7 +5,7 @@ lane: winter-storm-prep
 season: ["winter"]
 published: 2026-11-15
 updated: 2026-11-27
-relatedItems: ["kidde-kn-cob-lp2", "midland-wr400", "anker-prime-power-bank-20k-220w", "jackery-explorer-300-v2", "teton-sports-celsius-regular-0", "kahtoola-microspikes", "hothands-hand-warmers", "eton-blackout-buddy-co"]
+relatedItems: ["kidde-kn-cob-lp2", "midland-wr400", "kahtoola-microspikes", "hothands-hand-warmers"]
 ---
 
 A winter storm is harder on older adults. The [CDC](https://www.cdc.gov/winter-weather/safety/stay-safe-during-after-a-winter-storm-safety.html) notes that people over 65 often make less body heat, and it recommends checking on older friends and neighbors and, if you are over 65, checking the indoor temperature often in extreme cold. Ice also raises the chance of a fall. The kit below is for an adult child, caregiver, or neighbor who wants to help a parent get ready *before* the forecast turns.
@@ -17,7 +17,7 @@ A winter storm is harder on older adults. The [CDC](https://www.cdc.gov/winter-w
 - [ ] **Name a support network.** Ready.gov recommends family, friends, caregivers, neighbors, or people from a place of worship who can help in an emergency. At least one person should have an extra house key, know where supplies are kept, and know how to use any lifesaving equipment or help with medicine.
 - [ ] **Set a check-in routine** before the storm: who calls or texts, how often, and what happens if there is no answer (a neighbor knocks, or you request a welfare check). Write the plan on paper, not only in a phone.
 - [ ] **Write down** doctors, pharmacy, medical conditions, allergies, insurance or Medicare and Medicaid numbers, and an emergency contact list. Ready.gov suggests copies of those cards. Keep the packet in a labeled folder in the kit.
-- [ ] **Ask about medical equipment now.** If a parent uses a CPAP, oxygen concentrator, lift chair, powered wheelchair, or refrigerated medicine, talk to the device supplier or clinician about how long a battery lasts and what to do in an outage. A compact [energy reserve](/gear/jackery-explorer-300-v2/) or a charged [power bank](/gear/anker-prime-power-bank-20k-220w/) can cover phones and some devices; confirm the device's actual wattage and the manufacturer's backup-power guidance rather than guessing.
+- [ ] **Ask about medical equipment now.** If a parent uses a CPAP, oxygen concentrator, lift chair, powered wheelchair, or refrigerated medicine, talk to the device supplier or clinician about how long a battery lasts and what to do in an outage. A compact energy reserve or a charged power bank can cover phones and some devices; confirm the device's actual wattage and the manufacturer's backup-power guidance rather than guessing.
 - [ ] **Ask the utility** whether a medical-need or priority-restoration program exists, and what documentation it requires. Do not count on faster restoration; it is only one layer.
 - [ ] If the parent receives routine treatments at a clinic or hospital, Ready.gov suggests asking about that facility's emergency plan and a backup provider.
 
@@ -35,7 +35,7 @@ Store the kit in one or two easy-to-reach containers, on a waist-high shelf if b
 
 **Warmth, light, and alerts**
 
-- [ ] Extra blankets or a [sleeping bag](/gear/teton-sports-celsius-regular-0/), warm hat, gloves, and dry socks. A foam pad under a chair or cot helps if they have to rest in a cold room.
+- [ ] Extra blankets or a sleeping bag, warm hat, gloves, and dry socks. A foam pad under a chair or cot helps if they have to rest in a cold room.
 - [ ] [Hand warmers](/gear/hothands-hand-warmers/) used only as the package directs. Kobayashi notes that people with reduced sensation to heat, including some older adults, should be careful with direct skin contact.
 - [ ] Flashlights or a headlamp, extra batteries, and a [weather radio](/gear/midland-wr400/) so alerts still come through if the TV and phone fail.
 - [ ] A charged phone, charging cable, and backup battery, kept within reach of the usual chair or bed.

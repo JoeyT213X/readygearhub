@@ -4,7 +4,7 @@ description: "A practical, non-medical-advice checklist for a family first aid k
 lane: first-aid-medical-prep
 season: ["hurricane", "winter", "all-season"]
 published: 2026-11-15
-relatedItems: ["amk-adventure-first-aid-family", "amk-mountain-series-explorer", "amk-mountain-series-hiker", "amk-trauma-pak-quikclot", "amk-ultralight-watertight-9", "mymedic-myfak", "first-aid-only-50-person-272", "sam-splint", "philips-heartstart-onsite"]
+relatedItems: ["amk-adventure-first-aid-family", "amk-mountain-series-explorer", "amk-mountain-series-hiker", "amk-trauma-pak-quikclot", "mymedic-myfak", "first-aid-only-50-person-272", "sam-splint", "philips-heartstart-onsite"]
 ---
 
 A family first aid kit will not replace professional care, but it can help you handle minor injuries and support someone until help arrives. This page is **not medical advice**. For training, take a first-aid and CPR course from the [American Red Cross](https://www.redcross.org/) or another qualified provider, and call 911 in an emergency.
@@ -25,7 +25,7 @@ Build the kit around *your* household: children's doses if you have children, ex
 
 ## What a storm-ready first aid kit usually contains
 
-A pre-built kit is a practical starting point if it is organized so you can find things quickly. Family-oriented options include the [Adventure Medical Kits Family kit](/gear/amk-adventure-first-aid-family/), which AMK sizes for 1–4 people on a day outing and pairs with a children's care booklet and a removable mini kit, or a larger kit such as the [Mountain Series Explorer](/gear/amk-mountain-series-explorer/) or a home/shop kit such as the [First Aid Only 50-person kit](/gear/first-aid-only-50-person-272/). A compact waterproof kit such as the [Ultralight/Watertight .9](/gear/amk-ultralight-watertight-9/) can ride in a go-bag. Whatever you buy, open it before storm season and compare it with the official contents list.
+A pre-built kit is a practical starting point if it is organized so you can find things quickly. Family-oriented options include the [Adventure Medical Kits Family kit](/gear/amk-adventure-first-aid-family/), which AMK sizes for 1–4 people on a day outing and pairs with a children's care booklet and a removable mini kit, or a larger kit such as the [Mountain Series Explorer](/gear/amk-mountain-series-explorer/) or a home/shop kit such as the [First Aid Only 50-person kit](/gear/first-aid-only-50-person-272/). A compact waterproof kit such as the Ultralight/Watertight .9 can ride in a go-bag. Whatever you buy, open it before storm season and compare it with the official contents list.
 
 Typical categories, which you should confirm against the Red Cross first-aid training materials and the kit's own list, include:
 

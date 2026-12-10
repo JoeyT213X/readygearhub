@@ -5,7 +5,7 @@ lane: home-heating-backup
 season: ["winter"]
 published: 2026-11-15
 updated: 2026-11-27
-relatedItems: ["kidde-kn-cob-lp2", "vornado-avh10", "teton-sports-celsius-regular-0", "therm-a-rest-z-lite-sol", "3m-indoor-window-insulator-kit", "mr-heater-portable-buddy", "eton-blackout-buddy-co", "honda-eu2200i"]
+relatedItems: ["kidde-kn-cob-lp2", "vornado-avh10", "therm-a-rest-z-lite-sol", "3m-indoor-window-insulator-kit", "mr-heater-portable-buddy", "honda-eu2200i"]
 ---
 
 When the heat goes out in winter, the safest plan is usually not to heat the whole house. It is to keep **one occupied room** warm enough, stay dry, and avoid carbon monoxide and fire. Most outage injuries in this situation come from unsafe heat sources, not from a slightly chilly room.
@@ -38,7 +38,7 @@ A small interior room, or a bedroom on the leeward side of the house, usually ho
 Then add insulation around people, which does not require electricity:
 
 - Dress in layers. The CDC notes that wool, silk, or polypropylene hold more body heat than cotton when you need a base layer, and that a hat and dry socks matter.
-- Use extra blankets, a [sleeping bag](/gear/teton-sports-celsius-regular-0/), and a [foam pad](/gear/therm-a-rest-z-lite-sol/) so body heat is not lost to a cold floor.
+- Use extra blankets, a sleeping bag, and a [foam pad](/gear/therm-a-rest-z-lite-sol/) so body heat is not lost to a cold floor.
 - Eat regular meals and drink warm, non-alcoholic, non-caffeinated fluids if your doctor has not restricted them. The CDC warns that alcohol and caffeine can make the body lose heat faster.
 
 Watch for hypothermia: shivering, exhaustion, confusion, fumbling hands, memory loss, slurred speech, or drowsiness. A body temperature below 95°F is a medical emergency, according to Ready.gov and the CDC.
@@ -66,7 +66,7 @@ If you use any combustion heater or a vented fireplace or wood stove:
 
 - Use it only if the manufacturer rates it for indoor use, and follow every ventilation, clearance, and fuel instruction.
 - The CDC says combustion heaters must be properly vented to the outside and must not leak exhaust into the room. Use only the fuel the heater is designed for.
-- Have a working, battery-powered [carbon monoxide alarm](/gear/kidde-kn-cob-lp2/) on every level and near bedrooms. The [Eton Blackout Buddy CO](/gear/eton-blackout-buddy-co/) is an example of a nightlight that also includes CO detection, but it is not a substitute for placing alarms the way the manufacturer instructs.
+- Have a working, battery-powered [carbon monoxide alarm](/gear/kidde-kn-cob-lp2/) on every level and near bedrooms. The Eton Blackout Buddy CO is an example of a nightlight that also includes CO detection, but it is not a substitute for placing alarms the way the manufacturer instructs.
 - Open a window slightly if the manufacturer requires it. "Ventless" is not the same as "no oxygen use and no exhaust."
 - Never fall asleep next to a fuel-burning heater unless the instructions expressly allow overnight use.
 

@@ -4,7 +4,7 @@ description: "How to lower carbon monoxide risk in a power outage: generator pla
 lane: power-outage-kits
 season: ["winter", "hurricane", "all-season"]
 published: 2026-11-21
-relatedItems: ["kidde-kn-cob-lp2", "eton-blackout-buddy-co"]
+relatedItems: ["kidde-kn-cob-lp2"]
 draft: false
 ---
 
@@ -70,7 +70,7 @@ The CDC recommends installing battery-operated or battery-backup CO detectors ne
 
 Test the alarms before storm season, not after the power fails. If you use a generator or any fuel-burning heater, the alarm needs to work on battery power.
 
-Two examples on ReadyGearHub, with details and safety notes on each product page, are the [Kidde KN-COB-LP2 battery-operated CO alarm](/gear/kidde-kn-cob-lp2/) and the [Eton Blackout Buddy CO](/gear/eton-blackout-buddy-co/), a combination emergency light and CO detector. Check each manufacturer's page for current features and placement instructions. A CO alarm is not a substitute for placing a generator outdoors and away from the house.
+Two examples on ReadyGearHub, with details and safety notes on each product page, are the [Kidde KN-COB-LP2 battery-operated CO alarm](/gear/kidde-kn-cob-lp2/) and the Eton Blackout Buddy CO, a combination emergency light and CO detector. Check each manufacturer's page for current features and placement instructions. A CO alarm is not a substitute for placing a generator outdoors and away from the house.
 
 ## During an outage, in order
 

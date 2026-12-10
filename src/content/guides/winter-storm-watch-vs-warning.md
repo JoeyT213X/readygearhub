@@ -5,7 +5,7 @@ lane: winter-storm-prep
 season: ["winter"]
 published: 2026-11-16
 updated: 2026-11-27
-relatedItems: ["midland-er310-crank-radio", "eton-red-cross-frx2", "black-diamond-spot-400", "noco-boost-gb40", "snow-joe-telescoping-snow-broom", "yaktrax-pro"]
+relatedItems: ["midland-er310-crank-radio", "black-diamond-spot-400", "noco-boost-gb40", "yaktrax-pro"]
 draft: false
 ---
 
@@ -81,7 +81,7 @@ You can also watch official National Weather Service alerts on our home [What's 
 Two options on ReadyGearHub:
 
 - [Midland ER310 Emergency Crank Weather Radio](/gear/midland-er310-crank-radio/)
-- [Eton American Red Cross FRX2 Hand Crank Weather Radio](/gear/eton-red-cross-frx2/)
+- Eton American Red Cross FRX2 Hand Crank Weather Radio
 
 Check each manufacturer's page for current features and power options. Browse more in the [Winter Storm Prep](/winter-storm-prep/) lane.
 
@@ -93,7 +93,7 @@ A battery-powered speaker or headphones can be handy for downloaded music or pod
 |---|---|
 | Watch (prep window) | [Weather radio](/gear/midland-er310-crank-radio/), [headlamp](/gear/black-diamond-spot-400/), stored food in [Winter Storm Prep](/winter-storm-prep/) |
 | Warning (ice or outage likely) | [Power Outage Kits](/power-outage-kits/), [Home Heating Backup](/home-heating-backup/) with a CO alarm |
-| Advisory (slick roads) | [NOCO Boost GB40 jump starter](/gear/noco-boost-gb40/), [Snow Joe snow broom and scraper](/gear/snow-joe-telescoping-snow-broom/), [Yaktrax Pro](/gear/yaktrax-pro/) |
+| Advisory (slick roads) | [NOCO Boost GB40 jump starter](/gear/noco-boost-gb40/), Snow Joe snow broom and scraper, [Yaktrax Pro](/gear/yaktrax-pro/) |
 Mississippi readers can find official county emergency-management contacts, shelter sources, and utility outage maps on our [Mississippi local resources](/local/mississippi/) pages, including [Hinds](/local/mississippi/hinds/), [Madison](/local/mississippi/madison/), and [Rankin](/local/mississippi/rankin/) in the Jackson metro, and [Harrison](/local/mississippi/harrison/), [Hancock](/local/mississippi/hancock/), and [Jackson County](/local/mississippi/jackson/) on the Gulf Coast.
 
 Late fall can overlap winter-weather and tornado threats in Mississippi. If thunderstorms are also in the forecast, see [Tornado Watch vs. Warning in Mississippi and the Gulf South](/guides/tornado-watch-vs-warning-mississippi/).

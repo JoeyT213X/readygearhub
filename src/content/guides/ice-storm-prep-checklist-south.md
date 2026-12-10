@@ -5,7 +5,7 @@ lane: winter-storm-prep
 season: ["winter"]
 published: 2026-11-16
 updated: 2026-11-27
-relatedItems: ["midland-er310-crank-radio", "eton-blackout-buddy-co", "goal-zero-lighthouse-600", "mountain-house-classic-bucket", "noco-boost-gb40", "snow-joe-telescoping-snow-broom", "yaktrax-pro", "jackery-explorer-1000-plus"]
+relatedItems: ["midland-er310-crank-radio", "goal-zero-lighthouse-600", "mountain-house-classic-bucket", "noco-boost-gb40", "yaktrax-pro", "jackery-explorer-1000-plus"]
 draft: false
 ---
 
@@ -44,7 +44,7 @@ Ready.gov says Winter Storm Watches usually come 12 to 48 hours before a storm. 
 
 **Safety**
 
-- [ ] **Test your smoke and CO alarms.** Ready.gov recommends both, with battery backups. A plug-in CO alarm with no battery won't work in an outage. See the [Eton Blackout Buddy CO detector](/gear/eton-blackout-buddy-co/).
+- [ ] **Test your smoke and CO alarms.** Ready.gov recommends both, with battery backups. A plug-in CO alarm with no battery won't work in an outage. See the Eton Blackout Buddy CO detector.
 - [ ] If you own a generator, check it now, outside. The CDC says to run it only outdoors, **more than 20 feet from windows, doors, and vents**. Never run it in a garage.
 - [ ] If you'll use a fuel-burning heater, make sure the manufacturer rates it for indoor use, read its ventilation instructions, and have fuel stored safely. Compare options in [Home Heating Backup](/home-heating-backup/).
 
@@ -53,7 +53,7 @@ Ready.gov says Winter Storm Watches usually come 12 to 48 hours before a storm. 
 - [ ] Fill the gas tank. Ready.gov recommends keeping it full in winter, and pumps need power to run.
 - [ ] Get some cash, since card readers go down with the power.
 - [ ] Stock your car kit. Ready.gov suggests jumper cables, sand, a flashlight, warm clothes, blankets, bottled water, and non-perishable snacks. A lithium jump starter like the [NOCO Boost GB40](/gear/noco-boost-gb40/) means you don't need a second car. Full list: [winter car emergency kit](/guides/winter-car-emergency-kit/).
-- [ ] If you don't own one, get an **ice scraper**. A [snow broom with a scraper](/gear/snow-joe-telescoping-snow-broom/) clears the whole windshield and roof.
+- [ ] If you don't own one, get an **ice scraper**. A snow broom with a scraper clears the whole windshield and roof.
 
 ## 24 hours out: the forecast firms up
 
@@ -105,10 +105,10 @@ You likely have most of this already. Fill the gaps first:
 |---|---|
 | Alerts | [Midland ER310 weather radio](/gear/midland-er310-crank-radio/) |
 | Light | [Goal Zero Lighthouse 600](/gear/goal-zero-lighthouse-600/), more in [Power Outage Kits](/power-outage-kits/) |
-| CO safety | [Eton Blackout Buddy CO detector](/gear/eton-blackout-buddy-co/) |
+| CO safety | Eton Blackout Buddy CO detector |
 | Backup power | [Jackery Explorer 1000 Plus](/gear/jackery-explorer-1000-plus/), more in [Off-Grid Power](/off-grid-power/) |
 | Food | [Mountain House Classic bucket](/gear/mountain-house-classic-bucket/), more in [Winter Storm Prep](/winter-storm-prep/) |
-| Ice and car | [Yaktrax Pro](/gear/yaktrax-pro/), [NOCO GB40](/gear/noco-boost-gb40/), [Snow Joe broom/scraper](/gear/snow-joe-telescoping-snow-broom/) |
+| Ice and car | [Yaktrax Pro](/gear/yaktrax-pro/), [NOCO GB40](/gear/noco-boost-gb40/), Snow Joe broom/scraper |
 
 Check each manufacturer's page for current specs, and the retailer for current prices.
 ## Official conditions, tools, and local pages

@@ -4,7 +4,7 @@ description: "A plain-English guide to choosing a portable energy reserve for ou
 lane: off-grid-power
 season: ["winter", "hurricane", "all-season"]
 published: 2026-11-15
-relatedItems: ["ecoflow-delta-3-plus", "jackery-explorer-1000-plus", "anker-solix-c1000x", "bluetti-ac180", "goal-zero-yeti-1500", "goal-zero-nomad-100-plus", "jackery-solarsaga-100-prime"]
+relatedItems: ["ecoflow-delta-3-plus", "jackery-explorer-1000-plus", "anker-solix-c1000x", "bluetti-ac180", "goal-zero-yeti-1500"]
 ---
 
 A portable energy reserve is a big rechargeable battery with outlets. Unlike a gas generator, it's silent, produces no fumes, and is safe to use indoors. That makes it one of the most popular pieces of outage gear. There are dozens of models, though, so here's how to choose without paying for more than you need.
