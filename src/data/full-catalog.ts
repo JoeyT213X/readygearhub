@@ -474,7 +474,8 @@ function rehome(item: CatalogItem): CatalogItem {
     'kings-camo-climatex-rain-jacket': 'rain',
     'kings-camo-hunter-loft-jacket': 'jackets',
     'kings-camo-hunter-pant-2': 'pants',
-    'kings-camo-hunter-hoodie': 'jackets'
+    'kings-camo-hunter-hoodie': 'jackets',
+    'sg-m90-parka-liner': 'jackets',
   };
   const ap = CAMO_APPAREL_SECTION[item.id];
   if (ap) {
@@ -504,6 +505,7 @@ function rehome(item: CatalogItem): CatalogItem {
     'ningo-steel-toe-work-boots': 'boots',
     'ningo-tactical-work-boots': 'boots',
     'ningo-waterproof-hiking-boots': 'boots',
+    'sg-blucity-safety-boots': 'boots',
   };
   const fw = FOOTWEAR_SECTION[item.id];
   if (fw) {

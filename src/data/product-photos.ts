@@ -18,6 +18,12 @@ export type ProductPhoto = {
 };
 
 const ENTRIES: Record<string, { alt: string; widths: number[] }> = {
+  'sg-fema-surplus-cot': { alt: 'U.S. FEMA surplus folding cot with green canvas and a gray metal frame', widths: [480,960] },
+  'sg-molle-field-pack': { alt: 'U.S. military surplus MOLLE field pack in digital camouflage with side pouches', widths: [480,960] },
+  'sg-german-folding-shovel': { alt: 'German military surplus folding shovel with its camouflage carry cover', widths: [480,960] },
+  'sg-commando-sleeping-bag': { alt: 'Mil-Tec Commando mummy sleeping bag in olive drab', widths: [480,960] },
+  'sg-m90-parka-liner': { alt: 'Romanian military surplus M90 parka in leaf-pattern camouflage', widths: [480,960] },
+  'sg-blucity-safety-boots': { alt: 'Italian municipal surplus BluCity black lace-up steel toe safety boot', widths: [480,960] },
   'ningo-steel-toe-work-boots': { alt: 'NinGo black steel toe work boot with a padded collar', widths: [480,960] },
   'ningo-tactical-work-boots': { alt: 'NinGo black high-top tactical work boot', widths: [480,960] },
   'ningo-waterproof-hiking-boots': { alt: 'NinGo olive green waterproof hiking boot', widths: [480,960] },
@@ -205,6 +211,12 @@ const ENTRIES: Record<string, { alt: string; widths: number[] }> = {
 
 
 const BY_ID: Record<string, string> = {
+  'sg-fema-surplus-cot': 'sg-fema-surplus-cot',
+  'sg-molle-field-pack': 'sg-molle-field-pack',
+  'sg-german-folding-shovel': 'sg-german-folding-shovel',
+  'sg-commando-sleeping-bag': 'sg-commando-sleeping-bag',
+  'sg-m90-parka-liner': 'sg-m90-parka-liner',
+  'sg-blucity-safety-boots': 'sg-blucity-safety-boots',
   'ningo-steel-toe-work-boots': 'ningo-steel-toe-work-boots',
   'ningo-tactical-work-boots': 'ningo-tactical-work-boots',
   'ningo-waterproof-hiking-boots': 'ningo-waterproof-hiking-boots',

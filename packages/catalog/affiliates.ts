@@ -514,7 +514,12 @@ export const programs: Program[] = [
       places: ['power-outage-ice-storm-mississippi'] } },
 
   // ---- Added for tonight's signup wave (launch-prep); all stay pending until approved + link filled ----
+  // TODO(CJ deep links): approved on CJ Dec 11, 2026 10:20 AM CT, but kept 'pending' until the CJ link AID is filled in,
+  // so the draft cards link to the plain sportsmansguide.com product pages (no tracking). To switch tracking on:
+  // set status: 'approved' and cjAid: '<AID from the CJ link>' (cjLink then builds click-101929817-<AID>?url=<destination>),
+  // or paste each generated deep link into itemLinks keyed by card id.
   { id: 'sportsmans-guide', name: "Sportsman's Guide", network: 'CJ', status: 'pending', kind: 'product', cjAid: '', retailerUrls: {}, officialUrl: 'https://www.sportsmansguide.com/department/camping?d=117',
+    items: ['sg-fema-surplus-cot', 'sg-molle-field-pack', 'sg-german-folding-shovel', 'sg-commando-sleeping-bag', 'sg-m90-parka-liner', 'sg-blucity-safety-boots'],
     note: 'Applied, pending in CJ as of Nov 21, 2026. Official 5% on most sales, 2% on guns and ammo. Directory links to the camping department only — never the homepage (which merchandises firearms). Do not promote firearms or ammo. CJ only, not also AvantLink. If later approved, flip only with a camping/outdoor deep link and owner sign-off.' },
   { id: 'allpowers', name: 'ALLPOWERS', network: 'CJ', status: 'approved', kind: 'product',
     items: [

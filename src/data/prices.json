@@ -2826,6 +2826,62 @@
       "url": "https://www.sammedical.com/products/sam-chest-seals"
     },
     {
+      "id": "sg-blucity-safety-boots",
+      "price": 69.99,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-11",
+      "url": "https://www.sportsmansguide.com/product/index/italian-municipal-surplus-blucity-work-safety-boots-new?a=3023949",
+      "was": 79.99,
+      "pctOff": 13
+    },
+    {
+      "id": "sg-commando-sleeping-bag",
+      "price": 69.99,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-11",
+      "url": "https://www.sportsmansguide.com/product/index/mil-tec-commando-sleeping-bag?a=3024199",
+      "was": 99.99,
+      "pctOff": 30
+    },
+    {
+      "id": "sg-fema-surplus-cot",
+      "price": 99.99,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-11",
+      "url": "https://www.sportsmansguide.com/product/index/us-fema-surplus-cot-new?a=3043357"
+    },
+    {
+      "id": "sg-german-folding-shovel",
+      "price": 34.99,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-11",
+      "url": "https://www.sportsmansguide.com/product/index/german-military-surplus-folding-shovel-with-nylon-cover-used?a=3038164"
+    },
+    {
+      "id": "sg-m90-parka-liner",
+      "price": 25.96,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-11",
+      "url": "https://www.sportsmansguide.com/product/index/romanian-military-surplus-m90-parka-with-liner-like-new?a=2343277",
+      "was": 64.99,
+      "pctOff": 60
+    },
+    {
+      "id": "sg-molle-field-pack",
+      "price": 59.99,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-11",
+      "url": "https://www.sportsmansguide.com/product/index/us-military-surplus-molle-field-pack-complete-with-frame-used?a=2150110",
+      "was": 199.99,
+      "pctOff": 70
+    },
+    {
       "id": "simpletics-hair-clay",
       "price": 24.97,
       "currency": "USD",
@@ -3205,3 +3261,4 @@
     }
   ]
 }
+
