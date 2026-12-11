@@ -1033,6 +1033,7 @@ All self-hosted as webp at 480 px and, where the source was large enough, 960 an
 | Key | What | Source |
 | --- | --- | --- |
 | `ningo-steel-toe-work-boots`, `ningo-tactical-work-boots`, `ningo-waterproof-hiking-boots` | NinGo boot product photos | ningo.com product images (main image of each product page, 1,200 px originals). Not the tracking link. |
+| `sunsy-us-esim`, `sunsy-europe-esim`, `sunsy-global-esim` | Sunsy travel eSIM share graphics | sunsy.app official Open Graph images for the USA, Europe and Global eSIM pages (1,200 x 630). Product page URLs only, not tracking links. |
 
 All self-hosted as webp at 480 px and 960 px (no upscaling).
 | `sg-fema-surplus-cot`, `sg-molle-field-pack`, `sg-german-folding-shovel`, `sg-commando-sleeping-bag`, `sg-m90-parka-liner`, `sg-blucity-safety-boots` | Sportsman's Guide product photos | image.sportsmansguide.com product images (main image of each product page, 1,155 px originals; MOLLE pack uses its front product shot). Product page URLs only, not tracking links. |

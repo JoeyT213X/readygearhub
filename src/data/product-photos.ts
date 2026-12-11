@@ -18,6 +18,9 @@ export type ProductPhoto = {
 };
 
 const ENTRIES: Record<string, { alt: string; widths: number[] }> = {
+  'sunsy-us-esim': { alt: 'Sunsy United States eSIM graphic with the Sunsy app on two phones', widths: [480,960] },
+  'sunsy-europe-esim': { alt: 'Sunsy Europe eSIM graphic with the Sunsy app on two phones', widths: [480,960] },
+  'sunsy-global-esim': { alt: 'Sunsy travel eSIM graphic with the Sunsy app on two phones', widths: [480,960] },
   'sg-fema-surplus-cot': { alt: 'U.S. FEMA surplus folding cot with green canvas and a gray metal frame', widths: [480,960] },
   'sg-molle-field-pack': { alt: 'U.S. military surplus MOLLE field pack in digital camouflage with side pouches', widths: [480,960] },
   'sg-german-folding-shovel': { alt: 'German military surplus folding shovel with its camouflage carry cover', widths: [480,960] },
@@ -211,6 +214,9 @@ const ENTRIES: Record<string, { alt: string; widths: number[] }> = {
 
 
 const BY_ID: Record<string, string> = {
+  'sunsy-us-esim': 'sunsy-us-esim',
+  'sunsy-europe-esim': 'sunsy-europe-esim',
+  'sunsy-global-esim': 'sunsy-global-esim',
   'sg-fema-surplus-cot': 'sg-fema-surplus-cot',
   'sg-molle-field-pack': 'sg-molle-field-pack',
   'sg-german-folding-shovel': 'sg-german-folding-shovel',

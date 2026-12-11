@@ -124,6 +124,14 @@ export const finds: Find[] = [
   { id: 'simpletics-clay', group: 'edc', tags: ['home'], sourceId: 'simpletics-hair-clay',
     line: 'A hair clay with bentonite clay and beeswax for strong, flexible hold and a matte finish.' },
 
+  // ---------------- Sunsy / eSIM For U travel eSIMs (Awin 131739, joined Dec 11, 2026) ----------------
+  { id: 'sunsy-us', group: 'outdoor', tags: ['on-the-road'], sourceId: 'sunsy-us-esim',
+    line: 'A prepaid USA travel data eSIM. Sunsy lists plans from 1 GB for 7 days, installed in minutes with no roaming bill.' },
+  { id: 'sunsy-europe', group: 'outdoor', tags: ['on-the-road'], sourceId: 'sunsy-europe-esim',
+    line: 'One prepaid travel data eSIM for 41 European countries, including the UK, Spain and Italy.' },
+  { id: 'sunsy-global', group: 'outdoor', tags: ['on-the-road'], sourceId: 'sunsy-global-esim',
+    line: 'One prepaid travel data eSIM that Sunsy lists for 117 countries, for trips across several regions.' },
+
   // ---------------- Hidden until approved (paste the tracked link into url) ----------------
   { id: 'switchbot', group: 'home-tech', tags: ['home', 'tinkerers'], name: 'SwitchBot smart home', brand: 'SwitchBot', url: '', scene: 'stock-smart-cam',
     line: 'Small add-on buttons, locks and sensors that make an ordinary home smarter.', waiting: 'Awin 74978 (6–15%, 60-day).' },

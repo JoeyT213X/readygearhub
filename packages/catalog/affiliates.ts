@@ -225,6 +225,11 @@ export const programs: Program[] = [
     link: 'https://www.awin1.com/cread.php?awinmid=124250&awinaffid=3160581&ued={url}',
     items: ['brookwood-med-kn95-masks'],
     note: 'Awin advertiser 124250 (publisher 3160581): joined Dec 10, 2026, 5% on all orders. Same cread.php deep-link format as the other Awin listings. Their site has no first-aid category (checked Dec 10, 2026: it sells face masks, sports masks and filters), so the one card points at the KN95 masks collection.' },
+  { id: 'sunsy', name: 'Sunsy (eSIM For U)', network: 'Awin', status: 'approved', kind: 'product', ppcAllowed: false,
+    officialUrl: 'https://sunsy.app/',
+    link: 'https://www.awin1.com/cread.php?awinmid=131739&awinaffid=3160581&ued={url}',
+    items: ['sunsy-us-esim', 'sunsy-europe-esim', 'sunsy-global-esim'],
+    note: 'Awin advertiser 131739 (publisher 3160581): joined Dec 11, 2026, 30-day cookie. Travel eSIM data plans (esimforu.app redirects to sunsy.app). Terms: no paid search on the brand or close variations, so ppcAllowed false; only use discount codes Sunsy provides for Awin partners (none added); no price, refund or coverage claims beyond esimforu.app. Cards on /directory/tech/ and /cool-finds/.' },
   { id: 'earthkind', name: 'EarthKind', network: 'Awin', status: 'approved', kind: 'product',
     officialUrl: 'https://www.earthkind.com/',
     link: 'https://www.awin1.com/cread.php?awinmid=131198&awinaffid=3160581&ued={url}',
@@ -514,11 +519,9 @@ export const programs: Program[] = [
       places: ['power-outage-ice-storm-mississippi'] } },
 
   // ---- Added for tonight's signup wave (launch-prep); all stay pending until approved + link filled ----
-  // TODO(CJ deep links): approved on CJ Dec 11, 2026 10:20 AM CT, but kept 'pending' until the CJ link AID is filled in,
-  // so the draft cards link to the plain sportsmansguide.com product pages (no tracking). To switch tracking on:
-  // set status: 'approved' and cjAid: '<AID from the CJ link>' (cjLink then builds click-101929817-<AID>?url=<destination>),
-  // or paste each generated deep link into itemLinks keyed by card id.
-  { id: 'sportsmans-guide', name: "Sportsman's Guide", network: 'CJ', status: 'pending', kind: 'product', cjAid: '', retailerUrls: {}, officialUrl: 'https://www.sportsmansguide.com/department/camping?d=117',
+  // Approved on CJ Dec 11, 2026 10:20 AM CT. cjAid 15733686 = CJ "Evergreen Link for The Sportsman's Guide" (deep-link enabled,
+  // relationship joined), from the CJ Link Search API on Dec 11, 2026.
+  { id: 'sportsmans-guide', name: "Sportsman's Guide", network: 'CJ', status: 'approved', kind: 'product', cjAid: '15733686', retailerUrls: {}, officialUrl: 'https://www.sportsmansguide.com/department/camping?d=117',
     items: ['sg-fema-surplus-cot', 'sg-molle-field-pack', 'sg-german-folding-shovel', 'sg-commando-sleeping-bag', 'sg-m90-parka-liner', 'sg-blucity-safety-boots'],
     note: 'Applied, pending in CJ as of Nov 21, 2026. Official 5% on most sales, 2% on guns and ammo. Directory links to the camping department only — never the homepage (which merchandises firearms). Do not promote firearms or ammo. CJ only, not also AvantLink. If later approved, flip only with a camping/outdoor deep link and owner sign-off.' },
   { id: 'allpowers', name: 'ALLPOWERS', network: 'CJ', status: 'approved', kind: 'product',

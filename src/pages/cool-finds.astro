@@ -27,7 +27,7 @@ const money = (p?: string) => { const m = (p || '').replace(/,/g, '').match(/\$\
 const fmtDate = (d?: string) => { if (!d) return ''; const t = new Date(d + 'T12:00:00Z'); return isNaN(+t) ? '' : t.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }); };
 
 const shown: Shown[] = [];
-const coolSource = new Map(resolvedSourceItems().filter((i) => i.coolFindsOnly).map((i) => [i.id, i]));
+const coolSource = new Map(resolvedSourceItems().filter((i) => i.coolFindsOnly || i.programId === 'sunsy').map((i) => [i.id, i]));
 for (const f of finds) {
   let href = '', program = '', title = f.name || '', brandName = f.brand || '', price: string | undefined, priceDate: string | undefined;
   let img: Shown['img'] | null = f.scene ? scene(f.scene, f.sceneAlt || '') : null;
@@ -39,9 +39,9 @@ for (const f of finds) {
     if (!ph || ph.concept) continue;
     href = src.href; program = src.programId;
     title = f.name || src.title; brandName = f.brand || src.sourceName;
-    const m = /^(\$[\d,.]+) as of (\w{3}) (\d{1,2}), (\d{4})$/.exec(src.price || '');
+    const m = /^(From )?(\$[\d,.]+) as of (\w{3}) (\d{1,2}), (\d{4})$/.exec(src.price || '');
     const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-    if (m) { price = m[1]; priceDate = `${m[4]}-${String(months.indexOf(m[2]) + 1).padStart(2, '0')}-${m[3].padStart(2, '0')}`; }
+    if (m) { price = (m[1] ? 'From ' : '') + m[2]; priceDate = `${m[5]}-${String(months.indexOf(m[3]) + 1).padStart(2, '0')}-${m[4].padStart(2, '0')}`; }
     const pp = priceParts(src.priceLabel);
     deal = pp ? wasDeal(src.id, pp.amount) : undefined;
     code = couponCodeFor({ programId: src.programId }); codeTerms = couponTermsFor({ programId: src.programId });

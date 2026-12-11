@@ -2930,6 +2930,30 @@
       "url": "https://electronics.sony.com/audio/headphones/headband/p/wh1000xm6-b"
     },
     {
+      "id": "sunsy-europe-esim",
+      "price": 5.69,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-11",
+      "url": "https://sunsy.app/esim/rg-eu-42"
+    },
+    {
+      "id": "sunsy-global-esim",
+      "price": 9.09,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-11",
+      "url": "https://sunsy.app/esim/rg-gl-120"
+    },
+    {
+      "id": "sunsy-us-esim",
+      "price": 2.79,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-11",
+      "url": "https://sunsy.app/esim/us"
+    },
+    {
       "id": "teton-sports-celsius-regular-0",
       "price": 89.99,
       "currency": "USD",
@@ -3261,4 +3285,3 @@
     }
   ]
 }
-
