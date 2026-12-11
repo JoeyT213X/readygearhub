@@ -361,9 +361,11 @@ export function sortFullCatalog(items: CatalogItem[]): CatalogItem[] {
  * Cards removed from the directory (Nov 27, 2026 weak-points pass), with the reason.
  * rejected = the program declined us; duplicate = another card already covers the same product or page;
  * no-profit-path = no affiliate, referral or lead program exists or is likely (enterprise or dealer-only).
+ * no-real-photo = no real product photo could be sourced from the brand, feed or Amazon catalog (Dec 10, 2026 pass); the old
+ * generated concept image was dropped. Add the card back with a real photo in card-photos.ts.
  * Remove an id here to bring a card back.
  */
-export const REMOVED_CARDS: Record<string, 'rejected' | 'duplicate' | 'no-profit-path'> = {
+export const REMOVED_CARDS: Record<string, 'rejected' | 'duplicate' | 'no-profit-path' | 'no-real-photo'> = {
   // Rejected programs
   'byrna-banshee-alarm': 'rejected', 'byrna-clxl-launcher': 'rejected', 'byrna-compact-launcher': 'rejected', 'byrna-duo': 'rejected',
   'byrna-le-launcher': 'rejected', 'byrna-mission-4-kit': 'rejected', 'byrna-sd-launcher': 'rejected', 'byrna-tcr': 'rejected',
@@ -382,6 +384,8 @@ export const REMOVED_CARDS: Record<string, 'rejected' | 'duplicate' | 'no-profit
   'toyota-rav4-2027': 'no-profit-path', 'toyota-tundra-2027': 'no-profit-path',
   'ghost-robotics-official': 'no-profit-path',
   'skydio-x10': 'no-profit-path',
+  // No real product photo available (Dec 10, 2026: concept images retired; services and free resources have no product to photograph)
+  'my-patriot-supply-2-week-food': 'no-real-photo', 'audible': 'no-real-photo', 'expressvpn': 'no-real-photo', 'nordpass': 'no-real-photo', 'nordvpn': 'no-real-photo', 'surfshark': 'no-real-photo', 'amazon': 'no-real-photo', 'amazon-comics': 'no-real-photo', 'amazon-music': 'no-real-photo', 'choice-home-warranty': 'no-real-photo', 'fema-app': 'no-real-photo', 'nwr': 'no-real-photo', 'redcross-first-aid': 'no-real-photo',
 };
 
 /** Official showpiece cards kept after the Nov 27 cleanup, sorted to the bottom of their sections (not the robot-dog filler block). */

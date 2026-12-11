@@ -5,7 +5,7 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/og-images.mjs && node scripts/check-schema.mjs && node scripts/check-directory.mjs && node scripts/check-programs.mjs",
+    "build": "astro build && node scripts/og-images.mjs && node scripts/build-rss.mjs && node scripts/check-rss.mjs && node scripts/check-schema.mjs && node scripts/check-directory.mjs && node scripts/check-programs.mjs",
     "check-programs": "node scripts/check-programs.mjs",
     "preview": "astro preview",
     "check-links": "node scripts/check-links.mjs",
@@ -17,7 +17,8 @@
     "prices:priority": "node scripts/price-priority.mjs",
     "cj:refresh": "node scripts/cj-refresh.mjs",
     "stats:export": "node scripts/directory-stats.mjs",
-    "og:images": "node scripts/og-images.mjs"
+    "og:images": "node scripts/og-images.mjs",
+    "rss": "node scripts/build-rss.mjs && node scripts/check-rss.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.5",

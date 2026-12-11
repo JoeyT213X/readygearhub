@@ -38,6 +38,12 @@
     Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
 
 
+[[headers]]
+  for = "/rss.xml"
+  [headers.values]
+    Content-Type = "application/rss+xml; charset=utf-8"
+    Cache-Control = "public, max-age=3600"
+
 # Search engines often request /sitemap.xml; Astro emits sitemap-index.xml + sitemap-0.xml.
 
 [[redirects]]

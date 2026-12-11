@@ -769,21 +769,15 @@ Where no usable official photo existed (logo-only pages, banners with sale text,
 | --- | --- |
 | `acurite` | a backyard home weather station sensor array |
 | `american-safe-room` | a steel blast door with a hand wheel in a concrete shelter wall |
-| `anker-solix-f2000` | a large portable energy reserve with carry handles and a folding solar panel |
 | `arlo-official` | a wire-free outdoor security camera on house siding |
 | `atlas-survival-shelters-official` | a round steel entry hatch to an underground shelter in a backyard |
 | `baja-designs` | off-road LED pod lights and a light bar on a truck at dusk |
-| `datrex-emergency-water-dx1000w` | a case of foil emergency drinking-water pouches |
 | `ecoflow-river-3-plus` | a compact portable energy reserve on a camp table |
 | `energysage` | a home with rooftop solar panels |
 | `enphase-battery` | wall-mounted home battery cabinets beside an electrical panel |
 | `estwing-tools` | a solid-steel hammer with a blue grip on a workbench |
-| `fema-app` | a phone showing a weather alert map beside a flashlight and kit |
-| `hothands-hand-warmers` | air-activated hand warmer pouches on winter gloves |
 | `katadyn-befree-0-6l` | a soft water flask with a filter cap beside a mountain stream |
 | `liftmaster-gate-operators` | an automatic swing gate opener arm on a black steel driveway gate |
-| `noco-boost-gb40` | a handheld lithium jump starter clamped to a car battery |
-| `nwr` | a tabletop weather alert radio on a kitchen counter |
 | `redcross-first-aid` | CPR manikin, AED trainer and first aid kit for a training class |
 | `rising-s-bunkers` | inside an all-steel underground bunker with bunks, shelving and air filtration |
 | `simplisafe-shop` | a wireless home security kit with keypad, base station and sensors |
@@ -792,18 +786,13 @@ Where no usable official photo existed (logo-only pages, banners with sale text,
 | `tesla-powerwall` | a wall-mounted home battery in a garage |
 | `klein-tools-official` | insulated pliers, screwdrivers and a multimeter on a workbench |
 | `stanley-tools-official` | a tape measure, hammer, utility knife and level on a workbench |
-| `elephant-robotics-official-shop` | a small desktop robot arm beside a laptop |
 | `rs-deep-robotics-lite3-basic-quadruped-robot` | a compact four-legged robot standing on pavement |
 | `rs-deep-robotics-lite3-lidar-quadruped-robot` | a four-legged robot with a lidar sensor on its back |
 | `rs-deep-robotics-lite3-pro-quadruped-robot` | a four-legged robot walking outdoors |
 | `rs-deep-robotics-lite3-venture-quadruped-robot` | a four-legged robot on rough trail terrain |
 | `vevor-electric-winches` | an electric winch mounted on a truck bumper |
 | `vevor-rooftop-tents` | a rooftop tent opened on top of an SUV |
-| `3m-indoor-window-insulator-kit` | clear insulating film fitted over a window |
 | `carhartt` | a canvas work jacket and work gear |
-| `allpowers-r600` | a compact portable power station |
-| `aquasana-home` | an under-sink water filter system |
-| `choice-home-warranty` | a technician repairing a dishwasher |
 | `american-home-shield` | an outdoor AC unit being serviced |
 | `angi` | a backyard deck build with tools |
 | `hiscox` | a small workshop office desk |
@@ -815,7 +804,6 @@ Where no usable official photo existed (logo-only pages, banners with sale text,
 | `home-depot` | warehouse aisles of building supplies |
 | `ace-hardware` | a hardware store aisle with bins of fasteners |
 | `academy` | tents, sleeping bags and coolers in a sporting goods store |
-| `amazon` | delivery boxes on a porch with a headlamp and work gloves |
 | `bass-pro` | fishing rods, tackle box and net on a lake dock |
 | `cabelas` | blaze orange vest, camo pack, thermos and boots on a cabin porch |
 | `dicks` | running shoes, basketball, bottle and resistance bands on a gym bench |
@@ -824,7 +812,6 @@ Where no usable official photo existed (logo-only pages, banners with sale text,
 | `walmart` | a shopping cart of water, batteries, canned food and a flashlight |
 | `mro-supreme` | bearings, safety glasses, tape, hose clamps and a gauge on a shelf |
 | `batteries-plus-official` | assorted AA, AAA, 9-volt and coin cell batteries |
-| `amazon-comics` | a stack of graphic novels by a reading lamp |
 | `dc-shop-books` | comic collections and bagged comics on a shelf |
 | `ebay-collectible-card-games` | trading cards in clear graded cases on a felt mat |
 | `ebay-non-sport-trading-cards` | vintage non-sport trading cards in a binder page |
@@ -839,18 +826,12 @@ Where no usable official photo existed (logo-only pages, banners with sale text,
 | `1password` | a laptop and phone showing a password lock, with a security key |
 | `cyberghost` | a phone with a VPN connect button in an airport lounge |
 | `deleteme` | a paper shredder next to a laptop and phone |
-| `expressvpn` | a laptop showing a secure connection across a world map |
 | `incogni` | a pile of junk mail beside a laptop checklist |
 | `monarch` | a tablet showing budget charts with a calculator and receipts |
 | `pia` | a home router beside a laptop showing an encrypted tunnel |
 | `proton` | a padlocked envelope next to a laptop inbox |
 | `roboform` | a monitor showing an auto-filled login form |
-| `nordvpn` | a TV, laptop and phone protected on a home network |
-| `surfshark` | a phone and tablet with a VPN toggle switched on |
-| `nordpass` | a phone showing a fingerprint vault unlock |
-| `amazon-music` | a smart speaker and a phone playing music |
 | `apple-music` | wireless earbuds, headphones and a phone playing music |
-| `audible` | headphones on a book beside a phone playing an audiobook |
 | `bluecosmo` | a satellite phone and terminal at a remote mountain camp |
 
 The nine Ready Alliance / My Patriot Supply concept images listed in the section above now carry the same "Concept image" tag on their cards.
@@ -1013,3 +994,25 @@ Self-hosted in `public/directory/photos/{key}-{width}.webp` from official Traxxa
 | --- | --- | --- | --- |
 | `-brookwood-med-kn95-masks` | Brookwood Medical KN95 face masks (first product image of the "KN95 Face Masks, CE Certified, 5PLY" listing) | brookwoodmed.com product image on the Shopify CDN (cdn.shopify.com/s/files/1/0399/5267/9071/files/kn95-face-masks-ce-certified-5ply-protective-mask-k95-brookwood-medical-black-10-masks.webp), from the public products feed of the advertiser we are partnered with on Awin (124250). Not the tracking link. | Source 2,048x1,536; self-hosted at 480, 960 and 1,600 px. |
 | `/images/products/winter-road-trip-planner-480.webp and -960.webp` | Cover of our own Winter Road Trip & Vehicle Emergency Planner | Made by ReadyGearHub (digital-products/readygearhub/winter-road-trip-vehicle-emergency-planner) | Own product cover, resized from the 1,200 px original. |
+
+## Dec 10, 2026: concept images replaced with real product photos
+
+The generated "Concept image" cards were retired. Each photo below was downloaded once from the brand's or seller's own product page or Shopify product feed (or, for Amazon items, the Amazon catalog image), cropped of white borders and re-encoded as self-hosted WebP in `public/directory/photos/`. Nothing is hotlinked.
+
+| Card key | Source |
+|---|---|
+| `allpowers-r600` | ALLPOWERS official store product page (iallpowers.com, R600 gallery image) |
+| `anker-solix-f2000` | Anker official product page (anker.com, A1783 product image) |
+| `grid-doctor-3300-emp` | Grid Doctor official store (griddoctor.com, 3300 EMP product image) |
+| `my-patriot-supply`, `my-patriot-supply-3-month-food`, `my-patriot-supply-4-week-food`, `my-patriot-supply-72-hour-go-bag`, `my-patriot-supply-gluten-free-kit`, `my-patriot-supply-emergency-food`, `my-patriot-supply-generators` | My Patriot Supply product pages and Shopify product feed (mypatriotsupply.com) |
+| `my-patriot-supply-alexapure-pro`, `alexapure` | Alexapure official store (alexapure.com, Alexapure Pro product image) |
+| `ready-hour` | Ready Hour official site (readyhour.com, share image) |
+| `instafire` | InstaFire official store (instafire.com, fire starter packs) |
+| `beprepared` | BePrepared (Emergency Essentials) Shopify product feed, #10 can kit image |
+| `camping-survival` | Camping Survival Shopify product feed, Ready Hour 47-piece survival kit |
+| `elephant-robotics-official-shop` | Elephant Robotics official store, myCobot 280 M5 product image |
+| `aquasana-home` | Aquasana under-sink product photo already self-hosted from the Aquasana feed |
+| `noco-boost-gb40` | NOCO official product page (no.co, GB40 image) |
+| `3m-indoor-window-insulator-kit`, `hothands-hand-warmers`, `datrex-emergency-water-dx1000w` | Amazon catalog images for the ASINs those cards already link to |
+
+Cards removed because no real product photo could be sourced (services, free resources, or a product no longer listed by the seller): `my-patriot-supply-2-week-food`, `audible`, `expressvpn`, `nordpass`, `nordvpn`, `surfshark`, `amazon`, `amazon-comics`, `amazon-music`, `choice-home-warranty`, `fema-app`, `nwr`, `redcross-first-aid`. They are listed as `no-real-photo` in `REMOVED_CARDS` (`src/data/full-catalog.ts`); tracked links to NordVPN, NordPass, Surfshark and Choice Home Warranty remain on their other pages.

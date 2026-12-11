@@ -963,3 +963,10 @@ body.dir-drones-robotics .dir-meta .disclosure{color:var(--muted)}
   .page-hero.rich.has-photo .page-hero-inner{padding-top:230px}
 }
 .page-hero.rich .eyebrow{justify-self:start}
+
+/* Dec 10, 2026: partial last rows of listing grids sit centered (no lone card hugging the left edge); full rows look the same as before. */
+.source-grid:not(.home-shop-grid),.grid:has(> .item-card):not(.four):not(.five):not(.home-shop-grid){display:flex;flex-wrap:wrap;justify-content:center;gap:18px}
+.source-grid:not(.home-shop-grid)>*,.grid:has(> .item-card):not(.four):not(.five):not(.home-shop-grid)>*{flex:0 0 calc((100% - 36px)/3);min-width:0;max-width:calc((100% - 36px)/3)}
+@media(max-width:979px){.source-grid:not(.home-shop-grid)>*,.grid:has(> .item-card):not(.four):not(.five):not(.home-shop-grid)>*{flex-basis:calc((100% - 18px)/2);max-width:calc((100% - 18px)/2)}}
+@media(max-width:639px){.source-grid:not(.home-shop-grid),.grid:has(> .item-card):not(.four):not(.five):not(.home-shop-grid){gap:10px}.source-grid:not(.home-shop-grid)>*,.grid:has(> .item-card):not(.four):not(.five):not(.home-shop-grid)>*{flex-basis:calc((100% - 10px)/2);max-width:calc((100% - 10px)/2)}}
+
