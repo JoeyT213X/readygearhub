@@ -28,6 +28,8 @@ const { tiles } = Astro.props;
       <div class="mh-matrix">
         <canvas class="mh-canvas" aria-hidden="true" data-mh-matrix></canvas>
         <p class="mh-brand">Exquisite Technologies</p>
+        <p class="mh-brand mh-brand-alt mh-brand-b" aria-hidden="true">Frequent Price Updates</p>
+        <p class="mh-brand mh-brand-alt mh-brand-c" aria-hidden="true">Premium Gear &amp; Technologies</p>
       </div>
       <nav class="mh-cta" aria-label="Start here">
         <a class="mh-btn is-primary" href="/directory/">Shop gear</a>
@@ -156,5 +158,14 @@ const { tiles } = Astro.props;
   /* The Exquisite Technologies window fades out and back in so the reel behind it can be seen: 5.5 s loop = ~2.75 s fully shown, ~0.55 s fade out, ~1.65 s near-transparent, ~0.55 s fade in. Its buttons sit outside the window and never fade. */
   .mh-matrix{animation:mh-window-fade 5.5s ease-in-out infinite;will-change:opacity}
   @keyframes mh-window-fade{0%,50%{opacity:1}60%,90%{opacity:.05}100%{opacity:1}}
-  @media (prefers-reduced-motion: reduce){.mh-video{display:none}.mh-matrix{animation:none;opacity:1;will-change:auto}}
+  /* Each fade-in shows the next line: 1st "Exquisite Technologies", 2nd "Frequent Price Updates", 3rd "Premium Gear & Technologies", then repeat. 16.5 s = three 5.5 s fades. Each swap happens at the middle of the near-transparent stretch (75% through each 5.5 s cycle), so no text changes while the window is visible. */
+  .mh-brand-alt{position:absolute;z-index:2;left:16px;right:16px;top:50%;transform:translateY(-50%);opacity:0}
+  @media (min-width:769px){.mh-brand-alt{left:24px;right:24px}}
+  .mh-brand:not(.mh-brand-alt){animation:mh-text-a 16.5s linear infinite}
+  .mh-brand-b{animation:mh-text-b 16.5s linear infinite}
+  .mh-brand-c{animation:mh-text-c 16.5s linear infinite}
+  @keyframes mh-text-a{0%,25%{opacity:1}25.01%,91.66%{opacity:0}91.67%,100%{opacity:1}}
+  @keyframes mh-text-b{0%,25%{opacity:0}25.01%,58.33%{opacity:1}58.34%,100%{opacity:0}}
+  @keyframes mh-text-c{0%,58.33%{opacity:0}58.34%,91.66%{opacity:1}91.67%,100%{opacity:0}}
+  @media (prefers-reduced-motion: reduce){.mh-video{display:none}.mh-matrix{animation:none;opacity:1;will-change:auto}.mh-brand,.mh-brand:not(.mh-brand-alt){animation:none;opacity:1}.mh-brand-alt{display:none}}
 </style>
