@@ -22,6 +22,8 @@ export interface Offer {
   badge: string;
   /** One short line for the compact tile */
   short: string;
+  /** Show a small "Member FDIC" line on the tile (bank deposit accounts) */
+  fdic?: boolean;
   /** Scene photo key from src/data/images.ts */
   photo?: string;
   /** Official brand image instead of a scene photo */
@@ -87,6 +89,19 @@ export const offers: Offer[] = [
     note: 'Rewards, rates and fees differ by card; see the card pages on Chase.',
     cta: 'See the Chase cash back cards',
     url: 'https://www.referyourchasecard.com/18n/3TJSYV7PIN',
+  },
+  {
+    id: 'capital-one-360-checking', section: 'cards-credit', name: 'Capital One 360 Checking', badge: 'Online checking', short: 'No monthly fees or minimums',
+    fdic: true,
+    photo: 'stock-budget-table',
+    bullets: [
+      'No monthly fees, no minimum balance requirements and no overdraft fees',
+      'Free debit card and 70,000+ fee-free Capital One, MoneyPass and Allpoint ATMs',
+      'A referral link for a new 360 Checking account may earn a bonus for both sides; see terms',
+    ],
+    note: 'Member FDIC. Deposit insurance applies up to the FDIC allowable limits. Any referral bonus and its terms are set by Capital One; see terms.',
+    cta: 'See Capital One 360 Checking',
+    url: 'https://i.capitalone.com/JeWYO2dG2',
   },
   {
     id: 'discover', section: 'cards-credit', name: 'Discover Refer a Friend', badge: 'Cash back card', short: 'Referral statement credit',
