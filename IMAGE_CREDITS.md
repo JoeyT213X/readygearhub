@@ -1016,3 +1016,14 @@ The generated "Concept image" cards were retired. Each photo below was downloade
 | `3m-indoor-window-insulator-kit`, `hothands-hand-warmers`, `datrex-emergency-water-dx1000w` | Amazon catalog images for the ASINs those cards already link to |
 
 Cards removed because no real product photo could be sourced (services, free resources, or a product no longer listed by the seller): `my-patriot-supply-2-week-food`, `audible`, `expressvpn`, `nordpass`, `nordvpn`, `surfshark`, `amazon`, `amazon-comics`, `amazon-music`, `choice-home-warranty`, `fema-app`, `nwr`, `redcross-first-aid`. They are listed as `no-real-photo` in `REMOVED_CARDS` (`src/data/full-catalog.ts`); tracked links to NordVPN, NordPass, Surfshark and Choice Home Warranty remain on their other pages.
+
+### Dec 10, 2026: new Awin partners (EarthKind, Triple Bristle, Simpletics, JADENS)
+
+| Key | What | Source |
+| --- | --- | --- |
+| `earthkind-fresh-cab-rodent`, `earthkind-fresh-cab-ants-cockroaches`, `earthkind-fresh-cab-spiders` | Fresh Cab 4-pack product photos | earthkind.com product images on the Shopify CDN, from the brand's public products feed. Not the tracking link. |
+| `triple-bristle-original`, `triple-bristle-duo`, `triple-bristle-max` | Triple Bristle sonic toothbrush product photos | triplebristle.com product images on the Shopify CDN, from the brand's public products feed. |
+| `simpletics-sea-salt-spray`, `simpletics-texture-powder`, `simpletics-hair-clay` | Simpletics product photos | simpletics.com product images on the Shopify CDN, from the brand's public products feed. |
+| `jadens-168bt`, `jadens-410wf`, `jadens-568p` | JADENS thermal printer product photos | jadens.com product images on the Shopify CDN, from the brand's public products feed. |
+
+All self-hosted as webp at 480 px and, where the source was large enough, 960 and 1,600 px (no upscaling).

@@ -46,6 +46,8 @@ export interface Find {
   spotlight?: boolean;
   /** Not shown on the page: what a hidden card is waiting for. */
   waiting?: string;
+  /** A source-directory card marked coolFindsOnly (src/data/source-directory.ts): link, price and photo come from it. */
+  sourceId?: string;
 }
 
 export const finds: Find[] = [
@@ -107,6 +109,20 @@ export const finds: Find[] = [
   { id: 'nordpass', group: 'trials', tags: ['trials', 'home'], name: 'NordPass password manager', brand: 'NordPass',
     tracked: { program: 'nordpass', dest: 'https://nordpass.com/' }, cta: 'See NordPass', scene: 'stock-laptop', sceneAlt: 'A laptop on a desk',
     line: 'Keeps passwords, passkeys and cards in one encrypted vault across devices.' },
+
+  // ---------------- Visible now: source-directory cards marked coolFindsOnly (new Awin partners, Dec 10, 2026) ----------------
+  { id: 'tb-original', group: 'home-tech', tags: ['home', 'on-the-road'], sourceId: 'triple-bristle-original',
+    line: 'A rechargeable sonic toothbrush with a 3-sided head that brushes the front, back and top of the teeth at once.' },
+  { id: 'tb-duo', group: 'home-tech', tags: ['home'], sourceId: 'triple-bristle-duo',
+    line: 'A two-person set of the 3-sided sonic toothbrush with four brush heads and a dual charging base.' },
+  { id: 'tb-max', group: 'home-tech', tags: ['home', 'on-the-road'], sourceId: 'triple-bristle-max',
+    line: 'The upgraded 3-sided sonic toothbrush, with a compact head and charcoal-infused bristles.' },
+  { id: 'simpletics-salt', group: 'edc', tags: ['home'], sourceId: 'simpletics-sea-salt-spray',
+    line: "A five-ingredient sea salt spray for men that adds grip, body and loose texture. A small gift size." },
+  { id: 'simpletics-powder', group: 'edc', tags: ['home'], sourceId: 'simpletics-texture-powder',
+    line: 'A four-ingredient texture powder for root lift and volume on fine or flat hair.' },
+  { id: 'simpletics-clay', group: 'edc', tags: ['home'], sourceId: 'simpletics-hair-clay',
+    line: 'A hair clay with bentonite clay and beeswax for strong, flexible hold and a matte finish.' },
 
   // ---------------- Hidden until approved (paste the tracked link into url) ----------------
   { id: 'switchbot', group: 'home-tech', tags: ['home', 'tinkerers'], name: 'SwitchBot smart home', brand: 'SwitchBot', url: '', scene: 'stock-smart-cam',

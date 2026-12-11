@@ -534,6 +534,7 @@ export function buildFullCatalog(gearItems: GearInput[]): CatalogItem[] {
   const items: CatalogItem[] = [];
 
   for (const partner of resolvedSourceItems()) {
+    if (partner.coolFindsOnly) continue; // shown on /cool-finds/ only
     items.push(applyExtra(fromPartner(partner), catalogExtraById[partner.id]));
     used.add(partner.id);
   }

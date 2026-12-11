@@ -20,9 +20,11 @@ export const PROGRAM_COUPON_CODES: Record<string, string> = {
   ispring: 'REFISPRING',
   'elephant-robotics': PARTNER_REF_CODE,
   'epic-water-filters': 'GEARUP33',
+  simpletics: 'FREESPRAY',
 };
 
 /** Optional plain-language terms shown next to a checkout code. */
 export const PROGRAM_COUPON_TERMS: Record<string, string> = {
   'epic-water-filters': '15% off a first order, one use per customer. Confirm terms at checkout.',
+  simpletics: 'Holiday offer, valid Dec 1, 2026 to Jan 15, 2027. Confirm terms at checkout.',
 };

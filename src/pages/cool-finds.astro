@@ -13,9 +13,12 @@ import { finds, groups, chips, UPDATED, type Find } from '../data/cool-finds';
 import { getItems, outUrl, isAffiliate, programIdForItem } from '../lib/data';
 import { resolveOutbound, amazonLink, isNoPpcProgram, programs } from '../data/affiliates';
 import { productPhotoFor } from '../data/product-photos';
+import { resolvedSourceItems } from '../data/source-directory';
+import { wasDeal, priceParts } from '../lib/price';
+import { couponCodeFor, couponTermsFor } from '../data/listing-actions';
 import { shareTitle as clean } from '../lib/og-key.mjs';
 
-type Shown = Find & { href: string; program: string; title: string; brandName: string; img: { src: string; srcset: string; alt: string; product: boolean }; price?: string; priceDate?: string; tagsAll: string[] };
+type Shown = Find & { href: string; program: string; title: string; brandName: string; img: { src: string; srcset: string; alt: string; product: boolean }; price?: string; priceDate?: string; tagsAll: string[]; deal?: { was: string; pct: number }; code?: string; codeTerms?: string };
 
 const items = await getItems();
 const byId = new Map(items.map((i) => [i.id, i]));
@@ -24,10 +27,26 @@ const money = (p?: string) => { const m = (p || '').replace(/,/g, '').match(/\$\
 const fmtDate = (d?: string) => { if (!d) return ''; const t = new Date(d + 'T12:00:00Z'); return isNaN(+t) ? '' : t.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }); };
 
 const shown: Shown[] = [];
+const coolSource = new Map(resolvedSourceItems().filter((i) => i.coolFindsOnly).map((i) => [i.id, i]));
 for (const f of finds) {
   let href = '', program = '', title = f.name || '', brandName = f.brand || '', price: string | undefined, priceDate: string | undefined;
   let img: Shown['img'] | null = f.scene ? scene(f.scene, f.sceneAlt || '') : null;
-  if (f.itemId) {
+  let deal: Shown['deal'], code: string | undefined, codeTerms: string | undefined;
+  if (f.sourceId) {
+    const src = coolSource.get(f.sourceId);
+    if (!src || !src.affiliate) continue;
+    const ph = productPhotoFor({ id: src.id });
+    if (!ph || ph.concept) continue;
+    href = src.href; program = src.programId;
+    title = f.name || src.title; brandName = f.brand || src.sourceName;
+    const m = /^(\$[\d,.]+) as of (\w{3}) (\d{1,2}), (\d{4})$/.exec(src.price || '');
+    const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    if (m) { price = m[1]; priceDate = `${m[4]}-${String(months.indexOf(m[2]) + 1).padStart(2, '0')}-${m[3].padStart(2, '0')}`; }
+    const pp = priceParts(src.priceLabel);
+    deal = pp ? wasDeal(src.id, pp.amount) : undefined;
+    code = couponCodeFor({ programId: src.programId }); codeTerms = couponTermsFor({ programId: src.programId });
+    img = { src: ph.src, srcset: ph.srcset, alt: ph.alt, product: true };
+  } else if (f.itemId) {
     const item = byId.get(f.itemId);
     if (!item || !isAffiliate(item)) continue;
     const ph = productPhotoFor({ id: item.id });
@@ -51,7 +70,7 @@ for (const f of finds) {
   if (!isNaN(n) && n < 100) tagsAll.push('under-100');
   if (!isNaN(n) && n >= 500) tagsAll.push('splurge');
   if (f.group === 'trials') tagsAll.push('under-100');
-  shown.push({ ...f, href, program, title, brandName, img, price, priceDate, tagsAll });
+  shown.push({ ...f, href, program, title, brandName, img, price, priceDate, tagsAll, deal, code, codeTerms });
 }
 const spot = shown.find((s) => s.spotlight) ?? null;
 const rest = shown.filter((s) => s !== spot);
@@ -109,6 +128,8 @@ const more = [
                 <h3 class="cf-card-name">{s.title}</h3>
                 <p class="cf-card-line">{s.line}</p>
                 {s.price && <p class="cf-price">{s.price}{s.priceDate && <span> · checked {fmtDate(s.priceDate)}</span>}</p>}
+                {s.deal && <p class="cf-deal"><s>Was {s.deal.was}</s> <span>{s.deal.pct}% off</span>{s.priceDate && <span class="cf-deal-date"> · checked {fmtDate(s.priceDate)}</span>}</p>}
+                {s.code && <p class="cf-code"><span class="code-chip">Code: <strong>{s.code}</strong></span>{s.codeTerms && <span class="cf-code-terms">{s.codeTerms}</span>}</p>}
                 <a class="btn small cf-card-btn" href={s.href} target="_blank" rel="sponsored nofollow noopener" data-program={s.program || undefined} data-no-ppc={noPpc(s.program)} data-cta="cool-finds" aria-label={`${s.cta ?? 'See it'}: ${s.title}`}>{s.cta ?? 'See it'} ↗</a>
               </div>
             </li>
@@ -199,6 +220,12 @@ const more = [
   .cf-card-line{margin:0 0 8px;font-size:.82rem;line-height:1.38;color:#4b5d6b}
   .cf-price{margin:0 0 8px;font-weight:800;font-size:.9rem;color:#12212c}
   .cf-price span{font-weight:600;font-size:.75rem;opacity:.75}
+  .cf-deal{margin:-4px 0 8px;font-size:.8rem}
+  .cf-deal s{opacity:.7}
+  .cf-deal span{font-weight:800;color:#b3261e}
+  .cf-code{margin:0 0 8px}
+  .cf-code .code-chip{display:inline-block;font-size:.74rem;font-weight:600;padding:2px 9px;border:1px dashed #9a7a1c;border-radius:999px;background:rgba(217,178,79,.14);color:#12212c}
+  .cf-code-terms{display:block;margin-top:3px;font-size:.7rem;opacity:.75}
   .cf-card-btn{margin-top:auto;width:100%;min-height:36px}
   .cf-empty{color:#dfe8e3}
 

@@ -882,6 +882,30 @@
       "url": "https://www.darntough.com/products/mens-merino-wool-hiker-boot-full-cushion-midweight-hiking-socks"
     },
     {
+      "id": "earthkind-fresh-cab-ants-cockroaches",
+      "price": 25.8,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-10",
+      "url": "https://www.earthkind.com/products/fresh-cab-ants-cockroaches"
+    },
+    {
+      "id": "earthkind-fresh-cab-rodent",
+      "price": 25.8,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-10",
+      "url": "https://www.earthkind.com/products/fresh-cab-rodent-repellent"
+    },
+    {
+      "id": "earthkind-fresh-cab-spiders",
+      "price": 25.8,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-10",
+      "url": "https://www.earthkind.com/products/fresh-cab-spiders"
+    },
+    {
       "id": "ecoflow-delta-2-max",
       "price": null,
       "currency": "USD",
@@ -1664,6 +1688,34 @@
       "source": "page",
       "checked": "2026-12-10",
       "url": "https://www.jackery.com/products/jackery-explorer-300-v2-portable-power-station"
+    },
+    {
+      "id": "jadens-168bt",
+      "price": 89.99,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-10",
+      "url": "https://jadens.com/products/jadens-168bt-wireless-bluetooth-thermal-shipping-label-printer-black"
+    },
+    {
+      "id": "jadens-410wf",
+      "price": 169.99,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-10",
+      "url": "https://jadens.com/products/jadens-410wf-dual-band-wi-fi-4x6-shipping-label-printer-black",
+      "was": 199.99,
+      "pctOff": 15
+    },
+    {
+      "id": "jadens-568p",
+      "price": 99.99,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-10",
+      "url": "https://jadens.com/products/jadens-568p-battery-powered-thermal-printer",
+      "was": 109.99,
+      "pctOff": 9
     },
     {
       "id": "kidde-kn-cob-lp2",
@@ -2748,6 +2800,30 @@
       "url": "https://www.sammedical.com/products/sam-chest-seals"
     },
     {
+      "id": "simpletics-hair-clay",
+      "price": 24.97,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-10",
+      "url": "https://simpletics.com/products/clay"
+    },
+    {
+      "id": "simpletics-sea-salt-spray",
+      "price": 23.97,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-10",
+      "url": "https://simpletics.com/products/salt-spray"
+    },
+    {
+      "id": "simpletics-texture-powder",
+      "price": 22.97,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-10",
+      "url": "https://simpletics.com/products/texture-powder"
+    },
+    {
       "id": "snow-joe-shovelution-18",
       "price": 39.97,
       "currency": "USD",
@@ -2906,6 +2982,32 @@
       "source": "page",
       "checked": "2026-12-10",
       "url": "https://traxxas.com/x-maxx-77096-4"
+    },
+    {
+      "id": "triple-bristle-duo",
+      "price": 89.97,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-10",
+      "url": "https://triplebristle.com/products/triple-bristle-sonic-duo-toothbrush-set",
+      "was": 109.97,
+      "pctOff": 18
+    },
+    {
+      "id": "triple-bristle-max",
+      "price": 99.97,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-10",
+      "url": "https://triplebristle.com/products/triple-bristle-max-sonic-toothbrush"
+    },
+    {
+      "id": "triple-bristle-original",
+      "price": 69.97,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-10",
+      "url": "https://triplebristle.com/products/triple-bristle-the-world-s-first-3-sided-sonic-toothbrush"
     },
     {
       "id": "uco-stormproof-match-kit",

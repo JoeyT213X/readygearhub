@@ -18,6 +18,18 @@ export type ProductPhoto = {
 };
 
 const ENTRIES: Record<string, { alt: string; widths: number[] }> = {
+  'earthkind-fresh-cab-rodent': { alt: 'EarthKind Fresh Cab botanical rodent repellent 4-pack box with a pouch beside it', widths: [480,960,1600] },
+  'earthkind-fresh-cab-ants-cockroaches': { alt: 'EarthKind Fresh Cab plant-based ant and cockroach deterrent 4-pack box with a pouch beside it', widths: [480,960,1600] },
+  'earthkind-fresh-cab-spiders': { alt: 'EarthKind Fresh Cab plant-based spider deterrent 4-pack box with a pouch beside it', widths: [480,960,1600] },
+  'jadens-168bt': { alt: 'JADENS 168BT Bluetooth thermal shipping label printer printing a 4x6 label', widths: [480,960] },
+  'jadens-410wf': { alt: 'JADENS 410WF dual-band Wi-Fi 4x6 shipping label printer in black', widths: [480,960] },
+  'jadens-568p': { alt: 'JADENS 568P battery-powered thermal label printer printing a shipping label', widths: [480,960,1600] },
+  'triple-bristle-original': { alt: 'Triple Bristle Original 3-sided sonic electric toothbrush with its box', widths: [480,960,1600] },
+  'triple-bristle-duo': { alt: 'Triple Bristle Duo 3-sided sonic electric toothbrush set on a charging base', widths: [480] },
+  'triple-bristle-max': { alt: 'Triple Bristle Max 3-sided sonic electric toothbrush', widths: [480] },
+  'simpletics-sea-salt-spray': { alt: 'Simpletics Sea Salt Spray bottle', widths: [480,960] },
+  'simpletics-texture-powder': { alt: 'Simpletics Texture Powder bottle', widths: [480,960,1600] },
+  'simpletics-hair-clay': { alt: 'Simpletics Hair Clay jar', widths: [480,960,1600] },
   'brookwood-med-kn95-masks': { alt: 'Brookwood Medical KN95 face masks in eight colors', widths: [480, 960, 1600] },
   'nitecore-edc25': { alt: 'NITECORE EDC25 flat rechargeable EDC flashlight, listed as 3,000 lumens', widths: [480, 960, 1600] },
   'nitecore-nu33': { alt: 'NITECORE NU33 rechargeable headlamp with white and red light, listed as 700 lumens', widths: [480, 960, 1600] },
@@ -190,6 +202,18 @@ const ENTRIES: Record<string, { alt: string; widths: number[] }> = {
 
 
 const BY_ID: Record<string, string> = {
+  'earthkind-fresh-cab-rodent': 'earthkind-fresh-cab-rodent',
+  'earthkind-fresh-cab-ants-cockroaches': 'earthkind-fresh-cab-ants-cockroaches',
+  'earthkind-fresh-cab-spiders': 'earthkind-fresh-cab-spiders',
+  'jadens-168bt': 'jadens-168bt',
+  'jadens-410wf': 'jadens-410wf',
+  'jadens-568p': 'jadens-568p',
+  'triple-bristle-original': 'triple-bristle-original',
+  'triple-bristle-duo': 'triple-bristle-duo',
+  'triple-bristle-max': 'triple-bristle-max',
+  'simpletics-sea-salt-spray': 'simpletics-sea-salt-spray',
+  'simpletics-texture-powder': 'simpletics-texture-powder',
+  'simpletics-hair-clay': 'simpletics-hair-clay',
   'brookwood-med-kn95-masks': 'brookwood-med-kn95-masks',
   'colabox-l2-plus': 'colabox-l2-plus',
   'colastick-v1-plus': 'colastick-v1-plus',
