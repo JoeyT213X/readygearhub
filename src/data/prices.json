@@ -2256,6 +2256,32 @@
       "pctOff": 15
     },
     {
+      "id": "ningo-steel-toe-work-boots",
+      "price": 49.99,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-11",
+      "url": "https://www.ningo.com/mens-steel-toe-work-boots-aqx65acp.html"
+    },
+    {
+      "id": "ningo-tactical-work-boots",
+      "price": 69.99,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-11",
+      "url": "https://www.ningo.com/mens-tactical-work-boots-aqx50acp.html"
+    },
+    {
+      "id": "ningo-waterproof-hiking-boots",
+      "price": 54.99,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-11",
+      "url": "https://www.ningo.com/mens-waterproof-hiking-boots-dsx46cp.html",
+      "was": 59.99,
+      "pctOff": 8
+    },
+    {
       "id": "nitecore-edc25",
       "price": 74.95,
       "currency": "USD",

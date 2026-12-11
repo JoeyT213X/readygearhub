@@ -1027,3 +1027,11 @@ Cards removed because no real product photo could be sourced (services, free res
 | `jadens-168bt`, `jadens-410wf`, `jadens-568p` | JADENS thermal printer product photos | jadens.com product images on the Shopify CDN, from the brand's public products feed. |
 
 All self-hosted as webp at 480 px and, where the source was large enough, 960 and 1,600 px (no upscaling).
+
+### Dec 11, 2026: new Awin partner (NinGo)
+
+| Key | What | Source |
+| --- | --- | --- |
+| `ningo-steel-toe-work-boots`, `ningo-tactical-work-boots`, `ningo-waterproof-hiking-boots` | NinGo boot product photos | ningo.com product images (main image of each product page, 1,200 px originals). Not the tracking link. |
+
+All self-hosted as webp at 480 px and 960 px (no upscaling).

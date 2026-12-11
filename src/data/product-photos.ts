@@ -18,6 +18,9 @@ export type ProductPhoto = {
 };
 
 const ENTRIES: Record<string, { alt: string; widths: number[] }> = {
+  'ningo-steel-toe-work-boots': { alt: 'NinGo black steel toe work boot with a padded collar', widths: [480,960] },
+  'ningo-tactical-work-boots': { alt: 'NinGo black high-top tactical work boot', widths: [480,960] },
+  'ningo-waterproof-hiking-boots': { alt: 'NinGo olive green waterproof hiking boot', widths: [480,960] },
   'earthkind-fresh-cab-rodent': { alt: 'EarthKind Fresh Cab botanical rodent repellent 4-pack box with a pouch beside it', widths: [480,960,1600] },
   'earthkind-fresh-cab-ants-cockroaches': { alt: 'EarthKind Fresh Cab plant-based ant and cockroach deterrent 4-pack box with a pouch beside it', widths: [480,960,1600] },
   'earthkind-fresh-cab-spiders': { alt: 'EarthKind Fresh Cab plant-based spider deterrent 4-pack box with a pouch beside it', widths: [480,960,1600] },
@@ -202,6 +205,9 @@ const ENTRIES: Record<string, { alt: string; widths: number[] }> = {
 
 
 const BY_ID: Record<string, string> = {
+  'ningo-steel-toe-work-boots': 'ningo-steel-toe-work-boots',
+  'ningo-tactical-work-boots': 'ningo-tactical-work-boots',
+  'ningo-waterproof-hiking-boots': 'ningo-waterproof-hiking-boots',
   'earthkind-fresh-cab-rodent': 'earthkind-fresh-cab-rodent',
   'earthkind-fresh-cab-ants-cockroaches': 'earthkind-fresh-cab-ants-cockroaches',
   'earthkind-fresh-cab-spiders': 'earthkind-fresh-cab-spiders',

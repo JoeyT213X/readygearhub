@@ -501,6 +501,9 @@ function rehome(item: CatalogItem): CatalogItem {
   }
   const FOOTWEAR_SECTION: Record<string, string> = {
     'darn-tough-hiker-boot-full-cushion': 'socks',
+    'ningo-steel-toe-work-boots': 'boots',
+    'ningo-tactical-work-boots': 'boots',
+    'ningo-waterproof-hiking-boots': 'boots',
   };
   const fw = FOOTWEAR_SECTION[item.id];
   if (fw) {
