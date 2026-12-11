@@ -16,7 +16,7 @@ rank: 0
 featured: false
 season: ["hurricane", "all-season", "winter"]
 price: "$499"
-priceDate: "2026-12-07"
+priceDate: "2026-12-10"
 verified: "2026-11-15"
 ---
 

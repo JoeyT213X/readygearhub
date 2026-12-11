@@ -14,8 +14,8 @@ affiliateUrl: ""
 rank: 0
 featured: false
 season: ["fall", "winter"]
-price: "$69.99"
-priceDate: "2026-12-05"
+price: "$52.49"
+priceDate: "2026-12-10"
 verified: "2026-12-05"
 ---
 

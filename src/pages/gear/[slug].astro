@@ -8,7 +8,7 @@ import SectionHead from '../../components/SectionHead.astro';
 import { render } from 'astro:content';
 import { getItems, laneBySlug, outUrl, isAffiliate, programIdForItem, getGuides } from '../../lib/data';
 import { cardImageFor } from '../../data/card-image';
-import { honestPrice } from '../../lib/price';
+import { honestPrice, wasDeal } from '../../lib/price';
 import { couponCodeFor, couponTermsFor } from '../../data/listing-actions';
 import Photo from '../../components/Photo.astro';
 import { photoForLane } from '../../data/images';
@@ -42,6 +42,7 @@ const couponTerms = couponTermsFor({ programId: program });
 const photo = cardImageFor(item);
 // A price shows only with its checked date; otherwise the page just points to the official page.
 const priceLine = d.price ? honestPrice(d.price, d.priceDate) : undefined;
+const gearDeal = (() => { const m = /^\$([\d,]+(?:\.\d+)?)/.exec(d.price ?? ''); return m ? wasDeal(item.id, Number(m[1].replace(/,/g, ''))) : undefined; })();
 const desc = `${d.description} See uses, lanes, and where to check the current price.`.slice(0, 300);
 ---
 <Base title={`${d.name}: Uses & Where to Buy | ReadyGearHub`} description={desc} schema={schema} type="article">
@@ -74,7 +75,7 @@ const desc = `${d.description} See uses, lanes, and where to check the current p
       {d.uses.length > 0 && (<><h2>Multi-purpose uses</h2><ul class="uses-list">{d.uses.map((u) => <li>{u}</li>)}</ul></>)}
       <h2>Why it's on the list</h2>
       <div class="prose"><Content /></div>
-      {priceLine && <p class="price-line"><strong>Price:</strong> {priceLine}.{d.priceNote && ` ${d.priceNote}`}</p>}
+      {priceLine && <p class="price-line"><strong>Price:</strong> {priceLine}.{gearDeal && <> <s>{gearDeal.was}</s> <strong>{gearDeal.pct}% off</strong> (the maker’s own listed price).</>}{d.priceNote && ` ${d.priceNote}`}</p>}
       {coupon && <p class="listing-code">Code: <strong>{coupon}</strong>{couponTerms ? ` — ${couponTerms}` : ''}</p>}
       {priceLine && <PriceNote />}
       <p class="fine">{priceLine ? 'The price above is what the maker listed on the date shown and can change.' : 'We only show a price when we have a dated one.'} We don't publish star ratings. Always check the manufacturer's page for current price, specs and safety instructions.{d.verified && ` Official link last checked ${d.verified}.`}</p>

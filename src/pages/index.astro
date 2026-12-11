@@ -1,4 +1,5 @@
 ---
+import PriceNote from '../components/PriceNote.astro';
 import Base from '../layouts/Base.astro';
 import Disclosure from '../components/Disclosure.astro';
 import MailerLiteSignup from '../components/MailerLiteSignup.astro';
@@ -133,6 +134,7 @@ import ExtremeWindow from '../components/ExtremeWindow.astro';
     <div class="grid shop-grid source-grid home-shop-grid" style="margin-top:28px">
       {shopPicks.map((item) => <SourceCard item={item} />)}
     </div>
+    <PriceNote />
     <p class="fine trend-more"><a href="/directory/#listings">See all {tracker.countText} listings in the directory</a></p>
   </section>
 </Base>

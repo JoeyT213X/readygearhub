@@ -36,6 +36,12 @@ img{max-width:100%;height:auto}
 .site-rail a{color:#d7eef8;text-decoration:none}
 .site-rail a:hover,.site-rail a:focus-visible{color:#fff;text-decoration:underline;text-underline-offset:3px}
 .site-rail-dot{color:rgba(255,255,255,.4)}
+/* "Unified Commerce Operations": sits in the blank space beside the Full directory link on phones and tablets (the header already carries it beside the logo from 1024px up). Subtle, same family as the header tag. */
+.site-rail .rail-tag{position:relative;padding-left:.7em;margin-left:2px;color:#bfe3f7;font-size:.625rem;font-weight:600;letter-spacing:.03em;line-height:1.2;white-space:nowrap}
+.site-rail .rail-tag::before{content:"";position:absolute;left:0;top:50%;width:1px;height:.95em;transform:translateY(-50%);background:rgba(191,227,247,.5)}
+.site-rail .rail-tag:hover,.site-rail .rail-tag:focus-visible{color:#fff;text-decoration:underline;text-underline-offset:2px}
+@media(min-width:1024px){.site-rail .rail-tag{display:none}}
+@media(max-width:340px){.site-rail .rail-tag{display:none}}
 .site-rail-links{display:contents}
 /* Home: row 1 = holiday buttons + live ticker (top-right slot); row 2 = quick links. One line on wide screens. */
 .site-rail-inner.has-ticker{flex-direction:column;align-items:stretch;justify-content:center;gap:4px;padding:6px 12px}

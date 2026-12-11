@@ -5,7 +5,7 @@ import { cardImageFor } from '../data/card-image';
 import NameCover from './NameCover.astro';
 import { retailLabel } from '../data/listing-actions';
 import type { WinterDeal } from '../data/winter-deals';
-import { honestPrice, honestSalePair } from '../lib/price';
+import { honestPrice, honestSalePair, fmtDate, priceParts, wasDeal } from '../lib/price';
 
 interface Props {
   item: Item;
@@ -23,6 +23,12 @@ const href = outUrl(item);
 const sale = deal.priceLabel === 'See price' ? undefined : honestPrice(deal.priceLabel, deal.checked);
 const pair = deal.compareAt && deal.compareSource ? honestSalePair(deal.compareAt, deal.priceLabel, deal.compareSource, deal.checked) : undefined;
 const priceText = pair ?? sale ?? 'Price on the store page';
+const pp = deal.priceLabel === 'See price' ? undefined : priceParts(deal.priceLabel + ' as of ' + (fmtDate(deal.checked) ?? ''));
+let wasInfo = pp ? wasDeal(item.id, pp.amount) : undefined;
+if (pp && pair && deal.compareAt) {
+  const listNum = Number(deal.compareAt.replace(/[^0-9.]/g, ''));
+  if (listNum > pp.amount * 1.05) wasInfo = { was: deal.compareAt, pct: Math.round((1 - pp.amount / listNum) * 100) };
+}
 // "View deal" only where the data records a verified list/sale pair (the Wuben items); otherwise the shared rotation.
 const ctaLabel = retailLabel(item.id, !!sale, !!pair);
 ---
@@ -37,8 +43,16 @@ const ctaLabel = retailLabel(item.id, !!sale, !!pair);
   <p class="brand">{item.data.brand}</p>
   <h3><a href={`/gear/${item.id}/`}>{item.data.name}</a></h3>
   <p class="winter-deal-price">
-    <span class="wd-now">{priceText}</span>
-    {sale && <span class="wd-checked">Read on the official store.</span>}
+    {pp ? (
+      <>
+        <span class="wd-big">{pp.prefix ? pp.prefix + ' ' : ''}{pp.now}</span>{' '}
+        {wasInfo && <s class="wd-wasp" aria-label={'was ' + wasInfo.was}>{wasInfo.was}</s>}{' '}
+        {wasInfo && <span class="wd-off">{wasInfo.pct}% off</span>}{' '}
+        <span class="wd-checked">Checked {pp.checked} · may change</span>
+      </>
+    ) : (
+      <span class="wd-now">{priceText}</span>
+    )}
   </p>
   {deal.stockNote && <p class="fine wd-stock">{deal.stockNote}</p>}
   <p>{deal.why}</p>
@@ -56,6 +70,10 @@ const ctaLabel = retailLabel(item.id, !!sale, !!pair);
 </article>
 
 <style>
+  .wd-big{font-weight:800;font-size:1.5rem;letter-spacing:-.01em;line-height:1.1}
+  .wd-wasp{color:var(--muted,#5c6570);font-size:.9rem}
+  .wd-off{font-size:.68rem;font-weight:800;letter-spacing:.03em;text-transform:uppercase;color:#fff;background:#b3261e;padding:2px 7px;border-radius:999px}
+
   .winter-deal-price {
     margin: 0.35rem 0 0.25rem;
     display: flex;

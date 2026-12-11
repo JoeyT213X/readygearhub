@@ -5,6 +5,7 @@
  * site, plus the Winter Road Trip planner on Payhip. The "refund" block only lists existing tracked listings from
  * the catalog; it gives no tax or money advice and names no filing dates. Art is the existing original Home art.
  */
+import PriceNote from '../components/PriceNote.astro';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import SectionHead from '../components/SectionHead.astro';
@@ -155,6 +156,7 @@ const schema = { '@context': 'https://schema.org', '@type': 'WebPage', name: 'Ne
   </section>
   <RelatedPages ids={['kitBuilder', 'checklist', 'tools']} />
   <LandingNextSteps pageKey="new-year-reset" picksHref="#refund" />
+<div class="wrap section tight"><PriceNote /></div>
 </Base>
 <style is:global>
   .planner-grid{grid-template-columns:repeat(auto-fit,minmax(300px,1fr));max-width:900px}

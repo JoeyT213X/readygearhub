@@ -156,8 +156,9 @@ async function fromPage(url, ctx) {
   if (m) { // Shopify product JSON
     try {
       const res = await politeFetch(`${u.origin}${u.pathname.replace(/\/$/, '')}.js`, { headers: { accept: 'application/json' } });
-      if (res.ok && /json/.test(res.headers.get('content-type') ?? '')) {
-        const p = await res.json();
+      const body = res.ok ? (await res.text()).trim() : '';
+      if (body.startsWith('{')) { // Shopify serves product JSON as text/javascript, so read the body, not the content type
+        const p = JSON.parse(body);
         if (Array.isArray(p.variants) && p.variants.length) {
           const variants = p.variants.map((v) => ({ id: v.id, price: v.price / 100, list: v.compare_at_price ? v.compare_at_price / 100 : undefined, avail: !!v.available }));
           const o = pickOffer(variants, ctx.oldNum, ctx.from, ctx.wantList, want);
@@ -276,6 +277,8 @@ for (const it of items) {
   if (result.remove) { stats.removed++; Object.assign(rec, { price: null, source: r.source ?? null, checked: todayIso, status: 'removed' }); }
   else {
     stats[r.source]++; Object.assign(rec, { price: result.price, source: r.source, checked: todayIso });
+    // merchant's own compare-at (Shopify compare_at_price / Awin feed list price), only a real markdown of 5%+: shown as Was $X + NN% off
+    if (result.list && result.list > result.price * 1.05 && !wantList) Object.assign(rec, { was: result.list, pctOff: Math.round((1 - result.price / result.list) * 100) });
     if (Math.abs(result.price - oldNum) > 0.004) { stats.changed++; moves.push({ id: it.id, from: oldNum, to: result.price, source: r.source }); } else stats.same++;
   }
   records.set(it.id, rec);

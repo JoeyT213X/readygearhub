@@ -1,4 +1,5 @@
 ---
-// One quiet line near prices. No cadence and no "last updated" date here: each price carries its own "checked <date>".
+// One quiet line near prices: the date of the last price refresh, plus where prices come from. Each card also carries its own checked date.
+import { pricesAsOf } from '../lib/price';
 ---
-<p class="fine price-note">Prices come from retailer data feeds and product pages and are updated frequently. <a href="/how-we-price/">How we price</a>.</p>
+<p class="fine price-note">Prices as of {pricesAsOf}; may change. They come from retailer data feeds and product pages. <a href="/how-we-price/">How we price</a>.</p>

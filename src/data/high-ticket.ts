@@ -673,7 +673,7 @@ export const highTicketItems: HighTicketItem[] = [
     fallbackUrl: 'https://www.sabrered.com/pepper-spray/smart-pepper-spray',
     offerLabel: 'Official product page',
     cta: 'Visit official page',
-    price: '$29.99 as of Dec 7, 2026',
+    price: '$29.99 as of Dec 10, 2026',
   },
   {
     id: 'sabre-mighty-discreet',
@@ -726,7 +726,7 @@ export const highTicketItems: HighTicketItem[] = [
     fallbackUrl: 'https://reolink.com/product/argus-4-pro/',
     offerLabel: 'Official product page',
     cta: 'Visit official page',
-    price: '$214.99 as of Dec 7, 2026',
+    price: '$179.99 as of Dec 10, 2026',
   },
   {
     id: 'reolink-video-doorbell-wifi',
@@ -881,7 +881,7 @@ export const highTicketItems: HighTicketItem[] = [
     imageKind: 'photo',
     offerLabel: 'Countertop RO',
     cta: 'Visit official site',
-    price: '$375.00 as of Nov 27, 2026',
+    price: '$375.00 as of Dec 10, 2026',
   },
   {
     id: 'clearly-filtered-pitcher',
@@ -897,7 +897,7 @@ export const highTicketItems: HighTicketItem[] = [
     imageKind: 'photo',
     offerLabel: 'Filter pitcher',
     cta: 'Visit official site',
-    price: '$110.00 as of Nov 27, 2026',
+    price: '$110.00 as of Dec 10, 2026',
   },
   {
     id: 'jackery-explorer-2000-v2',
@@ -913,7 +913,7 @@ export const highTicketItems: HighTicketItem[] = [
     imageKind: 'photo',
     offerLabel: 'Portable energy reserve',
     cta: 'Visit official site',
-    price: '$999.00 as of Nov 27, 2026',
+    price: '$999.00 as of Dec 10, 2026',
   },
   {
     id: 'ecoflow-delta-2-max',
@@ -929,7 +929,7 @@ export const highTicketItems: HighTicketItem[] = [
     imageKind: 'photo',
     offerLabel: 'Portable energy reserve',
     cta: 'Visit official site',
-    price: '$1,029.00 as of Nov 27, 2026',
+    price: 'See price',
   },
   {
     id: 'goal-zero-yeti-500',
@@ -945,7 +945,7 @@ export const highTicketItems: HighTicketItem[] = [
     imageKind: 'photo',
     offerLabel: 'Portable energy reserve',
     cta: 'Visit official site',
-    price: '$499.95 as of Nov 27, 2026',
+    price: '$499.95 as of Dec 10, 2026',
   },
   {
     id: 'goal-zero-yeti-700',
@@ -961,7 +961,7 @@ export const highTicketItems: HighTicketItem[] = [
     imageKind: 'photo',
     offerLabel: 'Portable energy reserve',
     cta: 'Visit official site',
-    price: '$699.95 as of Nov 27, 2026',
+    price: '$699.95 as of Dec 10, 2026',
   },
   {
     id: 'instant-pot-duo-6qt',
@@ -976,7 +976,7 @@ export const highTicketItems: HighTicketItem[] = [
     imageKind: 'photo',
     offerLabel: 'Kitchen appliance',
     cta: 'Visit official site',
-    price: '$109.99 as of Nov 27, 2026',
+    price: '$109.99 as of Dec 10, 2026',
   },
   {
     id: 'instant-pot-vortex-plus-6qt',
@@ -991,7 +991,7 @@ export const highTicketItems: HighTicketItem[] = [
     imageKind: 'photo',
     offerLabel: 'Kitchen appliance',
     cta: 'Visit official site',
-    price: '$139.99 as of Nov 27, 2026',
+    price: '$139.99 as of Dec 10, 2026',
   },
   {
     id: 'instant-pot-duo-plus-6qt',
@@ -1006,7 +1006,7 @@ export const highTicketItems: HighTicketItem[] = [
     imageKind: 'photo',
     offerLabel: 'Kitchen appliance',
     cta: 'Visit official site',
-    price: '$139.99 as of Nov 27, 2026',
+    price: '$139.99 as of Dec 10, 2026',
   },
   {
     id: 'owala-freesip-24',
@@ -1036,7 +1036,7 @@ export const highTicketItems: HighTicketItem[] = [
     imageKind: 'photo',
     offerLabel: 'Water bottle',
     cta: 'Visit official site',
-    price: '$33.75 as of Nov 27, 2026',
+    price: '$44.95 as of Dec 10, 2026',
   },
   {
     id: 'hydro-flask-40-wide',
@@ -1051,7 +1051,7 @@ export const highTicketItems: HighTicketItem[] = [
     imageKind: 'photo',
     offerLabel: 'Water bottle',
     cta: 'Visit official site',
-    price: '$37.50 as of Nov 27, 2026',
+    price: '$49.95 as of Dec 10, 2026',
   },
   {
     id: 'yeti-rambler-16-travel',
@@ -1081,7 +1081,7 @@ export const highTicketItems: HighTicketItem[] = [
     imageKind: 'photo',
     offerLabel: 'Freeze-dried meal',
     cta: 'Visit official site',
-    price: '$13.99 as of Nov 27, 2026',
+    price: '$13.99 as of Dec 10, 2026',
   },
   {
     id: 'peak-refuel-biscuits-sausage-gravy',
@@ -1096,7 +1096,7 @@ export const highTicketItems: HighTicketItem[] = [
     imageKind: 'photo',
     offerLabel: 'Freeze-dried meal',
     cta: 'Visit official site',
-    price: '$14.99 as of Nov 27, 2026',
+    price: '$14.99 as of Dec 10, 2026',
   },
   {
     id: 'peak-refuel-entree-essentials-bucket-2',
@@ -1111,7 +1111,7 @@ export const highTicketItems: HighTicketItem[] = [
     imageKind: 'photo',
     offerLabel: 'Food kit',
     cta: 'Visit official site',
-    price: '$169.99 as of Nov 27, 2026',
+    price: 'See price',
   },
   {
     id: 'mountain-house-best-sellers-kit',
@@ -1280,7 +1280,7 @@ export const highTicketItems: HighTicketItem[] = [
     imageKind: 'photo',
     offerLabel: 'Jump starter',
     cta: 'Visit official site',
-    price: '$199.95 as of Nov 27, 2026',
+    price: '$199.95 as of Dec 10, 2026',
   },
   {
     id: 'noco-boost-air',
@@ -1310,7 +1310,7 @@ export const highTicketItems: HighTicketItem[] = [
     imageKind: 'photo',
     offerLabel: 'Dash cam',
     cta: 'Visit official site',
-    price: '$149.99 as of Nov 27, 2026',
+    price: '$149.99 as of Dec 10, 2026',
   },
   {
     id: 'noco-air20',
@@ -1418,7 +1418,7 @@ export const highTicketItems: HighTicketItem[] = [
     imageKind: 'photo',
     offerLabel: 'Electric SUV',
     cta: 'Visit official site',
-    price: 'From $83,990 as of Dec 7, 2026',
+    price: 'From $83,990 as of Dec 10, 2026',
   },
   {
     id: 'rivian-r1t',
@@ -1434,7 +1434,7 @@ export const highTicketItems: HighTicketItem[] = [
     imageKind: 'photo',
     offerLabel: 'Electric truck',
     cta: 'Visit official site',
-    price: 'From $79,990 as of Dec 7, 2026',
+    price: 'From $79,990 as of Dec 10, 2026',
   },
   {
     id: 'ring-battery-doorbell-4k-pro',
@@ -1466,7 +1466,7 @@ export const highTicketItems: HighTicketItem[] = [
     imageKind: 'photo',
     offerLabel: 'Security camera',
     cta: 'Visit official site',
-    price: '$219.99 as of Nov 27, 2026',
+    price: '$219.99 as of Dec 10, 2026',
   },
   {
     id: 'google-nest-cam-indoor-wired-3rd-gen',
@@ -1514,7 +1514,7 @@ export const highTicketItems: HighTicketItem[] = [
     imageKind: 'photo',
     offerLabel: 'Home freeze dryer',
     cta: 'Visit official site',
-    price: '$1,295.00 as of Nov 27, 2026',
+    price: '$1,295.00 as of Dec 10, 2026',
   },
   {
     id: 'milwaukee-2719-20',

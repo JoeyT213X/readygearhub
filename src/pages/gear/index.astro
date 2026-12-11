@@ -1,4 +1,5 @@
 ---
+import PriceNote from '../../components/PriceNote.astro';
 import NameCover from '../../components/NameCover.astro';
 import { entryImageFor } from '../../data/card-image';
 import Base from '../../layouts/Base.astro';
@@ -109,6 +110,7 @@ const schema = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'R
     ))}
     <p class="fine">Links go to third-party sites we do not control. Check the provider for current terms. Preparedness and medical information here is general and is not professional advice.</p>
   </section>
+<div class="wrap section tight"><PriceNote /></div>
 </Base>
 <style>
   .dir-nav{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}

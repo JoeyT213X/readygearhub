@@ -9,7 +9,7 @@ ReadyGearHub is a static Astro site. **All content lives in plain files.** Bots 
 ## Ground rules (read first)
 
 1. **Never invent facts.** No made-up prices, specs, star ratings, reviews, testimonials, or "we tested it" claims. Only state specs you saw on the manufacturer's official page, and attribute them ("per Anker…").
-2. **No prices on the site.** Buttons say "Check current price."
+2. **Prices only when real and dated.** Cards show the retailer's own current price with a "Checked <date> · may change" line, refreshed by npm run prices:update (scripts/price-feed.mjs). Was-price and "% off" appear only when the merchant's own compare-at price shows one; codes only if a program publishes one. Amazon items stay "See price on Amazon".
 3. **No Review/AggregateRating schema.** Ever.
 4. **Banned items:** firearms, ammunition, weapons, weapon accessories. Knives only as multi-tools or utility tools.
 5. **Fuel-burning gear** (heaters, stoves, generators) must mention following manufacturer ventilation instructions and using a CO alarm.

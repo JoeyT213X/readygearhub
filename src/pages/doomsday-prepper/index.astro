@@ -1,4 +1,5 @@
 ---
+import PriceNote from '../../components/PriceNote.astro';
 import Base from '../../layouts/Base.astro';
 import Disclosure from '../../components/Disclosure.astro';
 import MailerLiteSignup from '../../components/MailerLiteSignup.astro';
@@ -255,6 +256,7 @@ const total = primary.length;
     <div class="grid shop-grid source-grid home-shop-grid" style="margin-top:28px" id="elite">
       {shopPicks.map((item) => <SourceCard item={item} />)}
     </div>
+    <PriceNote />
     <p class="fine trend-more"><a href={`${DIR}#listings`}>See all {total} listings in the directory</a></p>
   </section>
   <LandingNextSteps pageKey="doomsday" picksHref="#directory" />

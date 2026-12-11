@@ -15,7 +15,7 @@ rank: 0
 featured: false
 season: ["winter", "all-season"]
 price: "$419"
-priceDate: "2026-12-07"
+priceDate: "2026-12-10"
 verified: "2026-11-15"
 ---
 

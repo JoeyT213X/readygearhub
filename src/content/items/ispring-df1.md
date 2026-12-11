@@ -15,7 +15,7 @@ rank: 0
 featured: false
 season: ["all-season"]
 price: "$34.99"
-priceDate: "2026-11-27"
+priceDate: "2026-12-10"
 verified: "2026-11-23"
 ---
 
