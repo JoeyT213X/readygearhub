@@ -153,8 +153,8 @@ const { tiles } = Astro.props;
   .mh-btn:hover{background:rgba(20,28,40,.95);color:#fff;border-color:#fff}
   .mh-btn.is-primary:hover{background:#dd2a3a;border-color:#dd2a3a}
   .mh-btn:focus-visible{outline:2px solid #f4d98a;outline-offset:2px}
-  /* The Exquisite Technologies window fades out and back in so the reel behind it can be seen: 11 s loop = ~5.5 s fully shown, ~1.1 s fade out, ~3.3 s near-transparent, ~1.1 s fade in. Its buttons sit outside the window and never fade. */
-  .mh-matrix{animation:mh-window-fade 11s ease-in-out infinite;will-change:opacity}
+  /* The Exquisite Technologies window fades out and back in so the reel behind it can be seen: 5.5 s loop = ~2.75 s fully shown, ~0.55 s fade out, ~1.65 s near-transparent, ~0.55 s fade in. Its buttons sit outside the window and never fade. */
+  .mh-matrix{animation:mh-window-fade 5.5s ease-in-out infinite;will-change:opacity}
   @keyframes mh-window-fade{0%,50%{opacity:1}60%,90%{opacity:.05}100%{opacity:1}}
   @media (prefers-reduced-motion: reduce){.mh-video{display:none}.mh-matrix{animation:none;opacity:1;will-change:auto}}
 </style>
