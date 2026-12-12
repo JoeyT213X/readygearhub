@@ -17,3 +17,25 @@ const { item, pp, deal, code, terms, photo } = pick;
     <a class="btn small deal-btn" href={item.href} target="_blank" rel="sponsored nofollow noopener" data-program={item.programId} aria-label={'Shop ' + item.title}>Shop now ↗</a>
   </div>
 </article>
+<style is:global>
+  /* Deal tile styles (shared by TodaysDeals and /deals-now/). */
+  .deal-tile{scroll-snap-align:start;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line,#e2ddd2);border-radius:12px;overflow:hidden;color:var(--ink,#1c2422)}
+  .deal-tile-img{position:relative;display:block;aspect-ratio:16/10;background:#f4f2ec}
+  .deal-tile-img img{width:100%;height:100%;object-fit:contain;padding:8px;mix-blend-mode:multiply}
+  .deal-off{position:absolute;top:8px;left:8px;z-index:1;font-size:.72rem;font-weight:800;letter-spacing:.03em;text-transform:uppercase;color:#fff;background:#b3261e;padding:3px 8px;border-radius:999px}
+  .deal-tile-body{display:flex;flex-direction:column;gap:4px;padding:10px 12px 12px;flex:1}
+  .deal-brand{margin:0;font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted,#5b6366)}
+  .deal-name{margin:0;font-size:.95rem;line-height:1.25}
+  .deal-name a{color:inherit;text-decoration:none}
+  .deal-price{margin:2px 0 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px}
+  .deal-checked{flex-basis:100%;font-size:.68rem;color:var(--muted,#5b6366)}
+  .deal-now{font-size:1.35rem;font-weight:800;color:var(--ink,#1c2422)}
+  .deal-was{font-size:.88rem;color:var(--muted,#5b6366)}
+  .deal-code{margin:0}
+  .deal-code span{display:inline-block;font-size:.76rem;font-weight:600;padding:2px 9px;border:1px dashed #9a7a1c;border-radius:999px;background:rgba(217,178,79,.16);color:#1c2422}
+  .deal-btn{margin-top:auto;align-self:flex-start}
+  body .deal-tile .deal-name,body .deal-tile .deal-name a{color:#1c2422!important}
+  body .deal-tile .deal-now{color:#1c2422!important}
+  body .deal-tile .deal-brand,body .deal-tile .deal-was,body .deal-tile .deal-checked{color:#5b6366!important}
+  body .deal-tile .deal-code span{color:#1c2422!important}
+</style>

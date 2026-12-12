@@ -1,33 +1,49 @@
 ---
 /**
- * /deals-now/ — paid-search landing page (Sales pass, Dec 11, 2026).
- * Every card comes from src/lib/deals.ts: tracked partners whose programs allow paid search (isPpcAllowed),
+ * /deals-now/ — paid-search landing page (Sales pass, Dec 11–12, 2026).
+ * Every card comes from src/lib/deals.ts: tracked partners on the ad-safe allowlist (isPpcAllowed + Dec 7 audit),
  * real dated prices, merchant was-price % off, partner-codes.ts checkout codes. No Amazon, no no-PPC partners.
+ * v2 (Dec 12): spotlight cards fill the hero; one interactive grid with client-side filter chips and sort.
  */
 import Base from '../layouts/Base.astro';
 import Disclosure from '../components/Disclosure.astro';
 import MailerLiteSignup from '../components/MailerLiteSignup.astro';
-import TodaysDeals from '../components/TodaysDeals.astro';
 import DealTile from '../components/DealTile.astro';
 import { getItems } from '../lib/data';
-import { buildFullCatalog } from '../data/full-catalog';
-import { dealPicks } from '../lib/deals';
+import { buildFullCatalog, type CatalogItem } from '../data/full-catalog';
+import { dealPicks, type DealPick } from '../lib/deals';
 
 const catalog = buildFullCatalog(await getItems());
+const inCat = (cats: string[]) => (i: CatalogItem) => cats.includes(i.category) || (i.alsoIn ?? []).some((c) => cats.includes(c));
 const top = dealPicks(catalog, { limit: 8 });
 const used = new Set(top.map((p) => p.item.id));
-const inCat = (cats: string[]) => (i: { category: string; alsoIn?: string[] }) => cats.includes(i.category) || (i.alsoIn ?? []).some((c) => cats.includes(c));
-const sectionDefs = [
-  { id: 'power', title: 'Backup power and solar', intro: 'Energy reserves, batteries and panels for outages, RVs and the shop.', cats: ['power', 'backup-power-propane'] },
-  { id: 'water', title: 'Water filters', intro: 'Pitchers, bottles and under-sink systems for everyday and storm water.', cats: ['water'] },
-  { id: 'light', title: 'Lights, tools and everyday carry', intro: 'Rechargeable lights, power banks and tools that earn their place every day.', cats: ['tools', 'tech', 'safety', 'outdoor', 'home', 'auto', 'food'] },
-];
-const sections = sectionDefs.map((s) => {
-  const picks = dealPicks(catalog, { limit: 8, perProgram: 3, filter: inCat(s.cats), exclude: used });
-  for (const p of picks) used.add(p.item.id);
-  return { ...s, picks };
-}).filter((s) => s.picks.length > 0);
-const partners = [...new Set([...top, ...sections.flatMap((s) => s.picks)].map((p) => p.item.sourceName))];
+const more: DealPick[] = [];
+for (const cats of [['power', 'backup-power-propane'], ['water'], ['tools', 'tech', 'safety', 'outdoor', 'home', 'auto', 'food']]) {
+  const picks = dealPicks(catalog, { limit: 8, perProgram: 3, filter: inCat(cats), exclude: used });
+  for (const p of picks) { used.add(p.item.id); more.push(p); }
+}
+const all = [...top, ...more];
+const LIGHT = /flashlight|headlamp|lantern|light|lumen|torch/i;
+const typeOf = (p: DealPick): string => {
+  const t = p.item.title + ' ' + p.item.blurb;
+  if (p.item.category === 'water' || (p.item.alsoIn ?? []).includes('water') || /filter|pitcher|reverse osmosis|water/i.test(p.item.title)) return 'water';
+  if (LIGHT.test(p.item.title)) return 'light';
+  if (['bluetti', 'oupes', 'litime', 'anker-solix'].includes(p.item.programId) || /power|battery|solar|inverter|charger/i.test(t)) return 'power';
+  return 'other';
+};
+const rows = all.map((p, i) => ({ p, type: typeOf(p), order: i }));
+const spot = [...rows].filter((r) => r.p.deal).sort((a, b) => (b.p.deal?.pct ?? 0) - (a.p.deal?.pct ?? 0)).slice(0, 3).map((r) => r.p);
+const count = (f: (r: typeof rows[number]) => boolean) => rows.filter(f).length;
+const chips = [
+  { key: 'all', label: 'All deals', n: rows.length },
+  { key: 'power', label: 'Backup power', n: count((r) => r.type === 'power') },
+  { key: 'water', label: 'Water filters', n: count((r) => r.type === 'water') },
+  { key: 'light', label: 'Flashlights', n: count((r) => r.type === 'light') },
+  { key: 'code', label: 'Promo codes', n: count((r) => !!r.p.code) },
+  { key: 'off20', label: '20%+ off', n: count((r) => (r.p.deal?.pct ?? 0) >= 20) },
+].filter((c) => c.n > 0);
+const partners = [...new Set(all.map((p) => p.item.sourceName))];
+const checked = [...new Set(all.map((p) => p.pp.checked))].sort().pop();
 ---
 <Base footerSignup={false} title="Gear Deals Now: Real Prices and Checkout Codes | ReadyGearHub" description="Backup power, water filters, lights and tools from brands ReadyGearHub is partnered with, with real checked prices, store markdowns and checkout codes. Plus a free Readiness Self-Check PDF.">
   <section class="page-hero deals-hero">
@@ -35,50 +51,116 @@ const partners = [...new Set([...top, ...sections.flatMap((s) => s.picks)].map((
       <div class="deals-hero-copy">
         <p class="crumbs"><a href="/">Home</a> / Deals now</p>
         <h1>Gear deals, with real prices</h1>
-        <p class="lead">Backup power, water filters, lights and tools from brands we're partnered with. Every price below comes from the store's own product page or product feed, with the date we checked. Markdowns and checkout codes are the store's own.</p>
-        <ul class="deals-hero-points">
-          <li>Prices shown up front, with the date we checked</li>
-          <li>Store markdowns and checkout codes, where the store offers one</li>
-          <li>{partners.length} partner brands in one place</li>
-        </ul>
-        <p><a class="btn" href="#todays-deals">See today's deals</a></p>
+        <p class="lead">{rows.length} picks from {partners.length} brands we're partnered with: prices from the store's own page or feed, plus the store's own markdowns and checkout codes.</p>
+        <p class="deals-spot-h">Top deals right now</p>
+        <div class="deals-spot">
+          {spot.map((p) => (
+            <article class="spot-card">
+              <a class="spot-img" href={p.item.href} target="_blank" rel="sponsored nofollow noopener" tabindex="-1" aria-label={p.item.title} data-program={p.item.programId}>
+                {p.deal && <span class="deal-off">{p.deal.pct}% off</span>}
+                <img src={p.photo.src} srcset={p.photo.srcset} sizes="200px" alt={p.photo.alt} width="960" height="540" loading="eager" decoding="async" />
+              </a>
+              <div class="spot-body">
+                <p class="deal-brand">{p.item.sourceName}</p>
+                <h2 class="spot-name"><a href={p.item.href} target="_blank" rel="sponsored nofollow noopener" data-program={p.item.programId}>{p.item.title}</a></h2>
+                <p class="deal-price"><span class="deal-now">{p.pp.now}</span>{p.deal && <s class="deal-was">{p.deal.was}</s>}<span class="deal-checked">{' Checked ' + p.pp.checked + ' · may change'}</span></p>
+                {p.code && <p class="deal-code"><span>Use code <strong>{p.code}</strong></span></p>}
+                <a class="btn small deal-btn" href={p.item.href} target="_blank" rel="sponsored nofollow noopener" data-program={p.item.programId}>Shop now ↗</a>
+              </div>
+            </article>
+          ))}
+        </div>
       </div>
       <div class="deals-hero-signup">
         <img class="deals-selfcheck-cover" src="/downloads/household-readiness-self-check-cover.webp" alt="Household Readiness Self-Check cover" width="600" height="600" loading="eager" />
         <MailerLiteSignup
           variant="card"
-          heading="Free: the Readiness Self-Check"
+          heading="Get the free Readiness Self-Check"
           intro="Score your home in about 10 minutes, then follow a simple 4-week starter plan. Enter your email and it's yours."
-          perks={['The free Readiness Self-Check (6-page fillable PDF), right away','A 4-week starter plan to close the gaps it finds','A calm seasonal reminder now and then; one-click unsubscribe']}
+          perks={['6-page fillable PDF, right away', 'A 4-week plan to close the gaps it finds', 'Calm seasonal reminders; one-click unsubscribe']}
         />
         <p class="fine deals-direct"><a href="/downloads/household-readiness-self-check.pdf" download>Or download the Self-Check PDF now</a></p>
       </div>
     </div>
   </section>
-  <section class="wrap section tight" id="todays-deals">
+
+  <section class="wrap section tight deals-browse" id="todays-deals">
     <Disclosure />
-    <TodaysDeals title="Today's top deals" intro="The biggest store markdowns and checkout codes right now." picks={top} moreHref="" />
-  </section>
-  {sections.map((s) => (
-    <section class="wrap section tight deals-band" id={s.id}>
-      <h2>{s.title}</h2>
-      <p class="td-intro">{s.intro}</p>
-      <div class="deals-grid">{s.picks.map((p) => <DealTile pick={p} />)}</div>
-    </section>
-  ))}
-  <section class="wrap section tight">
-    <p class="fine">Prices and codes come from each store's own page and may change; confirm the final price and any code terms at checkout. ReadyGearHub is partnered with these stores and may earn a commission from qualifying purchases at no extra cost to you. ReadyGearHub, Walnut Grove, MS.</p>
+    <div class="deals-bar" role="toolbar" aria-label="Filter and sort deals">
+      <div class="deals-chips">
+        {chips.map((c, i) => <button type="button" class:list={['deals-chip', i === 0 && 'is-on']} data-filter={c.key} aria-pressed={i === 0 ? 'true' : 'false'}>{c.label} <span class="n">({c.n})</span></button>)}
+      </div>
+      <label class="deals-sort">Sort
+        <select id="deals-sort">
+          <option value="featured">Featured</option>
+          <option value="off">Biggest % off</option>
+          <option value="low">Lowest price</option>
+          <option value="high">Highest price</option>
+        </select>
+      </label>
+    </div>
+    <p class="deals-count" aria-live="polite"><span id="deals-shown">{rows.length}</span> deals shown</p>
+    <div class="deals-grid" id="deals-grid">
+      {rows.map((r) => (
+        <div class="deal-cell" data-type={r.type} data-code={r.p.code ? '1' : '0'} data-off={String(r.p.deal?.pct ?? 0)} data-price={String(r.p.pp.amount)} data-order={String(r.order)}>
+          <DealTile pick={r.p} />
+        </div>
+      ))}
+    </div>
+    <p class="fine">Prices checked {checked} and may change; confirm the final price and any code terms at checkout. ReadyGearHub, Walnut Grove, MS.</p>
   </section>
 </Base>
+<script is:inline>
+(function(){
+  var grid=document.getElementById('deals-grid'); if(!grid) return;
+  var cells=[].slice.call(grid.querySelectorAll('.deal-cell'));
+  var chips=[].slice.call(document.querySelectorAll('.deals-chip'));
+  var sortSel=document.getElementById('deals-sort'); var shown=document.getElementById('deals-shown');
+  var filter='all';
+  function match(c){var t=c.dataset.type;if(filter==='all')return true;if(filter==='code')return c.dataset.code==='1';if(filter==='off20')return +c.dataset.off>=20;return t===filter;}
+  function apply(){
+    var s=sortSel.value; var list=cells.slice();
+    list.sort(function(a,b){if(s==='off')return (+b.dataset.off)-(+a.dataset.off)||(+a.dataset.order)-(+b.dataset.order);if(s==='low')return (+a.dataset.price)-(+b.dataset.price);if(s==='high')return (+b.dataset.price)-(+a.dataset.price);return (+a.dataset.order)-(+b.dataset.order);});
+    var n=0; list.forEach(function(c){grid.appendChild(c);var ok=match(c);c.hidden=!ok;if(ok)n++;});
+    shown.textContent=n;
+  }
+  chips.forEach(function(b){b.addEventListener('click',function(){filter=b.dataset.filter;chips.forEach(function(x){var on=x===b;x.classList.toggle('is-on',on);x.setAttribute('aria-pressed',on?'true':'false');});apply();});});
+  sortSel.addEventListener('change',apply);
+})();
+</script>
 <style is:global>
-  .deals-hero-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:start}
-  .deals-hero-points{margin:.6em 0 1em;padding-left:1.2em}
-  .deals-hero-signup{position:relative;background:rgba(255,255,255,.96);color:var(--ink,#1c2422);border-radius:16px;padding:14px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+  .deals-hero{padding-bottom:28px}
+  .deals-hero-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:28px;align-items:start}
+  .deals-hero .lead{max-width:60ch}
+  .deals-spot-h{margin:14px 0 8px;font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;color:#f3c969}
+  .deals-spot{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .spot-card{display:flex;flex-direction:column;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 8px 22px rgba(0,0,0,.28)}
+  .spot-img{position:relative;display:block;aspect-ratio:4/3;background:#f4f2ec}
+  .spot-img img{width:100%;height:100%;object-fit:contain;padding:8px;mix-blend-mode:multiply}
+  .spot-body{display:flex;flex-direction:column;gap:4px;padding:8px 10px 10px;flex:1}
+  body .spot-card .spot-name,body .spot-card .spot-name a{margin:0;font-size:.9rem;line-height:1.25;color:#1c2422!important;text-decoration:none}
+  body .spot-card .deal-now{color:#1c2422!important;font-size:1.25rem;font-weight:800}
+  body .spot-card .deal-brand,body .spot-card .deal-was,body .spot-card .deal-checked{color:#5b6366!important}
+  .spot-card .deal-price{margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px}
+  .spot-card .deal-checked{flex-basis:100%;font-size:.66rem}
+  .spot-card .deal-brand{margin:0;font-size:.7rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+  .deals-hero-signup{position:relative;background:rgba(255,255,255,.97);color:#1c2422;border-radius:16px;padding:14px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
   .deals-hero-signup .signup-slot{margin:0;box-shadow:none;border:0;padding:6px 4px}
-  .deals-selfcheck-cover{float:right;width:96px;height:auto;margin:4px 4px 6px 10px;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,.2)}
-  .deals-direct{margin:4px 6px 0}
+  .deals-selfcheck-cover{float:right;width:92px;height:auto;margin:4px 4px 6px 10px;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+  body .deals-hero-signup .deals-direct{margin:4px 6px 0}
   body .deals-hero-signup .deals-direct a{color:#1f5d4c!important;font-weight:700}
-  .deals-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-top:12px}
-  .deals-band h2{margin-bottom:0}
-  @media (max-width:860px){.deals-hero-grid{grid-template-columns:1fr}}
+  .deals-bar{position:sticky;top:64px;z-index:5;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin:12px 0 6px;padding:10px 12px;background:rgba(255,255,255,.97);border:1px solid var(--line,#e2ddd2);border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+  .deals-chips{display:flex;flex-wrap:wrap;gap:8px}
+  .deals-chip{font:inherit;font-size:.86rem;font-weight:700;padding:7px 13px;border-radius:999px;border:1px solid #c9c2b2;background:#fff;color:#1c2422;cursor:pointer}
+  .deals-chip .n{font-weight:500;color:#5b6366}
+  .deals-chip.is-on{background:#1f5d4c;border-color:#1f5d4c;color:#fff}
+  .deals-chip.is-on .n{color:#d8ebe4}
+  .deals-sort{display:flex;align-items:center;gap:8px;font-size:.86rem;font-weight:700;color:#1c2422}
+  .deals-sort select{font:inherit;padding:6px 10px;border-radius:10px;border:1px solid #c9c2b2;background:#fff;color:#1c2422}
+  body .deals-count{margin:6px 2px 10px;font-size:.85rem;color:#e9efe9}
+  .deals-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+  .deal-cell[hidden]{display:none}
+  .deal-cell .deal-tile{height:100%}
+  @media (max-width:1000px){.deals-hero-grid{grid-template-columns:1fr}}
+  @media (max-width:640px){.deals-spot{grid-template-columns:1fr}.spot-card{flex-direction:row}.spot-img{flex:0 0 38%;aspect-ratio:auto;min-height:130px}.deals-bar{position:static}.deals-chips{gap:6px}.deals-chip{font-size:.8rem;padding:6px 10px}}
 </style>

@@ -33,3 +33,8 @@ const formId =
     {note && <p class="fine">{note}</p>}
   </div>
 )}
+<style is:global>
+  /* MailerLite's own embed heading ("Free storm alerts and prep tips") duplicates the card heading above it. Its copy
+     cannot be edited through the MailerLite API, so card-variant slots hide it; the email field and button stay. */
+  .signup-card .ml-form-embedContent{display:none!important}
+</style>
