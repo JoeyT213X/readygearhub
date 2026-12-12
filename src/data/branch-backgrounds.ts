@@ -32,6 +32,8 @@ export const UNCHANGED_PAGES = new Set([
 /** Branch for sections that are not a gear lane, using existing art only. */
 const SECTION_BRANCH: Record<string, BranchBg> = {
   tools: { branch: 'Tools (original tech art)', art: 'art-tech' },
+  'deals-now': { branch: 'Deals now (Power Outage Kits art)', art: lanePhoto['power-outage-kits'] },
+  shop: { branch: 'Shop (Winter Storm Prep art)', art: lanePhoto['winter-storm-prep'] },
   'tools/kit-builder': { branch: 'Tools → kit builder (Winter Storm Prep art)', art: lanePhoto['winter-storm-prep'] },
   'tools/outage-timer': { branch: 'Tools → outage timer (Power Outage Kits art)', art: lanePhoto['power-outage-kits'] },
   'tools/power-sizer': { branch: 'Tools → power sizer (Home Backup Power & Solar art)', art: lanePhoto['home-backup-power-solar'] },

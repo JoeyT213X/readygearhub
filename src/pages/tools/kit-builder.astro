@@ -2,6 +2,7 @@
 import ShopBreak from '../../components/ShopBreak.astro';
 import RelatedPages from '../../components/RelatedPages.astro';
 import PickRail from '../../components/PickRail.astro';
+import TodaysDeals from '../../components/TodaysDeals.astro';
 import ProductPicks from '../../components/ProductPicks.astro';
 import Base from '../../layouts/Base.astro';
 import '../../styles/interactive.css';
@@ -37,10 +38,11 @@ const catalog = {
     <div class="no-print">
       <MailerLiteSignup
         variant="card"
-        heading="Like a gentle nudge to refresh your kit?"
-        intro="Leave your email for our free printable Winter Storm Ready Checklist, plus an occasional seasonal reminder to swap water, check batteries, and update your list before storm season."
+        heading="Free: the Readiness Self-Check"
+        intro="Score your home in about 10 minutes and get a 4-week starter plan, plus the printable Winter Storm Ready Checklist and an occasional seasonal reminder to swap water and check batteries."
       />
     </div>
+    <TodaysDeals title="Kit gear deals" />
     <form class="card form no-print" id="kit-form" onsubmit="return false;">
       <div class="tool-toolbar cols-2" style="margin:0">
         <label>People in the household (including infants and children)

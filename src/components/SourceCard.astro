@@ -98,7 +98,7 @@ const badge = item.trending
       aria-label={`${action.label}: ${item.title}`}
       data-program={item.affiliate && item.programId ? item.programId : undefined}
     >{action.label}{ctaInternal ? '' : ' ↗'}</a>
-    {action.code && <p class="listing-code"><span class="code-chip">Code: <strong>{action.code}</strong></span>{action.terms ? <span class="code-terms">{action.terms}</span> : null}</p>}
+    {action.code && <p class="listing-code"><span class="code-chip">Use code <strong>{action.code}</strong></span>{action.terms ? <span class="code-terms">{action.terms}</span> : null}</p>}
   </div>
 </article>
 

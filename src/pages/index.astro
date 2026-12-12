@@ -64,6 +64,7 @@ const navList = {
   ],
 };
 import ExtremeWindow from '../components/ExtremeWindow.astro';
+import TodaysDeals from '../components/TodaysDeals.astro';
 ---
 <Base footerSignup={false} title="ReadyGearHub | Hand-picked gear for storms, outages, and off-grid life" description="ReadyGearHub is a hand-picked directory of gear for winter storms, power outages, the road, and off-grid life. Shop partner listings with dated prices, plus guides, free tools, and live official alerts." schema={[webSite, navList]}>
   <Fragment slot="head">
@@ -99,6 +100,8 @@ import ExtremeWindow from '../components/ExtremeWindow.astro';
     tiles={heroTiles}
   />
 
+  <div class="wrap"><TodaysDeals /></div>
+
   <section class="wrap section band-stone" id="guides">
     <SectionHead kicker="Guides" title="Start with a guide" href="/guides/" linkLabel="All guides" />
     <div class="grid home-guides">
@@ -111,8 +114,8 @@ import ExtremeWindow from '../components/ExtremeWindow.astro';
       <div class="home-signup-grid">
         <div class="home-signup-copy">
           <p class="kicker">Free email</p>
-          <h2>Get storm-ready tips by email</h2>
-          <p>Occasional checklists and seasonal reminders. Unsubscribe anytime.</p>
+          <h2>Free: the Readiness Self-Check</h2>
+          <p>Score your home in about 10 minutes and get a simple 4-week starter plan, plus occasional seasonal reminders. Unsubscribe anytime. <a href="/downloads/household-readiness-self-check.pdf" download>Download the PDF</a>.</p>
           <ul class="check-list">
             <li><a href="/updates/">Local and community safety updates</a></li>
             <li><a href="/winter-storm-ready-checklist/">Free winter storm checklist</a></li>

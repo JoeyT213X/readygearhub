@@ -15,6 +15,7 @@ import { highTicketCatalogItems } from './high-ticket';
 import { amazonCatalogItems } from './amazon-picks';
 import { stockCoverFor } from './stock-covers';
 import { fmtDate } from '../lib/price';
+import priceFeed from './prices.json';
 import { sourceCategories } from './source-directory';
 import { backupPowerCatalogItems, BACKUP_POWER_ALSO_IN } from './backup-power';
 import { footwearCatalogItems } from './indestructible-shoes';
@@ -616,7 +617,27 @@ export function buildFullCatalog(gearItems: GearInput[]): CatalogItem[] {
     used.add(item.id);
   }
 
-  return sortFullCatalog(applyDoomsdayCrossList(items.filter((i) => !REMOVED_CARDS[i.id] && !RETIRED_LISTINGS[i.id]).map(rehome)));
+  return sortFullCatalog(applyDoomsdayCrossList(items.filter((i) => !REMOVED_CARDS[i.id] && !RETIRED_LISTINGS[i.id]).map(rehome).map(fillFeedPrice)));
+}
+
+/**
+ * Sales pass (Dec 11, 2026): a card whose own data has no dollar price picks up the real, dated price that
+ * scripts/price-feed.mjs (or a recorded product-page check) stored in prices.json for the same id.
+ * Never for Amazon (Amazon prices are not shown), store-front / collection cards, brands, tools or resources,
+ * and never from an "unconfirmed" record. Nothing is invented: no record, no price.
+ */
+type FeedRec = { id: string; price: number | null; source?: string; checked?: string | null };
+const FEED_BY_ID = new Map(((priceFeed as { items: FeedRec[] }).items).map((r) => [r.id, r]));
+function feedMoney(n: number): string { return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+function fillFeedPrice(item: CatalogItem): CatalogItem {
+  if (/\$\s?\d/.test(item.priceLabel || '')) return item;
+  if (item.kind !== 'partner' && item.kind !== 'gear') return item;
+  if (item.storeLevel || item.programId === 'amazon' || /amazon\.com|amzn\.to/i.test(item.href || '')) return item;
+  const rec = FEED_BY_ID.get(item.id);
+  if (!rec || rec.price == null || !rec.source || rec.source === 'unconfirmed') return item;
+  const date = fmtDate(rec.checked ?? undefined);
+  if (!date) return item;
+  return { ...item, priceLabel: `${feedMoney(rec.price)} as of ${date}` };
 }
 
 /**

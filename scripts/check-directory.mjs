@@ -133,7 +133,8 @@ let priceLines = 0;
 for (const file of pages(dist)) {
   const page = '/' + file.slice(dist.length).replace(/index\.html$/, '');
   if (PRICE_EXCLUDED.some((x) => page.startsWith(x))) continue;
-  const html = readFileSync(file, 'utf8');
+  // RGH's own Payhip planner card (data-own-product) carries its own fixed product price, like /shop/ (Dec 11, 2026).
+  const html = readFileSync(file, 'utf8').replace(/<aside\b[^>]*data-own-product[\s\S]*?<\/aside>/g, '');
   if (/<meta name="robots" content="[^"]*noindex/.test(html)) continue;
   // One block of text per line, so a date can only vouch for a price in the same paragraph/list item/card line.
   const body = html.replace(/<(script|style)[\s\S]*?<\/\1>/g, '').replace(/<\/?(?:p|li|div|h[1-6]|section|article|tr|td|th|ul|ol|br|figcaption|summary|details|dt|dd|header|footer|nav|main|aside|table|label|button|option)\b[^>]*>/gi, '\n');

@@ -1,0 +1,37 @@
+---
+/**
+ * Winter Road Trip & Vehicle Emergency Planner (RGH digital product, Payhip). Prices approved by Joseph:
+ * $5 single theme (Sunrise fillable PDF), $10 complete bundle (3 themes + editable Word files).
+ */
+import { ROAD_TRIP_PLANNER } from '../data/payhip';
+interface Props { compact?: boolean }
+const { compact = false } = Astro.props;
+const p = ROAD_TRIP_PLANNER;
+---
+<aside id="road-trip-planner" class:list={['planner-card card no-print', compact && 'is-compact']} aria-label={p.title} data-own-product>
+  <img class="planner-cover" src={p.image} alt={p.title + ' cover'} width="800" height="800" loading="lazy" decoding="async" />
+  <div class="planner-body">
+    <p class="kicker">Printable planner · Instant PDF</p>
+    <h2 class="planner-title">{p.title}</h2>
+    <p>{p.summary}</p>
+    {!compact && <ul class="planner-list">{p.includes.map((x) => <li>{x}</li>)}</ul>}
+    <div class="planner-buy">
+      {p.options.map((o) => (
+        <a class:list={['btn', o.primary ? '' : 'ghost']} href={o.url} rel="noopener" target="_blank" data-payhip={o.id}>{o.label} · {o.price}</a>
+      ))}
+    </div>
+    <p class="fine">Sold by ReadyGearHub through Payhip (card or PayPal). Instant download, personal-use license.</p>
+  </div>
+</aside>
+<style is:global>
+  body .planner-card,body .planner-card p,body .planner-card li,body .planner-card .planner-title{color:#1c2422!important}
+  body .planner-card .fine{color:#5b6366!important}
+  body .planner-card .btn.ghost{color:#1c2422!important}
+  .planner-card{background:#fff;display:grid;grid-template-columns:minmax(150px,240px) 1fr;gap:20px;align-items:center;margin:24px 0;padding:18px;border-top:4px solid #1f5d4c}
+  .planner-cover{width:100%;height:auto;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+  .planner-title{margin:.1em 0 .3em;font-size:clamp(1.2rem,2.2vw,1.55rem)}
+  .planner-list{margin:.4em 0 .8em;padding-left:1.2em;font-size:.92rem}
+  .planner-buy{display:flex;flex-wrap:wrap;gap:10px;margin:.6em 0 .3em}
+  .planner-card.is-compact{grid-template-columns:120px 1fr}
+  @media (max-width:640px){.planner-card,.planner-card.is-compact{grid-template-columns:1fr}.planner-cover{max-width:220px}}
+</style>

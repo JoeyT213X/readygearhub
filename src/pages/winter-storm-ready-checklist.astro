@@ -5,6 +5,8 @@ import PickRail from '../components/PickRail.astro';
 import ProductPicks from '../components/ProductPicks.astro';
 import Base from '../layouts/Base.astro';
 import MailerLiteSignup from '../components/MailerLiteSignup.astro';
+import TodaysDeals from '../components/TodaysDeals.astro';
+import PlannerCard from '../components/PlannerCard.astro';
 import { mailerlite } from '../data/mailerlite';
 ---
 <Base footerSignup={false} title="Free Winter Storm Ready Checklist (Printable PDF) | ReadyGearHub" description="A free 6-page printable winter storm checklist: before the storm, kit checklist, during an outage, after the storm, and an emergency contacts page.">
@@ -14,10 +16,11 @@ import { mailerlite } from '../data/mailerlite';
     <section class="wrap section">
       <MailerLiteSignup
         variant="card"
-        heading="Where should we send your printable checklist?"
-        intro="Enter your email and the checklist opens on the next page, ready to download and print. Now and then, usually ahead of storm season, we'll send a calm reminder to check your kit."
+        heading="Get the checklist and the free Readiness Self-Check"
+        intro="Enter your email and both printables open on the next page, ready to download. Now and then, usually ahead of storm season, we'll send a calm reminder to check your kit."
         perks={[
           'The 6-page printable checklist, right away',
+          'The Readiness Self-Check (6 fillable pages) with a 4-week starter plan',
           'An occasional seasonal storm-readiness reminder',
           'No daily emails, no sales pressure, one-click unsubscribe',
         ]}
@@ -29,6 +32,8 @@ import { mailerlite } from '../data/mailerlite';
     </section>
   )}
   <section class="wrap section tight">
+    <TodaysDeals title="Checklist gear deals" />
+    <PlannerCard />
     <ShopBreak set="checklist" title="Gear for the kit page of the checklist" text="Light, power and water pieces that match the kit checklist inside." />
   </section>
   <section class="wrap section prose">

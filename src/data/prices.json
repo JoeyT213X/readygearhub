@@ -778,6 +778,16 @@
       "url": "https://www.bogsfootwear.com/shop/style/73377-409.html"
     },
     {
+      "id": "bougerv-12v-100ah-group24",
+      "price": 269.99,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-11",
+      "url": "https://www.bougerv.com/products/100ah-lifepo4-battery",
+      "was": 299.99,
+      "pctOff": 10
+    },
+    {
       "id": "bougerv-2000w-12v-inverter",
       "price": 189.99,
       "currency": "USD",
@@ -2073,6 +2083,16 @@
       "url": "https://www.litime.com/products/12v-40a-dc-to-dc-battery-charger"
     },
     {
+      "id": "litime-12v-50ah",
+      "price": 209.99,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-11",
+      "url": "https://www.litime.com/products/litime-12v-50ah-lifepo4-lithium-ion-battery",
+      "was": 249.99,
+      "pctOff": 16
+    },
+    {
       "id": "litime-2000w-12v-inverter-ats",
       "price": 245.99,
       "currency": "USD",
@@ -3258,6 +3278,16 @@
       "source": "feed:awin",
       "checked": "2026-12-10",
       "url": "https://www.wubenlight.com/products/wuben-h4-rechargeable-hunting-led-headlamp"
+    },
+    {
+      "id": "wuben-x1-pro",
+      "price": 125.99,
+      "currency": "USD",
+      "source": "page",
+      "checked": "2026-12-11",
+      "url": "https://www.wubenlight.com/products/wuben-x1-pro",
+      "was": 174.99,
+      "pctOff": 28
     },
     {
       "id": "yaktrax-pro",

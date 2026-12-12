@@ -1,0 +1,75 @@
+---
+/**
+ * Sales pass (Dec 11, 2026): compact, reusable "Today's deals" strip. Picks come from src/lib/deals.ts
+ * (tracked, paid-search-safe partners, real dated prices, merchant was-price % off, partner-codes.ts codes).
+ * Adds content only; it never touches a page's hero or background art.
+ */
+import { getItems } from '../lib/data';
+import { buildFullCatalog, type CatalogItem } from '../data/full-catalog';
+import { dealPicks, type DealPick } from '../lib/deals';
+import DealTile from './DealTile.astro';
+interface Props {
+  title?: string;
+  intro?: string;
+  limit?: number;
+  picks?: DealPick[];
+  filter?: (i: CatalogItem) => boolean;
+  moreHref?: string;
+  moreLabel?: string;
+  tone?: 'light' | 'dark';
+}
+const { title = "Today's deals", intro = 'Real prices from partner stores, with the store’s own markdowns and checkout codes.', limit = 8, filter, moreHref = '/deals-now/', moreLabel = 'See all deals', tone = 'light' } = Astro.props;
+const picks = Astro.props.picks ?? dealPicks(buildFullCatalog(await getItems()), { limit, filter });
+const checked = [...new Set(picks.map((p) => p.pp.checked))].sort().pop();
+---
+{picks.length > 0 && (
+  <section id="deals-strip" class:list={['todays-deals no-print', tone === 'dark' && 'is-dark']} aria-label={title}>
+    <div class="td-head">
+      <div>
+        <p class="kicker">Deals</p>
+        <h2 class="td-title">{title}</h2>
+        <p class="td-intro">{intro}</p>
+      </div>
+      {moreHref && <a class="btn small ghost td-more" href={moreHref}>{moreLabel} →</a>}
+    </div>
+    <div class="td-row">{picks.map((p) => <DealTile pick={p} />)}</div>
+    <p class="td-note">Prices checked {checked} and may change; confirm the final price and any code terms at checkout. We're partnered with these stores and may earn a commission. <a href="/affiliate-disclosure/">Learn more</a></p>
+  </section>
+)}
+<style is:global>
+  .todays-deals{margin:26px 0;padding:18px 18px 14px;border-radius:var(--radius,16px);background:var(--card,#fff);border:1px solid var(--line,#e2ddd2);border-top:4px solid #b3261e;box-shadow:var(--shadow,0 6px 20px rgba(0,0,0,.08))}
+  .todays-deals.is-dark{background:rgba(10,22,18,.82);border-color:rgba(255,255,255,.12);color:#f3efe6}
+  .todays-deals.is-dark .td-title,.todays-deals.is-dark .deal-name a,.todays-deals.is-dark .deal-now{color:#fff}
+  .td-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 18px;margin-bottom:12px}
+  .td-head .kicker{margin:0 0 2px}
+  .td-title{margin:0;font-size:clamp(1.25rem,2.2vw,1.6rem)}
+  .td-intro{margin:4px 0 0;font-size:.92rem;color:var(--muted,#5b6366)}
+  .todays-deals.is-dark .td-intro,.todays-deals.is-dark .td-note,.todays-deals.is-dark .deal-brand{color:#cfd6d2}
+  .td-row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(200px,1fr);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+  @media (min-width:1100px){.td-row{grid-auto-flow:row;grid-template-columns:repeat(4,1fr);overflow:visible}}
+  @media (max-width:640px){.td-row{grid-auto-columns:72%}}
+  .deal-tile{scroll-snap-align:start;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line,#e2ddd2);border-radius:12px;overflow:hidden;color:var(--ink,#1c2422)}
+  .deal-tile-img{position:relative;display:block;aspect-ratio:16/10;background:#f4f2ec}
+  .deal-tile-img img{width:100%;height:100%;object-fit:contain;padding:8px;mix-blend-mode:multiply}
+  .deal-off{position:absolute;top:8px;left:8px;z-index:1;font-size:.72rem;font-weight:800;letter-spacing:.03em;text-transform:uppercase;color:#fff;background:#b3261e;padding:3px 8px;border-radius:999px}
+  .deal-tile-body{display:flex;flex-direction:column;gap:4px;padding:10px 12px 12px;flex:1}
+  .deal-brand{margin:0;font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted,#5b6366)}
+  .deal-name{margin:0;font-size:.95rem;line-height:1.25}
+  .deal-name a{color:inherit;text-decoration:none}
+  .deal-price{margin:2px 0 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px}
+  .deal-checked{flex-basis:100%;font-size:.68rem;color:var(--muted,#5b6366)}
+  .deal-now{font-size:1.35rem;font-weight:800;color:var(--ink,#1c2422)}
+  .deal-was{font-size:.88rem;color:var(--muted,#5b6366)}
+  .deal-code{margin:0}
+  .deal-code span{display:inline-block;font-size:.76rem;font-weight:600;padding:2px 9px;border:1px dashed #9a7a1c;border-radius:999px;background:rgba(217,178,79,.16);color:#1c2422}
+  .deal-btn{margin-top:auto;align-self:flex-start}
+  .td-note{margin:10px 0 0;font-size:.74rem;color:var(--muted,#5b6366)}
+  /* Light cards keep dark text on dark branch-background pages too. */
+  body .todays-deals:not(.is-dark) .td-title{color:#1c2422!important}
+  body .todays-deals:not(.is-dark) .td-intro,body .todays-deals:not(.is-dark) .td-note{color:#4d5759!important}
+  body .todays-deals:not(.is-dark) .td-note a{color:#1f5d4c!important}
+  body .deal-tile .deal-name,body .deal-tile .deal-name a{color:#1c2422!important}
+  body .deal-tile .deal-now{color:#1c2422!important}
+  body .deal-tile .deal-brand,body .deal-tile .deal-was,body .deal-tile .deal-checked{color:#5b6366!important}
+  body .deal-tile .deal-code span{color:#1c2422!important}
+</style>

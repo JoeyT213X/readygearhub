@@ -1,0 +1,15 @@
+---
+/** /shop/ — ReadyGearHub's own printable planners (Payhip). Sales pass, Dec 11, 2026. */
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import PlannerCard from '../components/PlannerCard.astro';
+import TodaysDeals from '../components/TodaysDeals.astro';
+---
+<Base title="Shop Printable Planners | ReadyGearHub" description="ReadyGearHub's own printable planners, sold through Payhip: the Winter Road Trip & Vehicle Emergency Planner, $5 single theme or $10 complete bundle.">
+  <PageHero title="Printable planners" lead="Fillable PDFs made by ReadyGearHub. Instant download through Payhip." crumbs={[{ label: 'Shop' }]} />
+  <section class="wrap section">
+    <PlannerCard />
+    <p class="fine">Free printables: <a href="/winter-storm-ready-checklist/">Winter Storm Ready Checklist</a> · <a href="/downloads/household-readiness-self-check.pdf" download>Readiness Self-Check</a> · <a href="/guides/">All guides</a></p>
+    <TodaysDeals title="Gear deals from our partners" />
+  </section>
+</Base>

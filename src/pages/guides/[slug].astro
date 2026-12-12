@@ -14,6 +14,7 @@ import { categoryBySlug } from '../../data/source-directory';
 import { photoForGuide, photos } from '../../data/images';
 import { CALCULATORS } from '../../lib/app-config';
 import MailerLiteSignup from '../../components/MailerLiteSignup.astro';
+import TodaysDeals from '../../components/TodaysDeals.astro';
 import { guideNav, winterOptIn } from '../../data/guide-links';
 import { sourceCategories } from '../../data/source-directory';
 export async function getStaticPaths() {
@@ -105,6 +106,7 @@ const fmt = (x: Date) => x.toLocaleDateString('en-US', { year: 'numeric', month:
       )}
     </aside>
   </div>
+  {guide.id === 'home-water-filters-buyer-guide' && <div class="wrap"><TodaysDeals title="Water filter deals" intro="Filters from brands we're partnered with, with real prices and checkout codes." filter={(i) => i.category === 'water' || (i.alsoIn ?? []).includes('water')} /></div>}
   <LeadCta place={guide.id} />
   <section class="wrap section" id="gear">
     <SectionHead kicker="Products in this guide" title="Products in this guide" intro="The picks we mention, each with a details page covering uses and safety notes, plus a link to check the current price." href={dirCat ? `/directory/${dirCat.slug}/` : '/directory/'} linkLabel={dirCat ? `Browse ${dirCat.name}` : 'Full directory'} />

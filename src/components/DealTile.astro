@@ -1,0 +1,19 @@
+---
+import type { DealPick } from '../lib/deals';
+interface Props { pick: DealPick }
+const { pick } = Astro.props;
+const { item, pp, deal, code, terms, photo } = pick;
+---
+<article class="deal-tile" data-program={item.programId}>
+  <a class="deal-tile-img" href={item.href} target="_blank" rel="sponsored nofollow noopener" tabindex="-1" aria-label={item.title} data-program={item.programId}>
+    {deal && <span class="deal-off">{deal.pct}% off</span>}
+    <img src={photo.src} srcset={photo.srcset} sizes="(min-width: 900px) 240px, 60vw" alt={photo.alt} width="960" height="540" loading="lazy" decoding="async" />
+  </a>
+  <div class="deal-tile-body">
+    <p class="deal-brand">{item.sourceName}</p>
+    <h3 class="deal-name"><a href={item.href} target="_blank" rel="sponsored nofollow noopener" data-program={item.programId}>{item.title}</a></h3>
+    <p class="deal-price"><span class="deal-now">{pp.now}</span>{deal && <s class="deal-was" aria-label={'was ' + deal.was}>{deal.was}</s>}<span class="deal-checked">{' Checked ' + pp.checked + ' · may change'}</span></p>
+    {code && <p class="deal-code" title={terms || undefined}><span>Use code <strong>{code}</strong></span></p>}
+    <a class="btn small deal-btn" href={item.href} target="_blank" rel="sponsored nofollow noopener" data-program={item.programId} aria-label={'Shop ' + item.title}>Shop now ↗</a>
+  </div>
+</article>

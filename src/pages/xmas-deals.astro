@@ -7,6 +7,8 @@ import SectionHead from '../components/SectionHead.astro';
 import Disclosure from '../components/Disclosure.astro';
 import XmasShopCard from '../components/XmasShopCard.astro';
 import XmasButtons from '../components/XmasButtons.astro';
+import TodaysDeals from '../components/TodaysDeals.astro';
+import PlannerCard from '../components/PlannerCard.astro';
 import { getItems } from '../lib/data';
 import { buildFullCatalog } from '../data/full-catalog';
 import {
@@ -65,6 +67,8 @@ const pageSchema = {
       ))}
       <li><a href="/xmas-treats/">Xmas Treats</a></li>
     </ul>
+    <TodaysDeals title="Today's deals: markdowns and codes" intro="Gift-worthy gear with the store's own markdowns and checkout codes." />
+    <PlannerCard compact />
   </section>
 
   {sections.map((section) => (

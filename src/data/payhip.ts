@@ -164,3 +164,24 @@ export function anyPayhipReady(products: PayhipProduct[] = payhipProducts): bool
 export function productBySlug(slug: string): PayhipProduct | undefined {
   return payhipProducts.find((p) => p.slug === slug);
 }
+
+/**
+ * Winter Road Trip & Vehicle Emergency Planner — live Payhip listings (Dec 11, 2026).
+ * Prices approved by Joseph: $5 single theme, $10 complete bundle.
+ */
+export const ROAD_TRIP_PLANNER = {
+  slug: 'winter-road-trip-vehicle-emergency-planner',
+  title: 'Winter Road Trip & Vehicle Emergency Planner',
+  summary: 'Plan the whole winter drive on paper before you leave: route and stops, who knows your ETA, a go / wait weather check, a pre-trip vehicle check, a winter car kit list, and an "if you get stuck" page.',
+  includes: [
+    '10 letter-size fillable pages (type in or print and write)',
+    'Trip plan, weather go / wait check and pre-trip vehicle check',
+    'Winter car kit checklist, kids and pets add-on, cut-out roadside info cards',
+    '"If You Get Stuck" steps based on official winter driving guidance',
+  ],
+  image: '/shop/winter-road-trip-planner.webp',
+  options: [
+    { id: 'MKLds', label: 'Single theme (Sunrise PDF)', price: '$5', url: 'https://payhip.com/b/MKLds', primary: true },
+    { id: 'xLRGb', label: 'Complete bundle: 3 themes + Word files', price: '$10', url: 'https://payhip.com/b/xLRGb', primary: false },
+  ],
+} as const;

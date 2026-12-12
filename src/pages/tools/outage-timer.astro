@@ -2,6 +2,7 @@
 import ShopBreak from '../../components/ShopBreak.astro';
 import RelatedPages from '../../components/RelatedPages.astro';
 import PickRail from '../../components/PickRail.astro';
+import TodaysDeals from '../../components/TodaysDeals.astro';
 import ProductPicks from '../../components/ProductPicks.astro';
 import Base from '../../layouts/Base.astro';
 import '../../styles/interactive.css';
@@ -33,8 +34,8 @@ import MailerLiteSignup from '../../components/MailerLiteSignup.astro';
     <div class="no-print" style="margin-top:22px">
       <MailerLiteSignup
         variant="card"
-        heading="Get the free winter storm checklist"
-        intro="A printable checklist, plus the fridge and freezer times on one page for the cabinet door. A few calm seasonal reminders, never daily. Unsubscribe anytime."
+        heading="Free: the Readiness Self-Check"
+        intro="Score your home in about 10 minutes and get a 4-week starter plan, plus the printable storm checklist and the fridge and freezer times on one page. A few calm seasonal reminders, never daily. Unsubscribe anytime."
       />
     </div>
     <div class="timer-grid">
@@ -62,6 +63,7 @@ import MailerLiteSignup from '../../components/MailerLiteSignup.astro';
       <p>This timer follows FoodSafety.gov countdown windows. To log the fridge and freezer temperatures you read on a thermometer, and keep that log offline on this device, use <a href="/apps/cold-hold/">Cold Hold</a>.</p>
       <p class="card-actions"><a class="btn small" href="/apps/cold-hold/">Open Cold Hold</a></p>
     </aside>
+    <TodaysDeals title="Backup power and outage deals" />
     <ShopBreak set="outage" title="Keep the fridge cold through the next outage" text="An energy reserve sized for a refrigerator can keep it running instead of counting down." />
     <div class="prose" style="margin-top:24px">
       <h2>What FoodSafety.gov says</h2>
